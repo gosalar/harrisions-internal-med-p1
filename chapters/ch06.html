@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 6 · Screening and Prevention of Disease — Harrison’s 22e · Part 1</title>
+<meta name="description" content="Principles of screening, lead-time and length-time bias, absolute vs relative benefit and NNS, harms and overdiagnosis, USPSTF recommendations and age-specific preventive care.">
+<meta name="theme-color" content="#f6f1e6">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('hpim22.p1.theme'));}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();</script>
+<script defer src="../assets/js/search-index.js"></script>
+<script defer src="../assets/js/site.js"></script>
+<script defer src="../assets/js/chapters/ch06.js"></script>
+<style>
+  /* ---- chapter 6 widget styles (scoped) ---- */
+  .ditto { color: var(--muted); font-weight: 500; font-size: 13px; }
+  #table-6-7 td ol, #table-6-7 td ul { margin: 0; padding-left: 1.3em; }
+  #table-6-7 td li { margin: .15em 0; }
+  #table-6-7 .as-above { font-style: italic; margin: 0 0 4px; }
+  #table-6-5 td.indent, #table-6-3 th.indent { padding-left: 28px; }
+
+  #crc-options .rb { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 6px 12px; align-items: center; margin: 0 0 10px; font-size: 14.5px; }
+  #crc-options .rb-track { position: relative; height: 26px; border-radius: 6px; background: var(--surface-3); }
+  #crc-options .rb-fill { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: var(--accent); opacity: .85; }
+  #crc-options .rb-val { position: absolute; top: 50%; transform: translateY(-50%); font: 700 13px/1 var(--mono); color: var(--ink); white-space: nowrap; }
+  #crc-options .rb-axis { display: flex; justify-content: space-between; font: 12px/1 var(--mono); color: var(--muted); margin-left: calc(min(11em, 40%) + 12px); }
+  @media (max-width: 480px) { #crc-options .rb { grid-template-columns: 1fr; } #crc-options .rb-axis { margin-left: 0; } }
+
+  #w-who .who-scn { font: 600 1.05rem/1.45 var(--serif); margin: 0 0 12px; }
+  #w-who .who-opts { display: grid; gap: 8px; margin: 0 0 8px; }
+  #w-who .who-opts button { text-align: left; padding: 10px 14px; min-height: 44px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 15px/1.4 var(--sans); cursor: pointer; }
+  #w-who .who-opts button:hover:not(:disabled) { border-color: var(--accent); }
+  #w-who .who-opts button.right { background: var(--green-soft); border-color: var(--green); }
+  #w-who .who-opts button.wrong { background: var(--coral-soft); border-color: var(--coral); }
+  #w-who .who-opts button:disabled { cursor: default; }
+  #w-who .who-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+  #w-who .who-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+  #w-bias .bias-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: var(--ink-soft); margin: 6px 0 10px; }
+  #w-bias .bias-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  #w-bias .dotgrid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; max-width: 360px; margin: 8px 0; }
+  #w-bias .dotgrid span { aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--line-strong); }
+  #w-bias .dotgrid span.fast { border-color: var(--coral); }
+  #w-bias .dotgrid span.slow { border-color: var(--green); }
+  #w-bias .dotgrid span.fast.hit { background: var(--coral); }
+  #w-bias .dotgrid span.slow.hit { background: var(--green); }
+  #w-bias .dotgrid span.od { background: var(--gold); border-color: var(--gold); }
+  #w-bias .dotgrid span.real { background: var(--surface-3); }
+  #w-bias .twocol { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+
+  #w-benefit .ben-grid { width: 100%; max-width: 520px; height: auto; display: block; }
+  #w-benefit .ben-cells rect { fill: var(--surface-3); }
+  #w-benefit .ben-cells rect.saved { fill: var(--accent); }
+  #w-benefit .ben-meta { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); margin: 10px 0; }
+  #w-benefit .ben-meta .w-out b { display: block; font: 700 1.35rem/1.15 var(--serif); color: var(--accent); }
+  #w-benefit .ben-meta .w-out span { font-size: 13px; color: var(--muted); }
+  #w-benefit .ben-src { font-size: 14px; color: var(--ink-soft); margin: 6px 0 0; }
+
+  #w-plan .plan-in { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); align-items: start; }
+  #w-plan fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px 6px; margin: 0; min-width: 0; }
+  #w-plan legend { font: 700 12px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 6px; }
+  #w-plan .w-check { font-size: 14.5px; padding: 6px 6px; }
+  #w-plan .plan-fam { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14.5px; padding: 6px; }
+  #w-plan .plan-fam .w-input { width: 6.5em; }
+  #w-plan .plan-out { margin-top: 18px; }
+  #w-plan .plan-out h5 { margin: 18px 0 8px; font: 700 12.5px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  #w-plan .plan-out ul { margin: 0; padding-left: 1.2em; }
+  #w-plan .plan-out li { margin: .35em 0; line-height: 1.45; }
+  #w-plan .plan-out .src { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  #w-plan .plan-out .tgt { display: inline-block; font-size: 12.5px; color: var(--plum); }
+  #w-plan .plan-causes { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0 !important; counter-reset: c; }
+  #w-plan .plan-causes li { counter-increment: c; margin: 0 !important; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-size: 13.5px; }
+  #w-plan .plan-causes li::before { content: counter(c) ". "; font-weight: 700; color: var(--accent); }
+  #w-plan .plan-summary { font: 600 1.05rem/1.4 var(--serif); }
+  #w-plan .plan-empty { color: var(--muted); font-style: italic; }
+</style>
+</head>
+<body data-ch="6" data-root="..">
+<div class="layout">
+<main class="chapter" id="main">
+
+  <header class="chapter-hero" id="top" data-num="6">
+    <p class="eyebrow">Part 1 · Chapter 6</p>
+    <h1>Screening and Prevention of Disease</h1>
+    <p class="authors">Gary J. Martin</p>
+    <div class="hero-meta">
+      <span class="chip">⏱ ~35 min</span>
+      <span class="chip">7 tables</span>
+      <span class="chip">No figures</span>
+      <span class="chip">4 interactives</span>
+      <a class="chip" href="#review">Flashcards &amp; quiz ↓</a>
+    </div>
+    <p class="hero-lede">Screening and prevention are offered to people who feel well, so they must clear a higher bar than any treatment: real benefit, measured the right way, that outweighs real harms. This chapter gives you the tools to judge that balance and to build an age- and risk-specific preventive plan for every patient you see.</p>
+  </header>
+
+  <ul class="objectives" aria-label="What you will be able to do">
+    <li>Explain why preventive services need a particularly high bar of evidence, and apply the WHO (1968) principles to judge whether a disease is suitable for screening.</li>
+    <li>Recognize lead time bias, length time bias and overdiagnosis, and explain why incidence or mortality, not survival, must be the endpoint.</li>
+    <li>Express the benefit of a screening test in absolute and relative terms, calculate the number needed to screen, and interpret average gains in life expectancy.</li>
+    <li>List the harms of screening and prevention and describe how benefits, harms and cost (per quality-adjusted life-year) are weighed by the USPSTF.</li>
+    <li>Build an age-, sex- and risk-specific preventive plan from Tables 6-4 to 6-7, including when to start early, when to use shared decision-making and when to “sunset” screening.</li>
+  </ul>
+
+  <div class="tldr">
+    <h2>The big ideas</h2>
+    <ol>
+      <li><b>Healthy people, high bar.</b> Preventive services are given proactively to healthy individuals, so testing and intervention must be shown to be both practical and effective.</li>
+      <li><b>Screen common, serious diseases with a treatable latent stage</b>, using an acceptable test, when facilities exist and the cost is balanced (WHO, 1968).</li>
+      <li><b>Survival is the wrong endpoint.</b> Lead time and length time bias make survival look better even when screening does nothing; use disease incidence or mortality.</li>
+      <li><b>Absolute ≠ relative.</b> FOBT (30%) and mammography (14–32%) have similar relative reductions, but colon cancer screening saves more lives per 1000. The number needed to screen is the inverse of the absolute difference.</li>
+      <li><b>Averages hide individuals.</b> Most screened people gain nothing; a few gain a great deal (Pap smears: nothing for the 98%, up to 25 years for the 2%).</li>
+      <li><b>Harms are real:</b> false positives, overdiagnosis (up to 15–40% of mammography-detected breast cancers, 15–37% of PSA-detected prostate cancers), anxiety, radiation, discomfort and cost.</li>
+      <li><b>Risk changes the balance.</b> Higher-risk people may warrant earlier or extra screening (start colon screening 10 years before the youngest affected relative’s diagnosis); when the balance is uncertain, use shared decision-making.</li>
+      <li><b>Behaviour drives preventable death.</b> Tobacco, alcohol, diet and exercise dominate; helping a patient quit smoking is perhaps the single greatest preventive measure.</li>
+    </ol>
+  </div>
+
+  <!-- ============================================================ 1 -->
+  <section class="sec" id="why-different" data-toc="Why prevention is different">
+    <h2>Why prevention is held to a higher bar</h2>
+    <aside class="callout key"><p class="callout-title">The point</p>
+      <p>A primary goal of health care is to <b>prevent disease or detect it early enough that intervention will be more effective</b>. Because preventive services are given <b>proactively to healthy individuals</b>, not in response to a symptom, sign or diagnosis, recommending them requires <b>a particularly high bar of evidence</b> that testing and intervention are both <b>practical and effective</b>.</p>
+    </aside>
+    <p>Tremendous progress has been made toward this goal over the <b>past 50 years</b>. Screening tests are now available for many common diseases.</p>
+
+    <h3>Four kinds of screening test</h3>
+    <div class="cards">
+      <div class="card"><span class="tag">Biochemical</span><h4>Measure a molecule</h4><p>e.g., cholesterol, glucose</p></div>
+      <div class="card"><span class="tag">Physiologic</span><h4>Measure a function</h4><p>e.g., blood pressure, growth curves</p></div>
+      <div class="card"><span class="tag">Radiologic</span><h4>Image a structure</h4><p>e.g., mammogram, bone densitometry</p></div>
+      <div class="card"><span class="tag">Cytologic</span><h4>Look at cells</h4><p>e.g., Pap smear</p></div>
+    </div>
+
+    <h3>Preventive interventions</h3>
+    <p>Effective preventive interventions have produced <b>dramatic declines in mortality from many diseases, particularly infections</b>. They include:</p>
+    <ul>
+      <li><b>Counseling</b> about risk behaviors</li>
+      <li><b>Vaccinations</b></li>
+      <li><b>Medications</b></li>
+      <li><b>Surgery</b>, in some relatively uncommon settings</li>
+    </ul>
+
+    <div class="compare">
+      <div><h4>Preventive services</h4><ul>
+        <li>Screening tests, preventive interventions and counseling</li>
+        <li>Offered <b>proactively</b> to <b>healthy</b> individuals</li>
+        <li>Need a particularly high bar of evidence that testing <i>and</i> intervention are practical and effective</li>
+      </ul></div>
+      <div><h4>Other medical interventions</h4><ul>
+        <li>Offered <b>in response to</b> a symptom, sign or diagnosis</li>
+        <li>Not proactive: the intervention follows a symptom, sign or diagnosis</li>
+      </ul></div>
+    </div>
+
+    <p>This chapter reviews the <b>basic principles</b> of screening and prevention <b>in the primary care setting</b>. Recommendations for specific disorders such as cardiovascular disease, diabetes and cancer are provided in the chapters dedicated to those topics.</p>
+
+    <div class="reveal" data-q="A drug with a 1-in-1000 risk of serious harm might be perfectly acceptable for treating a symptomatic illness. Why might the same risk be unacceptable for a preventive medication offered to a whole population?">
+      <p>Because preventive services are given to <b>healthy</b> people, most of whom would never have developed the disease. Every one of them carries the risk of harm, but only a few can benefit. That is why the chapter says population-based strategies must be <b>extremely low risk</b> to have an acceptable benefit-to-harm ratio, and why the bar of evidence is particularly high.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 2 -->
+  <section class="sec" id="risk-targeting" data-toc="Risk prediction">
+    <h2>Targeting people at higher risk</h2>
+    <aside class="callout key"><p class="callout-title">The point</p>
+      <p>Population-based screening and prevention must be <b>extremely low risk</b> to have an acceptable benefit-to-harm ratio. If we can <b>target individuals who are more likely to develop disease</b>, we can use a <b>wider set of approaches</b> and <b>increase efficiency</b>. Many kinds of data can now predict disease incidence in an asymptomatic person.</p>
+    </aside>
+
+    <h3>Germline genomic data</h3>
+    <p>Germline genomic data have received the most attention to date, at least in part because <b>mutations in high-penetrance genes have clear implications for preventive care</b> (Chap. 480).</p>
+    <aside class="callout pearl"><p class="callout-title">BRCA1 and BRCA2</p>
+      <ul>
+        <li>The <b>two major breast cancer susceptibility genes</b> identified to date.</li>
+        <li>Women with a mutation in either gene have a <b>markedly increased risk (five- to twentyfold) of breast and ovarian cancer</b>.</li>
+        <li><b>Genetic counseling should be provided.</b></li>
+        <li>Screening and prevention recommendations often include <b>prophylactic oophorectomy</b> and <b>breast magnetic resonance imaging (MRI)</b>, both of which are considered to incur <b>too much harm for women at average cancer risk</b>.</li>
+        <li>Some women with <i>BRCA</i> mutations opt for <b>prophylactic mastectomy</b> to greatly reduce their breast cancer risk.</li>
+      </ul>
+    </aside>
+    <div class="cards two">
+      <div class="card"><span class="tag">High penetrance</span><h4>Clear but small share</h4><p>The proportion of common disease explained by high-penetrance genes appears to be relatively small: <b>5–10% of most diseases</b>.</p></div>
+      <div class="card"><span class="tag">Moderate &amp; low penetrance</span><h4>Also add information</h4><p>Mutations in <b>rare, moderate-penetrance genes</b> and variants in <b>low-penetrance genes</b> also contribute to the prediction of disease risk.</p></div>
+      <div class="card"><span class="tag">Polygenic</span><h4>Polygenic risk scores</h4><p>Combine information about variants across <b>hundreds of genes</b>; being evaluated for identifying individuals at high risk of <b>coronary heart disease</b> and other conditions.</p></div>
+      <div class="card"><span class="tag">Sequencing</span><h4>Whole exome / genome</h4><p>Affordable whole exome/whole genome sequencing is likely to <b>speed the dissemination</b> of these tests into clinical practice and <b>may transform</b> the delivery of preventive care.</p></div>
+    </div>
+
+    <h3>Other “omic” data</h3>
+    <ul>
+      <li><b>Proteomics and metabolomics</b> can provide insight into gene function, but it has proven <b>challenging to develop reliable, predictive measures</b> using these platforms.</li>
+      <li>More recently, it has become possible to measure <b>mutations in DNA circulating in the bloodstream and in stool</b>, with <b>early promising evidence</b> that these assays can detect cancer <b>before existing screening tests</b>.</li>
+    </ul>
+
+    <h3>Imaging data</h3>
+    <p>Imaging data are increasingly integrated into risk-stratified prevention as evidence grows about their predictive ability.</p>
+    <ul>
+      <li><b>Coronary computed tomography (CT)</b> scans are used in many preventive cardiology programs to inform decisions about <b>beginning statin therapy</b> when there is <b>conflicting or uncertain information</b> from other risk assessment approaches.</li>
+      <li>These data may also help predict the <b>risk of harms</b> from screening or prevention, such as the risk of a <b>false-positive mammogram</b>.</li>
+    </ul>
+
+    <h3>Why screening and prevention will gain importance</h3>
+    <p>Besides advances in risk prediction, there are several other reasons screening and prevention are likely to gain importance in the near term:</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Imaging</span><h4>Cellular-level detection</h4><p>New imaging modalities promise to detect changes at the <b>cellular and subcellular levels</b>, greatly increasing the probability that early detection improves outcomes.</p></div>
+      <div class="card"><span class="tag">Biology</span><h4>Pathways → chemoprevention</h4><p>Growing understanding of the <b>biologic pathways</b> underlying initiation and progression of common diseases may transform the development of preventive interventions, including <b>chemoprevention</b>.</p></div>
+      <div class="card"><span class="tag">Cost</span><h4>Health and savings</h4><p>Screening and prevention promise both <b>improving health and sparing the costs of disease treatment</b>, an issue that will keep gaining importance as long as U.S. health care costs concern patients, government agencies and insurers.</p></div>
+    </div>
+
+    <div class="reveal" data-q="Breast MRI and prophylactic oophorectomy are recommended for many BRCA carriers, yet judged to cause too much harm for average-risk women. What principle explains the difference?">
+      <p>The harms of the intervention are roughly the same for everyone, but the <b>benefit grows with baseline risk</b>. A five- to twentyfold increase in breast and ovarian cancer risk makes the benefit-to-harm ratio favorable for carriers; at average risk the same harms are not justified. This is exactly why the chapter argues that <b>targeting higher-risk individuals</b> opens up a wider set of approaches.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 3 -->
+  <section class="sec" id="principles" data-toc="Principles of screening">
+    <h2>Basic principles of screening</h2>
+    <aside class="callout key"><p class="callout-title">The point</p>
+      <p>The basic principles of screening populations for disease were published by the <b>World Health Organization in 1968</b> (Table 6-1). In general, screening is most effective when applied to <b>relatively common disorders that carry a large disease burden</b> (Table 6-2).</p>
+    </aside>
+
+    <div class="table-block" id="table-6-1">
+      <p class="table-cap"><span class="t-label">Table 6-1</span><span class="t-title">Principles of Screening</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">Principle</th></tr></thead>
+        <tbody>
+          <tr><td>The condition should be an important health problem.</td></tr>
+          <tr><td>There should be a treatment for the condition.</td></tr>
+          <tr><td>Facilities for diagnosis and treatment should be available.</td></tr>
+          <tr><td>There should be a latent stage of the disease.</td></tr>
+          <tr><td>There should be a test or examination for the condition.</td></tr>
+          <tr><td>The test should be acceptable to the population.</td></tr>
+          <tr><td>The natural history of the disease should be adequately understood.</td></tr>
+          <tr><td>There should be an agreed policy on whom to treat.</td></tr>
+          <tr><td>The cost of finding a case should be balanced in relation to overall medical expenditure.</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note"><i>Source:</i> Reproduced with permission from The basic principles of screening populations for disease. World Health Organization; 1968.</p>
+    </div>
+
+    <h3>Disease burden</h3>
+    <div class="table-block" id="table-6-2">
+      <p class="table-cap"><span class="t-label">Table 6-2</span><span class="t-title">Lifetime Cumulative Risk</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">Condition</th><th scope="col">Lifetime cumulative risk</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Breast cancer for women</th><td>10%</td></tr>
+          <tr><th scope="row">Colon cancer</th><td>6%</td></tr>
+          <tr><th scope="row">Cervical cancer for women<sup>a</sup></th><td>2%</td></tr>
+          <tr><th scope="row">Domestic violence for women</th><td>Up to 15%</td></tr>
+          <tr><th scope="row">Hip fracture for white women</th><td>16%</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note"><sup>a</sup>Assuming an unscreened population without HPV vaccination.</p>
+    </div>
+    <div class="hbars" aria-label="Table 6-2 as bars (lifetime cumulative risk)">
+      <div class="hbar"><span class="lab">Hip fracture, white women</span><span class="track"><span class="fill" style="--v:100%"></span><span class="val">16%</span></span></div>
+      <div class="hbar"><span class="lab">Domestic violence, women</span><span class="track"><span class="fill" style="--v:93.75%"></span><span class="val">up to 15%</span></span></div>
+      <div class="hbar"><span class="lab">Breast cancer, women</span><span class="track"><span class="fill" style="--v:62.5%"></span><span class="val">10%</span></span></div>
+      <div class="hbar"><span class="lab">Colon cancer</span><span class="track"><span class="fill" style="--v:37.5%"></span><span class="val">6%</span></span></div>
+      <div class="hbar"><span class="lab">Cervical cancer, women<sup>a</sup></span><span class="track"><span class="fill" style="--v:12.5%"></span><span class="val">2%</span></span></div>
+    </div>
+    <p class="w-note">Bars are scaled to the largest value (16%). <sup>a</sup>Unscreened population without HPV vaccination.</p>
+
+    <div class="cards two">
+      <div class="card"><span class="tag">United States</span><h4>Five leading causes of mortality</h4>
+        <ol><li>Heart diseases</li><li>Malignant neoplasms</li><li>Chronic obstructive pulmonary disease</li><li>Accidents</li><li>Cerebrovascular diseases</li></ol>
+        <p>Thus, many screening strategies are targeted at these conditions.</p></div>
+      <div class="card"><span class="tag">Global health</span><h4>Also a heavy burden</h4>
+        <p>From a global perspective these conditions are priorities, but <b>malaria, malnutrition, AIDS, tuberculosis and violence</b> also carry a heavy disease burden (Chap. 485).</p></div>
+    </div>
+
+    <h3>Testing the principles against real diseases</h3>
+    <p>The chapter’s examples show how each principle can be met or strained:</p>
+    <div class="cards two">
+      <div class="card"><span class="tag">Effective early treatment?</span><h4>Alzheimer’s disease</h4><p>The <b>sixth leading cause of death</b> in the United States, yet there are <b>no curative treatments</b> and a <b>paucity of data that early treatment improves outcomes</b>. Having an effective treatment for early disease has proven challenging for some common diseases.</p></div>
+      <div class="card"><span class="tag">Facilities?</span><h4>Developing countries</h4><p>Lack of facilities for diagnosis and treatment is a particular challenge and may change screening strategies, including <b>“see and treat”</b> approaches such as those used for <b>cervical cancer screening</b> in some countries.</p></div>
+      <div class="card"><span class="tag">Latent stage ✓</span><h4>Many cancers; hypertension and hyperlipidemia</h4><p>A <b>long latent or preclinical phase</b> where early treatment increases the chance of cure is a hallmark of many cancers; e.g., <b>polypectomy prevents progression to colon cancer</b>. Early identification of <b>hypertension or hyperlipidemia</b> allows interventions that reduce long-term risk of cardiovascular or cerebrovascular events.</p></div>
+      <div class="card"><span class="tag">Test resolution</span><h4>Lung cancer: chest x-ray → low-dose CT</h4><p>Historically challenging because most tumors were <b>not curable by the time they could be detected on a chest x-ray</b>. But the length of the preclinical phase also depends on the <b>resolution of the screening test</b>: <b>low-dose chest CT</b> detects tumors earlier and has been shown to <b>reduce lung cancer mortality by 20%</b> in individuals with <b>at least a 30-pack-year</b> smoking history.</p></div>
+      <div class="card"><span class="tag">Short window</span><h4>Some breast cancers</h4><p>The <b>short interval</b> between detectability on a screening test and development of incurable disease contributes to the <b>limited effectiveness of mammography</b> in reducing deaths from some forms of breast cancer.</p></div>
+      <div class="card"><span class="tag">Natural history?</span><h4>Prostate cancer</h4><p>Early detection may not change mortality because the disease is <b>often indolent</b> and <b>competing morbidities</b>, such as coronary artery disease, may ultimately cause death (Chap. 75). This uncertainty about natural history is mirrored in the <b>controversy about treatment</b>, adding to the challenge of screening.</p></div>
+      <div class="card"><span class="tag">Cost</span><h4>Every program</h4><p>Screening programs can incur <b>significant economic costs</b> that must be considered in the context of the available resources and alternative strategies for improving health outcomes.</p></div>
+    </div>
+
+    <div class="widget" id="w-who">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Which WHO principle is at stake?</h4></div>
+      <div class="w-body"><p class="w-note">Each scenario comes from the chapter. Pick the principle from Table 6-1 that it most directly tests. (Needs JavaScript.)</p></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 4 -->
+  <section class="sec" id="endpoints" data-toc="Endpoints &amp; biases">
+    <h2>Measuring benefit: study designs, endpoints and biases</h2>
+    <aside class="callout key"><p class="callout-title">The point</p>
+      <p>Because they are recommended to asymptomatic people, screening and preventive interventions are held to a <b>high standard for demonstrating a favorable risk-benefit ratio before implementation</b>. Whatever the study design, the <b>primary endpoint must be disease incidence or mortality, not length of disease survival</b>.</p>
+    </aside>
+
+    <h3>Study designs</h3>
+    <p>The principles of evidence-based medicine apply to demonstrating the efficacy of screening tests and preventive interventions.</p>
+    <ol class="steps">
+      <li><b>Randomized controlled trials (RCTs) with mortality outcomes: the gold standard</b>But RCTs are often not feasible.</li>
+      <li><b>Observational studies, such as case-control designs</b>Used to assess the effectiveness of some interventions, such as <b>colonoscopy for colorectal cancer screening</b>.</li>
+      <li><b>Ecologic data</b>For some strategies, such as <b>Pap smear screening for cervical cancer</b>, the only data available are ecologic data demonstrating dramatic declines in mortality.</li>
+    </ol>
+
+    <h3>Why survival misleads: two biases</h3>
+    <p>Lead time bias and length time bias can create the <b>appearance of an improvement in disease survival</b> from a screening test <b>when there is no actual effect</b>.</p>
+    <div class="cards two">
+      <aside class="callout def"><p class="callout-title">Lead time bias</p>
+        <p>Screening identifies a case <b>before it would have presented clinically</b>, creating the perception that the patient lived longer after diagnosis simply by <b>moving the date of diagnosis earlier</b> rather than <b>the date of death later</b>.</p></aside>
+      <aside class="callout def"><p class="callout-title">Length time bias</p>
+        <p>Screening is <b>more likely to identify slowly progressive disease</b> than rapidly progressive disease. Within a fixed period, a screened population has a <b>greater proportion of slowly progressive cases</b> and will appear to have better disease survival than an unscreened population.</p></aside>
+    </div>
+    <aside class="callout note"><p class="callout-title">Disease-free survival</p>
+      <p>Disease-free survival is an alternative endpoint to consider, since <b>many metastatic cancers are controllable for many years with newer therapies</b>. Differences in cancer mortality may not be as easily detected, but <b>years of chemotherapy would still be worth avoiding</b>.</p>
+    </aside>
+
+    <div class="widget" id="w-bias">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Bias explorer: how screening can flatter survival</h4></div>
+      <div class="w-body">
+        <p class="w-note"><b>Teaching point:</b> survival measured from diagnosis can improve with screening even when nobody lives a day longer. The timelines and populations below are simplified, illustrative models of the mechanisms the chapter describes; only the overdiagnosis ranges are the chapter’s own numbers.</p>
+        <div class="tabs">
+          <div class="tab" data-label="Lead time"><div id="bias-lead"></div></div>
+          <div class="tab" data-label="Length time"><div id="bias-length"></div></div>
+          <div class="tab" data-label="Overdiagnosis"><div id="bias-od"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" data-q="A new screening test is introduced. Five-year survival of patients diagnosed with the cancer rises from 40% to 65%, but the cancer death rate per 100,000 people is unchanged. What happened?">
+      <p>Most likely <b>no real benefit</b>. Lead time bias (earlier diagnosis, same date of death) and length time bias (screening preferentially finds slow-growing cases) both raise survival from diagnosis without changing mortality. Overdiagnosed cases, which would never have presented clinically, add “survivors” too. That is why the chapter insists that <b>disease incidence or mortality</b> be the primary endpoint.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 5 -->
+  <section class="sec" id="benefit-measures" data-toc="Expressing benefit">
+    <h2>Three ways to express the benefit</h2>
+    <aside class="callout key"><p class="callout-title">The point</p>
+      <p>A variety of endpoints are used to assess the potential gain from screening and preventive interventions. Each tells you something different, and you need <b>both relative and absolute comparisons</b>.</p>
+    </aside>
+
+    <h3>1. Absolute and relative impact on incidence or mortality</h3>
+    <p>The <b>absolute difference</b> in disease incidence or mortality between a screened and nonscreened group allows comparison of the <b>size of the benefit across preventive services</b>.</p>
+    <aside class="callout evidence"><p class="callout-title">Breast versus colon cancer screening</p>
+      <ul>
+        <li><b>Mammography:</b> a meta-analysis of Swedish mammography trials (ages 40–70) found that <b>~1.2 fewer women per 1000</b> would die from breast cancer if screened over a <b>12-year</b> period.</li>
+        <li><b>Annual fecal occult blood testing (FOBT):</b> at least <b>~3 lives per 1000</b> would be saved from colon cancer in a population (aged 50–75) screened over a <b>13-year</b> period, and an estimated <b>20–24 lives per 1000</b> over the <b>entire 25-year</b> period.</li>
+        <li>Based on this analysis, <b>colon cancer screening may actually save more women’s lives than mammography</b>.</li>
+        <li>Yet the <b>relative</b> impact is similar: FOBT gives a <b>30% reduction</b> in colon cancer death; mammography a <b>14–32% reduction</b> in breast cancer death. This emphasizes the importance of <b>both relative and absolute comparisons</b>.</li>
+      </ul>
+    </aside>
+    <div class="stats">
+      <div class="stat"><span class="n">~1.2/1000</span><span class="l">fewer breast cancer deaths, mammography, 12 years (ages 40–70)</span></div>
+      <div class="stat"><span class="n">≥~3/1000</span><span class="l">colon cancer lives saved, annual FOBT, 13 years (ages 50–75)</span></div>
+      <div class="stat"><span class="n">20–24/1000</span><span class="l">colon cancer lives saved, annual FOBT, entire 25-year period (estimated)</span></div>
+      <div class="stat"><span class="n">30% vs 14–32%</span><span class="l">relative reduction in cancer death: FOBT vs mammography</span></div>
+    </div>
+
+    <h3>2. Number needed to screen</h3>
+    <aside class="callout def"><p class="callout-title">Number needed to screen (NNS)</p>
+      <p>The <b>inverse of the absolute difference in mortality</b> is the number of subjects who would need to be screened, or receive a preventive intervention, to prevent one death (or one case of disease).</p>
+      <p><b>NNS = 1 ÷ absolute risk reduction.</b></p>
+    </aside>
+    <p><b>Example:</b> <b>731 women aged 65–69</b> would need to be screened by <b>dual-energy x-ray absorptiometry (DEXA)</b>, and treated appropriately, to <b>prevent one hip fracture</b> from osteoporosis.</p>
+
+    <h3>3. Increase in average life expectancy for a population</h3>
+    <p>Predicted increases in life expectancy for various screening and preventive interventions are listed in Table 6-3.</p>
+    <div class="table-block" id="table-6-3">
+      <p class="table-cap"><span class="t-label">Table 6-3</span><span class="t-title">Estimated Average Increase in Life Expectancy for a Population</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">Screening or preventive intervention</th><th scope="col">Average increase</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mammography:</th><td></td></tr>
+          <tr><th scope="row" class="indent">Women, 40–50 years</th><td>0–5 days</td></tr>
+          <tr><th scope="row" class="indent">Women, 50–70 years</th><td>1 month</td></tr>
+          <tr><th scope="row">Pap smears, age 18–65</th><td>2–3 months</td></tr>
+          <tr><th scope="row">Getting a 35-year-old smoker to quit</th><td>3–5 years</td></tr>
+          <tr><th scope="row">Beginning regular exercise for a 40-year-old man (30 min, 3 times a week)</th><td>9 months–2 years</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="callout pitfall"><p class="callout-title">An average is not an individual</p>
+      <p>The increase in life expectancy is an <b>average that applies to a population, not to an individual</b>. In reality, <b>the vast majority of the population does not derive any benefit</b> from a screening test; a <b>small subset benefits greatly</b>.</p>
+      <p><b>Example:</b> Pap smears do not benefit the <b>98%</b> of women who never develop cancer of the cervix. For the <b>2%</b> who would have developed cervical cancer, Pap smears may add <b>as much as 25 years</b> to their lives.</p>
+    </aside>
+    <p>Some studies suggest that <b>a 1-month gain of life expectancy</b> is a reasonable goal for a population-based screening or prevention strategy. Compare Table 6-3: mammography at 50–70 years reaches it; mammography at 40–50 years (0–5 days) does not.</p>
+
+    <div class="widget" id="w-benefit">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Absolute vs relative benefit and the number needed to screen</h4></div>
+      <div class="w-body"><p class="w-note">Pick one of the chapter’s examples, or enter your own numbers, to see absolute risk reduction, relative risk reduction and NNS side by side. (Needs JavaScript.)</p></div>
+    </div>
+
+    <div class="reveal" data-q="Using the chapter’s numbers, roughly how many women aged 40–70 must be screened with mammography for 12 years to prevent one breast cancer death? How does annual FOBT over 13 years compare?">
+      <p>NNS = 1000 ÷ 1.2 ≈ <b>833 women</b> for mammography. For FOBT, 1000 ÷ 3 ≈ <b>333 people</b> (at most, since “at least ~3 per 1000” are saved). Over the full 25-year period, 1000 ÷ 20–24 ≈ <b>42–50</b>. Similar relative reductions (14–32% vs 30%) hide a large difference in absolute benefit.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 6 -->
+  <section class="sec" id="harms" data-toc="Harms">
+    <h2>Assessing the harms of screening and prevention</h2>
+    <aside class="callout key"><p class="callout-title">The point</p>
+      <p>As with most medical care, screening and prevention can cause adverse outcomes. Six kinds are named in the chapter: <b>side effects of preventive medications and vaccinations, false-positive tests, overdiagnosis, anxiety, radiation exposure and discomfort</b>.</p>
+    </aside>
+
+    <div class="cards two">
+      <div class="card"><span class="tag">Medications</span><h4>Side effects of preventive drugs</h4><p>Analogous to the use of medications in therapeutic settings; considered in the <b>U.S. Food and Drug Administration (FDA) approval process</b>.</p></div>
+      <div class="card"><span class="tag">Vaccines</span><h4>Side effects of vaccinations</h4><p>For currently recommended vaccinations, primarily limited to <b>discomfort and minor immune reactions</b>. However, concern about associations between vaccinations and serious adverse outcomes <b>continues to limit acceptance</b> of many vaccinations <b>despite the lack of data supporting the causal nature</b> of these associations.</p></div>
+      <div class="card"><span class="tag">False positives</span><h4>Nearly all screening tests</h4><p>What counts as false-positive varies by setting:</p>
+        <ul>
+          <li><b>Screening mammography, screening chest CT:</b> an abnormality is found that is <b>not malignant</b>, requiring either a <b>biopsy</b> or <b>short-term follow-up</b>.</li>
+          <li><b>Pap smears:</b> the test identifies a wide range of <b>potentially premalignant states</b>, only a small percentage of which would ever progress to invasive cancer.</li>
+        </ul></div>
+      <div class="card"><span class="tag">Overdiagnosis</span><h4>Disease that would never have surfaced</h4><p>Closely tied to false positives: the screening test identifies <b>disease that would not have presented clinically in the patient’s lifetime</b>. Assessing its degree is <b>very difficult</b>, because it needs <b>long-term follow-up of an unscreened population</b> to determine the true incidence of disease over time.</p></div>
+      <div class="card"><span class="tag">Anxiety</span><h4>Unwarranted worry</h4><p>Especially with false-positive findings. Multiple studies document increased anxiety through the screening process, but there are <b>few data suggesting long-term adverse consequences</b>, including on subsequent screening behavior.</p></div>
+      <div class="card"><span class="tag">Radiation</span><h4>Cumulative exposure</h4><p>Tests that involve radiation (e.g., <b>mammography, chest CT</b>) add to cumulative exposure. The absolute amount from any of these tests is <b>very small</b>, but the overall impact of <b>repeated exposure from multiple sources</b> is still being determined.</p></div>
+      <div class="card"><span class="tag">Discomfort</span><h4>At the time of the test</h4><p>Some preventive interventions (e.g., <b>vaccinations</b>) and screening tests (e.g., <b>mammography</b>) may cause discomfort when given, but again there is <b>little evidence of long-term adverse consequences</b>.</p></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="n">15–40%</span><span class="l">of breast cancers identified by mammography screening may never have presented clinically (recent estimates; “as much as”)</span></div>
+      <div class="stat"><span class="n">15–37%</span><span class="l">of prostate cancers identified by prostate-specific antigen testing may never have presented clinically</span></div>
+    </div>
+
+    <div class="reveal" data-q="Why is a false-positive Pap smear different in kind from a false-positive screening mammogram?">
+      <p>For mammography (and screening chest CT), a false positive is an abnormality that turns out <b>not to be malignant</b> after biopsy or short-term follow-up. For Pap smears, the “positive” finding is a genuinely <b>premalignant state</b>, but only a small percentage of these would ever progress to invasive cancer. That second type shades into <b>overdiagnosis</b>: finding real abnormalities that would never have caused clinical disease.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 7 -->
+  <section class="sec" id="weighing" data-toc="Weighing benefit vs harm">
+    <h2>Weighing benefits, harms and cost</h2>
+    <aside class="callout key"><p class="callout-title">The point</p>
+      <p>Implementing a population-based strategy means weighing <b>benefits against harms, including the economic impact</b>. The balance is often uncertain at average risk but <b>more favorable at higher risk</b>; where it stays uncertain, <b>shared decision-making</b> is especially important.</p>
+    </aside>
+
+    <h3>Costs and cost-effectiveness</h3>
+    <p>The costs include not only the expense of the intervention but also:</p>
+    <ul>
+      <li>Time away from work</li>
+      <li>Downstream costs from false-positive results</li>
+      <li><b>“Incidentalomas”</b> or adverse events</li>
+      <li>Other potential harms</li>
+    </ul>
+    <aside class="callout def"><p class="callout-title">Cost-effectiveness</p>
+      <p>Typically assessed by calculating the <b>cost per year of life saved</b>, adjusted for the quality-of-life impact of different interventions and disease states, i.e., the <b>quality-adjusted life-year (QALY)</b>. Strategies that cost <b>$50,000–100,000 per quality-adjusted year of life saved</b> are typically considered “cost-effective” (Chap. 4).</p>
+    </aside>
+
+    <h3>The U.S. Preventive Services Task Force</h3>
+    <p>The <b>USPSTF</b> is an <b>independent panel of experts in preventive care</b> that provides evidence-based recommendations for screening and preventive strategies based on an assessment of the <b>benefit-to-harm ratio</b> (Tables 6-4 and 6-5, <a href="#uspstf-tables">next section</a>).</p>
+    <ul>
+      <li>Because <b>multiple advisory organizations</b> make recommendations, agreement among them <b>varies across services</b>.</li>
+      <li><b>All advisory groups support screening for hyperlipidemia and colorectal cancer</b>; consensus is <b>lower for breast cancer screening among women in their forties</b> and <b>for prostate cancer screening</b>.</li>
+      <li>Guidelines are only <b>updated periodically</b>, so differences may also reflect the data available when each guideline was issued.</li>
+    </ul>
+
+    <h3>Risk shifts the balance</h3>
+    <p>For many tests and interventions, the balance of benefits and harms may be <b>uncertain for the average-risk population but more favorable for individuals at higher risk</b>.</p>
+    <ul>
+      <li><b>Age</b> is the most commonly used risk factor for determining screening and prevention recommendations.</li>
+      <li>The USPSTF also recommends some screening tests in populations defined by <b>other risk factors</b> for the disease.</li>
+      <li>Being at increased risk often supports <b>initiating screening at an earlier age</b> than recommended for the average-risk population.</li>
+    </ul>
+    <aside class="callout pearl"><p class="callout-title">Family history of colon cancer</p>
+      <p>When there is a significant family history of colon cancer, it is prudent to <b>initiate screening 10 years before the age at which the youngest family member was diagnosed</b> with cancer.</p>
+    </aside>
+    <div class="reveal" data-q="A 36-year-old’s mother was diagnosed with colon cancer at 52 and his brother at 44. When should his colon cancer screening start?">
+      <p>Use the <b>youngest</b> affected family member: 44 − 10 = <b>age 34</b>. He is already 36, so screening should begin now, well before the average-risk starting age of 45 in Table 6-4.</p>
+    </div>
+
+    <h3>Shared decision-making</h3>
+    <p>Informed consent matters for all medical care, but <b>shared decision-making</b> is a particularly important approach to preventive services <b>when the benefit-to-harm ratio is uncertain</b> for a specific population.</p>
+    <div class="cards two">
+      <div class="card"><span class="tag">Example 1</span><h4>Prostate cancer screening</h4><p>Many expert groups, including the <b>American Cancer Society</b>, recommend an <b>individualized discussion</b> because the decision is complex and relies heavily on personal issues. Some men may decline screening; others may be more willing to accept the risks of an early detection strategy.</p></div>
+      <div class="card"><span class="tag">Example 2</span><h4>Choice of colon cancer screening technique</h4><p>(Chap. 75) The options differ in benefit, cost, risk and convenience, but appropriate frequencies of each may give similar results. See below.</p></div>
+    </div>
+    <div id="crc-options" role="group" aria-label="Reduction in colon cancer deaths by screening method">
+      <p><b>Reduction in colon cancer deaths in controlled studies</b> (ranges from the chapter):</p>
+      <div class="rb"><span>Annual FOBT</span><span class="rb-track"><span class="rb-fill" style="left:15%;width:15%"></span><span class="rb-val" style="left:calc(30% + 6px)">15–30%</span></span></div>
+      <div class="rb"><span>Flexible sigmoidoscopy</span><span class="rb-track"><span class="rb-fill" style="left:40%;width:20%"></span><span class="rb-val" style="left:calc(60% + 6px)">~40–60%</span></span></div>
+      <div class="rb"><span>Colonoscopy<sup>*</sup></span><span class="rb-track"><span class="rb-fill" style="left:50%;width:20%"></span><span class="rb-val" style="left:calc(70% + 6px)">~50–70%</span></span></div>
+      <div class="rb-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+      <p class="w-note"><sup>*</sup>Colonoscopy: reduction in risk under optimal conditions of adherence and adenoma detection rates; it appears to offer a greater benefit than flexible sigmoidoscopy but incurs additional costs and risks.</p>
+    </div>
+    <ul>
+      <li>These procedures <b>have not been compared directly in the same population</b>.</li>
+      <li>Models suggest that <b>appropriate frequencies of each technique</b> may give <b>similar numbers of lives saved</b> and similar <b>cost to society per life saved ($10,000–25,000)</b>.</li>
+      <li>So the choice can follow the patient’s preferences: one may prefer the <b>ease of preparation and less time disruption of a DNA-based stool test</b>; another the <b>sedation, thoroughness and time interval of colonoscopy</b>.</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ 8 -->
+  <section class="sec" id="uspstf-tables" data-toc="USPSTF recommendations">
+    <h2>What is recommended for average-risk adults</h2>
+    <aside class="callout key"><p class="callout-title">The point</p>
+      <p>Table 6-4 lists the <b>screening tests</b> and Table 6-5 the <b>preventive interventions</b> (immunization and chemoprevention) recommended for average-risk adults. Read each row as <b>disease → test → who → how often</b>. The planner in the <a href="#implementing">last section</a> filters these tables for a given patient.</p>
+    </aside>
+
+    <div class="table-block" id="table-6-4">
+      <p class="table-cap"><span class="t-label">Table 6-4</span><span class="t-title">Screening Tests Recommended by the U.S. Preventive Services Task Force for Average-Risk Adults</span></p>
+      <table class="data wide-cols">
+        <thead><tr><th scope="col">Disease</th><th scope="col">Test</th><th scope="col">Population</th><th scope="col">Frequency</th><th scope="col">Chapter</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Abdominal aortic aneurysm</th><td>Ultrasound</td><td>Men 65–75 who have ever smoked</td><td>Once</td><td></td></tr>
+          <tr><th scope="row">Alcohol misuse</th><td>Alcohol Use Disorders Identification Test</td><td>All adults</td><td>Unknown</td><td>464</td></tr>
+          <tr><th scope="row">Breast cancer</th><td>Mammography with or without clinical breast examination</td><td>Women (40?) 50–75</td><td>Every 2 years</td><td>84</td></tr>
+          <tr><th scope="row">Cervical cancer</th><td>Pap smear</td><td>Women 21–65</td><td>Every 3 years</td><td>75</td></tr>
+          <tr><th scope="row"><span class="ditto">Cervical cancer</span></th><td>Pap smear and/or HPV testing</td><td>Women 30–65</td><td>Every 5 years if HPV negative</td><td></td></tr>
+          <tr><th scope="row">Chlamydia/gonorrhea</th><td>Nucleic acid amplification test on urine or cervical swab</td><td>Sexually active women &lt;25</td><td>Unknown</td><td>194</td></tr>
+          <tr><th scope="row">Colorectal cancer</th><td>Fecal occult blood testing</td><td>45–75</td><td>Every year</td><td>75, 86</td></tr>
+          <tr><th scope="row"><span class="ditto">Colorectal cancer</span></th><td>Fecal immunochemical-DNA</td><td>45–75</td><td>Every 1–3 years</td><td></td></tr>
+          <tr><th scope="row"><span class="ditto">Colorectal cancer</span></th><td>Sigmoidoscopy</td><td>45–75</td><td>Every 5 years</td><td></td></tr>
+          <tr><th scope="row"><span class="ditto">Colorectal cancer</span></th><td>Colonoscopy (or occult blood testing combined with sigmoidoscopy)</td><td>45–75</td><td>Every 10 years</td><td></td></tr>
+          <tr><th scope="row">Depression+anxiety</th><td>Screening questions</td><td>All adults</td><td>Periodically</td><td></td></tr>
+          <tr><th scope="row">Diabetes</th><td>Fasting blood glucose or HgbA1c</td><td>Adults overweight, obese, or with hypertension</td><td>Every 3 years</td><td>415</td></tr>
+          <tr><th scope="row">Hepatitis C</th><td>Anti-HCV antibody followed by confirmatory PCR</td><td>18–79</td><td>Once</td><td>350</td></tr>
+          <tr><th scope="row">HIV</th><td>Reactive immunoassay or rapid HIV followed by confirmatory test</td><td>15–65</td><td>At least once</td><td>208</td></tr>
+          <tr><th scope="row">Hyperlipidemia</th><td>Cholesterol</td><td>40–75</td><td>Unknown</td><td>419</td></tr>
+          <tr><th scope="row">Hypertension</th><td>Blood pressure</td><td>All adults</td><td>Periodically</td><td>288</td></tr>
+          <tr><th scope="row">Intimate partner violence</th><td>Screening questions</td><td>Women of childbearing age</td><td>Unknown</td><td></td></tr>
+          <tr><th scope="row">Lung cancer</th><td>Low-dose computed tomography</td><td>Adults 50–80 years who have a 20-pack-year smoking history and currently smoke or have quit within the past 15 years</td><td>Yearly</td><td>83</td></tr>
+          <tr><th scope="row">Obesity</th><td>Body mass index</td><td>All adults</td><td>Unknown</td><td>414</td></tr>
+          <tr><th scope="row">Osteoporosis</th><td>DEXA</td><td>Women &gt;65 or &gt;60 with risk factors</td><td>Unknown</td><td>423</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note"><i>Abbreviations:</i> DEXA, dual-energy x-ray absorptiometry; HCV, hepatitis C virus; HPV, human papillomavirus; PCR, polymerase chain reaction.<br><i>Source:</i> Adapted from the U.S. Preventive Services Task Force, https://www.uspreventiveservicestaskforce.org/uspstf/recommendation-topics/uspstf-a-and-b-recommendations.<br>Grey disease names repeat the row above (blank in the book) so that filtered rows keep their label. “Chapter” refers to chapters of Harrison’s 22e.</p>
+    </div>
+
+    <aside class="callout note"><p class="callout-title">How to read Table 6-4</p>
+      <ul>
+        <li>“<b>Women (40?) 50–75</b>” for mammography reflects the lower consensus for screening women in their forties noted above; Table 6-7 phrases it as “consider individualized breast cancer screening with mammography at age 40” and “begin mammography screening by age 50”.</li>
+        <li>Several frequencies are “<b>Unknown</b>” or “<b>Periodically</b>”: the test is recommended but the best interval is not established.</li>
+        <li>Some rows are defined by <b>risk factors</b>, not just age: smoking (AAA, lung cancer), weight or hypertension (diabetes), sexual activity (chlamydia/gonorrhea), osteoporosis risk factors.</li>
+      </ul>
+    </aside>
+
+    <div class="table-block" id="table-6-5">
+      <p class="table-cap"><span class="t-label">Table 6-5</span><span class="t-title">Preventive Interventions Recommended for Average-Risk Adults</span></p>
+      <table class="data wide-cols">
+        <thead><tr><th scope="col">Intervention</th><th scope="col">Disease</th><th scope="col">Population</th><th scope="col">Frequency</th><th scope="col">Chapter</th></tr></thead>
+        <tbody>
+          <tr class="group"><td colspan="4">Adult immunization</td><td>127, 129</td></tr>
+          <tr><td class="indent">COVID-19</td><td></td><td>&gt;18</td><td></td><td></td></tr>
+          <tr><td class="indent">Tetanus-diphtheria</td><td></td><td>&gt;18</td><td>Every 10 years</td><td></td></tr>
+          <tr><td class="indent">Varicella</td><td></td><td>Susceptibles only, &gt;18</td><td>Two doses</td><td></td></tr>
+          <tr><td class="indent">Measles-mumps-rubella</td><td></td><td>Women, childbearing age</td><td>One dose</td><td></td></tr>
+          <tr><td class="indent">Pneumococcal</td><td></td><td>&gt;64</td><td>20 valent option or 15/23</td><td></td></tr>
+          <tr><td class="indent">Influenza</td><td></td><td>&gt;18</td><td>Yearly</td><td></td></tr>
+          <tr><td class="indent">Human papillomavirus</td><td></td><td>Up to age 27</td><td>If not done prior</td><td></td></tr>
+          <tr><td class="indent">Zoster</td><td></td><td>&gt;60</td><td>Once</td><td></td></tr>
+          <tr class="group"><td colspan="5">Chemoprevention</td></tr>
+          <tr><td class="indent">Aspirin</td><td>Cardiovascular disease</td><td>Aged 40–59 years with a ≥10% 10-year cardiovascular disease risk (bleeding risk may = benefit for some groups)</td><td></td><td></td></tr>
+          <tr><td class="indent">Folic acid</td><td>Neural tube defects in baby</td><td>Women planning or capable of pregnancy</td><td></td><td></td></tr>
+          <tr><td class="indent">Tamoxifen/raloxifene</td><td>Breast cancer</td><td>Women at high risk for breast cancer</td><td></td><td></td></tr>
+          <tr><td class="indent">Vitamin D</td><td>Fracture/falls</td><td>&gt;64 at increased risk for falls</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="table-note">Blank cells are blank in the book. “Chapter” refers to chapters of Harrison’s 22e.</p>
+    </div>
+
+    <div class="reveal" data-q="A 58-year-old woman who smoked 25 pack-years and quit 10 years ago has hypertension and a BMI of 31. Which Table 6-4 screening tests apply to her (beyond those for all adults)?">
+      <p><b>Breast cancer</b> (mammography every 2 years, women 50–75); <b>cervical cancer</b> (women 21–65; Pap every 3 years, or Pap and/or HPV testing every 5 years if HPV negative); <b>colorectal cancer</b> (45–75, any of the four options); <b>diabetes</b> (overweight/obese or hypertension: every 3 years); <b>hepatitis C</b> once (18–79); <b>HIV</b> at least once (15–65); <b>hyperlipidemia</b> (40–75); <b>lung cancer</b> (50–80, ≥20 pack-years, quit within 15 years: yearly low-dose CT). Plus all-adult items: alcohol misuse, depression+anxiety, hypertension, obesity. Not yet: osteoporosis (women &gt;65, or &gt;60 with risk factors).</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 9 -->
+  <section class="sec" id="counseling" data-toc="Counseling">
+    <h2>Counseling on healthy behaviors</h2>
+    <aside class="callout key"><p class="callout-title">The point</p>
+      <p><b>Tobacco and alcohol use, diet and exercise</b> constitute the <b>vast majority of factors that influence preventable deaths</b> in developed countries. Perhaps <b>the single greatest preventive health care measure is to help patients quit smoking</b> (Chap. 465).</p>
+    </aside>
+    <ul>
+      <li>Efforts here frequently require <b>behavior changes</b> (e.g., weight loss, exercise) or management of <b>addictive conditions</b> (e.g., tobacco and alcohol use) that are often <b>recalcitrant to intervention</b>.</li>
+      <li>Even so, <b>evidence strongly supports counseling by health care providers</b> (Table 6-6) in effecting health behavior change.</li>
+      <li><b>Educational campaigns, public policy changes and community-based interventions</b> have also proven important parts of the strategy in some settings.</li>
+      <li>The USPSTF found the evidence conclusive for only a <b>relatively small set</b> of counseling activities, but counseling on <b>physical activity</b> and <b>injury prevention</b> (seat belts, bicycle and motorcycle helmets) has become a routine part of primary care practice.</li>
+      <li><b>Preventing and treating excess weight</b> is also a top priority, given the multiple complications of obesity (Chap. 414).</li>
+    </ul>
+
+    <div class="table-block" id="table-6-6">
+      <p class="table-cap"><span class="t-label">Table 6-6</span><span class="t-title">Preventive Counseling Recommended by the U.S. Preventive Services Task Force (USPSTF)</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">Topic</th><th scope="col">Chapter reference</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Alcohol and drug use</th><td>464, 467, 468</td></tr>
+          <tr><th scope="row">Genetic counseling for <i>BRCA1/2</i> testing among women at increased risk for deleterious mutations</th><td>84, 480</td></tr>
+          <tr><th scope="row">Nutrition and diet</th><td>343, 344</td></tr>
+          <tr><th scope="row">Sexually transmitted infections</th><td>141, 208</td></tr>
+          <tr><th scope="row">Sun exposure</th><td>64</td></tr>
+          <tr><th scope="row">Tobacco use</th><td>465</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="reveal" data-q="Look at Table 6-3. Which single intervention in it produces the largest average gain in life expectancy, and how does that fit the chapter’s message about counseling?">
+      <p><b>Getting a 35-year-old smoker to quit: 3–5 years</b>, far more than mammography (0–5 days at 40–50, 1 month at 50–70) or Pap smears (2–3 months). Regular exercise for a 40-year-old man also adds 9 months–2 years. Behavior change is hard, but it is where most preventable deaths lie, which is why helping patients quit smoking is called perhaps the single greatest preventive measure.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 10 -->
+  <section class="sec" id="implementing" data-toc="Putting it into practice">
+    <h2>Implementing prevention and screening in practice</h2>
+    <aside class="callout key"><p class="callout-title">The point</p>
+      <p>Implementation is <b>challenging</b>. Systems (reminders, patient access, standing orders, flow sheets) help; so does using every visit as an opportunity; and screening should be <b>tailored, and sometimes stopped</b>, according to age, comorbidity and life expectancy. Age-specific recommendations are summarized in Table 6-7.</p>
+    </aside>
+
+    <h3>Tools that help physicians deliver preventive care</h3>
+    <div class="cards two">
+      <div class="card"><span class="tag">EHR</span><h4>Reminder systems</h4><p>An appropriately configured <b>electronic health record</b> can provide reminders that make it easier to track and meet guidelines.</p></div>
+      <div class="card"><span class="tag">Patients</span><h4>Secure record access</h4><p>Some systems give patients secure access to their medical records, an additional means to <b>enhance adherence to routine screening</b>.</p></div>
+      <div class="card"><span class="tag">Staff</span><h4>Standing orders</h4><p>Systems that give nurses and other staff <b>standing orders</b> are <b>effective for immunizations</b>.</p></div>
+      <div class="card"><span class="tag">USPSTF</span><h4>Flow sheets and electronic tools</h4><p>Developed by the USPSTF to assist clinicians (https://www.uspreventiveservicestaskforce.org/uspstf/about-uspstf/task-force-resources). Many use <b>age categories</b> to guide implementation.</p></div>
+    </div>
+
+    <h3>Fitting prevention into visits</h3>
+    <ul>
+      <li>Many patients see a physician for ongoing care of chronic illness; this visit is an opportunity to include a <b>“measure of prevention”</b>. For example, a patient seen for <b>hypertension or diabetes</b> can have <b>breast cancer screening</b> incorporated into one visit and a <b>discussion about colon cancer screening</b> at the next.</li>
+      <li>Other patients may respond better to a <b>clearly defined visit</b> that addresses all relevant screening and prevention interventions.</li>
+    </ul>
+
+    <h3>When to “sunset” screening</h3>
+    <aside class="callout pitfall"><p class="callout-title">Knowing when to stop</p>
+      <ul>
+        <li>Because of <b>age or comorbidities</b>, it may be appropriate with some patients to <b>abandon</b> certain screening and prevention activities, although there are <b>fewer data</b> about when to “sunset” these services.</li>
+        <li>For many screening tests, the <b>benefit does not accrue until 5–10 years of follow-up</b>.</li>
+        <li>There are generally <b>few data to support continuing screening for most diseases past age 75</b>.</li>
+        <li>For patients with <b>advanced diseases and limited life expectancy</b>, there is considerable benefit from <b>shifting the focus from screening procedures</b> to the conditions and interventions more likely to affect <b>quality and length of life</b>.</li>
+      </ul>
+    </aside>
+
+    <h3>Age-specific causes of death and what to offer</h3>
+    <div class="table-block" id="table-6-7">
+      <p class="table-cap"><span class="t-label">Table 6-7</span><span class="t-title">Age-Specific Causes of Mortality and Corresponding Preventive Options</span></p>
+      <table class="data wide-cols">
+        <thead><tr><th scope="col">Age group</th><th scope="col">Leading causes of age-specific mortality</th><th scope="col">Screening prevention interventions to consider for each specific population</th></tr></thead>
+        <tbody>
+          <tr data-band="15-24">
+            <th scope="row">15–24</th>
+            <td><ol class="causes"><li>Accident</li><li>Homicide</li><li>Suicide</li><li>Malignancy</li><li>Heart disease</li></ol></td>
+            <td><ul class="ivs">
+              <li>Counseling on routine seat belt use, bicycle/motorcycle/ATV helmets (1)</li>
+              <li>Counseling on diet and exercise (5)</li>
+              <li>Discuss dangers of alcohol use while driving, swimming, boating (1)</li>
+              <li>Assess and update vaccination status (tetanus, diphtheria, hepatitis B, MMR, rubella, varicella, meningitis, HPV, COVID-19)</li>
+              <li>Ask about gun use and/or gun possession (2,3)</li>
+              <li>Assess for substance abuse history including alcohol (2,3)</li>
+              <li>Screen for domestic violence (2,3)</li>
+              <li>Screen for depression and/or suicidal/homicidal ideation (2,3)</li>
+              <li>Pap smear for cervical cancer screening after age 21 (4)</li>
+              <li>Discuss skin, breast awareness, and testicular self-examinations (4)</li>
+              <li>Recommend UV light avoidance and regular sunscreen use (4)</li>
+              <li>Measurement of blood pressure, height, weight, and body mass index (5)</li>
+              <li>Discuss health risks of tobacco use, consider emphasis on cosmetic and economic issues to improve quit rates for younger smokers (4,5)</li>
+              <li>Chlamydia and gonorrhea screening and contraceptive counseling for sexually active females, discuss STD prevention</li>
+              <li>Hepatitis B, and syphilis testing if there is high-risk sexual behavior(s) or any prior history of sexually transmitted disease</li>
+              <li>Hepatitis C screening starting at age 18 to 79</li>
+              <li>HIV testing</li>
+              <li>Continue annual influenza vaccination</li>
+            </ul></td>
+          </tr>
+          <tr data-band="25-44" data-above="15-24">
+            <th scope="row">25–44</th>
+            <td><ol class="causes"><li>Accident</li><li>Malignancy</li><li>Heart disease</li><li>Suicide</li><li>Homicide</li><li>HIV</li></ol></td>
+            <td><p class="as-above">As above plus consider the following:</p><ul class="ivs">
+              <li>Readdress smoking status, encourage cessation at every visit (2,3)</li>
+              <li>Obtain detailed family history of malignancies and begin early screening/prevention program if patient is at significant increased risk (2)</li>
+              <li>Assess all cardiac risk factors (including screening for diabetes and hyperlipidemia); consider statin therapy for higher-risk patients</li>
+              <li>Assess for chronic alcohol abuse, risk factors for viral hepatitis, or other risks for development of chronic liver disease</li>
+              <li>Consider individualized breast cancer screening with mammography at age 40 (2)</li>
+            </ul></td>
+          </tr>
+          <tr data-band="45-64">
+            <th scope="row">45–64</th>
+            <td><ol class="causes"><li>Malignancy</li><li>Heart disease</li><li>Accident</li><li>Diabetes mellitus</li><li>Cerebrovascular disease</li><li>Chronic lower respiratory disease</li><li>Chronic liver disease and cirrhosis</li><li>Suicide</li></ol></td>
+            <td><ul class="ivs">
+              <li>Consider prostate cancer screen with annual PSA and digital rectal examination at age 50 (or possibly earlier in African Americans or patients with family history) (1)</li>
+              <li>Begin colorectal cancer screening at age 45 or 50 with fecal occult blood testing, stool DNA testing, flexible sigmoidoscopy, or colonoscopy (1)</li>
+              <li>Reassess and update vaccination status at age 50 and vaccinate all smokers against <i>Streptococcus pneumoniae</i> at age 50 (6)</li>
+              <li>Consider screening for coronary disease in higher-risk patients (2,5)</li>
+              <li>Zoster vaccination at age 60</li>
+              <li>Begin mammography screening by age 50</li>
+              <li>Lung cancer screening at age 50–80 years if a 20-pack-year smoking history and currently smoke or have quit within the past 15 years, yearly</li>
+            </ul></td>
+          </tr>
+          <tr data-band="65+" data-above="45-64">
+            <th scope="row">≥65</th>
+            <td><ol class="causes"><li>Heart disease</li><li>Malignancy</li><li>Cerebrovascular disease</li><li>Chronic lower respiratory disease</li><li>Alzheimer’s disease</li><li>Influenza and pneumonia</li><li>Diabetes mellitus</li><li>Kidney disease</li><li>Accidents</li><li>Septicemia</li></ol></td>
+            <td><p class="as-above">As above plus consider the following:</p><ul class="ivs">
+              <li>Readdress smoking status, encourage cessation at every visit (1,2,3,4)</li>
+              <li>One-time ultrasound for AAA in men 65–75 who have ever smoked</li>
+              <li>Consider pulmonary function testing for all long-term smokers to assess for development of chronic obstructive pulmonary disease (4,6)</li>
+              <li>Screen all postmenopausal women (and all men with risk factors) for osteoporosis</li>
+              <li>Continue annual influenza vaccination and vaccinate against <i>S. pneumoniae</i> at age 65 (4,6)</li>
+              <li>Screen for visual and hearing problems, home safety issues, and elder abuse (9)</li>
+              <li>Consider fall prevention exercise intervention if at higher risk (9)</li>
+            </ul></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="table-note"><i>Note:</i> The numbers in parentheses refer to areas of risk in the mortality column affected by the specified intervention.<br><i>Abbreviations:</i> AAA, abdominal aortic aneurysm; ATV, all-terrain vehicle; HPV, human papillomavirus; MMR, measles-mumps-rubella; PSA, prostate-specific antigen; STD, sexually transmitted disease; UV, ultraviolet.</p>
+    </div>
+
+    <aside class="callout note"><p class="callout-title">How to read Table 6-7</p>
+      <ul>
+        <li>The middle column ranks the <b>leading causes of death</b> for the age group; the numbers in parentheses after an intervention point back to the cause(s) it targets. E.g., at 15–24, “Ask about gun use and/or gun possession (2,3)” targets homicide and suicide.</li>
+        <li>The 25–44 and ≥65 rows begin “<b>As above plus</b>”: they add to the row above.</li>
+        <li>Notice how the causes shift: <b>accident, homicide and suicide</b> dominate the young; <b>malignancy and heart disease</b> lead in middle age; <b>Alzheimer’s disease, influenza and pneumonia, kidney disease and septicemia</b> appear at ≥65.</li>
+      </ul>
+    </aside>
+
+    <div class="widget" id="w-plan">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Preventive plan builder (Tables 6-4 to 6-7)</h4></div>
+      <div class="w-body"><p class="w-note">Enter age, sex and risk factors to see the matching screening tests, immunizations, chemoprevention and counseling from this chapter’s tables. (Needs JavaScript; the full tables above are the static version.)</p></div>
+    </div>
+
+    <div class="reveal" data-q="An 82-year-old with advanced heart failure and limited life expectancy asks whether she should keep having colonoscopies and mammograms. What does the chapter say?">
+      <p>The benefit of many screening tests <b>does not accrue until 5–10 years of follow-up</b>, there are generally <b>few data to support continuing screening for most diseases past age 75</b>, and with <b>advanced disease and limited life expectancy</b> there is considerable benefit from shifting the focus away from screening to the conditions and interventions <b>more likely to affect quality and length of life</b>. It may be appropriate to “sunset” these services, though data on exactly when are limited.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ refs -->
+  <section class="sec" id="further-reading" data-toc="Further reading">
+    <h2>Further reading</h2>
+    <details class="more"><summary>References cited by the chapter <span class="hint">4 items</span></summary>
+      <div class="body"><ul class="refs">
+        <li>Bretthauer M et al: Effect of colonoscopy screening on risks of colorectal cancer and related death. N Engl J Med 387:1547, 2022.</li>
+        <li>Davidson KW et al: Screening for colorectal cancer: US Preventive Services Task Force recommendation statement. JAMA 325:1965, 2021.</li>
+        <li>Hugosson J et al: Mortality results from the Goteborg randomized population-based prostate-cancer screening trial. Lancet Oncol 11:725, 2010.</li>
+        <li>Woloshin S et al: The new USPSTF mammography recommendations—a dissenting view. N Engl J Med 389:1061, 2023.</li>
+      </ul></div>
+    </details>
+    <details class="more"><summary>Acknowledgment</summary>
+      <div class="body"><p>The author is grateful to Dr. Katrina A. Armstrong for contributions to this chapter in prior editions of Harrison’s.</p></div>
+    </details>
+  </section>
+
+  <!-- ============================================================ review -->
+  <section class="review" id="review">
+    <div class="review-head"><h2>Review</h2></div>
+    <div class="review-grid">
+      <script type="application/json" class="flashcards" data-title="Flashcards · Chapter 6">
+      [
+        {"q": "Why do preventive services need a particularly high bar of evidence?", "a": "They are given proactively to <b>healthy individuals</b>, not in response to a symptom, sign or diagnosis, so testing and intervention must be shown to be both practical and effective."},
+        {"q": "Name the four types of screening test approaches, with an example of each.", "a": "<b>Biochemical</b> (cholesterol, glucose); <b>physiologic</b> (blood pressure, growth curves); <b>radiologic</b> (mammogram, bone densitometry); <b>cytologic</b> (Pap smear)."},
+        {"q": "What four kinds of preventive intervention does the chapter list?", "a": "Counseling about risk behaviors, vaccinations, medications, and (in some relatively uncommon settings) surgery."},
+        {"q": "How much do BRCA1/2 mutations raise breast and ovarian cancer risk, and what prevention options apply?", "a": "Five- to twentyfold. Genetic counseling; prophylactic oophorectomy and breast MRI (too harmful at average risk); some opt for prophylactic mastectomy."},
+        {"q": "What share of most common diseases is explained by high-penetrance genes?", "a": "Relatively small: <b>5–10%</b>. Moderate- and low-penetrance variants and polygenic risk scores add predictive information."},
+        {"q": "How is coronary CT used in preventive cardiology?", "a": "To inform decisions about <b>beginning statin therapy</b> when other risk assessment approaches give conflicting or uncertain information."},
+        {"q": "When and by whom were the basic principles of screening published?", "a": "The <b>World Health Organization</b>, <b>1968</b> (Table 6-1)."},
+        {"q": "List the nine WHO principles of screening.", "a": "Important health problem; a treatment exists; facilities for diagnosis and treatment; a latent stage; a test or examination; test acceptable to the population; natural history adequately understood; agreed policy on whom to treat; cost of case-finding balanced against overall medical expenditure."},
+        {"q": "Lifetime cumulative risks in Table 6-2?", "a": "Breast cancer (women) 10%; colon cancer 6%; cervical cancer (women, unscreened, no HPV vaccination) 2%; domestic violence (women) up to 15%; hip fracture (white women) 16%."},
+        {"q": "Five leading causes of mortality in the United States?", "a": "Heart diseases, malignant neoplasms, chronic obstructive pulmonary disease, accidents, cerebrovascular diseases."},
+        {"q": "Why is Alzheimer’s disease a poor screening target despite being the 6th leading cause of U.S. death?", "a": "No curative treatments and a paucity of data that early treatment improves outcomes."},
+        {"q": "What changed lung cancer screening, and with what result?", "a": "Low-dose chest CT (higher resolution than chest x-ray) detects tumors earlier and reduced lung cancer mortality by <b>20%</b> in people with at least a <b>30-pack-year</b> history."},
+        {"q": "Why may early detection of prostate cancer not reduce mortality?", "a": "The disease is often indolent and competing morbidities, such as coronary artery disease, may ultimately cause death; natural history is uncertain and treatment is controversial."},
+        {"q": "What is the gold-standard evidence for a screening test?", "a": "Randomized controlled trials with mortality outcomes. When not feasible: observational (e.g., case-control for colonoscopy) or, for Pap smears, only ecologic data."},
+        {"q": "Define lead time bias.", "a": "Screening finds a case before it would have presented clinically, so survival after diagnosis looks longer simply because the <b>date of diagnosis moved earlier</b>, not because the date of death moved later."},
+        {"q": "Define length time bias.", "a": "Screening preferentially detects <b>slowly progressive</b> disease, so a screened population has more slow cases and appears to have better survival."},
+        {"q": "What should the primary endpoint of a screening study be?", "a": "Disease <b>incidence or mortality</b>, not length of disease survival. Disease-free survival is an alternative to consider."},
+        {"q": "Swedish mammography meta-analysis (ages 40–70): absolute benefit?", "a": "~<b>1.2 fewer breast cancer deaths per 1000</b> women screened over 12 years; relative reduction 14–32%."},
+        {"q": "Annual FOBT (ages 50–75): absolute benefit?", "a": "At least ~<b>3 lives per 1000</b> over 13 years; an estimated <b>20–24 per 1000</b> over the entire 25-year period; relative reduction 30%."},
+        {"q": "How is the number needed to screen calculated? Give the chapter’s example.", "a": "The inverse of the absolute difference in mortality. <b>731</b> women aged 65–69 screened by DEXA (and treated) to prevent one hip fracture."},
+        {"q": "Table 6-3: average life-expectancy gains?", "a": "Mammography 40–50 y: 0–5 days; 50–70 y: 1 month. Pap smears 18–65: 2–3 months. Getting a 35-year-old smoker to quit: 3–5 years. Regular exercise for a 40-year-old man (30 min, 3×/week): 9 months–2 years."},
+        {"q": "Who benefits from Pap smears?", "a": "Not the 98% of women who never develop cervical cancer; for the 2% who would, Pap smears may add as much as 25 years of life."},
+        {"q": "What gain in life expectancy is a reasonable goal for a population screening strategy?", "a": "About <b>1 month</b>, according to some studies."},
+        {"q": "What is overdiagnosis, and how common is it?", "a": "Detecting disease that would not have presented clinically in the patient’s lifetime. Estimates: up to 15–40% of mammography-detected breast cancers and 15–37% of PSA-detected prostate cancers."},
+        {"q": "How does a false positive differ between mammography and Pap smears?", "a": "Mammography/chest CT: a non-malignant abnormality needing biopsy or short-term follow-up. Pap smear: detection of premalignant states, only a small percentage of which would progress to invasive cancer."},
+        {"q": "What cost per QALY is typically considered “cost-effective”?", "a": "$50,000–100,000 per quality-adjusted year of life saved."},
+        {"q": "Where do advisory groups agree and disagree?", "a": "All support screening for <b>hyperlipidemia</b> and <b>colorectal cancer</b>; consensus is lower for breast cancer screening in women in their <b>forties</b> and for <b>prostate</b> cancer screening."},
+        {"q": "When should colon cancer screening start with a significant family history?", "a": "10 years before the age at which the youngest family member was diagnosed."},
+        {"q": "Colon cancer death reduction by method?", "a": "Annual FOBT 15–30%; flexible sigmoidoscopy ~40–60%; colonoscopy ~50–70% (optimal adherence and adenoma detection). Models: similar lives saved and $10,000–25,000 per life saved."},
+        {"q": "What does the chapter call perhaps the single greatest preventive measure?", "a": "Helping patients <b>quit smoking</b>."},
+        {"q": "List the six counseling topics in Table 6-6.", "a": "Alcohol and drug use; genetic counseling for BRCA1/2 testing in women at increased risk; nutrition and diet; sexually transmitted infections; sun exposure; tobacco use."},
+        {"q": "When should screening be “sunset”?", "a": "Data are limited, but benefit often needs 5–10 years to accrue, there are few data for most screening past age 75, and limited life expectancy favors focusing on what affects quality and length of life."},
+        {"q": "Leading causes of death at 15–24 (Table 6-7)?", "a": "Accident, homicide, suicide, malignancy, heart disease."},
+        {"q": "Leading causes of death at ≥65 (Table 6-7)?", "a": "Heart disease, malignancy, cerebrovascular disease, chronic lower respiratory disease, Alzheimer’s disease, influenza and pneumonia, diabetes mellitus, kidney disease, accidents, septicemia."}
+      ]
+      </script>
+      <script type="application/json" class="quiz" data-title="Self-test · Chapter 6">
+      [
+        {"q": "Five-year survival of a screened cohort with a cancer rises sharply after a new screening program, but population mortality from that cancer is unchanged. The most likely explanation is:", "options": ["The new treatment is more effective in early disease", "Lead time and length time bias", "Improved facilities for diagnosis", "Reduced competing mortality"], "answer": 1, "explain": "Lead time bias moves the date of diagnosis earlier without moving death later; length time bias enriches the screened group with slow-growing cases. Both raise survival with no real effect, which is why incidence or mortality should be the primary endpoint."},
+        {"q": "According to the chapter, ~1.2 fewer women per 1000 die of breast cancer with mammography over 12 years. The approximate number needed to screen is:", "options": ["12", "120", "833", "1200"], "answer": 2, "explain": "NNS is the inverse of the absolute difference: 1000 ÷ 1.2 ≈ 833."},
+        {"q": "FOBT reduces colon cancer death by 30% and mammography reduces breast cancer death by 14–32%. Which conclusion does the chapter draw?", "options": ["The two tests are equally valuable", "Mammography saves more lives per 1000 screened", "Relative reductions should be ignored", "Colon cancer screening may save more women’s lives, so both relative and absolute comparisons matter"], "answer": 3, "explain": "Absolute benefit is larger for FOBT (≥~3 per 1000 over 13 years vs ~1.2 per 1000 over 12 years), although the relative effects are similar."},
+        {"q": "How many women aged 65–69 must be screened by DEXA (and treated appropriately) to prevent one hip fracture?", "options": ["731", "73", "1000", "333"], "answer": 0, "explain": "The chapter’s example of number needed to screen is 731."},
+        {"q": "Which WHO principle does Alzheimer’s disease most clearly fail as a screening target?", "options": ["The condition should be an important health problem", "There should be a treatment for the condition", "There should be a test for the condition", "The test should be acceptable to the population"], "answer": 1, "explain": "It is the sixth leading cause of death in the United States (important problem), but there are no curative treatments and a paucity of data that early treatment improves outcomes."},
+        {"q": "Low-dose chest CT reduced lung cancer mortality by 20% in which group?", "options": ["All adults over 50", "Never-smokers with a family history", "People with at least a 30-pack-year smoking history", "Anyone with an abnormal chest x-ray"], "answer": 2, "explain": "The chapter states the 20% reduction was demonstrated in individuals with at least a 30-pack-year history of smoking. (Table 6-4 now lists adults 50–80 with a 20-pack-year history who smoke or quit within 15 years.)"},
+        {"q": "Recent estimates suggest what proportion of PSA-detected prostate cancers may never have presented clinically?", "options": ["1–5%", "15–37%", "50–70%", "Over 80%"], "answer": 1, "explain": "15–37% for prostate (PSA), and as much as 15–40% for mammography-detected breast cancers."},
+        {"q": "Typically, strategies costing how much per quality-adjusted life-year saved are considered “cost-effective”?", "options": ["$1,000–5,000", "$10,000–25,000", "$50,000–100,000", "Over $250,000"], "answer": 2, "explain": "$50,000–100,000 per QALY. ($10,000–25,000 is the modeled cost to society per life saved for the different colon cancer screening techniques.)"},
+        {"q": "A patient’s brother was diagnosed with colon cancer at 46 and her father at 60. When should she begin screening?", "options": ["At 45, like average-risk adults", "At 50", "At 36", "At 50, i.e., 10 years before her father’s diagnosis"], "answer": 2, "explain": "Start 10 years before the age at which the youngest family member was diagnosed: 46 − 10 = 36."},
+        {"q": "For which preventive services does the chapter say all advisory groups agree?", "options": ["Screening for hyperlipidemia and colorectal cancer", "Prostate cancer screening and breast cancer screening in the forties", "Lung cancer and AAA screening", "Vitamin D and aspirin"], "answer": 0, "explain": "All advisory groups support screening for hyperlipidemia and colorectal cancer; consensus is lower for breast screening in women in their forties and for prostate screening."},
+        {"q": "Per Table 6-4, which is correct?", "options": ["AAA: ultrasound yearly in all men over 65", "Hepatitis C: anti-HCV antibody once, ages 18–79", "Diabetes: fasting glucose yearly in all adults", "Osteoporosis: DEXA every 2 years in women over 50"], "answer": 1, "explain": "Hepatitis C: anti-HCV antibody followed by confirmatory PCR, 18–79, once. AAA is a one-time ultrasound in men 65–75 who have ever smoked; diabetes is every 3 years in adults overweight, obese or with hypertension; osteoporosis is DEXA in women >65 or >60 with risk factors (frequency unknown)."},
+        {"q": "Which intervention in Table 6-3 gives the largest average gain in life expectancy?", "options": ["Mammography, women 50–70", "Pap smears, age 18–65", "Regular exercise for a 40-year-old man", "Getting a 35-year-old smoker to quit"], "answer": 3, "explain": "3–5 years, versus 9 months–2 years for exercise, 2–3 months for Pap smears and 1 month for mammography at 50–70."},
+        {"q": "Why does the chapter warn that the life-expectancy gains in Table 6-3 can mislead?", "options": ["They are averages over a population; most people gain nothing and a few gain a lot", "They ignore radiation harm", "They are based only on ecologic data", "They apply only to people over 75"], "answer": 0, "explain": "Example: Pap smears do not benefit the 98% who never develop cervical cancer, but may add up to 25 years for the 2% who would."},
+        {"q": "Which is the best description of the evidence for Pap smear screening, according to the chapter?", "options": ["Several large RCTs with mortality outcomes", "Case-control studies only", "Only ecologic data showing dramatic declines in mortality", "Modeling studies only"], "answer": 2, "explain": "For Pap smear screening, the only data available are ecologic data demonstrating dramatic declines in mortality. Colonoscopy is the chapter’s example of case-control evidence."},
+        {"q": "In Table 6-7, the 15–24 intervention “Ask about gun use and/or gun possession (2,3)” is aimed at:", "options": ["Accident and homicide", "Homicide and suicide", "Suicide and malignancy", "Heart disease"], "answer": 1, "explain": "Numbers in parentheses refer to the mortality column: for 15–24, 2 = homicide and 3 = suicide."},
+        {"q": "Which approach does the chapter (citing the American Cancer Society and other groups) recommend for prostate cancer screening decisions?", "options": ["Routine annual PSA for all men over 40", "No screening at any age", "An individualized discussion (shared decision-making)", "Screening only after age 75"], "answer": 2, "explain": "Because the decision is complex and relies heavily on personal issues, many expert groups recommend an individualized discussion; some men decline, others accept the risks of early detection."},
+        {"q": "Which statement about the harms of screening is correct according to the chapter?", "options": ["Screening-related anxiety has well-documented long-term consequences", "The radiation dose from a single screening mammogram is large", "Vaccine side effects are primarily discomfort and minor immune reactions", "False positives occur only with imaging tests"], "answer": 2, "explain": "Side effects of currently recommended vaccinations are primarily discomfort and minor immune reactions. Anxiety has few data for long-term harm; radiation per test is very small; false positives occur with nearly all screening tests."}
+      ]
+      </script>
+    </div>
+  </section>
+
+</main>
+</div>
+</body>
+</html>

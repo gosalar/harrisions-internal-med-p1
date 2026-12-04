@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 10 · Diagnosis: Reducing Errors and Improving Quality — Harrison’s 22e · Part 1</title>
+<meta name="description" content="Diagnostic error: the NAM definition, cognitive biases, new system-level paradigms, uncertainty, don’t-miss diagnoses, generic pitfalls, safety culture, health IT and six questions to ask every day.">
+<meta name="theme-color" content="#f6f1e6">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('hpim22.p1.theme'));}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();</script>
+<script defer src="../assets/js/search-index.js"></script>
+<script defer src="../assets/js/site.js"></script>
+<script defer src="../assets/js/chapters/ch10.js"></script>
+<style>
+  /* ch10 widget styles — scoped to widget ids, CSS variables only */
+  #w-venn .venn-wrap { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; }
+  #w-venn svg { touch-action: manipulation; cursor: pointer; max-width: 460px; margin-inline: auto; }
+  #w-venn .c-proc { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+  #w-venn .c-dx { fill: none; stroke: var(--blue); stroke-width: 2.5; }
+  #w-venn .c-harm { fill: none; stroke: var(--coral); stroke-width: 2.5; }
+  #w-venn .hl { fill: var(--gold); opacity: .45; }
+  #w-venn .mk circle { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
+  #w-venn .mk text { font: 700 15px var(--sans); fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  #w-venn .mk.on circle { fill: var(--accent); stroke: var(--accent); }
+  #w-venn .mk.on text { fill: var(--surface); }
+  #w-venn .lab { font: 600 15px var(--sans); }
+  #w-venn .w-choices button { font-size: 13.5px; }
+  #w-venn .venn-panel h5 { margin: 0 0 6px; font: 700 1rem/1.3 var(--sans); }
+  #w-venn .venn-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  #w-venn .venn-tags span { font: 600 12px/1 var(--sans); padding: 5px 8px; border-radius: 99px; border: 1px solid var(--line-strong); }
+  #w-venn .venn-tags .y { background: var(--green-soft); border-color: var(--green); }
+  #w-venn .venn-tags .n { background: var(--surface-2); color: var(--muted); }
+
+  #w-bias .bias-vig, #w-pitfall .pf-vig { font-size: 16px; line-height: 1.55; margin: 0 0 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-2); border-left: 4px solid var(--accent); }
+  #w-bias .bias-top, #w-pitfall .pf-top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+  #w-bias .w-choices button, #w-pitfall .w-choices button { flex: 1 1 220px; }
+  #w-bias .w-choices button.right, #w-pitfall .w-choices button.right { background: var(--green-soft); border-color: var(--green); color: var(--ink); }
+  #w-bias .w-choices button.wrong, #w-pitfall .w-choices button.wrong { background: var(--coral-soft); border-color: var(--coral); color: var(--ink); }
+  #w-bias .w-choices button:disabled, #w-pitfall .w-choices button:disabled { cursor: default; }
+  #w-bias .nav, #w-pitfall .nav { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  #w-bias .meter, #w-pitfall .meter { flex: 1 1 120px; max-width: 220px; }
+
+  #w-questions .q-cols { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  #w-questions h5 { margin: 0 0 8px; font: 700 .95rem/1.3 var(--sans); color: var(--accent); text-transform: uppercase; letter-spacing: .05em; }
+  #w-questions .w-check small { display: block; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body data-ch="10" data-root="..">
+<div class="layout">
+<main class="chapter" id="main">
+
+  <header class="chapter-hero" id="top" data-num="10">
+    <p class="eyebrow">Part 1 · Chapter 10</p>
+    <h1>Diagnosis: Reducing Errors and Improving Quality</h1>
+    <p class="authors">Gordon Schiff</p>
+    <div class="hero-meta">
+      <span class="chip">⏱ ~35 min</span>
+      <span class="chip">1 figure</span>
+      <span class="chip">6 tables</span>
+      <span class="chip">3 interactives</span>
+      <a class="chip" href="#review">Flashcards &amp; quiz ↓</a>
+    </div>
+    <p class="hero-lede">Common internal-medicine diseases are often wrongly labelled, missed or delayed in 20–50% of patients, and diagnostic error is the leading type of medical error. This chapter reframes diagnosis as a property of a whole system (a team that includes the patient) rather than a solo feat of memory, and gives you the tools to make it more reliable and timely.</p>
+  </header>
+
+  <ul class="objectives" aria-label="What you will be able to do">
+    <li>State the NAM definition of diagnostic error and use the three-circle Venn diagram to separate process failures, wrong diagnoses and harm.</li>
+    <li>Recognize the nine cognitive biases in Table 10-2 and the three broad groups of reasoning error.</li>
+    <li>Contrast traditional and new paradigms of diagnosis across general beliefs, clinical practice, error, documentation and remedies.</li>
+    <li>Handle diagnostic uncertainty safely: use the right vocabulary, red flags and “don’t miss” diagnoses, while avoiding overtesting.</li>
+    <li>Classify a missed diagnosis into one of the 11 generic pitfall types and name the safety-culture and health IT fixes.</li>
+    <li>Ask the three patient-level and three system-level questions in daily practice.</li>
+  </ul>
+
+  <div class="tldr">
+    <h2>The big ideas</h2>
+    <ol>
+      <li>Basic diseases (asthma, PE, heart failure, seizures, stroke, ruptured aneurysm, depression, cancer) are misdiagnosed, often in <b>20–50%</b> of patients, as false positives or as missed/delayed (false-negative) diagnoses.</li>
+      <li><b>Diagnostic error</b> (NAM) = failing to establish an accurate <i>and timely</i> explanation of the patient’s health problem(s), <i>or</i> failing to communicate that explanation to the patient.</li>
+      <li>Most process failures cause no wrong diagnosis or harm; the worry is where process failure, wrong diagnosis and adverse outcome overlap, estimated at <b>40,000–80,000 U.S. hospital deaths a year</b>.</li>
+      <li>Good diagnosis is a <b>systems property</b>: a coordinated infrastructure and team, especially the patient, not one clinician’s memory. Errors are multifactorial, with cognitive and system causes interwoven.</li>
+      <li>Uncertainty is normal (name it, communicate it, build safety nets) but it is no excuse for complacency: actively consider <b>“don’t miss” diagnoses</b> and red flags, and weigh overtesting and overdiagnosis as the other side of the coin.</li>
+      <li>Learn from <b>generic pitfalls</b> (Table 10-5), a healthy <b>safety culture</b> and redesigned <b>health IT</b> that closes loops and feeds back outcomes.</li>
+      <li>Ask every day: <i>What else might this be? What doesn’t fit? What must I not miss?</i> Ask of your system: <i>closed loops? safety culture? does the record help or hinder?</i></li>
+    </ol>
+  </div>
+
+  <!-- ============================================================ 1 -->
+  <section class="sec" id="intro" data-toc="Why diagnosis matters">
+    <h2>Why diagnosis, and its errors, matter</h2>
+    <p><b>Diagnosis is the essence of medicine.</b> Patients come wanting to know what is wrong with them. No clinician wants to treat without a diagnosis, and worse still is treating an illness that has been misdiagnosed. From the first days of medical school, learning to put a diagnostic label on symptoms and physical findings is the defining quest, and clinicians are proud of being “good diagnosticians.”</p>
+
+    <h3>The old paradigm and its blind spot</h3>
+    <p>The centuries-old approach is to master a long list of diseases, understand their pathophysiology and know their cardinal signs and symptoms. That remains <b>fundamentally important</b>, but the study of diagnostic errors is now challenging it.</p>
+
+    <div class="stats">
+      <div class="stat"><span class="n">20–50%</span><span class="l">of patients with common diseases are often either wrongly labelled as having them or have the diagnosis missed or delayed</span></div>
+    </div>
+    <p>Diseases misdiagnosed at these shockingly high rates include <b>asthma, pulmonary embolism, congestive heart failure, seizures, strokes, ruptured aneurysms, depression and cancer</b>. The errors run in both directions:</p>
+    <div class="compare">
+      <div><h4>False-positive diagnoses</h4><p>The patient is <b>mislabelled</b> as having a condition they do not have.</p></div>
+      <div><h4>False-negative diagnoses</h4><p>The diagnosis is <b>missed or delayed</b>.</p></div>
+    </div>
+    <p>The chapter asks two questions: how and why do physicians get it wrong so often, and how can we both <i>diagnose</i> and <i>treat</i> the problem of delayed diagnosis and misdiagnosis?</p>
+
+    <h3>A modern science that reaches beyond medicine</h3>
+    <p>Diagnosis is an ancient art and a modern science. Its science is <b>much broader than molecular, genetic or imaging technology</b>. Improvements are as likely to come from other fields, many of them outside medicine, as from advanced testing. Diagnostic safety draws on:</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Engineering &amp; reliability</span><p>Systems and human factors engineering; reliability science; forensic science</p></div>
+      <div class="card"><span class="tag">Mind &amp; decisions</span><p>Cognitive psychology; decision sciences; decision analysis</p></div>
+      <div class="card"><span class="tag">Population &amp; services</span><p>Clinical epidemiology; health services research; network medicine; learning health systems theory</p></div>
+      <div class="card"><span class="tag">People &amp; communication</span><p>Medical sociology; team dynamics and communication; risk assessment and communication</p></div>
+      <div class="card"><span class="tag">Information</span><p>Information and knowledge management; health information technology, especially <b>artificial intelligence</b> and <b>clinical decision support</b></p></div>
+    </div>
+    <aside class="callout key"><p class="callout-title">Relief, not overload</p><p>The list looks daunting, but the author urges readers to treat these fields as <b>basic-science supports</b> that will make clinicians’ lives easier and diagnosis more accurate and timely. Good diagnosis <b>does not rest entirely on your shoulders</b>. It is a <b>systems property</b>: an infrastructure and a team, one that especially includes the <b>patient</b>, working together in a coordinated way to get diagnosis reliably right.</p></aside>
+  </section>
+
+  <!-- ============================================================ 2 -->
+  <section class="sec" id="definition" data-toc="Defining diagnostic error">
+    <h2>Diagnostic error as a patient-safety issue</h2>
+    <p>Over the last two decades, a series of studies culminated in a landmark report from the U.S. <b>National Academy of Medicine (NAM)</b>, <i>Improving Diagnosis in Health Care</i>, which put diagnostic errors in the spotlight. Patient surveys, malpractice claims and safety organizations all point the same way: <b>diagnostic errors are the leading type of medical error</b>.</p>
+
+    <aside class="callout def"><p class="callout-title">Definition · NAM Committee</p><p>Diagnostic error is <b>the failure to</b> (a) <b>establish an accurate and timely explanation</b> of the patient’s health problem(s), <b>or</b> (b) <b>communicate that explanation to the patient</b>.</p><p class="w-note">Diagnostic error can be defined in several ways; this is the NAM Committee’s definition. Source: National Academies of Sciences, Engineering, and Medicine. 2015. Improving Diagnosis in Health Care. https://doi.org/10.17226/21794 (adapted and reproduced with permission from the National Academy of Sciences, courtesy of the National Academies Press, Washington, D.C.).</p></aside>
+
+    <div class="reveal" data-q="By the NAM definition, is it a diagnostic error if the team reaches the right diagnosis on time but never tells the patient what it is?">
+      <p><b>Yes.</b> The definition has two arms: establishing an accurate and timely explanation, <i>and</i> communicating it to the patient. Failing at either one counts. So <b>accuracy</b>, <b>timeliness</b> and <b>communication</b> are the three areas to improve (the chapter comes back to them in its conclusions).</p>
+    </div>
+
+    <h3>Three overlapping circles</h3>
+    <p>A Venn diagram (Fig. 10-1) shows that <b>many things can go wrong in the diagnostic process</b>: an important history question goes unasked, a physical-examination sign is overlooked, a laboratory specimen is switched between two patients, an x-ray is not followed up. <b>Usually none of these produces a wrong diagnosis or harm.</b> Equally, a patient can be <b>misdiagnosed yet unharmed</b>, and with no identifiable error anywhere in their care.</p>
+
+    <figure class="fig">
+      <img src="../assets/img/ch10/fig10-1.png" alt="Venn diagram of three overlapping ellipses. A large black ellipse on the right is labelled Diagnostic Process Failures. A blue circle at lower left is labelled Delayed, Missed, or Wrong Diagnosis. A smaller red circle at upper left is labelled Adverse Outcomes. Each circle overlaps the other two, and there is a small central region where all three intersect." width="594" height="435">
+      <figcaption><b>Figure 10-1</b> What is a diagnosis error? <span class="src">(Adapted from GD Schiff et al: Diagnosing diagnosis errors: Lessons from a multi-institutional collaborative project, in Advances in Patient Safety: from Research to Implementation. Vol. 2 Concepts and Methodology, Rockville, MD, 2005, pp. 255-278, and GD Schiff, L Leape: Acad Med 87:135, 2012.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p><p>Each circle is a different thing. <b>Black</b> = something went wrong in the <i>process</i>. <b>Blue</b> = the <i>diagnosis itself</i> was delayed, missed or wrong. <b>Red</b> = the patient had an <i>adverse outcome</i>. The circles overlap only partly: a process slip need not produce a wrong diagnosis, and a wrong diagnosis need not cause harm. <b>The greatest concern is the centre</b>, where all three meet.</p></aside>
+    </figure>
+
+    <div class="stats">
+      <div class="stat"><span class="n">40,000–80,000</span><span class="l">patients estimated (conservatively) to die each year in U.S. hospitals alone from diagnostic errors</span></div>
+    </div>
+
+    <div class="widget" id="w-venn">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Explore the diagnosis-error Venn diagram</h4></div>
+      <div class="w-body">
+        <p class="w-note"><b>Teaching point:</b> “Something went wrong”, “the diagnosis was wrong” and “the patient was harmed” are three different things. Tap a region of the diagram (or a numbered button) to see what combination it stands for and what the chapter says about it.</p>
+        <noscript><p>Regions: process failure only; wrong diagnosis only; adverse outcome only; and their overlaps. The centre (all three) is the greatest concern.</p></noscript>
+      </div>
+    </div>
+
+    <h3>The NAM’s eight recommendations</h3>
+    <p>The NAM report set out eight recommendations. They are <b>the foundation of this chapter</b>, and each one shows up again in later sections (teamwork with patients, education, IT, feedback, culture, liability, payment, research).</p>
+    <div class="table-block" id="table-10-1">
+      <p class="table-cap"><span class="t-label">Table 10-1</span><span class="t-title">National Academy of Medicine Recommendations for Improving Diagnosis in Health Care</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">#</th><th scope="col">Recommendation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1</th><td>Make <b>teamwork</b> in the diagnostic process more effective among health care professionals, patients and their families.</td></tr>
+          <tr><th scope="row">2</th><td>Strengthen professional <b>education and training</b> in the diagnostic process, in areas such as clinical reasoning; teamwork; communication with patients, families and other health care professionals; and appropriate use of diagnostic tests.</td></tr>
+          <tr><th scope="row">3</th><td>Make sure <b>health information technologies</b> support patients and health care professionals in the diagnostic process.</td></tr>
+          <tr><th scope="row">4</th><td>Develop and deploy ways to <b>identify, learn from and reduce</b> diagnostic errors and near misses in clinical practice, including <b>systematic feedback</b> on diagnostic performance.</td></tr>
+          <tr><th scope="row">5</th><td>Establish a <b>work system and culture</b> that supports the diagnostic process and improvement in diagnostic performance.</td></tr>
+          <tr><th scope="row">6</th><td>Develop a <b>reporting environment and medical liability system</b> that improves diagnosis by learning from diagnostic errors and near misses.</td></tr>
+          <tr><th scope="row">7</th><td>Design a <b>payment and care delivery environment</b> that supports the diagnostic process.</td></tr>
+          <tr><th scope="row">8</th><td>Provide <b>dedicated research funding</b> for the diagnostic process and diagnostic errors.</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note">Source: National Academies of Sciences, Engineering, and Medicine. 2015. Improving Diagnosis in Health Care. https://doi.org/10.17226/21794. Adapted and reproduced with permission from the National Academy of Sciences, Courtesy of the National Academies Press, Washington, D.C.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 3 -->
+  <section class="sec" id="biases" data-toc="Cognitive biases">
+    <h2>Errors in clinical reasoning: heuristics and biases</h2>
+    <p>Medical textbooks have traditionally focused on <b>“clinician reasoning”</b> and the cognitive heuristics and biases that go with it. Reasoning errors fall into <b>three broad groups</b>:</p>
+    <ol class="steps">
+      <li><b>Hasty judgments</b>Concluding too quickly.</li>
+      <li><b>Biased judgments</b>Thinking pulled off course by a systematic tilt.</li>
+      <li><b>Inaccurate probability estimates</b>Misjudging how likely a diagnosis is.</li>
+    </ol>
+    <p>Cognitive psychology has identified <b>scores of mental shortcuts (“heuristics”)</b> that people use in everyday life. Many make diagnosis efficient, but they can also cause biases and errors. Table 10-2 lists common ones (Chap. 4 covers the topic further).</p>
+
+    <div class="table-block" id="table-10-2">
+      <p class="table-cap"><span class="t-label">Table 10-2</span><span class="t-title">Selected Cognitive Biases Contributing to Diagnostic Errors</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">#</th><th scope="col">Bias</th><th scope="col">What it means</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><th scope="row">Premature closure</th><td>Accepting a diagnosis before it has been fully verified.</td></tr>
+          <tr><td>2</td><th scope="row">Anchoring</th><td>Fixing on one symptom or piece of information early in the diagnostic process and then failing to adjust appropriately.</td></tr>
+          <tr><td>3</td><th scope="row">Confirmation bias</th><td>Looking for evidence that confirms one’s diagnostic hypothesis instead of evidence that could refute it.</td></tr>
+          <tr><td>4</td><th scope="row">Search satisficing</th><td>Calling off the search once one piece of data or a presumed explanation turns up, without considering or searching for further findings or diagnoses.</td></tr>
+          <tr><td>5</td><th scope="row">Availability bias</th><td>Giving too much weight to diagnoses that come to mind easily (e.g., a recent dramatic case).</td></tr>
+          <tr><td>6</td><th scope="row">Base-rate neglect</th><td>Not taking adequate account of how common a disease is (e.g., wrongly reading a positive result as disease in a <b>low-prevalence</b> population when the test has a <b>5% false-positive rate</b>).</td></tr>
+          <tr><td>7</td><th scope="row">Knowledge deficit</th><td>On the provider’s part, together with lack of awareness of it.</td></tr>
+          <tr><td>8</td><th scope="row">Framing bias</th><td>Judgment overly swayed by how the problem was presented (the words, setting or situation in which it was framed).</td></tr>
+          <tr><td>9</td><th scope="row">Social/demographic/stereotype bias</th><td>Biases arising from personal or cultural beliefs about women, historically marginalized populations such as African Americans, people with differing sexual identities, or other patient groups for whom prejudice may distort diagnostic assessment.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="widget" id="w-bias">
+      <div class="w-head"><span class="w-badge">Practice</span><h4>Name that bias</h4></div>
+      <div class="w-body">
+        <p class="w-note"><b>Teaching point:</b> a bias is easiest to counter once you can name it. Each mini-scenario shows one bias from Table 10-2 in action. Pick the bias, then read why. (The scenarios are teaching sketches built on the chapter’s own examples.)</p>
+        <noscript><p>Enable JavaScript to use this exercise; Table 10-2 above lists all nine biases.</p></noscript>
+      </div>
+    </div>
+
+    <h3>Thinking about diagnosis as a system</h3>
+    <p>Clinicians also gain from seeing diagnosis as a <b>“system”</b> and not only as something that happens inside a clinician’s head. The classic advice to trainees and practising doctors, “keep a broad differential and a <b>high index of suspicion</b>”, runs into more than unconscious bias:</p>
+    <div class="cards">
+      <div class="card"><h4>Human memory</h4><p>Has limits.</p></div>
+      <div class="card"><h4>Information</h4><p>Shortfalls in what is available.</p></div>
+      <div class="card"><h4>Time</h4><p>Encounter time is constrained.</p></div>
+      <div class="card"><h4>Systems</h4><p>Process failures.</p></div>
+      <div class="card"><h4>Symptoms</h4><p>Patients bring a myriad of nonspecific symptoms.</p></div>
+    </div>
+    <p>Many symptoms <b>resolve on their own</b>, <b>defy a precise diagnosis or cause</b>, and <b>do not foreshadow harm</b>. Insights from the safety and cognitive sciences call for rethinking traditional diagnosis and suggest new approaches (next section).</p>
+  </section>
+
+  <!-- ============================================================ 4 -->
+  <section class="sec" id="paradigms" data-toc="New paradigms (Table 10-3)">
+    <h2>New models for thinking about diagnosis</h2>
+    <p>Table 10-3 sets traditional beliefs about diagnosis and diagnostic error beside newer paradigms in five domains. The common thread is a move <b>from the individual to the system</b>: from memory to reliable processes, from a lone expert to a team that includes the patient, and from blame to learning.</p>
+
+    <div class="reveal" data-q="Before reading the table: what do you think replaces “order lots of tests so you don’t miss anything”?">
+      <p><b>Judicious, targeted ordering</b> of well-organized data and tests, with an appreciation of test limitations: false positives and negatives, incidental findings, overdiagnosis, the risks of the test itself, and the harms that follow.</p>
+    </div>
+
+    <div class="table-block" id="table-10-3">
+      <p class="table-cap"><span class="t-label">Table 10-3</span><span class="t-title">New Models for Conceptualizing Diagnosis and Diagnosis Improvement</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">Traditional ways of thinking about diagnosis and diagnostic error</th><th scope="col">New paradigms / better ways to think about diagnosis and improving diagnosis</th></tr></thead>
+        <tbody>
+          <tr class="group"><td colspan="2">General</td></tr>
+          <tr><td>A good diagnostician gets it right first time, almost every time</td><td><ul><li>Diagnosis is an inexact science with inherent uncertainty</li><li>Aim: minimize errors and delays through more reliable systems and follow-up</li></ul></td></tr>
+          <tr><td>The lore of the masterful academic expert who knows and recalls everything; for diagnostic excellence, look to them</td><td><ul><li>Less reliance on (fallible) human memory</li><li>Quality diagnosis rests on a well-coordinated, distributed network/team of people and reliable processes</li><li>Every patient is entitled to quality diagnosis, whoever and wherever they get care from</li></ul></td></tr>
+          <tr><td>Diagnosis is the doctor’s job</td><td><ul><li>Diagnosis is co-produced by clinicians (including lab, radiology, specialists, nurses, social workers) and, above all, the patient and family</li></ul></td></tr>
+          <tr><td>Patients are often seen as overly anxious, exaggerating, time-consuming and questioning, sometimes with unreasonable demands and expectations</td><td><ul><li>Patients are key allies in diagnosis and hold key information</li><li>Their understandable, legitimate fears and wish for explanations need addressing</li><li>Patients’ questions, including questioning the diagnosis, can prompt a rethink where needed</li></ul></td></tr>
+          <tr><td>Diagnosis and treatment are separate stages (make the diagnosis, then treat)</td><td><ul><li>Prioritize diagnostic effort toward treatable conditions</li><li>More integrated strategies and timing for testing and treatment, depending on how urgent treatment is</li></ul></td></tr>
+
+          <tr class="group"><td colspan="2">Clinical practices</td></tr>
+          <tr><td>Order lots of tests to avoid missing diagnoses</td><td><ul><li>Judicious ordering: targeted, well-organized data and testing</li><li>Appreciate test limitations (false positives or negatives, incidental findings, overdiagnosis, test risks) and the harms that result</li></ul></td></tr>
+          <tr><td>More referrals so rarer/specialized diagnoses aren’t missed, with utilization barriers (copays, prior authorization) to limit overuse</td><td><ul><li>“Pull systems” that lower barriers and make it easier to ask questions and get real-time virtual consults</li><li>Co-management that enables collaborative watch-and-wait conservative strategies where appropriate</li></ul></td></tr>
+          <tr><td>Frequent empirical drug trials when the diagnosis is uncertain</td><td><ul><li>Conservative use of drugs, so as not to muddy the clinical picture or label patients with diseases they may not have</li></ul></td></tr>
+          <tr><td>Physician attention and effort to make sure disease screening happens</td><td><ul><li>Automate and delegate clerical functions; teamwork to free up physician cognitive time</li></ul></td></tr>
+
+          <tr class="group"><td colspan="2">Diagnosis errors and challenges</td></tr>
+          <tr><td>Diagnostic error seen as a personal failing<br>Errors classified as either “system” or “cognitive”</td><td><ul><li>Many errors and delays are rooted in processes and system design/failures</li><li>Errors are multifactorial, with interwoven, interacting and inseparable cognitive and system factors</li></ul></td></tr>
+          <tr><td>Errors are infrequent; learning about them is hit-and-miss</td><td><ul><li>Errors are common; systematic, proactive follow-up is needed to spot the potential for error</li><li>Surveillance of high-risk situations and of one’s own diagnostic performance and outcomes</li></ul></td></tr>
+          <tr><td>Clinicians react with denial and defensiveness, blame others, or point to others making similar errors</td><td><ul><li>A culture of actively and nondefensively uncovering errors, digging deep to learn from them, and sharing errors and lessons</li></ul></td></tr>
+          <tr><td>Dreading complex, frustrating diagnostic dilemmas</td><td><ul><li>Welcoming and enjoying intellectual/professional challenges</li><li>Adequate support (time, help, consultations) for more complex patients</li></ul></td></tr>
+          <tr><td>Diagnoses as distinct labels or events</td><td><ul><li>Diagnoses can be indistinct, interacting comorbidities, socially constructed, multifactorial, evolving over time, or have overlapping genotype-phenotype expressions</li></ul></td></tr>
+
+          <tr class="group"><td colspan="2">Documentation/communication</td></tr>
+          <tr><td>Documentation seen as time-consuming and mindless, mainly for billing codes and/or a bulwark against malpractice claims</td><td><ul><li>Documentation as a tool for reflecting on, crafting and sharing assessments and the differential diagnosis, and for thinking about unanswered questions</li><li>Opportunities for decision support through interaction with the computer</li><li>Notes open for patients to read, to help them understand and critique the diagnosis</li></ul></td></tr>
+          <tr><td>Say and write as little as possible about uncertainty in case it is used against you in a malpractice allegation</td><td><ul><li>Share uncertainties, to maximize communication and engagement with other caregivers and patients</li></ul></td></tr>
+          <tr><td>Don’t tell patients about errors, so they don’t become angry or mistrustful, or sue</td><td><ul><li>Patients have a right to honest disclosure, and often find out about errors anyway (e.g., as a cancer evolves); anticipate and engage their concerns</li></ul></td></tr>
+          <tr><td>Patients told to call if not better; no news is good news (test results: “We’ll call if anything is abnormal.”)</td><td><ul><li>Systematic, proactive follow-up to close the loop on all tests and any worrisome symptoms, check how the patient is doing and monitor outcomes</li></ul></td></tr>
+
+          <tr class="group"><td colspan="2">Global remedies</td></tr>
+          <tr><td>Know/memorize more medical knowledge</td><td><ul><li>Know more about the patient (including psychosocial, past history and environmental contexts)</li></ul></td></tr>
+          <tr><td>Rely on “objective” data (physical exam, tests) to make diagnoses reliably</td><td><ul><li>Renewed emphasis on history, history-taking and listening</li><li>Acknowledge that subjective cognitive biases are everywhere; work to anticipate, recognize and counteract them</li></ul></td></tr>
+          <tr><td>Exhortations to keep a “high index of suspicion” for various diagnoses</td><td><ul><li>Less reliance on recalling lectures/reading; more just-in-time information look-up</li><li>Affordances and red-flag alerts engineered into the workflow</li><li>“Don’t miss” diagnoses spelled out, with context-relevant decision-support reminders designed around them</li></ul></td></tr>
+          <tr><td>Copy the physician on everything; thorough/voluminous notes; widespread reminders and alerts</td><td><ul><li>The biggest problem is no longer lack of access to information but <b>information overload</b>; strategies to organize and minimize it</li></ul></td></tr>
+          <tr><td>Continuing medical education (CME) courses to expand medical knowledge</td><td><ul><li>Real-time, context-aware reminders of pitfalls, critical differential diagnoses and key differentiating features</li><li>Ready access to medical references and second opinions</li></ul></td></tr>
+          <tr><td>Redundancies and double-checks</td><td><ul><li>A single highly reliable system is often better than several halfway solutions</li><li>Clearly defined responsibility for follow-up tasks</li></ul></td></tr>
+          <tr><td>Fear of malpractice suits to make physicians more careful and practise defensive medicine</td><td><ul><li>Drive out fear; make it safe to learn from and share errors</li><li>Shared situational awareness of where pitfalls lurk</li></ul></td></tr>
+          <tr><td>More accountability, financial incentives and penalties tied to performance metrics</td><td><ul><li>Clinician engagement in improvement based on trust, collaboration, professionalism and financial neutrality</li><li>Metric modesty: many best practices are yet to be defined or proven</li></ul></td></tr>
+          <tr><td>More rules and requirements; target outlier physicians for better compliance</td><td><ul><li>Standardization with flexibility; learning from deviations</li></ul></td></tr>
+          <tr><td>More time with patients</td><td><ul><li>Better use of time with patients: offloading distractions, more efficient collection and organization of the history, longitudinal continuity, and, where needed, extra time to talk, think and explain during, before or after visits</li><li>Easier access for patients to reach or be seen by clinicians when they have concerning symptoms</li></ul></td></tr>
+          <tr><td>Reflex changes in response to errors</td><td><ul><li>Avoid <b>“tampering”</b>: understand and diagnose the difference between <b>“special cause”</b> and <b>“common cause” (random)</b> variation</li></ul></td></tr>
+        </tbody>
+      </table>
+      <p class="table-note">Source: Modified from GD Schiff: Quality and Safety in Health Care 2013.</p>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip"><div class="front">Old: “Errors are either system <i>or</i> cognitive”</div><div class="back">New: errors are <b>multifactorial</b>; cognitive and system factors are interwoven, interacting and inseparable.</div></div>
+      <div class="flip"><div class="front">Old: “We’ll call if anything is abnormal”</div><div class="back">New: <b>systematic, proactive follow-up</b> closes the loop on every test and worrisome symptom.</div></div>
+      <div class="flip"><div class="front">Old: “Redundancies and double-checks”</div><div class="back">New: <b>one highly reliable system</b> often beats several halfway solutions, with clear responsibility for follow-up.</div></div>
+      <div class="flip"><div class="front">Old: “Copy the doctor on everything”</div><div class="back">New: the problem is now <b>information overload</b>, not lack of access; organize and minimize.</div></div>
+    </div>
+
+    <aside class="callout pitfall"><p class="callout-title">“Tampering”</p><p>Making <b>reflex changes after every error</b> is the old paradigm. First work out whether the error reflects <b>special-cause</b> variation or <b>common-cause (random)</b> variation, and only then decide what to change.</p></aside>
+  </section>
+
+  <!-- ============================================================ 5 -->
+  <section class="sec" id="uncertainty">
+    <h2>Uncertainty in diagnosis</h2>
+    <p><b>Often a definitive diagnosis cannot, or practically should not, be “made”</b>, particularly in <b>primary care early in an illness</b>. The reasons: patients present in different ways, illnesses evolve, and tests perform imperfectly.</p>
+    <p>Clinicians should <b>harness</b> this uncertainty in two ways:</p>
+    <div class="compare">
+      <div><h4>Situational awareness</h4><p>A sharper sense of <b>where things can go wrong</b>.</p></div>
+      <div><h4>Safety nets</h4><p>Protection for patients against harm from <b>delayed diagnosis and misdiagnosis</b>.</p></div>
+    </div>
+
+    <h3>A vocabulary for imprecision</h3>
+    <p>To convey that diagnosis is often imprecise, these terms belong in our vocabulary, our thinking and our conversations with patients:</p>
+    <div class="cards">
+      <div class="card"><p><b>Preliminary</b> diagnosis</p></div>
+      <div class="card"><p><b>Working</b> diagnosis</p></div>
+      <div class="card"><p><b>Differential</b> diagnosis</p></div>
+      <div class="card"><p><b>Deferred</b> diagnosis</p></div>
+      <div class="card"><p><b>Undiagnosed</b> illness</p></div>
+      <div class="card"><p>Diagnoses with <b>uncertain or multifactorial</b> etiologies</p></div>
+      <div class="card"><p><b>Intermittent</b> diagnoses</p></div>
+      <div class="card"><p><b>Multiple/dual</b> diagnoses</p></div>
+      <div class="card"><p><b>Self</b>-diagnosis</p></div>
+      <div class="card"><p>At times, <b>contested</b> diagnosis</p></div>
+    </div>
+
+    <h3>Communicating uncertainty to anxious patients</h3>
+    <p>Patients worried about a condition (for example <b>cancer</b>, <b>COVID-19 infection</b>, or a disease that recently killed a relative or friend) come for reassurance and may not welcome an uncertain answer. So:</p>
+    <ul>
+      <li><b>Work with</b> patients; <b>listen to and respect</b> their concerns.</li>
+      <li><b>Take their symptoms seriously</b>, while <b>modestly acknowledging our limits</b>.</li>
+      <li><b>Tailor</b> the approach to each patient’s <b>health literacy</b>, <b>trust in our clinical advice</b> and <b>experience of the health system</b>.</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ 6 -->
+  <section class="sec" id="dont-miss" data-toc="Don’t miss &amp; red flags">
+    <h2>“Don’t miss” diagnoses and red flags</h2>
+    <aside class="callout key"><p class="callout-title">Uncertainty is not a licence for complacency</p><p>Clinicians need to be ready, and systems need to be designed, to <b>consider and, where appropriate, pursue</b> critical “don’t miss” diagnoses, especially for diseases that:</p>
+      <ol><li><b>progress rapidly</b>;</li><li>need <b>specific treatments that depend on the correct diagnosis</b>; or</li><li>have <b>public health or contagion</b> implications.</li></ol></aside>
+    <p>Clinicians generally know the more common “don’t miss” diagnoses, such as <b>acute myocardial infarction</b> and <b>sepsis</b>. Table 10-4 gives examples of <b>less common</b> diagnoses that deserve the same consideration. Throughout Harrison’s, train yourself to recognize these critical diagnoses and to think about the presentations and syndromes where they may be hiding.</p>
+
+    <div class="table-block" id="table-10-4" >
+      <p class="table-cap"><span class="t-label">Table 10-4</span><span class="t-title">Examples of “Don’t Miss” Diagnoses</span></p>
+      <table class="data" data-filter>
+        <thead><tr><th scope="col">Infections/ inflammation</th><th scope="col">Cardiac/ ischemic/ bleeding</th><th scope="col">Metabolic/ hematologic/ environmental</th></tr></thead>
+        <tbody>
+          <tr><td>Spinal epidural abscess</td><td>Aortic dissection<br>Leaking/ruptured abdominal aortic aneurysm</td><td>Diabetes ketoacidosis<br>Hyperosmolar hyperglycemia</td></tr>
+          <tr><td>Necrotizing fasciitis</td><td>Pericardial tamponade</td><td>Myxedema/thyrotoxicosis</td></tr>
+          <tr><td>Meningitis</td><td>Wolff-Parkinson-White<br>Prolonged QT</td><td>Addison’s disease</td></tr>
+          <tr><td>Endocarditis</td><td>Pulmonary embolism</td><td>B<sub>12</sub> deficiency anemia</td></tr>
+          <tr><td>Peritonsillar abscess</td><td>Tension pneumothorax</td><td>von Willebrand’s disease</td></tr>
+          <tr><td>Tuberculosis-active pulmonary, other</td><td>Acute mesenteric ischemia<br>Sigmoid volvulus</td><td>Hemochromatosis</td></tr>
+          <tr><td>COVID-19 infection</td><td>Esophageal, bowel perforation</td><td>Celiac sprue</td></tr>
+          <tr><td>Guillain-Barré syndrome</td><td>Cerebellar hemorrhage</td><td>Carbon monoxide, lead, pesticide poisoning</td></tr>
+          <tr><td>Ebola infection</td><td>Spinal cord compression</td><td>Food poisoning</td></tr>
+          <tr><td>Temporal arteritis</td><td>Testicular, ovarian torsion</td><td>Malignant hyperthermia</td></tr>
+          <tr><td>Rhabdomyolysis</td><td>Ectopic pregnancy</td><td>Alcohol, benzodiazepine, barbiturate withdrawal</td></tr>
+          <tr><td>Angioedema</td><td>Retroperitoneal hemorrhage</td><td>Tumor lysis syndrome<br>Hypo-/hypercalcemia</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note">Use the filter box to search the table (e.g., “abscess”, “QT”, “poisoning”).</p>
+    </div>
+
+    <h3>Red flags (“alarm symptoms”)</h3>
+    <p>Red flags began in <b>guidelines for back pain</b> and are now applied increasingly to other problems: <b>headache, red eye, swollen joint</b>, and even <b>abdominal pain and chest pain</b>.</p>
+    <aside class="callout pearl"><p class="callout-title">Widely cited back-pain red flags</p><p>These should prompt you to consider more serious causes:</p>
+      <ul><li><b>Fever</b></li><li><b>Weight loss</b></li><li>History of <b>malignancy</b> or <b>intravenous drug use</b></li><li><b>Neurologic</b> signs and symptoms</li></ul></aside>
+    <div class="compare">
+      <div><h4>The evidence gap</h4><p>In theory many presenting syndromes could use clues like these. Evidence-based medicine wants better data on the <b>sensitivity, specificity, yield and discriminatory ability</b> of red-flag clues, yet <b>few have been rigorously evaluated</b>.</p></div>
+      <div><h4>Why clinicians still use them</h4><p>They are a <b>simple way to reassure</b> both clinician and patient about whether a common symptom such as back pain or headache is, or is not, likely to signal more urgent or serious pathology.</p></div>
+    </div>
+
+    <h3>The other side of the coin: overtesting and overdiagnosis</h3>
+    <p>Tied up with the effort not to miss critical diagnoses is the problem of <b>overtesting and overdiagnosis</b>: unnecessary, even harmful tests whose benefit does not justify their risks or costs, or that turn up diagnoses that <b>would never have caused symptoms or problems</b>. Diagnosticians must weigh this side carefully to avoid such harms and expenses.</p>
+    <aside class="callout key"><p class="callout-title">Why be conservative with tests?</p><p>Conservative testing is <b>not mainly about saving resources</b>. It is a way of making sure laboratory and imaging studies <b>truly benefit patients</b> while keeping short- and longer-term harms to a minimum.</p></aside>
+
+    <div class="reveal" data-q="Name the three features that make a disease a candidate for the “don’t miss” list.">
+      <p>It (1) <b>progresses rapidly</b>, (2) needs a <b>specific treatment that depends on the correct diagnosis</b>, or (3) has <b>public health or contagion implications</b>.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 7 -->
+  <section class="sec" id="pitfalls">
+    <h2>Diagnostic pitfalls</h2>
+    <p>One important way to learn in medicine is from the <b>missteps of those who walked the path ahead of us</b>. Knowing which diagnoses are commonly missed, and how timely, accurate diagnosis went astray, helps us avoid the same mistakes. Anticipating similar errors does two things: it builds <b>situational awareness of traps</b>, and it helps us learn from our own <b>personal and collective patterns</b> of mistakes. Several studies have looked at common or recurring pitfalls.</p>
+
+    <aside class="callout case"><p class="callout-title">A disease-specific pitfall: the palpable breast lump</p><p>A woman has a <b>palpable breast lump</b>. A mammogram is ordered, comes back <b>normal</b>, and she is reassured that cancer has been “ruled out” by the negative test.</p><p><b>The lesson:</b> any <b>unexplained mass or lesion palpable on examination</b> needs assessment, including <b>further testing and biopsy where warranted</b>. A negative mammogram does not end the work-up.</p></aside>
+
+    <p>Diagnostic pitfalls can be grouped into a number of <b>generic scenarios</b> (Table 10-5).</p>
+    <div class="table-block" id="table-10-5">
+      <p class="table-cap"><span class="t-label">Table 10-5</span><span class="t-title">Generic Types of Diagnostic Pitfalls</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">Pitfall</th><th scope="col">Examples</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Disease A mistaken for disease B<br><span class="w-note">Diseases often mistaken for (misdiagnosed as) each other</span></th><td><ul><li>Aortic dissection misdiagnosed as acute myocardial infarction</li><li>Bipolar disorder misdiagnosed as depression</li></ul></td></tr>
+          <tr><th scope="row">Misinterpretation of test result(s)<br><span class="w-note">False-positive or false-negative results, with failure to recognize test limitations</span></th><td><ul><li>Breast lump dismissed after a negative mammogram</li><li>Negative COVID-19 test early or late in the course</li></ul></td></tr>
+          <tr><th scope="row">Failure to recognize atypical presentation, signs and symptoms</th><td><ul><li>Apathetic hyperthyroidism</li><li>Sepsis in an elderly patient who is afebrile or hypothermic</li></ul></td></tr>
+          <tr><th scope="row">Failure to assess appropriately the urgency of diagnosis<br><span class="w-note">Urgency of the clinical situation not appreciated, and/or critical diagnoses delayed</span></th><td><ul><li>Compartment syndrome</li><li>Pericardial tamponade</li><li>Tension pneumothorax</li></ul></td></tr>
+          <tr><th scope="row">Perils of intermittent symptoms or misleading evolution<br><span class="w-note">Intermittent symptoms dismissed because findings (exam, lab, electrocardiogram) were normal when first seen</span></th><td><ul><li>“Lucid interval” in traumatic epidural hematoma</li><li>Paroxysmal arrhythmias</li><li>Intermittent hydrocephalus (Bruns’ syndrome)</li></ul></td></tr>
+          <tr><th scope="row">Confusion arising from response/masking by empiric treatment</th><td><ul><li>Empiric treatment with steroids, proton pump inhibitors, antibiotics or pain medication wrongly masking a serious diagnosis</li></ul></td></tr>
+          <tr><th scope="row">Chronic disease or comorbidity presumed to account for new symptoms<br><span class="w-note">Especially in medically complex patients</span></th><td><ul><li>Signs of a septic joint misattributed to chronic rheumatoid arthritis</li><li>Mental status change due to infection or medication misattributed to underlying dementia</li></ul></td></tr>
+          <tr><th scope="row">Rare diagnosis: failure to consider or know</th><td><ul><li>Many; fortunately rare by definition, but still worth considering, especially if urgent or treatable</li></ul></td></tr>
+          <tr><th scope="row">Drug or environmental factor not considered/overlooked<br><span class="w-note">An underlying cause of the symptoms or of disease progression not sought or uncovered</span></th><td><ul><li>Ventricular arrhythmia related to a QT-prolonging drug</li><li>Achilles tendon rupture related to a quinolone</li></ul></td></tr>
+          <tr><th scope="row">Failure to appreciate risk factors for a particular disease</th><td><ul><li>Family history of breast or colorectal cancer not asked about and/or not weighed in the diagnostic evaluation or screening</li></ul></td></tr>
+          <tr><th scope="row">Failure to appreciate limitations of the physical exam<br><span class="w-note">Now, with ↑ telemedicine, missing the physical exam entirely</span></th><td><ul><li>Overweighing the absence of tenderness or swelling in deep vein thrombosis</li><li>Missing a pill-rolling tremor during a telemedicine visit</li></ul></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="widget" id="w-pitfall">
+      <div class="w-head"><span class="w-badge">Practice</span><h4>Pitfall spotter</h4></div>
+      <div class="w-body">
+        <p class="w-note"><b>Teaching point:</b> naming the <i>type</i> of pitfall turns a one-off miss into a pattern you can watch for. Each short case is one of the chapter’s own examples. Choose the generic pitfall from Table 10-5.</p>
+        <noscript><p>Enable JavaScript to use this exercise; Table 10-5 above lists all pitfall types and examples.</p></noscript>
+      </div>
+    </div>
+
+    <h3>Tracking “diagnosis outcomes”</h3>
+    <p>Large databases can now track <b>“diagnoses outcomes”</b>: whether a <b>new diagnosis emerges</b> that suggests the first one was wrong, or whether the diagnosis of a patient’s symptoms was <b>suboptimally delayed</b>. In future this should let us study such cases more rigorously, identify <b>contributing factors and recurring patterns</b>, and point the way to <b>system-wide improvement</b>.</p>
+  </section>
+
+  <!-- ============================================================ 8 -->
+  <section class="sec" id="culture" data-toc="Safety culture">
+    <h2>Diagnosis safety culture</h2>
+    <aside class="callout note"><p class="callout-title">The culture-medium analogy</p><p>Diagnosing a bacterial infection depends on a proper <b>culture medium</b> to grow and identify the organism. In the same way, good diagnosis needs a <b>healthy safety culture</b> to grow and flourish.</p></aside>
+    <p>Clinicians may think “safety culture” is too subjective to matter in the hunt for a definitive diagnosis. <b>That view is misguided.</b> Multiple studies show harm from organizational cultures that <b>inhibit openness, learning and sharing</b> and leave staff and patients <b>afraid to speak up</b> when they see problems or have questions.</p>
+    <aside class="callout key"><p class="callout-title">Most important: let patients question the diagnosis</p><p>Patients need to be encouraged to question diagnoses, and to be heard, especially when they:</p>
+      <ul><li>are <b>not responding to treatment</b> as expected; or</li><li>develop symptoms that <b>don’t fit</b> the diagnosis, or that may be <b>red flags</b> for other diagnoses or complications.</li></ul></aside>
+
+    <h3>Measuring safety culture</h3>
+    <p>Studies of <b>high-reliability organizations</b> outside medicine and of <b>learning health care organizations</b> have distilled fundamental properties linked to more reliable, safer outcomes. A thermometer or a pulse recording tells you how ill a patient is; in the same way, <b>instruments now exist to measure safety culture</b>. They are usually <b>validated staff surveys</b> that assess five things:</p>
+    <ol class="steps">
+      <li><b>Communication about errors</b>Staff are willing to report mistakes because they do not feel those mistakes are held against them.</li>
+      <li><b>Openness</b>People are encouraged to talk about hospital or office problems.</li>
+      <li><b>Learning culture</b>The organization learns from errors and improves on the lessons learned.</li>
+      <li><b>Leadership commitment to safety</b>Safety comes before production speed and the “bottom line”, backed by enough staff and resources to operate safely.</li>
+      <li><b>Accountability and transparency</b>Safety events and concerns are followed up.</li>
+    </ol>
+
+    <h3>What that means for diagnosis</h3>
+    <p>Each generic culture attribute has specific implications for <b>diagnostic safety</b>:</p>
+    <div class="cards two">
+      <div class="card"><span class="tag">Safe to admit</span><p>Make it “safe” for clinicians to <b>admit and share diagnostic errors</b>.</p></div>
+      <div class="card"><span class="tag">Own the workflow</span><p><b>Proactively identify, own and take accountability for</b> error-prone diagnostic workflow processes, particularly around <b>test results, referrals and patient follow-up</b>.</p></div>
+      <div class="card"><span class="tag">Leadership priority</span><p>Leaders make diagnosis improvement a <b>top priority</b>, recognizing that patients and malpractice insurers report diagnostic errors as the <b>leading patient-safety problem</b>.</p></div>
+      <div class="card"><span class="tag">Trust, not hindsight</span><p><b>Mutual trust and respect</b> for the challenges clinicians face in diagnosis, and <b>caution with hindsight bias</b> when judging a diagnosis that looks “obvious” in retrospect but was missed at first.</p></div>
+    </div>
+    <div class="reveal" data-q="A colleague missed a diagnosis that, with the final answer known, now looks “obvious.” Which culture attribute warns against judging them harshly?">
+      <p><b>Mutual trust and respect, with caution about hindsight bias.</b> Knowing the outcome makes the original diagnosis look more obvious than it was at the time.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 9 -->
+  <section class="sec" id="health-it" data-toc="Health IT &amp; AI">
+    <h2>Health information technology and the future of diagnosis</h2>
+    <p><b>Clinicians now spend more time interacting with computers than with patients.</b> This is especially true of diagnosis and will probably become more so. Contact with patients, consultants and other staff increasingly runs <b>through the computer</b>.</p>
+    <p>Key diagnostic activities are now computer-based:</p>
+    <ul>
+      <li><b>Collecting</b> the patient’s history, past and current.</li>
+      <li><b>Interpreting</b> data to make a diagnosis.</li>
+      <li><b>Conveying</b> diagnostic assessments to the team and, increasingly, to the patient via <b>open notes</b>.</li>
+      <li><b>Tracking</b> diagnostic trajectories as they evolve over time.</li>
+    </ul>
+    <p>With the rise of <b>telemedicine</b>, even parts of the physical examination have moved to electronic encounters, which has important implications for diagnostic safety.</p>
+
+    <div class="compare">
+      <div><h4>The complaint</h4><p>The computer has “gotten in the way”: it distracts clinicians from quality time listening to patients and buries them in reading and writing notes full of <b>copied, pasted or templated</b> information of questionable currency and accuracy.</p></div>
+      <div><h4>The task</h4><p>Medicine must <b>harness the computer’s capabilities</b> to improve diagnosis (Table 10-6). Supporting these basic diagnostic functions should be the <b>foundation</b> of health IT and everyday workflow.</p></div>
+    </div>
+    <aside class="callout pitfall"><p class="callout-title">EMRs were built for something else</p><p>Electronic medical records were historically designed mainly around <b>ordering medications, billing, and documentation to guard against malpractice claims</b>. They need <b>radical redesign</b> to support diagnostic processes better and to <b>save clinicians time</b>.</p></aside>
+
+    <div class="table-block" id="table-10-6">
+      <p class="table-cap"><span class="t-label">Table 10-6</span><span class="t-title">Areas Where Health Information Technology Has Potential to Help Improve Diagnosis and Reduce Errors</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">Function</th><th scope="col">Examples</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Facilitate collection/gathering of information</th><td><ul><li>Quick access to past history from earlier care at the same and outside institutions</li><li>Electronic collection of the history of present illness, review of systems and social-determinant risks before visits</li></ul></td></tr>
+          <tr><th scope="row">Enhanced information entry, organization and display</th><td><ul><li>Visually enhanced flowsheets showing trends and their relation to treatment</li><li>Reorganized notes that make summarizing and simplifying easier and stop items getting lost</li></ul></td></tr>
+          <tr><th scope="row">Generating the differential diagnosis</th><td><ul><li>Automatically generated lists of diagnoses to consider, based on the patient’s symptoms, demographics and risks</li><li>ChatGPT augmenting the physician’s diagnostic considerations</li></ul></td></tr>
+          <tr><th scope="row">Weighing diagnoses’ likelihoods</th><td><ul><li>Tools to help calculate posttest (Bayesian) probabilities</li></ul></td></tr>
+          <tr><th scope="row">Aids for formulating the diagnostic plan; intelligent test ordering</th><td><ul><li>Enter a diagnostic consideration (e.g., celiac disease, pheochromocytoma) and the computer suggests the most appropriate test(s) and how to order them</li></ul></td></tr>
+          <tr><th scope="row">Access to diagnostic reference information</th><td><ul><li>Info-buttons that instantly link symptom- or diagnosis-related questions to Harrison’s, UpToDate chapters and references</li></ul></td></tr>
+          <tr><th scope="row">Ensuring more reliable follow-up</th><td><ul><li>Hardwired “closed loops” so abnormal labs, missed referrals and worrisome symptoms are tracked and followed up</li></ul></td></tr>
+          <tr><th scope="row">Support screening for early detection</th><td><ul><li>Collaborative tools that patients, clinicians and offices can use to know when screening is due and to order and track it, based on individual demographics, risk factors and prior tests</li></ul></td></tr>
+          <tr><th scope="row">Collaborative diagnosis; access to specialists</th><td><ul><li>Real-time posing and answering of questions</li><li>Electronic consults; virtual co-management</li></ul></td></tr>
+          <tr><th scope="row">Facilitating feedback on diagnoses</th><td><ul><li>Feeding back new diagnoses (from downstream providers or patients) that suggest a possible misdiagnosis or error to the clinicians and emergency rooms that saw the patient earlier</li></ul></td></tr>
+        </tbody>
+      </table>
+      <p class="table-note">Source: Modified from G Schiff, DW Bates: N Engl J Med 362:1066, 2010, and R El-Karah et al: BMJ Qual Saf Suppl 2:ii40, 2013.</p>
+    </div>
+
+    <h3>Generative AI: promise and limits</h3>
+    <p>With the rise of <b>generative artificial intelligence and large language models</b>, many people expect the computer to take over making diagnoses, answering patients’ diagnostic questions or resolving diagnostic dilemmas.</p>
+    <div class="compare">
+      <div><h4>Significant capabilities</h4><ul><li>Image and data analysis</li><li>Pattern recognition</li><li>Creating clinical notes</li><li>Decision support, including generating differential diagnoses</li></ul></div>
+      <div><h4>Fundamental limitations</h4><ul><li>Challenges and unanswered questions about <b>data accuracy</b></li><li>How to build <b>human relational elements</b> into AI-driven diagnostic processes</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 10 -->
+  <section class="sec" id="conclusions" data-toc="Six questions to ask">
+    <h2>Practical conclusions: diagnosing diagnosis errors</h2>
+    <p>In practice there are frequent, meaningful opportunities to improve diagnosis in each of the <b>three NAM-defined areas</b>: making it (1) <b>more reliable</b>, (2) <b>timely</b>, and (3) improving <b>diagnosis-related communication with patients</b>.</p>
+    <p>Trainees, practising physicians, nurses and others should make a habit of asking <b>three questions about each patient</b> and <b>three about the systems they work in</b>.</p>
+
+    <div class="widget" id="w-questions">
+      <div class="w-head"><span class="w-badge">Pocket card</span><h4>The six questions</h4></div>
+      <div class="w-body">
+        <div class="q-cols">
+          <div>
+            <h5>For each patient</h5>
+            <label class="w-check"><input type="checkbox"><span><b>1. What else might this be?</b><small>Forces a differential diagnosis to be made.</small></span></label>
+            <label class="w-check"><input type="checkbox"><span><b>2. What doesn’t fit?</b><small>Makes sure unexplained abnormal findings are not dismissed.</small></span></label>
+            <label class="w-check"><input type="checkbox"><span><b>3. What critical diagnoses are important not to miss?</b><small>Brings in “don’t miss” diagnoses, red flags and known pitfalls.</small></span></label>
+          </div>
+          <div>
+            <h5>For the system you work in</h5>
+            <label class="w-check"><input type="checkbox"><span><b>1. Do we have reliable “closed loop” systems?</b><small>Reliable, ideally automated tracking and follow-up of patients’ symptoms, abnormal laboratory or imaging findings, and the critical referrals we order.</small></span></label>
+            <label class="w-check"><input type="checkbox"><span><b>2. What is the culture-of-safety climate</b> in our organization, office or clinic?</span></label>
+            <label class="w-check"><input type="checkbox"><span><b>3. Does our medical record help or hinder?</b><small>How the electronic (or even paper) record, as currently implemented, helps or impairs efficient, timely, accurate and fail-safe diagnosis, and how it can be improved.</small></span></label>
+          </div>
+        </div>
+        <p class="w-note" id="w-questions-status" aria-live="polite">Tick each question as you run through it for a patient you saw today.</p>
+      </div>
+    </div>
+
+    <p>Each practitioner works <b>within a larger system</b>. These system questions should be asked continually, to maximize reliability and timeliness and minimize the potential for error.</p>
+
+    <h3>Where the field is heading</h3>
+    <p>The challenge is to take these questions to the <b>next developmental stage</b>, so that diagnostic errors are both <b>recognized in individual patients</b> and <b>prioritized for systemic change</b> in medicine.</p>
+    <p>In the <b>decade after the NAM report</b>, many quality-improvement and research efforts have studied the epidemiology, causes and prevention of diagnostic errors. Success has been <b>mixed</b>, but they have improved our understanding of <b>where, how and why</b> things go wrong.</p>
+    <aside class="callout key"><p class="callout-title">Essential elements for the highest-quality diagnosis</p>
+      <ul><li>Transforming <b>diagnostic safety culture</b></li><li>Ensuring <b>reliable follow-up and feedback</b></li><li><b>Learning from</b> diagnostic errors</li><li>Leveraging <b>health IT</b></li><li>Partnering <b>more deeply with patients</b></li></ul></aside>
+  </section>
+
+  <!-- ============================================================ FR -->
+  <section class="sec" id="further-reading" data-toc="Further reading">
+    <h2>Further reading</h2>
+    <details class="more"><summary>References cited by the chapter <span class="hint">6 items</span></summary>
+      <div class="body"><ul class="refs">
+        <li>Moore Foundation: Viewpoint series aims to broaden understanding of diagnostic excellence. https://www.moore.org/article-detail?newsUrlName=viewpoint-series-aims-to-broaden-understanding-of-diagnostic-excellence.</li>
+        <li>National Academies of Sciences, Engineering, and Medicine. 2015. Improving Diagnosis in Health Care. https://doi.org/10.17226/21794. Adapted and reproduced with permission from the National Academy of Sciences, Courtesy of the National Academies Press, Washington, DC.</li>
+        <li>Newman-Toker D et al: Rate of diagnostic errors and serious misdiagnosis-related harms for major vascular events, infections, and cancers: Toward a national incidence estimate using the “Big Three.” Diagnosis 8:1, 67, 2021.</li>
+        <li>Schiff GD et al: Ten principles for more conservative, care-full diagnosis. Ann Intern Med 169:643, 2018.</li>
+        <li>Singh H et al: Developing the Safer Dx Checklist of ten safety recommendations for health care organizations to address diagnostic errors. Jt Comm J Qual Pat Saf 48:581, 2022.</li>
+        <li>Society to Improve Diagnosis in Medicine (SIDM): Resource page. https://www.improvediagnosis.org/resources-for/.</li>
+      </ul></div>
+    </details>
+  </section>
+
+  <!-- ============================================================ REVIEW -->
+  <section class="review" id="review">
+    <div class="review-head"><h2>Review</h2></div>
+    <div class="review-grid">
+      <script type="application/json" class="flashcards" data-title="Flashcards · Chapter 10">
+      [
+        {"q": "How often are basic internal medicine diseases (asthma, PE, CHF, seizures, stroke, ruptured aneurysm, depression, cancer) misdiagnosed?", "a": "Often in <b>20–50%</b> of patients: either mislabelled as having the condition (false positive) or with the diagnosis missed or delayed (false negative)."},
+        {"q": "NAM definition of diagnostic error?", "a": "Failure to (a) establish an <b>accurate and timely explanation</b> of the patient’s health problem(s) or (b) <b>communicate that explanation</b> to the patient."},
+        {"q": "What do patient surveys, malpractice claims and safety organizations show about diagnostic errors?", "a": "They are the <b>leading type of medical error</b>."},
+        {"q": "Name the three circles of Fig. 10-1.", "a": "Diagnostic process failures; delayed, missed or wrong diagnosis; adverse outcomes."},
+        {"q": "Estimated annual U.S. hospital deaths from diagnostic errors?", "a": "<b>40,000–80,000</b> (conservative estimates), the region where all three Venn circles intersect."},
+        {"q": "Give four examples of diagnostic process failures from the chapter.", "a": "Important history question not asked; physical exam sign overlooked; lab specimen switched between two patients; x-ray not followed up."},
+        {"q": "Can a patient be misdiagnosed without any error in their care?", "a": "Yes. A patient can be misdiagnosed but unharmed, with no identifiable error in the care received."},
+        {"q": "Three broad groups of clinical reasoning error?", "a": "(1) Hasty judgments, (2) biased judgments, (3) inaccurate probability estimates."},
+        {"q": "Premature closure", "a": "Accepting a diagnosis before it has been fully verified."},
+        {"q": "Anchoring", "a": "Fixing early on a specific symptom or piece of information and then failing to adjust appropriately."},
+        {"q": "Search satisficing", "a": "Calling off the search once one piece of data or presumed explanation is found, without looking for further findings or diagnoses."},
+        {"q": "Base-rate neglect: the chapter’s example", "a": "Wrongly reading a positive test as disease in a <b>low-prevalence</b> population when the test has a <b>5% false-positive rate</b>."},
+        {"q": "Framing bias", "a": "Judgment overly influenced by how the problem was presented (the words, setting or situation)."},
+        {"q": "Social/demographic/stereotype bias", "a": "Personal or cultural beliefs about women, historically marginalized groups (e.g., African Americans), people with differing sexual identities, or other groups distorting diagnostic assessment."},
+        {"q": "Why is “keep a high index of suspicion” insufficient?", "a": "It runs into unconscious biases, limited human memory, information shortfalls, constrained encounter time, system process failures and the many nonspecific symptoms patients bring."},
+        {"q": "Table 10-3: what replaces “errors are classified as system or cognitive”?", "a": "Many errors are rooted in processes and system design, and errors are <b>multifactorial</b>, with interwoven, inseparable cognitive and system factors."},
+        {"q": "Table 10-3: what replaces “We’ll call if anything is abnormal”?", "a": "<b>Systematic proactive follow-up</b> to close the loop on all tests and worrisome symptoms, check on the patient and monitor outcomes."},
+        {"q": "What is “tampering”?", "a": "Making reflex changes in response to errors without understanding whether the variation is <b>special cause</b> or <b>common cause (random)</b>."},
+        {"q": "Name at least six terms for conveying diagnostic uncertainty.", "a": "Preliminary, working, differential, deferred diagnosis; undiagnosed illness; uncertain/multifactorial etiology; intermittent; multiple/dual; self-diagnosis; contested diagnosis."},
+        {"q": "Three disease features that call for active pursuit of a “don’t miss” diagnosis?", "a": "(1) Rapid progression, (2) need for specific treatment that depends on the correct diagnosis, (3) public health or contagion implications."},
+        {"q": "Where did red flags originate, and what are the back-pain red flags?", "a": "Back-pain guidelines. Red flags: fever, weight loss, history of malignancy or IV drug use, neurologic signs and symptoms."},
+        {"q": "What is the main weakness of red flags?", "a": "Few have been rigorously evaluated for sensitivity, specificity, yield and discriminatory ability."},
+        {"q": "What is the main purpose of conservative diagnostic testing?", "a": "Not mainly saving resources: making sure lab and imaging studies truly benefit patients while minimizing short- and longer-term harms."},
+        {"q": "The breast-lump pitfall?", "a": "Reassuring a woman with a palpable lump that cancer is “ruled out” by a normal mammogram. Any unexplained palpable mass needs assessment, including further testing and biopsy where warranted."},
+        {"q": "Three examples of “failure to assess urgency” (Table 10-5)", "a": "Compartment syndrome, pericardial tamponade, tension pneumothorax."},
+        {"q": "Three examples of “intermittent symptoms or misleading evolution”", "a": "“Lucid interval” in traumatic epidural hematoma; paroxysmal arrhythmias; intermittent hydrocephalus (Bruns’ syndrome)."},
+        {"q": "Two drug-related pitfall examples", "a": "Ventricular arrhythmia from a QT-prolonging drug; Achilles tendon rupture from a quinolone."},
+        {"q": "Five domains assessed by safety-culture surveys", "a": "(1) Communication about errors / willingness to report, (2) openness about problems, (3) learning culture, (4) leadership commitment to safety over speed and the bottom line, (5) accountability and transparency in following up events."},
+        {"q": "What have EMRs historically been designed around?", "a": "Ordering medications, billing, and documentation to guard against malpractice claims, not diagnosis."},
+        {"q": "Fundamental limitations of AI in diagnosis per the chapter?", "a": "Data accuracy, and how to incorporate human relational elements into AI-driven diagnosis."},
+        {"q": "The three per-patient questions", "a": "What else might this be? What doesn’t fit? What critical diagnoses are important not to miss?"},
+        {"q": "The three system questions", "a": "Do we have reliable closed-loop follow-up systems? What is our culture-of-safety climate? Does our (electronic or paper) record help or impair diagnosis, and how can it be improved?"}
+      ]
+      </script>
+      <script type="application/json" class="quiz" data-title="Self-test · Chapter 10">
+      [
+        {"q": "According to the NAM, which of the following is a diagnostic error?", "options": ["Only a diagnosis that leads to patient harm", "A correct, timely diagnosis that is never explained to the patient", "Any laboratory specimen mix-up, whatever the consequence", "Only a diagnosis that is completely wrong (not merely delayed)"], "answer": 1, "explain": "The NAM definition has two arms: failing to establish an accurate <i>and timely</i> explanation, or failing to <b>communicate</b> it to the patient. Harm is not required, and delay alone counts."},
+        {"q": "In Fig. 10-1, which region is of greatest concern?", "options": ["Diagnostic process failures alone", "Adverse outcomes alone", "Where process failure, delayed/missed/wrong diagnosis and adverse outcome all intersect", "Wrong diagnosis without harm"], "answer": 2, "explain": "Most process failures cause neither wrong diagnosis nor harm. The intersection of all three circles is the main concern, with an estimated 40,000–80,000 U.S. hospital deaths a year."},
+        {"q": "A clinician reads a positive result from a test with a 5% false-positive rate as proof of disease in a low-prevalence population. Which bias?", "options": ["Base-rate neglect", "Anchoring", "Framing bias", "Search satisficing"], "answer": 0, "explain": "This is the chapter’s own example of base-rate neglect: failing to account for the prevalence of the disease."},
+        {"q": "Which is NOT one of the three broad groups of clinical-reasoning error?", "options": ["Hasty judgments", "Biased judgments", "Inaccurate probability estimates", "Excessive test ordering"], "answer": 3, "explain": "The three groups are hasty judgments, biased judgments and inaccurate probability estimates. Overtesting is a separate problem the chapter discusses under overdiagnosis."},
+        {"q": "Table 10-3 replaces “redundancies, double-checks” with:", "options": ["More alerts copied to the physician", "More CME courses", "Targeting outlier physicians for compliance", "Single, highly reliable systems (often better than multiple halfway solutions) plus clear responsibility for follow-up"], "answer": 3, "explain": "The new paradigm recognizes that one highly reliable system often beats several halfway solutions, with clearly defined responsibility for follow-up tasks."},
+        {"q": "Under the new paradigm, the biggest information problem for diagnosticians is:", "options": ["Information overload", "Lack of access to information", "Too few reminders", "Insufficient documentation length"], "answer": 0, "explain": "Table 10-3: the biggest problem is no longer lack of access but information overload, so strategies to organize and minimize it are needed."},
+        {"q": "Which feature does the chapter NOT list as making a disease a priority “don’t miss” diagnosis?", "options": ["Rapid progression", "Specific treatment that depends on the correct diagnosis", "High prevalence in primary care", "Public health or contagion implications"], "answer": 2, "explain": "The three features are rapid progression, need for diagnosis-specific treatment, and public health/contagion implications. Table 10-4 deliberately lists <i>less common</i> diagnoses."},
+        {"q": "Which is one of the widely cited back-pain red flags?", "options": ["Pain worse with sitting", "Age under 30", "Pain lasting under 1 week", "History of intravenous drug use"], "answer": 3, "explain": "The chapter lists fever, weight loss, history of malignancy or intravenous drug use, and neurologic signs and symptoms."},
+        {"q": "According to the chapter, the main purpose of conservative diagnostic testing is:", "options": ["To save health system resources", "To reduce malpractice exposure", "To ensure tests truly benefit patients while minimizing short- and longer-term harms", "To speed up clinic visits"], "answer": 2, "explain": "The chapter says conservative testing should not be mainly about conserving resources but about making sure tests truly benefit patients and harms are minimized."},
+        {"q": "A septic joint in a patient with long-standing rheumatoid arthritis is attributed to the arthritis. Which generic pitfall?", "options": ["Chronic disease or comorbidity presumed to account for new symptoms", "Rare diagnosis: failure to consider", "Masking by empiric treatment", "Disease A mistaken for disease B"], "answer": 0, "explain": "Table 10-5 lists this exact example under chronic disease or comorbidity presumed to explain new symptoms, a risk especially in medically complex patients."},
+        {"q": "“Lucid interval” in traumatic epidural hematoma illustrates which pitfall?", "options": ["Misinterpretation of test results", "Failure to appreciate risk factors", "Perils of intermittent symptoms or misleading evolution", "Limitations of the physical exam"], "answer": 2, "explain": "Intermittent symptoms can be dismissed because findings are normal when the patient is first seen; the lucid interval is the chapter’s example, along with paroxysmal arrhythmias and Bruns’ syndrome."},
+        {"q": "Which is NOT one of the five domains usually assessed by safety-culture surveys?", "options": ["Leadership commitment to safety over production speed", "Openness to talk about problems", "Individual physician error rates ranked publicly", "Accountability and transparency for following up safety events"], "answer": 2, "explain": "The five domains are communication about errors, openness, learning culture, leadership commitment and accountability/transparency. Public ranking of individuals is not among them, and the new paradigms move away from blame."},
+        {"q": "Why does the chapter warn about hindsight bias in safety culture?", "options": ["It makes clinicians over-order tests", "It can make a missed diagnosis look “obvious” in retrospect, undermining trust and respect", "It causes premature closure in the original clinician", "It inflates malpractice premiums"], "answer": 1, "explain": "Mutual trust and respect for clinicians’ diagnostic challenges requires caution in applying hindsight to diagnoses that only seem obvious once the outcome is known."},
+        {"q": "Which health IT function does “hardwiring closed loops” serve (Table 10-6)?", "options": ["Ensuring more reliable follow-up", "Generating the differential diagnosis", "Weighing diagnoses’ likelihoods", "Access to reference information"], "answer": 0, "explain": "Closed loops make sure abnormal labs, missed referrals and worrisome symptoms are tracked and followed up."},
+        {"q": "Electronic medical records have historically been designed mainly around:", "options": ["Supporting diagnostic reasoning", "Patient-facing open notes", "Telemedicine", "Ordering medications, billing and malpractice-defensive documentation"], "answer": 3, "explain": "The chapter says EMRs were built around other needs and must be radically redesigned to support diagnosis and save clinicians time."},
+        {"q": "Which is one of the three per-patient questions the chapter recommends?", "options": ["What is the most expensive test I can avoid?", "Who referred this patient?", "What doesn’t fit?", "Is the patient anxious?"], "answer": 2, "explain": "The three are: What else might this be? What doesn’t fit? What critical diagnoses are important not to miss?"}
+      ]
+      </script>
+    </div>
+  </section>
+
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 9 · Physician Well-Being — Harrison’s 22e · Part 1</title>
+<meta name="description" content="Physician well-being: the history of resident duty hours, what burnout is, its drivers at four levels, its harms, and the system-level solutions that build a thriving physician workforce.">
+<meta name="theme-color" content="#f6f1e6">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('hpim22.p1.theme'));}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();</script>
+<script defer src="../assets/js/search-index.js"></script>
+<script defer src="../assets/js/site.js"></script>
+<script defer src="../assets/js/chapters/ch09.js"></script>
+<style>
+  /* ---- ch09 widgets (scoped) ---- */
+  #w-drivers .dr-funnel { display: grid; gap: 6px; justify-items: center; margin: 4px 0 14px; }
+  #w-drivers .dr-band {
+    width: var(--w, 100%); min-height: 56px; border: 0; cursor: pointer; padding: 10px 14%;
+    clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%);
+    background: var(--blue); color: var(--surface); font: 700 15px/1.25 var(--sans);
+    transition: filter .15s, transform .15s;
+  }
+  #w-drivers .dr-band:nth-child(even) { background: var(--plum); }
+  #w-drivers .dr-band:hover { filter: brightness(1.08); }
+  #w-drivers .dr-band:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  #w-drivers .dr-band[aria-pressed="true"] { box-shadow: inset 0 0 0 4px var(--gold); filter: saturate(1.25); }
+  #w-drivers .dr-band small { display: block; font-weight: 500; font-size: 12px; opacity: .9; }
+  #w-drivers .dr-worker { text-align: center; font: italic 15px/1.3 var(--serif); color: var(--muted); margin: 2px 0 12px; }
+  #w-drivers .dr-factors { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  #w-drivers .dr-detail h4 { margin: 0 0 6px; }
+  #w-drivers .dr-detail ul { margin: 6px 0 0; padding-left: 1.2em; }
+  #w-drivers .dr-detail li { margin: 4px 0; font-size: 15px; }
+  #w-drivers .dr-where { font-size: 13px; color: var(--muted); }
+  #w-drivers .dr-prompt { font: 600 1.1rem/1.35 var(--serif); margin: 0 0 6px; }
+  #w-drivers .dr-score { font: 700 14px/1 var(--mono); color: var(--accent); }
+  #w-tree .tr-canopy { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+  #w-tree .tr-leaf {
+    border: 0; cursor: pointer; padding: 14px 12px; min-height: 64px; border-radius: 46% 54% 50% 50% / 58% 52% 48% 42%;
+    background: var(--brand); color: var(--surface); font: 700 14px/1.25 var(--sans);
+  }
+  #w-tree .tr-leaf[aria-pressed="true"], #w-tree .tr-root[aria-pressed="true"], #w-tree .tr-trunk[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--gold); }
+  #w-tree .tr-leaf:focus-visible, #w-tree .tr-root:focus-visible, #w-tree .tr-trunk:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  #w-tree .tr-trunk {
+    display: block; margin: 8px auto; width: min(160px, 50%); min-height: 70px; border: 0; cursor: pointer;
+    border-radius: 10px 10px 4px 4px; background: var(--plum); color: var(--surface); font: 700 16px/1.2 var(--sans);
+  }
+  #w-tree .tr-soil { border-top: 4px solid var(--brand); padding-top: 10px; }
+  #w-tree .tr-roots { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  #w-tree .tr-root {
+    cursor: pointer; padding: 8px 12px; min-height: 44px; border-radius: 99px; font: 600 13.5px/1.25 var(--sans);
+    background: var(--surface-2); color: var(--ink); border: 1.5px dashed var(--brand);
+  }
+  #w-tree .tr-label { font: 700 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 12px 0 6px; text-align: center; }
+  #w-tree .tr-detail { margin-top: 14px; }
+  #w-tree .tr-detail h4 { margin: 0 0 6px; }
+  #w-tree .tr-detail ul { margin: 6px 0 0; padding-left: 1.2em; }
+  #w-tree .tr-detail li { margin: 4px 0; font-size: 15px; }
+  #w-reflect fieldset { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px 10px; margin: 0 0 12px; }
+  #w-reflect legend { font: 700 13px/1.2 var(--sans); padding: 0 6px; color: var(--accent); letter-spacing: .03em; }
+  #w-reflect .rf-urgent { background: var(--coral-soft); border-left: 4px solid var(--coral); }
+  #w-duty .du-rules { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+  #w-duty .du-rules li { padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-2); font-size: 15px; }
+  #w-duty .du-rules li.ok { border-left: 5px solid var(--green); }
+  #w-duty .du-rules li.no { border-left: 5px solid var(--coral); }
+</style>
+</head>
+<body data-ch="9" data-root="..">
+<div class="layout">
+<main class="chapter" id="main">
+
+  <header class="chapter-hero" id="top" data-num="9">
+    <p class="eyebrow">Part 1 · Chapter 9</p>
+    <h1>Physician Well-Being</h1>
+    <p class="authors">Lisa M. Bellini, Vivek H. Murthy</p>
+    <div class="hero-meta">
+      <span class="chip">⏱ ~25 min</span>
+      <span class="chip">2 figures</span>
+      <span class="chip">No tables</span>
+      <span class="chip">4 interactives</span>
+      <a class="chip" href="#review">Flashcards &amp; quiz ↓</a>
+    </div>
+    <p class="hero-lede">Burnout is not a private weakness of tired doctors: it is an occupational syndrome produced mostly by the systems in which we learn and work. This chapter traces how medicine came to ignore its own healers, measures the damage, and lays out what organizations, payers, regulators and colleagues must change.</p>
+  </header>
+
+  <ul class="objectives" aria-label="What you will be able to do">
+    <li>Trace the history of resident work hours from Osler’s live-in residents to the 1989 New York and 2003 ACGME duty-hour limits.</li>
+    <li>Define burnout and its three features, and place its drivers on the four levels of the Surgeon General’s model.</li>
+    <li>Quote the key burnout figures (NAM 2019, the Mayo Clinic Proceedings survey) and list the health and workforce harms of chronic work stress.</li>
+    <li>Explain the five core elements of a thriving physician workforce and give concrete examples of each.</li>
+    <li>Say who — governments, organizations, payers, academic institutions, accreditors, researchers, communities — can act, and how.</li>
+  </ul>
+
+  <div class="tldr">
+    <h2>The big ideas</h2>
+    <ol>
+      <li>For a century, reforms of medical education (Flexner, 1910 onward) ignored <b>physician well-being</b>; residents routinely worked <b>36 hours every other night</b>, often over 100 h/week.</li>
+      <li><b>Libby Zion’s death (1984)</b> led to the first state duty-hour limits (New York, <b>1989</b>); the ACGME set national limits by <b>2003</b>.</li>
+      <li>Individual stressors matter, but the <b>most important drivers are the workplace systems</b> where students and residents learn and physicians work.</li>
+      <li><b>Burnout</b> = an occupational syndrome from chronic workplace stress (demands–resources imbalance plus organizational, societal and cultural factors): <b>emotional exhaustion, depersonalization, low personal achievement</b>.</li>
+      <li>Burnout reached <b>crisis levels</b>: 35–54% of nurses and physicians (NAM, 2019); <b>63%</b> of physicians in 2021.</li>
+      <li>It harms physicians (cardiovascular disease, diabetes, depression, suicidal ideation…) and the workforce: <b>1 in 5</b> intend to leave; a shortfall of up to <b>86,000</b> physicians is projected by 2036.</li>
+      <li>Solutions are collective — shift burnout from a <b>“me” problem to a “we” problem</b>: protect from harm, cut administrative burden, build connection, bolster the workforce, and change the culture.</li>
+    </ol>
+  </div>
+
+  <!-- ======================================================= HISTORY -->
+  <section class="sec" id="history" data-toc="Historical perspective">
+    <h2>A calling — at a cost: the historical perspective</h2>
+    <p class="lead">Medicine has long been seen as <b>a calling and a way of life</b>. For most of its modern history, the profession’s standards were built around knowledge and training — not around the health of the people doing the work.</p>
+
+    <h3>Osler’s residents (1890)</h3>
+    <p>The term <dfn data-tip="From Osler’s live-in trainees, who literally resided in the hospital.">resident</dfn> originated with <b>Dr. William Osler in 1890</b>, when he established the <b>first full-time, live-in medical residency training program</b> at <b>Johns Hopkins Hospital</b> in Baltimore, Maryland.</p>
+    <ul>
+      <li>Residents <b>lived in the administration building</b>.</li>
+      <li>The duration of training was <b>undefined</b> — many stayed for years.</li>
+      <li>Personal sacrifices came at the cost of the professional expectations and norms of the time.</li>
+    </ul>
+
+    <h3>An era of standards — with no mention of well-being</h3>
+    <p>The twentieth century brought standards and policies for medical education and for the profession more broadly. None of the major reforms prioritized physician well-being.</p>
+    <ol class="timeline">
+      <li><span class="when">1904</span>The <b>American Medical Association (AMA)</b> formed the <b>Council for Medical Education (CME)</b> to strengthen medical education training programs and policies.</li>
+      <li><span class="when">1910</span>The AMA supported an evaluation of the quality of programs in the United States and Canada → the <b>Flexner Report</b>. It called for a new model of medical education: <b>higher admission and graduation standards</b> and strict adherence to the <b>protocols of mainstream science</b> in teaching and research. <em>There was no reference to physician well-being.</em> The AMA’s CME supported the report, leading to the birth of the bodies below.</li>
+      <li><span class="when">1912</span><b>Federation of State Medical Boards</b>.</li>
+      <li><span class="when">1933</span><b>American Board of Medical Specialties</b>.</li>
+      <li><span class="when">1972</span><b>Licensing Commission of Medical Education (LCME)</b>.</li>
+      <li><span class="when">1981</span><b>Accreditation Council of Graduate Medical Education (ACGME)</b>. Again, physician well-being was <b>not prioritized</b> in causes for reform.</li>
+    </ol>
+    <aside class="callout note"><p class="callout-title">What residents’ lives looked like</p><p>Through this time, residents worked long hours, with <b>little sleep or days off</b> for illness and time with their families. Most were expected to work <b>36 hours every other night</b>, often <b>exceeding 100 hours per week</b>.</p></aside>
+
+    <h3>Fatigue, a death and the first duty-hour limits</h3>
+    <p>Concerns mounted about the impact of <b>fatigue</b> on both <b>resident well-being and patient care</b> — the two were <b>inevitably and inextricably linked</b>. Yet changes in policy were slow to follow.</p>
+    <ol class="timeline">
+      <li><span class="when">1975</span><b>New York City medical residents went on strike</b>, calling for fewer hours on duty.</li>
+      <li><span class="when">1984</span>The tragic death of <b>Libby Zion</b>, following a misdiagnosis, was linked to <b>medical resident fatigue and inadequate supervision</b>.</li>
+      <li><span class="when">1989</span><b>New York</b> became the <b>first state to regulate resident duty hours</b> (limits below).</li>
+      <li><span class="when">2000</span>The Institute of Medicine (IOM) report <b>“To Err Is Human: Building a Safer Health System”</b> (see below).</li>
+      <li><span class="when">2001</span>Medical residents across the country <b>petitioned the Occupational Safety and Health Administration</b> to nationally limit duty hours.</li>
+      <li><span class="when">2003</span>The <b>ACGME</b> responded with <b>national standards limiting resident duty hours</b> for all of its programs.</li>
+    </ol>
+
+    <div class="compare">
+      <div><h4>Before regulation</h4><ul><li>36 hours on duty every other night</li><li>Often &gt;100 hours per week</li><li>Little sleep; few days off for illness or family</li></ul></div>
+      <div><h4>New York regulations, 1989</h4><ul><li>Average of <b>no more than 80 hours per week</b></li><li><b>No more than 24 hours</b> of continuous duty</li><li><b>At least 24 hours free</b> from clinical duties weekly</li></ul></div>
+    </div>
+
+    <div class="widget" id="w-duty">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Would this week pass the 1989 New York rules?</h4></div>
+      <div class="w-body"><noscript><p>The 1989 New York limits: average ≤80 h/week, ≤24 h continuous duty, ≥24 h free from clinical duties each week.</p></noscript></div>
+    </div>
+
+    <div class="reveal" data-q="Why does the chapter say resident fatigue and patient care were “inextricably linked” — and which event made that link impossible to ignore?">
+      <p>A fatigued, poorly supervised trainee is both an unwell physician and a risk to patients. The death of <b>Libby Zion in 1984</b>, after a misdiagnosis, was linked to <b>resident fatigue and inadequate supervision</b>; within five years (1989) New York became the first state to cap duty hours.</p>
+    </div>
+
+    <h3>From individual blame to system design</h3>
+    <p>In <b>2000</b>, the IOM landmark report <b>“To Err Is Human: Building a Safer Health System”</b> shifted the discourse <b>away from individual-level factors toward system-level changes</b> needed to address alarming patient safety concerns. Efforts then accelerated to ensure patient safety and quality of care <b>alongside physician well-being</b>.</p>
+    <p>Over the past <b>20 years</b>, <b>wellness programs to promote self-care</b> have been introduced. They have diffused into undergraduate medical education and biomedical training, but there are <b>fewer standards governing physicians in independent practice</b>.</p>
+    <aside class="callout key"><p class="callout-title">Key point</p><p>While individual-level stressors are important determinants of physician well-being, <b>the most important drivers are the workplace systems</b> in which students and residents learn and where physicians work. The fix therefore has to target these systems, not only individual self-care.</p></aside>
+  </section>
+
+  <!-- ======================================================= BURNOUT -->
+  <section class="sec" id="burnout" data-toc="What burnout is">
+    <h2>What burnout is — and where it comes from</h2>
+    <p class="lead">As health care systems have grown more complex and <b>demand for care has outpaced resources</b>, chronic workplace stress and burnout have come to define the contemporary experience of many physicians.</p>
+
+    <aside class="callout def"><p class="callout-title">Definition: burnout</p>
+      <p>An <b>occupational syndrome</b> resulting from <b>chronic workplace stress</b> due to an <b>imbalance between job demands and resources</b> and other <b>organizational, societal, and cultural factors</b> in health care.</p>
+      <p>The concept and its contributing factors are included in the <b>11th Revision of the International Classification of Diseases (ICD-11)</b> and the <i>Surgeon General’s Advisory on Addressing Health Worker Well-Being</i> (Fig. 9-1).</p>
+    </aside>
+
+    <h3>The three features</h3>
+    <p>Burnout is characterized by:</p>
+    <div class="cards">
+      <div class="card"><span class="tag">1</span><h4>Emotional exhaustion</h4><p>A <b>high degree</b> of emotional exhaustion.</p></div>
+      <div class="card"><span class="tag">2</span><h4>Depersonalization</h4><p>A <b>high degree</b> of depersonalization, for example <b>job cynicism</b>.</p></div>
+      <div class="card"><span class="tag">3</span><h4>Low personal achievement</h4><p>A low sense of personal achievement at work.</p></div>
+    </div>
+
+    <h3>Drivers at four levels (Figure 9-1)</h3>
+    <p>The Surgeon General’s model draws the drivers of burnout as an <b>inverted funnel</b>: pressures from society, the health care system, the organization and the immediate workplace all narrow down onto the individual health worker — who is left thinking “<i>This is beyond my control…</i>”.</p>
+
+    <figure class="fig">
+      <img src="../assets/img/ch09/fig9-1.png" alt="Infographic titled 'Factors associated with burnout among health workers' from the Office of the U.S. Surgeon General. An inverted funnel narrows downward through four levels onto a seated health worker in scrubs with head bowed on folded arms, beside the words 'This is beyond my control...'. Societal and Cultural: politicization of science and public health; structural racism and health inequities; health misinformation; mental health stigma; unrealistic expectations of health workers. Health Care System: limitations from national and state regulation; misaligned reimbursement policies; burdensome administrative paperwork; poor care coordination; lack of human-centered technology. Organizational: lack of leadership support; disconnect between values and key decisions; excessive workload and work hours; biased and discriminatory structures and practices; barriers to mental health and substance use care. Workplace and Learning Environment: limited flexibility, autonomy, and voice; lack of culture of collaboration and vulnerability; limited time with patients and colleagues; absence of focus on health worker well-being; harassment, violence, and discrimination." width="1483" height="1740" loading="lazy">
+      <figcaption><b>Figure 9-1</b> Factors associated with burnout among health workers. <span class="src">(<i>Adapted from</i> Addressing Health Worker Burnout: The U.S. Surgeon General’s Advisory on Building a Thriving Health Workforce, p. 12. <i>Available at</i> https://www.hhs.gov/sites/default/files/health-worker-wellbeing-advisory.pdf.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p><p>Read from the wide top to the narrow bottom: broad <b>societal and cultural</b> forces, then the <b>health care system</b>, then the <b>organization</b>, then the immediate <b>workplace and learning environment</b>. Each level lists five factors (20 in all). The funnel ends on one person — the point is that most of what crushes the individual originates <em>above</em> them, which is why the chapter’s solutions are system-level. The interactive version below lists every factor and links it to where the chapter responds.</p></aside>
+    </figure>
+
+    <div class="widget" id="w-drivers">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Burnout drivers map (Fig. 9-1)</h4></div>
+      <div class="w-body">
+        <noscript>
+          <ul>
+            <li><b>Societal and Cultural:</b> politicization of science and public health; structural racism and health inequities; health misinformation; mental health stigma; unrealistic expectations of health workers.</li>
+            <li><b>Health Care System:</b> limitations from national and state regulation; misaligned reimbursement policies; burdensome administrative paperwork; poor care coordination; lack of human-centered technology.</li>
+            <li><b>Organizational:</b> lack of leadership support; disconnect between values and key decisions; excessive workload and work hours; biased and discriminatory structures and practices; barriers to mental health and substance use care.</li>
+            <li><b>Workplace and Learning Environment:</b> limited flexibility, autonomy, and voice; lack of culture of collaboration and vulnerability; limited time with patients and colleagues; absence of focus on health worker well-being; harassment, violence, and discrimination.</li>
+          </ul>
+        </noscript>
+      </div>
+    </div>
+
+    <div class="reveal" data-q="A colleague says burnout is just poor resilience and should be fixed with a yoga class. Using the chapter’s definition and Fig. 9-1, how would you reply?">
+      <p>The chapter defines burnout as an <b>occupational syndrome</b> arising from an <b>imbalance between job demands and resources</b> plus organizational, societal and cultural factors. Fig. 9-1 places all 20 drivers <b>outside</b> the individual (society, health care system, organization, workplace). Individual stressors matter, but “the most important drivers are the workplace systems” — so the response has to target systems, not only individual self-care.</p>
+    </div>
+  </section>
+
+  <!-- ======================================================= SCALE -->
+  <section class="sec" id="scale" data-toc="A crisis in numbers">
+    <h2>From aim to crisis: how big the problem is</h2>
+
+    <h3>The Quadruple Aim (2014)</h3>
+    <p>In <b>2014</b>, the <b>Institute for Healthcare Improvement</b> advanced the <dfn data-tip="The three existing goals of health care plus a fourth: improving health workforce well-being.">Quadruple Aim</dfn>, adding a <b>fourth goal — to improve health workforce well-being</b>. It directly acknowledged that the existing goals cannot be met without the health and well-being of the nation’s healers.</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Aim 1</span><h4>Enhance the patient experience</h4></div>
+      <div class="card"><span class="tag">Aim 2</span><h4>Improve population health</h4></div>
+      <div class="card"><span class="tag">Aim 3</span><h4>Reduce costs</h4></div>
+      <div class="card"><span class="tag">Aim 4 · added 2014</span><h4>Improve health workforce well-being</h4><p>The precondition for the other three.</p></div>
+    </div>
+
+    <h3>The National Academy of Medicine sounds the alarm</h3>
+    <ul>
+      <li><b>2017</b> — the National Academy of Medicine (NAM) formed a <b><i>Clinician Well-Being Action Collaborative</i></b>, gathering leaders to highlight and act on the alarming burnout crisis across all health care specialties and settings.</li>
+      <li><b>2019</b> — NAM declared <b>“crisis levels”</b> of burnout, <b>even before the pandemic</b>:</li>
+    </ul>
+    <div class="stats">
+      <div class="stat"><span class="n">35–54%</span><span class="l">of nurses and physicians experiencing varying degrees of burnout (NAM, 2019)</span></div>
+      <div class="stat"><span class="n">45–60%</span><span class="l">of medical students and residents experiencing varying degrees of burnout (NAM, 2019)</span></div>
+    </div>
+
+    <h3>COVID-19: moral distress, moral injury, compassion fatigue</h3>
+    <p>The COVID-19 pandemic acutely brought national attention to the <b>unprecedented demands</b> on physicians and other health workers. It also highlighted the <b>moral distress, moral injury, and compassion fatigue</b> of physicians and other providers who:</p>
+    <ul>
+      <li>were forced to <b>choose between caring for patients and keeping their families safe</b>;</li>
+      <li>witnessed countless patients <b>suffer and die without family or friends</b> at their bedside;</li>
+      <li>had to helplessly <b>ration inadequate supplies, beds, or treatment</b>.</li>
+    </ul>
+    <p>One survey published in <i>Mayo Clinic Proceedings</i> found that an alarming <b>63%</b> of physicians reported burnout during the pandemic in <b>2021</b>, compared with 38% in 2020 and 44% in 2017:</p>
+    <div class="hbars" aria-label="Physicians reporting burnout, Mayo Clinic Proceedings survey">
+      <div class="hbar"><span class="lab">2017</span><span class="track"><span class="fill" style="--v:44%"></span><span class="val">44%</span></span></div>
+      <div class="hbar"><span class="lab">2020</span><span class="track"><span class="fill" style="--v:38%"></span><span class="val">38%</span></span></div>
+      <div class="hbar"><span class="lab">2021 (pandemic)</span><span class="track"><span class="fill" style="--v:63%"></span><span class="val">63%</span></span></div>
+    </div>
+    <div class="reveal" data-q="Two numbers are easy to mix up: NAM’s 2019 figure and the Mayo Clinic Proceedings 2021 figure. What does each describe?">
+      <p><b>NAM 2019:</b> “crisis levels” before the pandemic — 35–54% of nurses and physicians and 45–60% of medical students and residents with varying degrees of burnout. <b>Mayo Clinic Proceedings:</b> physicians reporting burnout — 44% (2017), 38% (2020), <b>63% (2021)</b>.</p>
+    </div>
+  </section>
+
+  <!-- ======================================================= HARMS -->
+  <section class="sec" id="harms" data-toc="Why burnout matters">
+    <h2>Why it matters: harms to physicians and the workforce</h2>
+    <p class="lead">Decades of research — as referenced by the <i>Surgeon General’s Advisory on Addressing Health Worker Burnout</i> (2022) — show that <b>chronic work stress and burnout harm physician health and well-being</b>, and drain the workforce itself.</p>
+
+    <div class="cards two">
+      <div class="card"><span class="tag">Chronic work stress</span><h4>Poor health outcomes</h4>
+        <ul>
+          <li>Impaired cognitive function</li>
+          <li>Increased risk of cardiovascular disease</li>
+          <li>Type 2 diabetes</li>
+          <li>Fertility issues</li>
+          <li>Sleep disruptions</li>
+          <li>Isolation</li>
+          <li>Relationship conflict</li>
+          <li>Risk for substance use and misuse</li>
+        </ul></div>
+      <div class="card"><span class="tag">Burnout</span><h4>Mental health challenges</h4>
+        <ul>
+          <li>Anxiety</li>
+          <li>Depression</li>
+          <li>Suicidal ideation</li>
+        </ul>
+        <h4>Widening gaps</h4>
+        <p>Surveys by health care professional associations have found <b>widening gender and racial gaps</b>, especially among <b>female physicians</b> and <b>groups underrepresented in medicine</b>.</p></div>
+    </div>
+
+    <h3>The workforce drains away</h3>
+    <p>Physicians and other health workers who report burnout are more likely to:</p>
+    <ul>
+      <li><b>reduce working hours</b>;</li>
+      <li>report <b>intent to leave</b> their jobs or medical school;</li>
+      <li><b>leave medicine altogether</b>.</li>
+    </ul>
+    <div class="stats">
+      <div class="stat"><span class="n">1 in 5</span><span class="l">physicians has reported intent to leave medical practice due to burnout</span></div>
+      <div class="stat"><span class="n">86,000</span><span class="l">projected shortfall of up to this many physicians in the United States by 2036</span></div>
+    </div>
+    <aside class="callout pitfall"><p class="callout-title">The vicious cycle</p><p>Burnout → physicians cut hours or leave → shortages → <b>increasing work demands</b> on those who stay → more burnout. The chapter warns that these shortages “will only compound” this cycle.</p></aside>
+
+    <div class="widget" id="w-reflect">
+      <div class="w-head"><span class="w-badge">Reflect</span><h4>A private check-in using the chapter’s list</h4></div>
+      <div class="w-body"><noscript><p>This reflection checklist needs JavaScript. The items are the features of burnout and the harms of chronic work stress listed in this section.</p></noscript></div>
+    </div>
+  </section>
+
+  <!-- ======================================================= SOLUTIONS OVERVIEW -->
+  <section class="sec" id="solutions" data-toc="Core elements: overview">
+    <h2>Core elements for building a thriving physician workforce</h2>
+    <p class="lead">A thriving physician workforce requires a <b>dynamic, multipronged, and collective</b> approach to the complex array of <b>institutional, structural, cultural, and societal</b> factors that affect physician health (Figs. 9-1 and 9-2).</p>
+    <aside class="callout key"><p class="callout-title">The necessary first step</p><p><b>Fundamental change in the organizational environment</b> — the systems and cultures where all physicians learn, train, and work.</p></aside>
+
+    <p>The chapter organizes the response into five core elements, each covered in its own section below:</p>
+    <ol class="steps">
+      <li><b>Protection from harm</b>Physical and psychological safety; accessible mental health care; suicide prevention; ending stigma. <a href="#protection">Go →</a></li>
+      <li><b>Reduce administrative burdens</b>Streamlined workflows, fewer prior authorizations, human-centered technology. <a href="#admin">Go →</a></li>
+      <li><b>Build connection and community</b>Peer support, mentoring, team-based care, protected time. <a href="#connection">Go →</a></li>
+      <li><b>Bolster the health workforce</b>Grow and diversify the workforce; invest in social needs. <a href="#workforce">Go →</a></li>
+      <li><b>Foster a culture of physician well-being</b>Hidden curriculum, leadership, a chief well-being officer, normalized conversations. <a href="#culture">Go →</a></li>
+    </ol>
+
+    <figure class="fig">
+      <img src="../assets/img/ch09/fig9-2.png" alt="Infographic titled 'Thriving together: Solutions to health worker burnout' from the Office of the U.S. Surgeon General, with the subtitle 'We must shift burnout from a me problem to a we problem.' A tree whose trunk is labelled Trust. Eight leaf clusters in the canopy are labelled: Diverse and empowered health workforce; Leadership commitment and organizational values; Reduced administrative burdens; Accessible mental health and substance use care; Culture of healing, community and connection; Safe and inclusive environments; Human-centered technology; Community partnership. Under the ground, the roots are labelled: Federal, State, Local, Tribal Governments; Health Care Organizations; Health Insurers and Payers; Academic Institutions; Licensing and Accreditation Bodies; Researchers; Family Members, Friends, and Communities. Around the trunk, illustrated health workers examine a child, talk together, rest against the tree, lie in a hammock, embrace and help a patient in a wheelchair." width="1604" height="1853" loading="lazy">
+      <figcaption><b>Figure 9-2</b> Thriving together: solutions to health worker burnout. <span class="src">(<i>Adapted from</i> Addressing Health Worker Burnout: The U.S. Surgeon General’s Advisory on Building a Thriving Health Workforce, p. 20. <i>Available at</i> https://www.hhs.gov/sites/default/files/health-worker-wellbeing-advisory.pdf.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p><p>The figure’s headline is “We must shift burnout from a ‘me’ problem to a ‘we’ problem.” The <b>canopy</b> holds eight solutions; the <b>trunk</b> that carries them is <b>Trust</b>; the <b>roots</b> are seven groups who must act. Health workers rest and work in the tree’s shade — the well-being of the workforce depends on all three layers. Compare it with Fig. 9-1: the funnel shows forces <em>pressing down</em> on one person; the tree shows many actors <em>holding up</em> many people.</p></aside>
+    </figure>
+
+    <div class="widget" id="w-tree">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Solutions tree explorer: what and who (Fig. 9-2)</h4></div>
+      <div class="w-body">
+        <noscript>
+          <p><b>Canopy (solutions):</b> diverse and empowered health workforce; leadership commitment and organizational values; reduced administrative burdens; accessible mental health and substance use care; culture of healing, community and connection; safe and inclusive environments; human-centered technology; community partnership. <b>Trunk:</b> trust. <b>Roots (actors):</b> federal, state, local, tribal governments; health care organizations; health insurers and payers; academic institutions; licensing and accreditation bodies; researchers; family members, friends, and communities.</p>
+        </noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= PROTECTION -->
+  <section class="sec" id="protection" data-toc="1 · Protection from harm">
+    <h2>Core element 1 — Protection from harm</h2>
+    <p class="lead">Strengthen physician protections from <b>physical and psychological harms</b> in the clinical learning and work environment, and make mental health care easy to reach and safe to use.</p>
+
+    <h3>A safe and inclusive workplace</h3>
+    <ul>
+      <li><b>Adequate personal protective equipment</b> — during <em>and outside of</em> public health emergencies.</li>
+      <li><b>Sufficient staffing, shift coverage and rest.</b></li>
+      <li><b>Clearly communicated policies</b> that protect physicians from all threats and acts of <b>harassment, intimidation, and violence</b> — at work <em>and in their communities</em>.</li>
+    </ul>
+    <aside class="callout evidence"><p class="callout-title">Standard</p><p><b>The Joint Commission</b> released <b>workplace violence prevention standards in 2021</b> to guide leaders with implementation.</p></aside>
+    <p>Health care organizations must also <b>explicitly support inclusion and equitable access</b> to policies and programs (e.g., <b>paid leave, career advancement</b>) that comprehensively address diversity and accessibility. Doing so can address the <b>microaggressions, implicit bias, discrimination, and racism</b> that many physicians face.</p>
+
+    <h3>Access to quality mental health care</h3>
+    <p>Increase access to quality mental health care for <b>all physicians, including residents and students</b>. Services can be offered <b>on-site or via telehealth</b>, including:</p>
+    <div class="cards">
+      <div class="card"><h4>Peer support groups</h4></div>
+      <div class="card"><h4>Confidential physician health programs</h4></div>
+      <div class="card"><h4>Employee assistance program (EAP) services</h4><p>e.g., counseling, referrals, caregiver support.</p></div>
+    </div>
+    <aside class="callout pearl"><p class="callout-title">What matters most</p><p>It is most important to ensure that access to any service is <b>convenient</b>, meeting physicians’ <b>unique needs and work schedules</b>.</p></aside>
+
+    <h3>Suicide prevention</h3>
+    <aside class="callout evidence"><p class="callout-title">2023 Physicians Foundation Survey of America’s Current and Future Physicians</p><p><b>More than half</b> of physicians (<b>up since 2021</b>) reported knowing of a physician who has ever <b>considered, attempted, or died by suicide</b>.</p></aside>
+    <p>A <b>proactive, evidence-based approach to suicide prevention</b> must be incorporated, embedding:</p>
+    <ul>
+      <li><b>voluntary, anonymous screening</b>; and</li>
+      <li><b>tailored referrals and follow-up care</b>.</li>
+    </ul>
+
+    <h3>End the barriers: stigma and intrusive questions</h3>
+    <p>We must end barriers to mental health care — specifically <b>stigma</b> and <b>policies that deter</b> physicians and other health workers from mental health support services.</p>
+    <ul>
+      <li>Many physicians may be reluctant to seek formal <b>short-term and recovery care</b> for mental health challenges and conditions because of concerns about repercussions on their <b>license, hospital credentials, careers, and credibility</b>.</li>
+      <li><b>Health care organizations, academic institutions, and policymakers at all levels</b> can review and <b>remove intrusive, stigmatizing questions</b> on all applications and forms, aligning with national recommendations set by <b>The Joint Commission in 2020</b>.</li>
+    </ul>
+    <div class="reveal" data-q="A resident is struggling but won’t see anyone because the hospital credentialing form asks about past mental health treatment. Which recommendations in this section address her situation directly?">
+      <p>(1) <b>Remove intrusive, stigmatizing questions</b> from applications and forms, in line with The Joint Commission’s 2020 national recommendations; (2) offer mental health care on-site or by telehealth through peer support groups, <b>confidential</b> physician health programs or EAP services (counseling, referrals, caregiver support); (3) make access <b>convenient</b> for her schedule; and (4) embed <b>voluntary, anonymous screening</b> with tailored referral and follow-up.</p>
+    </div>
+  </section>
+
+  <!-- ======================================================= ADMIN -->
+  <section class="sec" id="admin" data-toc="2 · Administrative burdens">
+    <h2>Core element 2 — Reduce administrative burdens</h2>
+    <p class="lead">Administrative burdens must be reduced to give physicians more time for what matters — <b>their patients</b>.</p>
+
+    <h3>How autonomy and time were lost</h3>
+    <p>A rapidly changing health care ecosystem has contributed to the <b>loss of physician autonomy</b> and a <b>significant reduction in time for patient care</b>. Contributors named:</p>
+    <div class="cards">
+      <div class="card"><h4>New payment options</h4></div>
+      <div class="card"><h4>Market consolidation</h4></div>
+      <div class="card"><h4>Insurance and regulatory requirements</h4></div>
+      <div class="card"><h4>Advances in health information technology</h4></div>
+    </div>
+    <p>For example, with growing <b>consolidation of the health care market</b> and the <b>corporate privatization of practices</b>, many physicians feel their <b>voices, decision-making, and sense of value</b> have diminished over time.</p>
+    <aside class="callout key"><p class="callout-title">Two levels of change</p><p><b>Systems-level changes</b> are needed to put the <b>physician–patient relationship at the very center</b> of the health care system. In addition, <b>organization-level practice changes</b> can address inefficiencies and give physicians time back.</p></aside>
+
+    <div class="tabs">
+      <div class="tab" data-label="Streamline workflow">
+        <p><b>Improve and streamline workflow processes</b> — e.g., documentation requirements, inbox notifications, prior authorizations.</p>
+        <ul>
+          <li><b>2021:</b> documentation guidelines for <b>outpatient evaluation and management (E/M) visit codes</b> were updated to better align with current medical practice and patient care.</li>
+          <li>Health professional associations offer practical tools, including the <b>AMA <i>Saving Time Playbook</i></b> and <b><i>Electronic Health Records (EHR) Playbook</i></b>.</li>
+          <li>Researchers found notable progress across health systems when leaders <b>visibly</b> apply the <b>“Getting Rid of Stupid Stuff” (GROSS)</b> model — with measurable reductions in the volume of unnecessary daily documentation tasks for physicians and the care team.</li>
+        </ul>
+      </div>
+      <div class="tab" data-label="Prior authorizations">
+        <p><b>Eliminate unnecessary and inefficient prior authorizations.</b></p>
+        <div class="stats"><div class="stat"><span class="n">94%</span><span class="l">of physicians surveyed in 2022 reported that prior authorizations from insurers delayed access to necessary care</span></div></div>
+        <ul>
+          <li>Many physicians also reported <b>treatment abandonment</b> by their patients because of prior authorization delays.</li>
+          <li>Many policymakers and health professional association programs <b>exempt clinicians</b> from prior authorization requirements if they <b>meet specific performance measures</b>.</li>
+          <li>Evidence on the benefits of these efforts is <b>mixed</b>, but it seems likely that any measurable reduction in administrative burden will <b>improve costs</b> and, if thoughtfully implemented, <b>improve quality of care</b>.</li>
+        </ul>
+      </div>
+      <div class="tab" data-label="Human-centered technology">
+        <p>With workforce shortages, organizations can harness, adopt, and implement technology in a <b>physician- and patient-centered way</b>.</p>
+        <p>The role of the physician will always be <b>indispensable</b> — particularly for <b>direct patient interactions</b> and <b>complex clinical decision-making</b> — but there are growing opportunities to leverage <b>trustworthy artificial intelligence (AI), machine learning, and other digital automation tools</b> across stages of care:</p>
+        <ol class="steps">
+          <li><b>Previsit planning</b></li>
+          <li><b>Encounter documentation</b></li>
+          <li><b>Prior authorizations</b></li>
+          <li><b>Follow-up communication</b></li>
+        </ol>
+        <p>Responsibilities of the technology sector:</p>
+        <ul>
+          <li><b>AI companies</b> must ensure platforms <b>safeguard patient safety and privacy</b>, <b>mitigate risk of clinical harm</b>, and <b>measurably improve the quality of care</b>.</li>
+          <li><b>EHR companies</b> must strengthen platforms to focus on <b>key features needed for patient care</b>, designed to meet clinicians’ needs and <b>optimize usability as a clinical decision support tool</b>.</li>
+          <li><b>Health care technology companies</b> must work with physicians and other health workers to ensure <b>accessible, meaningful, and unbiased processes and data</b> — including assurance that interventions <b>do not add more burden</b> onto the health care team.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="reveal" data-q="An insurer offers to exempt your practice from prior authorization if you meet performance measures. What does the chapter say about the evidence for such programs?">
+      <p>The evidence is <b>mixed</b>. Even so, the authors judge it likely that <b>any measurable reduction in administrative burden will improve costs</b> and, <b>if thoughtfully implemented</b>, improve quality of care — remembering that 94% of physicians said prior authorizations delayed necessary care and many saw patients abandon treatment.</p>
+    </div>
+  </section>
+
+  <!-- ======================================================= CONNECTION -->
+  <section class="sec" id="connection" data-toc="3 · Connection &amp; community">
+    <h2>Core element 3 — Build connection and community</h2>
+    <p class="lead">Opportunities for <b>social connection and community</b> should be integrated into medical education, clinical training programs and <b>all</b> health care work environments — and physicians, including students and residents, should be included in these networks, as appropriate.</p>
+
+    <h3>Why connection is hard — and why it matters</h3>
+    <ul>
+      <li>Physicians may have <b>fewer routine opportunities</b> to connect meaningfully with colleagues and to identify new colleagues and mentors, particularly when <b>new to the community</b>.</li>
+      <li>The value of workplace connection and social support <b>cannot be overstated</b>, especially in an era of widespread <b>societal loneliness and social isolation</b>.</li>
+    </ul>
+    <aside class="callout key"><p class="callout-title">The first step</p><p><b>Acknowledge</b> that loneliness and isolation are a common experience that can be felt at <b>all stages</b> of medical education and <b>throughout a career</b> in medicine.</p></aside>
+
+    <h3>Who fosters it, and how</h3>
+    <p><b>Peers, faculty</b>, and <b>health care organization and academic institution leaders</b> are each well-positioned to model and foster connection, through:</p>
+    <div class="cards">
+      <div class="card"><h4>Teamwork</h4><p>Applying teamwork and team-based care models.</p></div>
+      <div class="card"><h4>Peer support groups</h4><p>…and informal learning networks.</p></div>
+      <div class="card"><h4>The doctors’ lounge</h4><p>Reviving the modern-day <i>doctors’ lounge</i>.</p></div>
+      <div class="card"><h4>Mentoring &amp; coaching</h4><p>Investing in mentoring and coaching programs.</p></div>
+    </div>
+
+    <h3>Make it real: protected time and space</h3>
+    <p>These efforts must be <b>operationalized with protected time and infrastructure</b> built into <b>core working hours</b> and the <b>physical environment</b>. They:</p>
+    <ul>
+      <li>help all physicians <b>feel seen and heard</b>, with time to <b>pause and reflect</b> on challenging circumstances and <b>morally distressing dilemmas</b> together with peers and mentors;</li>
+      <li>help physicians <b>build trusting relationships</b> with one another and promote a culture that values connection within the workplace;</li>
+      <li>offer time and space to reinforce connection through <b>shared purpose, professional fulfilment</b>, and a <b>celebration of collective achievements</b> in health care, research, and medicine.</li>
+    </ul>
+    <div class="reveal" data-q="A department launches an optional evening peer-support group. Attendance is near zero. What does the chapter say is missing?">
+      <p>Connection efforts must be <b>operationalized with protected time and infrastructure built into core working hours</b> and the physical environment. An after-hours, voluntary add-on competes with rest and family; the chapter asks for time and space inside the working day.</p>
+    </div>
+  </section>
+
+  <!-- ======================================================= WORKFORCE -->
+  <section class="sec" id="workforce" data-toc="4 · Bolster the workforce">
+    <h2>Core element 4 — Bolster the health workforce</h2>
+    <p class="lead">Investments that bolster the health workforce need to be expanded: shortages across all specialties and settings can harm <b>timely access, quality, and patient safety</b>.</p>
+
+    <h3>The gap</h3>
+    <ul>
+      <li>The <b>American Academy of Medical Colleges</b> has estimated a <b>major shortage of physicians in the United States</b> (see the 86,000 projection above); the challenge is <b>much greater in most parts of the world</b>.</li>
+      <li>Health care needs will only increase as we address the <b>ongoing mental health crises</b>, a <b>growing and aging population</b>, and strengthen our responses to <b>climate change</b> and its impact on health.</li>
+    </ul>
+
+    <h3>Hopeful signs and solutions</h3>
+    <div class="stats"><div class="stat"><span class="n">20%</span><span class="l">larger U.S. physician workforce than over a decade ago (data compiled by the Federation for State Medical Boards)</span></div></div>
+    <ul>
+      <li><b>New medical schools and postgraduate training programs</b> are being developed at an unprecedented rate in most industrialized countries and in many less developed parts of the world.</li>
+      <li>Renewed efforts to <b>increase and diversify the workforce</b>, especially to ensure more <b>culturally appropriate care</b>; many encourage practice in <b>specialties with shortages</b> and in <b>rural and underserved communities</b>.</li>
+      <li><b>Equitable pathways</b> via <b>scholarships and tuition support</b>.</li>
+      <li><b>Career advancement, faculty salary support, and apprenticeship training programs</b> can retain and sustain <b>instructors, preceptors, and mentors</b> in the nursing, direct patient care, and behavioral health workforce.</li>
+    </ul>
+
+    <h3>Invest upstream: unmet social needs</h3>
+    <p>We must sustain and increase investments for addressing unmet underlying social needs — such as <b>housing, food, and transportation</b>. This can:</p>
+    <ol>
+      <li><b>reduce demands upstream</b> for health care; and</li>
+      <li>address the <b>moral distress</b> physicians may experience when they encounter <b>root causes of their patients’ suffering</b> and obstacles to quality care that they <b>cannot address</b>.</li>
+    </ol>
+    <div class="stats">
+      <div class="stat"><span class="n">61%</span><span class="l">of physicians felt they had little to no time to effectively address patients’ social determinants of health (Physicians Foundation annual survey, 2022)</span></div>
+      <div class="stat"><span class="n">80–90%</span><span class="l">of modifiable factors to health outcomes estimated to be accounted for by social determinants of health (Chap. 11)</span></div>
+    </div>
+    <p><b>Health systems, together with community leaders in public health</b>, are well-poised to focus on <b>prevention and whole-person care</b>, investing in evidence-informed models that keep individuals and communities healthy for the long term.</p>
+    <div class="reveal" data-q="Why would funding housing or food programs count as a physician well-being intervention?">
+      <p>Because social determinants account for upward of 80–90% of modifiable factors in health outcomes, meeting social needs <b>reduces upstream demand</b> on clinicians — and it relieves the <b>moral distress</b> of seeing the root causes of a patient’s suffering without being able to fix them (61% of physicians felt they had little or no time to address social determinants).</p>
+    </div>
+  </section>
+
+  <!-- ======================================================= CULTURE -->
+  <section class="sec" id="culture" data-toc="5 · Culture of well-being">
+    <h2>Core element 5 — Foster a culture of physician well-being</h2>
+    <p class="lead">The culture of medicine must be <b>transformed to center on physician health and well-being</b> — starting in training, carried by leaders, and made safe to talk about.</p>
+
+    <h3>Address the hidden curriculum</h3>
+    <aside class="callout def"><p class="callout-title">Definition: hidden curriculum</p><p>The <b>unwritten and unofficial values, and unintended lessons</b>, that students learn by <b>observing a teacher’s actions</b>, which may be at odds with the formalized curriculum.</p></aside>
+    <ul>
+      <li>The <b>American College of Physicians (ACP)</b> reported that <b>more than half of medical students</b> experienced a disconnect between what they were explicitly taught and what they perceived from faculty behaviors in practice.</li>
+      <li>The <b>ACP 2018 position paper</b> is a helpful resource for physician leaders and faculty, with strategies for fostering values of <b>respect, honesty, empathy, inquiry, and ethics</b>, while promoting clinician wellness.</li>
+    </ul>
+
+    <h3>Leadership and the chief well-being officer</h3>
+    <p>Across any organization, <b>leadership is critical</b>. Concrete steps:</p>
+    <ol class="steps">
+      <li><b>Operationalize well-being as an organizational value</b></li>
+      <li><b>Integrate it</b> into strategic plans, performance indicators, and training</li>
+      <li><b>Establish a chief well-being officer role</b> — with <b>dedicated resources and decision-making authority</b></li>
+    </ol>
+    <details class="more"><summary>What the chief well-being officer does <span class="hint">collaborators, duties, tools</span></summary>
+      <div class="body">
+        <ul>
+          <li><b>Collaborates</b> with leadership in health care administration, human resources and talent management, finances, health information technology (IT), and equity.</li>
+          <li><b>Proactively engages</b> physician and other health worker representatives.</li>
+          <li><b>Regularly assesses</b> the work environment for factors contributing to chronic work stress and burnout.</li>
+          <li><b>Evaluates changes</b> in policies and programs that impact the role, function, and well-being of physicians.</li>
+          <li>Resource: <b>NAM’s Action Collaborative</b> offers a compendium of resources, with <b>validated tools</b> for engaging staff, measuring physician well-being, and benchmarking success.</li>
+        </ul>
+      </div>
+    </details>
+
+    <h3>Normalize the conversation</h3>
+    <p><b>All health care leaders</b> must model and create environments where conversations about <b>physical and mental health are normalized</b>.</p>
+    <ul>
+      <li>Physicians should be able to talk openly about work stressors and their mental health <b>without stigma or fear of repercussions</b> on licensing, credentialing, or careers.</li>
+      <li>This includes encouraging open and honest conversations about day-to-day mental health challenges and offering <b>support and validation</b> along their journey.</li>
+      <li>This must <b>begin early in medical training</b>.</li>
+      <li><b>Periodic well-being support and awareness campaigns</b> can help physicians feel heard, supported, and valued, and communicate information and updates about well-being services.</li>
+      <li>Practical tools for this communication and programming come from the <b>National Institute for Occupational Safety and Health</b>, the <b>NAM Action Collaborative</b>, and numerous professional associations.</li>
+    </ul>
+    <div class="reveal" data-q="A hospital sets up a wellness webpage but the chief well-being officer has no budget and reports to nobody with authority. What is wrong, per the chapter?">
+      <p>The role <b>must have dedicated resources and decision-making authority</b>, collaborate with administration, HR, finance, IT and equity leaders, engage physician representatives, and <b>regularly assess the work environment</b> and the effect of policy changes. Well-being must be an organizational value built into strategic plans, performance indicators and training — not an add-on.</p>
+    </div>
+  </section>
+
+  <!-- ======================================================= FUTURE -->
+  <section class="sec" id="future" data-toc="The future">
+    <h2>The future of physician well-being</h2>
+    <blockquote class="quote">Medicine remains a calling, yet one that should be built on, not at the expense of, the well-being of our nation’s healers.<cite>Bellini &amp; Murthy, Harrison’s 22e, Chapter 9</cite></blockquote>
+    <ul>
+      <li>Failing to value and center physicians’ health and well-being at the core of the health care system <b>puts us all at risk</b>.</li>
+      <li>Looking ahead, physicians should see a future where their <b>dedication is not taken for granted</b>, and where their <b>health, safety, and well-being</b> are as much a priority as the well-being of the people and communities in their care.</li>
+    </ul>
+    <aside class="callout note"><p class="callout-title">Full circle</p><p>The chapter opened with Osler’s residents, whose personal sacrifice was simply expected. It closes by rejecting that bargain: the calling is meant to rest on the healer’s well-being, not consume it.</p></aside>
+  </section>
+
+  <!-- ======================================================= FURTHER READING -->
+  <section class="sec" id="further-reading" data-toc="Further reading">
+    <h2>Further reading</h2>
+    <details class="more"><summary>References cited by the chapter <span class="hint">9 items + 2 websites</span></summary>
+      <div class="body">
+        <ul class="refs">
+          <li>The Complexities of Physician Supply and Demand: Projections From 2021 to 2036. https://www.aamc.org/media/75236/download?attachment. Accessed April 29, 2024.</li>
+          <li>Kohn L et al (eds): <i>To Err Is Human: Building a Safer Health System</i>. Institute of Medicine (U.S.) Committee on Quality of Health Care in America, Washington, DC, National Academies Press, 2000. https://pubmed.ncbi.nlm.nih.gov/25077248/.</li>
+          <li>Lehmann LS et al: Hidden curricula, ethics, and professionalism: Optimizing clinical learning environments in becoming and being a physician. A position paper of the American College of Physicians, 2018. Ann Intern Med 168:506, 2018.</li>
+          <li>Linzer M et al: Trends in clinician burnout with associated mitigating and aggravating factors during the COVID-19 pandemic. JAMA Health Forum 3:11, 2022.</li>
+          <li>Lyubarova R et al: Gender differences in physician burnout: Driving factors and potential solutions. Perm J 27:2, 2023.</li>
+          <li>National Academy of Medicine: <i>National Plan for Health Workforce Well-Being</i>. Washington, DC: The National Academies Press. https://doi.org/10.17226/26744. Accessed July 28, 2023.</li>
+          <li>Philibert I, Taradejna C: Duty hour standards. Chapter 2: A brief history of duty hours and resident education, in <i>Enhancing Quality of Care, Supervision, and Resident Professional Development</i>. ACGME, 2011. https://www.acgme.org/globalassets/pdfs/jgme-11-00-5-111.pdf.</li>
+          <li>Shanafelt T et al: Physician well-being 2.0: Where are we and where are we going? Mayo Clin Proc 96:10, 2021.</li>
+          <li>US Department of Health and Human Services: Addressing Health Worker Burnout: The U.S. Surgeon General’s Advisory on Building a Thriving Health Workforce. https://www.hhs.gov/sites/default/files/health-worker-wellbeing-advisory.pdf. Accessed July 28, 2023.</li>
+        </ul>
+        <h4>Websites</h4>
+        <ul class="refs">
+          <li>American Medical Association: www.ama-assn.org/</li>
+          <li>Physicians Foundation: www.physiciansfoundation.org/</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- ======================================================= REVIEW -->
+  <section class="review" id="review">
+    <div class="review-head"><h2>Review</h2></div>
+    <div class="review-grid">
+      <script type="application/json" class="flashcards" data-title="Flashcards · Chapter 9">
+      [
+        {"q": "Who coined the term <i>resident</i>, when, and where?", "a": "Dr. William Osler, in 1890, when he established the first full-time, live-in residency program at Johns Hopkins Hospital, Baltimore, Maryland. Residents lived in the administration building; training length was undefined."},
+        {"q": "What did the 1910 Flexner Report recommend — and what did it leave out?", "a": "A new model of medical education: higher admission and graduation standards and strict adherence to the protocols of mainstream science in teaching and research. It made no reference to physician well-being."},
+        {"q": "Which body did the AMA form in 1904?", "a": "The Council for Medical Education (CME), to strengthen medical education training programs and policies."},
+        {"q": "Name the four bodies (with years) born after the AMA’s CME supported the Flexner Report.", "a": "Federation of State Medical Boards (1912), American Board of Medical Specialties (1933), Licensing Commission of Medical Education, LCME (1972), Accreditation Council of Graduate Medical Education, ACGME (1981)."},
+        {"q": "What schedule were most residents expected to work before duty-hour reform?", "a": "36 hours every other night, often exceeding 100 hours per week."},
+        {"q": "What happened in 1975 and in 1984?", "a": "1975: New York City residents went on strike for fewer duty hours. 1984: Libby Zion died after a misdiagnosis linked to resident fatigue and inadequate supervision."},
+        {"q": "State the three limits of New York’s 1989 duty-hour regulations.", "a": "An average of no more than 80 hours per week; no more than 24 hours of continuous duty; at least 24 hours free from clinical duties weekly."},
+        {"q": "How did duty-hour limits become national?", "a": "Residents petitioned the Occupational Safety and Health Administration in 2001; the ACGME responded by 2003 with national standards limiting duty hours for all of its programs."},
+        {"q": "What shift in thinking did the IOM report “To Err Is Human” (2000) bring?", "a": "It moved the discourse away from individual-level factors toward system-level changes to address patient safety; efforts then accelerated to ensure safety and quality alongside physician well-being."},
+        {"q": "According to the chapter, what are the most important drivers of physician well-being?", "a": "The workplace systems in which students and residents learn and where physicians work (individual stressors are important, but secondary)."},
+        {"q": "Define burnout.", "a": "An occupational syndrome resulting from chronic workplace stress due to an imbalance between job demands and resources and other organizational, societal, and cultural factors in health care. Included in ICD-11."},
+        {"q": "The three characteristic features of burnout?", "a": "A high degree of emotional exhaustion, depersonalization (e.g., job cynicism), and a low sense of personal achievement at work."},
+        {"q": "Name the four levels of Fig. 9-1 (from top to bottom).", "a": "Societal and Cultural → Health Care System → Organizational → Workplace and Learning Environment."},
+        {"q": "Fig. 9-1: list the five Health Care System factors.", "a": "Limitations from national and state regulation; misaligned reimbursement policies; burdensome administrative paperwork; poor care coordination; lack of human-centered technology."},
+        {"q": "Fig. 9-1: list the five Workplace and Learning Environment factors.", "a": "Limited flexibility, autonomy, and voice; lack of culture of collaboration and vulnerability; limited time with patients and colleagues; absence of focus on health worker well-being; harassment, violence, and discrimination."},
+        {"q": "What is the Quadruple Aim (2014, Institute for Healthcare Improvement)?", "a": "The three existing goals — enhance the patient experience, improve population health, reduce costs — plus a fourth: improve health workforce well-being, without which the others cannot be met."},
+        {"q": "NAM’s 2019 burnout figures?", "a": "“Crisis levels,” even before the pandemic: 35–54% of nurses and physicians and 45–60% of medical students and residents experiencing varying degrees of burnout."},
+        {"q": "Mayo Clinic Proceedings survey: physician burnout in 2017, 2020, 2021?", "a": "44% (2017), 38% (2020), 63% (2021, during the pandemic)."},
+        {"q": "What three experiences produced moral distress during COVID-19?", "a": "Choosing between caring for patients and keeping families safe; witnessing patients suffer and die without family or friends at the bedside; helplessly rationing inadequate supplies, beds, or treatment."},
+        {"q": "Health outcomes associated with chronic work stress?", "a": "Impaired cognitive function, increased cardiovascular disease risk, type 2 diabetes, fertility issues, sleep disruptions, isolation, relationship conflict, and risk for substance use and misuse."},
+        {"q": "Workforce consequences of burnout (with numbers)?", "a": "More likely to reduce hours, intend to leave jobs or medical school, or leave medicine. 1 in 5 physicians reported intent to leave practice due to burnout; projected U.S. shortfall of up to 86,000 physicians by 2036."},
+        {"q": "What standards did The Joint Commission release in 2021, and what did it set in 2020?", "a": "2021: workplace violence prevention standards. 2020: national recommendations that guide removal of intrusive, stigmatizing (mental health) questions from applications and forms."},
+        {"q": "Three on-site or telehealth mental health options named in the chapter?", "a": "Peer support groups, confidential physician health programs, and employee assistance program (EAP) services (e.g., counseling, referrals, caregiver support). Access must be convenient and fit work schedules."},
+        {"q": "2023 Physicians Foundation survey finding on suicide, and the recommended response?", "a": "More than half of physicians (up since 2021) knew a physician who had considered, attempted, or died by suicide. Response: a proactive, evidence-based approach with voluntary, anonymous screening and tailored referrals and follow-up care."},
+        {"q": "What is the GROSS model?", "a": "“Getting Rid of Stupid Stuff” — when leaders visibly apply it, health systems see measurable reductions in unnecessary daily documentation tasks for physicians and the care team."},
+        {"q": "Prior authorization: the 2022 statistic?", "a": "94% of physicians surveyed said prior authorizations from insurers delayed access to necessary care; many also reported treatment abandonment by patients."},
+        {"q": "Four stages of care where trustworthy AI and automation can help?", "a": "Previsit planning, encounter documentation, prior authorizations, and follow-up communication."},
+        {"q": "Four ways peers, faculty and leaders can foster connection?", "a": "Teamwork and team-based care models; peer support groups and informal learning networks; reviving the modern-day doctors’ lounge; investing in mentoring and coaching programs — all with protected time within core working hours."},
+        {"q": "How much larger is the U.S. physician workforce than a decade ago, per the Federation for State Medical Boards?", "a": "20% larger."},
+        {"q": "Physicians Foundation 2022: share with little or no time to address social determinants? And SDOH share of modifiable factors?", "a": "61% felt they had little to no time; social determinants are estimated to account for upward of 80–90% of modifiable factors to health outcomes."},
+        {"q": "Define the hidden curriculum and give the ACP finding.", "a": "The unwritten, unofficial values and unintended lessons students learn by observing teachers’ actions, possibly at odds with the formal curriculum. ACP: more than half of medical students felt a disconnect between what was taught and faculty behavior."},
+        {"q": "What must a chief well-being officer have, and do?", "a": "Dedicated resources and decision-making authority; collaborate with administration, HR/talent, finance, health IT and equity; engage physician representatives; regularly assess the work environment and evaluate policy changes."}
+      ]
+      </script>
+      <script type="application/json" class="quiz" data-title="Self-test · Chapter 9">
+      [
+        {"q": "Which statement about the Flexner Report (1910) is correct?", "options": ["It introduced the first limits on resident duty hours", "It recommended higher admission and graduation standards and strict adherence to mainstream science, with no reference to physician well-being", "It created the ACGME", "It was commissioned by the Institute of Medicine"], "answer": 1, "explain": "The AMA-supported Flexner Report called for higher standards and mainstream science in teaching and research; the chapter stresses it made no reference to physician well-being. The ACGME came in 1981; duty-hour limits came in 1989 (New York)."},
+        {"q": "The 1989 New York resident duty-hour regulations included all of the following EXCEPT:", "options": ["An average of no more than 80 hours per week", "No more than 24 hours of continuous duty", "At least 24 hours free from clinical duties weekly", "No more than 36 hours on duty every other night"], "answer": 3, "explain": "“36 hours every other night” describes the pre-reform norm, not the regulation. The 1989 rules: ≤80 h/week average, ≤24 h continuous duty, ≥24 h free weekly."},
+        {"q": "The death of Libby Zion in 1984 was linked to:", "options": ["Resident fatigue and inadequate supervision", "A medication supply shortage", "Workplace violence", "Prior authorization delays"], "answer": 0, "explain": "The chapter links her death, following a misdiagnosis, to medical resident fatigue and inadequate supervision; by 1989 New York regulated duty hours."},
+        {"q": "Which sequence is in the correct chronological order?", "options": ["ACGME national duty-hour standards → OSHA petition → New York regulations", "To Err Is Human → New York regulations → ACGME national standards → OSHA petition", "New York regulations → To Err Is Human → OSHA petition → ACGME national standards", "OSHA petition → New York regulations → To Err Is Human → ACGME national standards"], "answer": 2, "explain": "New York regulations (1989), IOM “To Err Is Human” (2000), residents’ petition to OSHA (2001), ACGME national standards (by 2003)."},
+        {"q": "According to the chapter, burnout is best described as:", "options": ["A psychiatric disorder caused by low personal resilience", "A short-term reaction to a single traumatic event", "A condition limited to physicians in training", "An occupational syndrome from chronic workplace stress due to an imbalance between job demands and resources and other organizational, societal and cultural factors"], "answer": 3, "explain": "This is the chapter’s definition; the concept is included in ICD-11 and the Surgeon General’s Advisory."},
+        {"q": "Which of the following is NOT one of the three characteristic features of burnout?", "options": ["Emotional exhaustion", "Depersonalization (e.g., job cynicism)", "Low sense of personal achievement at work", "Excessive workload"], "answer": 3, "explain": "Excessive workload and work hours is a driver (Fig. 9-1, organizational level), not a feature. The features are emotional exhaustion, depersonalization and low personal achievement."},
+        {"q": "In Fig. 9-1, “misaligned reimbursement policies” sits at which level?", "options": ["Societal and Cultural", "Health Care System", "Organizational", "Workplace and Learning Environment"], "answer": 1, "explain": "The Health Care System level lists regulation limits, misaligned reimbursement, administrative paperwork, poor care coordination and lack of human-centered technology."},
+        {"q": "The fourth goal added by the Quadruple Aim (Institute for Healthcare Improvement, 2014) is to:", "options": ["Reduce costs", "Improve population health", "Improve health workforce well-being", "Enhance the patient experience"], "answer": 2, "explain": "The three existing goals were patient experience, population health and cost; the fourth acknowledged that they cannot be met without the well-being of the healers."},
+        {"q": "Per the Mayo Clinic Proceedings survey cited, the proportion of physicians reporting burnout in 2021 was:", "options": ["38%", "44%", "54%", "63%"], "answer": 3, "explain": "63% in 2021 (pandemic), versus 38% in 2020 and 44% in 2017. 35–54% is NAM’s 2019 range for nurses and physicians."},
+        {"q": "Which projection does the chapter cite for the U.S. physician workforce?", "options": ["A shortfall of up to 86,000 physicians by 2036", "A surplus of 20% by 2036", "A shortfall of 1 in 5 physicians by 2030", "A shortfall of 61,000 physicians by 2025"], "answer": 0, "explain": "One in five physicians has reported intent to leave due to burnout, contributing to a projected shortfall of up to 86,000 physicians by 2036. The 20% figure is the workforce growth over a decade."},
+        {"q": "A health system wants to reduce barriers to mental health care for its physicians. Which action is aligned with the chapter?", "options": ["Require disclosure of all past mental health treatment on credentialing forms", "Offer counseling only at a central clinic during weekday office hours", "Make suicide screening mandatory and identifiable", "Remove intrusive, stigmatizing questions from applications and forms, aligned with The Joint Commission’s 2020 recommendations"], "answer": 3, "explain": "The chapter calls for removing stigmatizing questions, convenient access that fits work schedules, and voluntary, anonymous screening with tailored referral and follow-up."},
+        {"q": "What did 94% of physicians surveyed in 2022 report?", "options": ["Knowing a colleague who had considered suicide", "Having little time to address social determinants of health", "That prior authorizations from insurers delayed access to necessary care", "Burnout during the pandemic"], "answer": 2, "explain": "94% said prior authorizations delayed necessary care; many also reported treatment abandonment. More than half knew of a physician suicide-related event (2023); 61% lacked time for SDOH (2022)."},
+        {"q": "Which statement about technology and AI reflects the chapter?", "options": ["AI can replace physicians in complex clinical decision-making", "EHR companies should add features regardless of usability", "Trustworthy AI can support previsit planning, documentation, prior authorizations and follow-up, while the physician remains indispensable", "Technology companies need not involve physicians in design"], "answer": 2, "explain": "The physician remains indispensable for direct patient interaction and complex decisions; AI firms must safeguard safety and privacy; EHRs must optimize usability; tech companies must work with physicians and not add burden."},
+        {"q": "According to the chapter, connection-building efforts must be operationalized with:", "options": ["Protected time and infrastructure built into core working hours and the physical environment", "Optional evening events funded by physicians", "Annual well-being surveys only", "Mandatory resilience training"], "answer": 0, "explain": "Protected time and infrastructure within core working hours lets physicians pause and reflect together, build trusting relationships and share purpose."},
+        {"q": "The “hidden curriculum” refers to:", "options": ["Elective courses not listed in the official syllabus", "The unwritten values and unintended lessons students learn by observing teachers’ actions, which may conflict with the formal curriculum", "Confidential well-being programs for students", "Board examination content not taught in medical school"], "answer": 1, "explain": "The ACP found more than half of medical students felt a disconnect between what they were taught and faculty behavior; its 2018 position paper offers strategies."},
+        {"q": "Why does the chapter list investment in housing, food and transportation as a way to support physicians?", "options": ["It reduces upstream demand for care and eases the moral distress of facing root causes physicians cannot address", "It raises physician salaries", "It shortens duty hours directly", "It is required by ACGME standards"], "answer": 0, "explain": "Meeting social needs reduces demand upstream and the moral distress of seeing root causes of suffering; social determinants account for upward of 80–90% of modifiable factors in outcomes."},
+        {"q": "In Fig. 9-2, what forms the trunk that supports all the solutions in the canopy?", "options": ["Leadership", "Funding", "Trust", "Technology"], "answer": 2, "explain": "The trunk is labelled Trust; the canopy holds eight solutions and the roots are seven groups of actors, under the message to shift burnout from a “me” to a “we” problem."}
+      ]
+      </script>
+    </div>
+  </section>
+
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 2 · Promoting Good Health — Harrison’s 22e · Part 1</title>
+<meta name="description" content="Prevention levels, squaring the curve, Life’s Essential 8, prioritizing prevention, the periodic health evaluation and lifestyle counseling: diet, activity, sleep, weight, tobacco, vaccination, mental health and safety.">
+<meta name="theme-color" content="#f6f1e6">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('hpim22.p1.theme'));}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();</script>
+<script defer src="../assets/js/search-index.js"></script>
+<script defer src="../assets/js/site.js"></script>
+<script defer src="../assets/js/chapters/ch02.js"></script>
+<style>
+  /* ch02 widget styles — scoped to widget ids, CSS variables only */
+  #w-curve .curve-legend, #w-le8 .le8-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: var(--muted); margin: 6px 0 12px; }
+  #w-curve .sw { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--coral); vertical-align: middle; margin-right: 6px; }
+  #w-curve .sw.sq { border-top: 3px dashed var(--blue); }
+  #w-curve .sw.you { border-top-color: var(--accent); border-top-width: 4px; }
+  #w-curve .curve-stats { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 12px 0; }
+  #w-curve .curve-stats .w-out { padding: 10px 12px; }
+  #w-curve .curve-stats b { display: block; font: 700 1.35rem/1.15 var(--serif); color: var(--accent); }
+  #w-curve .curve-stats span { font-size: 13px; color: var(--muted); }
+  #w-sort .sort-item { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; margin: 0 0 12px; background: var(--surface); }
+  #w-sort .sort-item p.sc { margin: 0 0 10px; font-weight: 600; }
+  #w-sort .sort-item .w-choices { margin: 0; }
+  #w-sort .sort-item .w-feedback { margin-top: 10px; }
+  #w-sort .sort-score { font-weight: 700; color: var(--accent); }
+  #w-le8 .le8-grid { display: grid; gap: 4px 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  #w-le8 .le8-bars { display: grid; gap: 6px; margin: 10px 0; }
+  #w-le8 .le8-bar { display: grid; grid-template-columns: 9.5em 1fr 2.6em; gap: 8px; align-items: center; font-size: 13.5px; }
+  #w-le8 .le8-bar .meter > i.low { background: var(--coral); }
+  #w-le8 .le8-bar output { font: 700 13px/1 var(--mono); text-align: right; color: var(--ink-soft); }
+  #w-act .act-panel[hidden], #w-plan .plan-out[hidden] { display: none; }
+  #w-act .act-result ul, #w-plan .plan-out ul { margin: .4em 0 0; padding-left: 1.2em; }
+  #w-act .act-result li, #w-plan .plan-out li { margin: .35em 0; }
+  #w-act .tick { color: var(--green); font-weight: 700; }
+  #w-act .cross { color: var(--coral); font-weight: 700; }
+  #w-plan .plan-form { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  #w-plan fieldset { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px 10px; margin: 0; min-width: 0; }
+  #w-plan legend { font: 700 12.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); padding: 0 6px; }
+  #w-plan .plan-field { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 10px; font-size: 15px; }
+  #w-plan .plan-field label { font-weight: 600; }
+  #w-plan .plan-field .w-input { width: 6.5em; }
+  #w-plan .plan-out { margin-top: 16px; display: grid; gap: 12px; }
+  #w-plan .plan-out h5 { margin: 0 0 4px; font: 700 13px/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  #w-plan .plan-out .first { border-left: 4px solid var(--gold); background: var(--gold-soft); }
+</style>
+</head>
+<body data-ch="2" data-root="..">
+<div class="layout">
+<main class="chapter" id="main">
+
+  <header class="chapter-hero" id="top" data-num="2">
+    <p class="eyebrow">Part 1 · Chapter 2</p>
+    <h1>Promoting Good Health</h1>
+    <p class="authors">Donald M. Lloyd-Jones, Kathleen M. McKibbin</p>
+    <div class="hero-meta">
+      <span class="chip">⏱ ~30 min</span>
+      <span class="chip">1 figure</span>
+      <span class="chip">2 tables</span>
+      <span class="chip">5 interactives</span>
+      <a class="chip" href="#review">Flashcards &amp; quiz ↓</a>
+    </div>
+    <p class="hero-lede">The aim of prevention is no longer just to postpone death but to keep people healthy until shortly before it: to “square the curve” of health loss with aging. This chapter covers the four levels of prevention, how to define and measure health, how to choose what to work on first, and what a wellness visit should actually contain.</p>
+  </header>
+
+  <ul class="objectives" aria-label="What you will be able to do">
+    <li>Distinguish tertiary, secondary, primary and primordial prevention from screening, with an example of each, and explain why primordial prevention is the ultimate strategy.</li>
+    <li>Explain compression of morbidity and “squaring the curve” using Fig. 2-1.</li>
+    <li>Name the eight Life’s Essential 8 metrics and how the overall cardiovascular health score is calculated.</li>
+    <li>Prioritize prevention for a patient: secondary vs primary prevention, readiness to change, and which risk factors to tackle first.</li>
+    <li>Plan an evidence-based wellness visit and give specific counseling on diet (Table 2-1), activity (Table 2-2), sleep, weight, tobacco, vaccination, mental health, substance use and safety.</li>
+  </ul>
+
+  <div class="tldr">
+    <h2>The big ideas</h2>
+    <ol>
+      <li>The goal of prevention has moved from avoiding premature death to <b>extending health span</b>: compression of morbidity, “squaring the curve.”</li>
+      <li><b>Primordial prevention</b> (stopping risk factors from ever developing) beats treating them later: treated hypertensives still carry <b>twice</b> the cardiovascular risk of people who never needed treatment.</li>
+      <li>Health is more than absence of disease. The AHA’s <b>Life’s Essential 8</b> scores eight metrics 0–100 and averages them; higher scores mean longer, healthier, cheaper lives.</li>
+      <li>Risk information alone rarely changes behavior. <b>Positive health goals, motivational interviewing</b> and starting where the patient is ready work better.</li>
+      <li>If the patient cannot choose, start with what lowers <b>acute event risk fastest</b>: blood pressure before lipids; smoking cessation.</li>
+      <li>The periodic health evaluation does not lower total mortality but improves detection and delivery of preventive services. Spend the time on <b>screening, immunization, chemoprevention and counseling</b>, not a comprehensive physical exam.</li>
+      <li>Adverse behaviors and lifestyles drive <b>&gt;75%</b> of premature, preventable deaths and disability. Merely asking about health behaviors changes them.</li>
+    </ol>
+  </div>
+
+  <!-- ============================================================ 1 -->
+  <section class="sec" id="goals" data-toc="Goals of prevention">
+    <h2>Goals and approaches to prevention</h2>
+
+    <aside class="callout key"><p class="callout-title">The point</p>
+      <p>The ultimate goal of prevention is to <b>avoid premature death</b>. Because everyone eventually dies, the practical goal becomes <b>compression of morbidity</b>: less burden, and less time spent with disease, before dying.</p>
+    </aside>
+
+    <p>Prevention of acute and chronic diseases before their onset has been recognized for centuries as a hallmark of excellent medical practice, and it is <b>now used as a metric for highly functioning health care systems</b>.</p>
+    <ul>
+      <li>Longevity has increased dramatically worldwide over the last century, <b>largely as a result of public health practices</b>.</li>
+      <li>So the emphasis has shifted to <b>preserving quality of life and extending the health span, not just the life span</b>.</li>
+      <li>Normative aging involves a <b>steady decline in the stock of health, with accelerating decline over time</b> (Fig. 2-1).</li>
+      <li>Successful prevention can both <b>extend life and extend healthy life</b>, thus <b>“squaring the curve”</b> of health loss during aging.</li>
+    </ul>
+
+    <figure class="fig">
+      <img src="../assets/img/ch02/fig2-1.png" alt="Line graph of stock of health (y-axis, 0 to 1) against age (x-axis, 0 to 100 years). A solid red curve labelled 'Normative aging with gradual loss of stock of health' starts at 1 at birth and bows downward with accelerating decline, reaching about 0.85 at age 40, about 0.65 at age 60 and zero at about age 82. A dashed blue line labelled 'Squaring the curve with compression of morbidity' falls only slightly, from 1 at birth to about 0.95 at about age 81, then drops almost vertically to zero at about age 87. An arrow points from the red curve toward the dashed line." width="770" height="444">
+      <figcaption><b>Figure 2-1</b> <b>Loss of health with aging.</b> Representation of normative aging with loss of the full stock of health with which individuals are born (indicating gain of morbidity), contrasted with a squared curve with greater longevity and fuller stock of health (less morbidity) until shortly before death. The “squared curve” represents the likely ideal situation for most patients.</figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p>
+        <p>The height of each line is how much of your birth “stock of health” is left; the gap between the line and the top (1.0) is accumulated morbidity. The red curve loses health gradually and then faster, so people spend many years partly unwell. The dashed curve stays near full health and drops only shortly before a later death. The arrow is the job of prevention: move patients from the red curve to the dashed one, gaining both <b>more years</b> (further right) and <b>healthier years</b> (higher).</p>
+      </aside>
+    </figure>
+
+    <div class="widget" id="w-curve">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Square the curve</h4></div>
+      <div class="w-body"><noscript><p>This interactive version of Fig. 2-1 needs JavaScript. The static figure above shows the same two curves.</p></noscript></div>
+    </div>
+
+    <h3 id="levels">Four levels of prevention</h3>
+    <p>Prevention strategies have been characterized as <b>tertiary, secondary, primary and primordial</b>. Read them as moving progressively further “upstream” from the acute event.</p>
+    <div class="cards two">
+      <div class="card"><span class="tag">Tertiary</span><h4>Act now to prevent imminent death</h4><p>Rapid action to <b>prevent imminent death and preserve organ function in the setting of acute illness</b>.</p><p><i>Example:</i> thrombolysis or thrombectomy in acute ischemic stroke.</p></div>
+      <div class="card"><span class="tag">Secondary</span><h4>Prevent recurrence in someone already affected</h4><p>Avoiding the <b>recurrence of disease and death in an individual who is already affected</b>.</p><p><i>Example:</i> tamoxifen is recommended for women with surgically treated early-stage, estrogen receptor–positive breast cancer, because it reduces the risk of recurrent breast cancer (including in the contralateral breast) and death.</p></div>
+      <div class="card"><span class="tag">Primary</span><h4>Prevent first disease in people with risk factors</h4><p>Reducing the <b>risk of incident disease among individuals with one or more risk factors</b>.</p><p><i>Example:</i> treating elevated blood pressure in individuals who have not yet had cardiovascular disease has proven effective in reducing the incidence of stroke, heart failure and coronary heart disease.</p></div>
+      <div class="card"><span class="tag">Primordial</span><h4>Prevent the risk factors themselves</h4><p>A more recent concept (<b>first introduced in 1979</b>) that focuses on preventing the <i>development of risk factors</i> for disease, not just disease.</p><p>Emphasizes <b>upstream determinants</b>: eating patterns, physical activity, and environmental and social determinants of health. Encompasses medical treatment for some individuals but relies strongly on <b>public health and social policy</b>.</p></div>
+    </div>
+
+    <h3 id="primordial">Why primordial prevention is “the ultimate means”</h3>
+    <p>It is increasingly clear that primordial prevention represents <b>the ultimate means for reducing the burden of chronic diseases of aging</b>. Once risk factors develop, it is difficult to restore risk to the low level of someone who never developed them, because <b>time spent with adverse levels of a risk factor often causes irreversible damage</b>.</p>
+
+    <div class="compare">
+      <div><h4>Hypertension, treated back to optimal</h4>
+        <ul>
+          <li>Treated to optimal levels (<b>&lt;120/&lt;80 mmHg</b>): lower risk than untreated hypertensives…</li>
+          <li>…but still <b>twice the risk of cardiovascular events</b> of people who kept optimal blood pressure without medications.</li>
+          <li>Greater <b>left ventricular mass index</b>, <b>worse renal function</b>, more <b>atherosclerosis</b> and other target organ damage from the time spent with elevated pressure.</li>
+          <li>This damage <b>cannot be fully reversed</b> despite efficacious antihypertensive therapy.</li>
+        </ul>
+      </div>
+      <div><h4>Optimal risk factors maintained</h4>
+        <ul>
+          <li>People who keep <b>optimal levels of all major cardiovascular risk factors into middle age</b> through primordial prevention…</li>
+          <li>…<b>essentially abolish their lifetime risk</b> of cardiovascular disease,</li>
+          <li>live <b>substantially longer</b>,</li>
+          <li>and have a <b>lower burden and later onset of other chronic comorbid illnesses</b> (compression of morbidity).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reveal" data-q="A 50-year-old whose blood pressure is now 118/76 mmHg on two drugs asks whether he is “as safe as someone who never had high blood pressure.” What does the chapter say?">
+      <p>No. Treating hypertension back to optimal levels (&lt;120/&lt;80 mmHg) lowers risk compared with untreated hypertension, but these patients still have <b>twice the risk of cardiovascular events</b> of people who maintained optimal blood pressure without medication. The years spent with elevated pressure leave target organ damage (higher LV mass index, worse renal function, more atherosclerosis) that cannot be fully reversed. This is the core argument for primordial prevention.</p>
+    </div>
+
+    <h3 id="screening-vs-prevention">Prevention is not the same as screening</h3>
+    <div class="compare">
+      <div><h4>Prevention</h4><p>Strategies that stop disease (or its risk factors) from occurring or recurring, at the four levels above.</p></div>
+      <div><h4>Screening (Chap. 6)</h4><p>Detects evidence of disease <b>at its earliest stages</b>, when treatment is likely to be more efficacious than for advanced disease. Screening can serve prevention, especially if it identifies <b>preclinical markers</b>, such as <b>dyslipidemia or hyperglycemia</b>, associated with elevated disease risk.</p></div>
+    </div>
+
+    <div class="widget" id="w-sort">
+      <div class="w-head"><span class="w-badge">Practice</span><h4>Name the level of prevention</h4></div>
+      <div class="w-body"><noscript><p>This exercise needs JavaScript.</p></noscript></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 2 -->
+  <section class="sec" id="health-promotion" data-toc="Health promotion &amp; LE8">
+    <h2>Health promotion</h2>
+
+    <aside class="callout key"><p class="callout-title">The point</p>
+      <p>Preventing disease does not guarantee health. Medical practice has increasingly focused on clinical and public health approaches that <b>promote health, not just prevent disease</b>.</p>
+    </aside>
+
+    <aside class="callout def"><p class="callout-title">What “health” means here</p>
+      <p>Health is a broader construct than absence of disease. It includes <b>biologic, physiologic and psychological domains</b> (among others) <b>on a continuum</b>, rather than as a dichotomous trait. It is therefore somewhat subjective, but attempts have been made to define it with more objective criteria to <b>raise awareness, prevent disease and promote healthy longevity</b>.</p>
+    </aside>
+
+    <h3 id="le8">Life’s Essential 8™: the AHA construct of cardiovascular health</h3>
+    <ol class="timeline">
+      <li><span class="when">2010</span>The American Heart Association (AHA) formally defined a new construct of <b>“cardiovascular health”</b>, based on evidence of associations with longevity, disease avoidance, healthy longevity and quality of life.</li>
+      <li><span class="when">2022</span>Updated and expanded to <b>eight metrics</b> that help define an individual’s or a population’s current health status: <b>Life’s Essential 8™</b>.</li>
+    </ol>
+
+    <div class="cards">
+      <div class="card"><span class="tag">Behavior</span><h4>Diet</h4></div>
+      <div class="card"><span class="tag">Behavior</span><h4>Physical activity</h4></div>
+      <div class="card"><span class="tag">Behavior</span><h4>Sleep</h4></div>
+      <div class="card"><span class="tag">Behavior</span><h4>Nicotine exposure</h4></div>
+      <div class="card"><span class="tag">Factor</span><h4>Body mass index</h4></div>
+      <div class="card"><span class="tag">Factor</span><h4>Blood lipids</h4></div>
+      <div class="card"><span class="tag">Factor</span><h4>Glycemia</h4></div>
+      <div class="card"><span class="tag">Factor</span><h4>Blood pressure</h4></div>
+    </div>
+    <p class="w-note">The “behavior / factor” tags are a study grouping added here; the chapter simply lists the eight metrics.</p>
+
+    <ul>
+      <li><b>Scoring:</b> each metric is scored <b>0 to 100 points (higher is better)</b>; overall health is the <b>average</b> of the eight scores (also 0 to 100).</li>
+      <li><b>Higher cardiovascular health scores at all ages</b> are associated with:
+        <ul>
+          <li>greater longevity;</li>
+          <li>lower incidence of cardiovascular disease;</li>
+          <li>lower incidence of other chronic diseases of aging (including <b>dementia, cancer, diabetes and more</b>);</li>
+          <li>compression of morbidity;</li>
+          <li>greater quality of life;</li>
+          <li>lower health care costs.</li>
+        </ul>
+      </li>
+      <li>These associations achieve both individual and societal goals for healthy aging and further establish the critical importance of <b>primordial prevention and health promotion</b>.</li>
+    </ul>
+
+    <div class="widget" id="w-le8">
+      <div class="w-head"><span class="w-badge">Calculator</span><h4>Life’s Essential 8: how the overall score works</h4></div>
+      <div class="w-body"><noscript><p>Overall score = (sum of the eight metric scores) ÷ 8.</p></noscript></div>
+    </div>
+
+    <h3 id="motivation">Why health promotion motivates better than risk talk</h3>
+    <div class="compare">
+      <div><h4>Less effective</h4>
+        <ul>
+          <li>Giving patients <b>solely</b> information about disease risk, or risk reduction with treatment: extensive literature suggests this is <b>unlikely to motivate behavior change</b>.</li>
+          <li>Smoking: <b>enumerating only the risks</b> can lead to <b>patient inertia and therapeutic nihilism</b>, and has proven ineffective.</li>
+        </ul>
+      </div>
+      <div><h4>More effective</h4>
+        <ul>
+          <li><b>Empowering patients with strategies to achieve positive health goals</b> after discussing risks: more effective adherence and better long-term outcomes.</li>
+          <li>Smoking: <b>positive health messaging, support and feedback</b>, with appropriate use of evidence-based therapies, has proven far more effective.</li>
+        </ul>
+      </div>
+    </div>
+    <p>Focusing on health promotion, rather than just disease prevention, may give patients greater motivation to pursue lifestyle changes or adhere to clinician recommendations.</p>
+  </section>
+
+  <!-- ============================================================ 3 -->
+  <section class="sec" id="prioritizing" data-toc="Prioritizing prevention">
+    <h2>Prioritizing prevention strategies</h2>
+
+    <div class="tabs">
+      <div class="tab" data-label="Secondary prevention">
+        <p>The patient already has <b>manifest clinical disease</b> and is therefore at <b>high risk for progression</b>.</p>
+        <ul>
+          <li><b>Approach:</b> work with the patient to implement <b>all</b> evidence-based strategies that help prevent recurrence or progression. This typically includes <b>drug therapy</b> plus <b>therapeutic lifestyle changes</b> to control the ongoing risk factors that may have caused the disease in the first place.</li>
+          <li><b>Barriers</b> are many: <b>costs, time, patient health literacy, and patient and caregiver capacity to organize the regimen</b>. Juggling priorities can be difficult.</li>
+          <li><b>Addressing</b> these barriers with the patient can help forge a therapeutic bond and may improve adherence; <b>ignoring</b> them will likely lead to therapeutic failure.</li>
+        </ul>
+        <div class="stats">
+          <div class="stat"><span class="n">~50%</span><span class="l">of patients are taking recommended secondary prevention medications (e.g., statins) 1 year after a myocardial infarction, even in high-functioning health systems</span></div>
+        </div>
+      </div>
+      <div class="tab" data-label="Primary prevention">
+        <p>Frame the discussion around the <b>overall evidence base</b> and the <b>individual patient’s likelihood of benefit</b> from a given preventive intervention.</p>
+        <ol class="steps">
+          <li><b>Estimate absolute risk</b>Understand the patient’s estimated absolute risk for disease in the foreseeable future or during their remaining life span. On its own, estimating and presenting absolute risk is generally <b>insufficient to motivate behavior change</b>.</li>
+          <li><b>Assess the person, not just the number</b>It is critical to assess the patient’s <b>understanding and tolerance of the risk</b>, their <b>readiness</b> to implement lifestyle changes or adhere to drug therapy, and their <b>overall preferences</b> about using drug therapy to prevent an event (e.g., cancer, myocardial infarction, stroke).</li>
+          <li><b>Inform</b>Tell the patient about the risks for disease and the potential for <b>absolute benefits (and harms)</b> of the available evidence-based choices.</li>
+          <li><b>Take the time</b>This may take more than one conversation, but because diseases such as cancer and cardiovascular disease are the leading causes of premature death and disability, the time is well spent.</li>
+        </ol>
+      </div>
+      <div class="tab" data-label="Where to start">
+        <p><b>Partner with the patient through motivational interviewing</b> to select initial approaches to prevention.</p>
+        <ul>
+          <li><b>Start where the patient feels ready to change</b>: this leads to better adherence and greater success in the short and longer term.</li>
+          <li><b>If the patient is uncertain</b>, prudence dictates focusing on the risk factors whose control gives the <b>most rapid reduction in risk for acute events</b>:
+            <ul>
+              <li><b>Blood pressure</b> is both a chronic risk factor and an <b>acute trigger</b> for cardiovascular events. A patient with significant elevations in both blood pressure and dyslipidemia should start with <b>blood pressure control</b>.</li>
+              <li><b>Smoking cessation</b> can lead to more rapid reductions in acute event risk than some other lifestyle interventions.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reveal" data-q="Your patient has a BP of 158/96 mmHg and an LDL cholesterol well above goal. She is willing to start “one thing” but has no preference. Which do you prioritize, and why?">
+      <p><b>Blood pressure.</b> When the patient is uncertain, focus first on the risk factor whose control most rapidly reduces risk of acute events. Blood pressure is both a chronic risk factor and an acute trigger for cardiovascular events, so the chapter recommends starting with blood pressure control when both hypertension and dyslipidemia are significant. If she had said she felt ready to change something specific, starting there would be preferred, because readiness predicts adherence.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 4 -->
+  <section class="sec" id="periodic" data-toc="Periodic health evaluation">
+    <h2>Prevention across the life course: periodic health evaluations</h2>
+
+    <p>The <b>“routine annual physical”</b> has become an expected part of the patient–physician relationship in primary care. But the evidence for periodic health evaluation in <b>asymptomatic adults unselected for risk factors or disease</b> is <b>mixed</b> and depends on study design and outcome.</p>
+
+    <div class="table-block" id="table-phe-evidence">
+      <p class="table-cap"><span class="t-label">Summary</span><span class="t-title">What periodic health evaluations do and do not achieve (from the chapter text)</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">Outcome</th><th scope="col">Evidence</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Total mortality</th><td>Systematic reviews and meta-analyses of randomized trials consistently show <b>lack of benefit (and also lack of harm)</b>.</td></tr>
+          <tr><th scope="row">Cancer- or cardiovascular-specific mortality</th><td>More heterogeneous data, but overall <b>no benefit</b>; potential for either benefit or harm depending on <b>number of evaluations and patient-level factors</b>.</td></tr>
+          <tr><th scope="row">Nonfatal clinical events and morbidity</th><td>Well-designed studies sparsely reported; there appear to be <b>no large effects</b>.</td></tr>
+          <tr><th scope="row">Diagnosis of conditions</th><td><b>Greater diagnosis</b> of conditions such as <b>hypertension and dyslipidemia</b>, as expected.</td></tr>
+          <tr><th scope="row">Delivery of preventive services</th><td><b>Improved</b>: e.g., gynecologic examinations and Papanicolaou smears, fecal occult blood testing, and cholesterol screening (benefits and risks of screening tests: Chap. 6).</td></tr>
+          <tr><th scope="row">Risks</th><td><b>Inappropriate testing or overtesting</b>, or <b>false-positive findings</b> that require follow-up and induce patients to worry.</td></tr>
+          <tr><th scope="row">Patient worry</th><td>Periodic health examinations appear to be associated with <b>less</b> patient worry.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="callout key"><p class="callout-title">Bottom line</p>
+      <p>Given the <b>lack of convincing evidence of harm</b> and the potential for better delivery of appropriate screening, counseling and preventive services, periodic health evaluations appear <b>reasonable for general populations at average risk</b> for chronic conditions.</p>
+    </aside>
+
+    <aside class="callout pitfall"><p class="callout-title">Pitfall: the comprehensive physical</p>
+      <p>Routine annual comprehensive <i>physical</i> examinations of asymptomatic adults have <b>very low yield</b> and may take an inordinate amount of time in a wellness visit. That time may be better spent assessing and counseling the patient on other aspects of their health.</p>
+    </aside>
+
+    <h3 id="wellness-contents">What a prevention-focused periodic evaluation should include</h3>
+    <ol class="steps">
+      <li><b>Age-appropriate screening tests</b>For chronic disease and risk factors.</li>
+      <li><b>Preventive interventions</b>Including immunizations, and chemoprevention for at-risk individuals.</li>
+      <li><b>Preventive counseling</b>On the health behaviors covered in the rest of this chapter.</li>
+    </ol>
+    <p>The <b>U.S. Preventive Services Task Force (USPSTF)</b> publishes its <i>Guide to Clinical Preventive Services</i>: evidence-based recommendations on preventive services for which there is a <b>high degree of certainty that the service provides at least moderate net clinical benefit</b> (i.e., benefits outweigh harms significantly and to a reasonable magnitude).</p>
+
+    <div class="reveal" data-q="A colleague argues that annual check-ups are pointless because randomized trials show they do not reduce total mortality. How would you answer using this chapter?">
+      <p>The trials do show no benefit (and no harm) for total mortality, and overall no benefit for cancer- or cardiovascular-specific mortality. But periodic evaluations increase diagnosis of conditions such as hypertension and dyslipidemia, improve delivery of recommended preventive services (Pap smears, fecal occult blood testing, cholesterol screening), and are associated with less patient worry. With no convincing evidence of harm, they are reasonable for average-risk populations, <b>provided</b> the time is spent on screening, immunization, chemoprevention and counseling rather than on a low-yield comprehensive physical exam.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 5 -->
+  <section class="sec" id="eating" data-toc="Lifestyle &amp; eating patterns">
+    <h2>Healthy behaviors and healthy eating patterns</h2>
+
+    <h3 id="behaviors">Why lifestyle counseling deserves the time</h3>
+    <div class="stats">
+      <div class="stat"><span class="n">&gt;75%</span><span class="l">of premature, preventable deaths and disability are contributed to by adverse behaviors and lifestyles</span></div>
+      <div class="stat"><span class="n">&lt;1%</span><span class="l">of Americans achieve an optimal heart-healthy eating pattern (U.S. National Health and Nutrition Examination Survey)</span></div>
+    </div>
+    <ul>
+      <li>Many clinicians are uncertain how to give advice on healthy behaviors and lifestyles because of the <b>heterogeneity of study designs</b> and the <b>diverse nature of lifestyle interventions</b> studied.</li>
+      <li>Even so, few things may have more impact on longevity, health and quality of life for asymptomatic patients than an <b>efficient approach to assessing, documenting and improving health behaviors</b>.</li>
+      <li><b>The mere act of assessing health behaviors has been shown to affect patients’ health behaviors.</b></li>
+      <li>Facility with lifestyle assessment tools and counseling strategies is therefore of <b>paramount importance</b>.</li>
+    </ul>
+
+    <h3 id="diet">Healthy eating patterns (see Chap. 343)</h3>
+    <p>Despite numerous “fad” diets and seemingly inconsistent recommendations on dietary composition, there is <b>remarkable agreement</b> on what constitutes a healthy eating pattern for the broad population: one that avoids nutritional <b>deficits</b> (i.e., vitamin deficiency) and <b>excesses</b> (i.e., excessive caloric intake) and maximizes potential health (Table 2-1).</p>
+
+    <div class="compare">
+      <div><h4>Optimal eating patterns include</h4>
+        <ul><li>Whole fruits and vegetables</li><li>Whole grains</li><li>Lean proteins</li><li>Healthy oils</li><li>Allow nonfat or low-fat dairy</li></ul>
+      </div>
+      <div><h4>They tend to exclude frequent intake of</h4>
+        <ul><li>Refined sugars and starches</li><li>Saturated fat</li><li>Sodium</li></ul>
+      </div>
+    </div>
+
+    <h4>Practical rules of thumb from the chapter</h4>
+    <ul>
+      <li><b>Cook from whole foods.</b> Sodium and refined sugars and starches are the hallmark of much of the processed/packaged food supply, so provide or cook the majority of one’s own meals starting from whole foods and emphasizing fruits and vegetables.</li>
+      <li><b>Eating out:</b> food prepared outside the home tends to have higher fat and sodium content. Choose fruits, vegetables, lean proteins and whole grains, and minimize sauces and dressings.</li>
+      <li><b>In all cases</b>, minimize sugar-sweetened beverages and nonnutritious snack foods. If snacks are included, encourage <b>small amounts of healthy nuts and seeds</b> or more fruits and vegetables.</li>
+      <li><b>Tailor</b> the diet for specific conditions: diabetes or hypertension, other metabolic disorders, allergies and gastrointestinal disorders.</li>
+      <li>For most patients, counsel on <b>whole foods, eating patterns and appropriate calorie balance</b>, rather than on specific micronutrients such as electrolytes or selected vitamins.</li>
+    </ul>
+    <aside class="callout pitfall"><p class="callout-title">Remember</p><p>Most patients have <b>difficulty understanding nutritional labels</b> on packaged foods, given the demands they place on <b>numeracy and health literacy</b>.</p></aside>
+
+    <h3 id="dga">The Dietary Guidelines for Americans, 2020–2025</h3>
+    <ul>
+      <li>Published by the <b>U.S. Department of Agriculture (USDA)</b> and the <b>U.S. Department of Health and Human Services</b> <b>every 5 years</b>; they have evolved substantially over time.</li>
+      <li>The 2020–2025 Guidelines and Key Recommendations (Table 2-1) emphasize healthy eating patterns <b>for every stage of life</b>, to avoid chronic diseases including <b>obesity, diabetes, cancer and cardiovascular disease</b>.</li>
+      <li>Core elements: eating patterns built on <b>nutrient-dense (rather than calorie-dense) whole foods</b>, and <b>appropriate caloric intake</b> to achieve and maintain a healthy weight.</li>
+    </ul>
+
+    <div class="cards two">
+      <div class="card"><span class="tag">The healthy plate</span><h4>Replaced the food pyramid</h4>
+        <p>The USDA uses the concept of a <b>healthy plate</b> (rather than the prior food pyramid) for ease of counseling and adoption.</p>
+        <ul>
+          <li><b>50%</b> of the plate: <b>vegetables and whole fruits</b>.</li>
+          <li>Remaining portions: <b>whole grains and lean protein foods</b>.</li>
+        </ul>
+      </div>
+      <div class="card"><span class="tag">Fats &amp; limits</span><h4>Cooking and limitation</h4>
+        <ul>
+          <li>Cook with fat by <b>sauteing in healthier oils</b> (e.g., <b>canola oil</b>).</li>
+          <li>Adding <b>judicious amounts of healthy raw oils</b> (e.g., <b>olive oil, nuts</b>) to dishes is appropriate.</li>
+          <li>Limit foods and beverages higher in <b>added sugars, saturated fat and sodium</b>; <b>moderation or avoidance of alcohol</b>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4>Named healthy eating patterns</h4>
+    <p>The USDA guidelines identify specific healthy eating patterns that adhere to these broad recommendations and are appropriate for <b>~97% of the general population</b>:</p>
+    <ul>
+      <li><b>“Healthy U.S.-Style Dietary Pattern”</b>: adheres closely to the evidence-based <b>Dietary Approaches to Stop Hypertension (DASH)</b> eating pattern but is customizable for cultural or personal preferences.</li>
+      <li>Alternatives, which <b>vary more in emphasis than in content</b>: the <b>“Healthy Mediterranean-Style Dietary Pattern”</b> and the <b>“Healthy Vegetarian Dietary Pattern.”</b></li>
+    </ul>
+
+    <h4>Age- and sex-specific recommendations</h4>
+    <ul>
+      <li>The dietary framework is generally similar for all life stages from ages <b>≥12 months</b>, but <b>recommended caloric intake</b> (and hence amounts of food) differs by <b>age, sex and physical activity level</b>.</li>
+      <li>Range: from <b>1000 calories/d</b> for sedentary 2-year-old children to as high as <b>3200 calories/d</b> for active 16- to 18-year-old young men.</li>
+      <li>Recommended intakes <b>peak in late adolescence or early adulthood</b> for men and women and <b>gradually decrease</b> over ensuing decades.</li>
+      <li>As with all lifestyle counseling aimed at behavior change, dietary approaches that <b>partner with the patient</b> and use <b>motivational interviewing, shared goals and commitments</b> tend to work best (see <a href="#approach">Approach to the Patient</a>).</li>
+    </ul>
+
+    <div class="table-block" id="table-2-1">
+      <p class="table-cap"><span class="t-label">Table 2-1</span><span class="t-title">Guidelines and Key Recommendations from the <i>Dietary Guidelines for Americans</i>, 2020–2025</span></p>
+      <table class="data wide-cols">
+        <thead><tr><th scope="col" style="width:42%">Guidelines</th><th scope="col">Key Recommendations</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>1. Follow a healthy dietary pattern at every life stage.</b> For the first 6 months of life, infants should exclusively be fed human milk, or iron-fortified formula if human milk is unavailable. From 6 to 12 months, infants should be introduced to a variety of complementary nutrient-dense foods. From 12 months to older adulthood, the dietary pattern should meet nutrient needs, help achieve a healthy body weight, and reduce the risk of chronic disease.</td>
+            <td rowspan="4">
+              <p><b>The Dietary Guidelines’ Key Recommendations for healthy eating patterns should be applied in their entirety, given the interconnected relationship that each dietary component can have with others. They are also intended as a framework to accommodate personal preferences, cultural traditions, and budgetary considerations.</b></p>
+              <p><b>Focus on meeting food group needs with nutrient-dense foods and beverages, and stay within calorie limits to achieve a healthy weight and reduce the risk of chronic disease.</b></p>
+              <p><b>The core elements that make up a healthy dietary pattern include:</b></p>
+              <ul>
+                <li>Vegetables of all types—dark green; red and orange; beans, peas, and lentils; starchy; and other vegetables</li>
+                <li>Fruits, especially whole fruit</li>
+                <li>Grains, at least half of which are whole grain</li>
+                <li>Dairy, including fat-free or low-fat milk, yogurt, and cheese, and/or lactose-free versions and fortified soy beverages and yogurt as alternatives</li>
+                <li>Protein foods, including lean meats, poultry, and eggs; seafood; beans, peas, and lentils; and nuts, seeds, and soy products</li>
+                <li>Oils, including vegetable oils and oils in food, such as seafood and nuts</li>
+              </ul>
+              <p><b>A healthy eating pattern limits:</b></p>
+              <ul>
+                <li>Added sugars—Less than 10% of calories per day starting at age 2. Avoid foods and beverages with added sugars for those younger than age 2.</li>
+                <li>Saturated fat—Less than 10% of calories per day starting at age 2.</li>
+                <li>Sodium—Less than 2300 mg/d—and even less for children younger than age 14.</li>
+                <li>Alcoholic beverages—Adults of legal drinking age can choose not to drink or to drink in moderation by limiting intake to 2 drinks or less in a day for men and 1 drink or less in a day for women, when alcohol is consumed. Drinking less is better for health than drinking more. There are some adults who should not drink alcohol, such as women who are pregnant.</li>
+              </ul>
+              <p><b>Meet the U.S. Department of Health and Human Services’ <i>Physical Activity Guidelines for Americans</i></b></p>
+              <p>In tandem with the recommendations above, Americans of all ages—children, adolescents, adults, and older adults—should meet the <i>Physical Activity Guidelines for Americans</i> to help promote health and reduce the risk of chronic disease. Americans should aim to achieve and maintain a healthy body weight. The relationship between diet and physical activity contributes to calorie balance and managing body weight.</p>
+            </td>
+          </tr>
+          <tr><td><b>2. Customize and enjoy nutrient-dense food and beverage choices to reflect personal preferences, cultural traditions, and budgetary considerations.</b> The Dietary Guidelines provide a framework of several dietary patterns intended to be customized to individual needs and preferences, as well as the foodways of the diverse cultures in the United States.</td></tr>
+          <tr><td><b>3. Focus on meeting food group needs with nutrient-dense foods and beverages and stay within calorie limits.</b> Nutrient-dense foods provide vitamins, minerals, and other health-promoting components and have no or little added sugars, saturated fat, and sodium. A healthy dietary pattern consists of nutrient-dense forms of foods and beverages across all food groups, in recommended amounts, and within calorie limits.</td></tr>
+          <tr><td><b>4. Limit foods and beverages higher in added sugars, saturated fat, and sodium, and limit alcoholic beverages.</b> At every life stage, meeting food group recommendations, even with nutrient-dense choices, fulfills most of a person’s daily calorie needs and sodium limits, with little room for extra added sugars, saturated fat, or sodium, or for alcoholic beverages.</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note"><i>Source:</i> Adapted from the <i>Dietary Guidelines for Americans, 2020-2025</i>. Washington, DC: U.S. Department of Agriculture and U.S. Department of Health and Human Services; 2020. Available at https://www.dietaryguidelines.gov/sites/default/files/2020-12/Dietary_Guidelines_for_Americans_2020-2025.pdf.</p>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip"><div class="front">Added sugars limit</div><div class="back">&lt;10% of calories per day from age 2; avoid added sugars entirely before age 2.</div></div>
+      <div class="flip"><div class="front">Saturated fat limit</div><div class="back">&lt;10% of calories per day from age 2.</div></div>
+      <div class="flip"><div class="front">Sodium limit</div><div class="back">&lt;2300 mg/d, and even less for children younger than 14.</div></div>
+      <div class="flip"><div class="front">Alcohol, if consumed</div><div class="back">≤2 drinks/day for men, ≤1 drink/day for women. Less is better; some adults (e.g., pregnant women) should not drink.</div></div>
+      <div class="flip"><div class="front">Infant feeding, first 6 months</div><div class="back">Exclusively human milk, or iron-fortified formula if human milk is unavailable. Complementary nutrient-dense foods from 6 to 12 months.</div></div>
+      <div class="flip"><div class="front">Grains</div><div class="back">At least half should be whole grain.</div></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 6 -->
+  <section class="sec" id="activity" data-toc="Physical activity">
+    <h2>Physical activity</h2>
+
+    <blockquote class="quote">If you are doing nothing, do something; and if you are doing something, do more, every day.<cite>The chapter’s rule of thumb for patients</cite></blockquote>
+
+    <aside class="callout key"><p class="callout-title">The dose–response point</p>
+      <p><b>Any physical activity is better than none.</b> Marginal benefits are <b>greatest when moving from no activity to low levels of moderate activity</b>. With more duration and intensity there is a continued <b>curvilinear</b> increase in benefit, but the marginal gain for each additional minute of moderate-to-vigorous activity slowly diminishes.</p>
+    </aside>
+
+    <h3 id="adult-dose">The adult prescription</h3>
+    <div class="stats">
+      <div class="stat"><span class="n">150 min</span><span class="l">moderate-intensity aerobic activity per week, <b>or</b></span></div>
+      <div class="stat"><span class="n">75 min</span><span class="l">vigorous-intensity aerobic activity per week</span></div>
+      <div class="stat"><span class="n">≥5 min</span><span class="l">episodes, preferably spread throughout the week</span></div>
+      <div class="stat"><span class="n">≥2 days</span><span class="l">per week of muscle-strengthening activity</span></div>
+    </div>
+    <p>Additional health benefits can be realized by engaging in physical activity <b>beyond this amount</b>.</p>
+
+    <h3 id="activity-counseling">Counseling points</h3>
+    <div class="cards two">
+      <div class="card"><span class="tag">Sedentary time</span><h4>Sitting is harmful in its own right</h4><p>Sedentary time (e.g., seated at work or at home in front of electronic screens) has adverse health consequences <b>independent of the lack of physical activity</b> during those episodes. Even modest efforts such as <b>standing at the desk and gentle stretching</b> for periods during the day may be beneficial.</p></div>
+      <div class="card"><span class="tag">Variety</span><h4>Mix aerobic activities</h4><p>A variety of aerobic activities (biking, swimming, walking, jogging, rowing, elliptical training, stair-climbing, etc.) can be beneficial and may help <b>avoid overuse injuries and boredom</b> with the regimen.</p></div>
+      <div class="card"><span class="tag">Resistance</span><h4>Add muscle-strengthening</h4><p>Resistance activity is also beneficial. Emphasize <b>body-weight resistance or weights that allow more repetitions</b> (e.g., <b>3 sets of 15–20 repetitions</b> that can be done comfortably, with a rest period in between), and <b>avoid breath-holding and straining against a closed glottis</b>.</p></div>
+    </div>
+
+    <h3 id="scd">Sudden cardiac death risk</h3>
+    <ul>
+      <li>Patients may worry about sudden cardiac death during exercise. The risk of sudden death during exercise <b>does increase directly with time spent exercising</b>, but this association is <b>substantially mitigated by training effects</b>.</li>
+      <li>So patients starting an exercise program should <b>increase the duration of aerobic exercise gradually</b> as tolerated, aiming ideally for episodes of <b>at least 30 min, 5 times a week</b>.</li>
+      <li>Once a comfortable duration is reached, <b>interval training</b> (periods of more intensive activity interspersed during the exercise) can provide greater fitness gains.</li>
+    </ul>
+
+    <h3 id="endurance">Extreme endurance activities</h3>
+    <ul>
+      <li>Triathlons and marathons should be undertaken <b>only with appropriate and graded training</b>.</li>
+      <li>They take a <b>greater toll on the musculoskeletal system</b> over time than less extreme activities, and are associated with <b>measurable damage to the myocardium</b> and greater risks for other organ damage.</li>
+      <li>Endurance athletes routinely have <b>elevated cardiac troponin</b> (a specific circulating marker of myocardial cell damage and death) at the end of the race, although elevations are <b>lower in those who are well trained</b>.</li>
+      <li>Decisions about participation should consider the patient’s <b>overall health, specific limitations, potential for injury and ability to train</b>.</li>
+    </ul>
+
+    <div class="reveal" data-q="A sedentary 52-year-old wants to start running but has read that exercise can cause sudden cardiac death. What does the chapter advise?">
+      <p>Reassure and plan: the risk of sudden death during exercise rises with time spent exercising, but <b>training substantially mitigates</b> it. Increase aerobic exercise duration <b>gradually</b> as tolerated, working toward at least 30 min, 5 times a week; add interval training only once a comfortable duration is reached. If he later aims for a marathon, it should be undertaken only with appropriate, graded training, considering his overall health, limitations, injury risk and ability to train.</p>
+    </div>
+
+    <h3 id="age-specific-activity">Age-specific recommendations (Table 2-2)</h3>
+    <p>The U.S. Department of Health and Human Services’ <i>Physical Activity Guidelines for Americans</i>, second edition (2018):</p>
+    <ul>
+      <li><b>Preschool children (3–5 years):</b> physically active throughout the day in a variety of activity types to enhance growth and development.</li>
+      <li><b>Children and adolescents (6–17 years):</b> <b>≥60 min</b> of physical activity daily, most of it moderate- or vigorous-intensity aerobic, including vigorous, muscle-strengthening and bone-strengthening activities <b>at least 3 days a week each</b>.</li>
+      <li><b>Adults (18–64 years):</b> at least 150 min moderate or 75 min vigorous aerobic activity per week (or equivalent combinations), with at least 2 days of muscle-strengthening.</li>
+      <li><b>Adults ≥65 years:</b> follow the adult guidelines or be as active as possible as abilities and conditions allow, with special emphasis on <b>multicomponent activity including balance training</b> as well as aerobic and muscle-strengthening activities.</li>
+    </ul>
+
+    <div class="table-block" id="table-2-2">
+      <p class="table-cap"><span class="t-label">Table 2-2</span><span class="t-title">Recommendations from <i>Physical Activity Guidelines for Americans</i>, 2nd Edition (2018)</span></p>
+      <table class="data wide-cols">
+        <thead><tr><th scope="col" style="width:7.5em">Age</th><th scope="col">Recommendations</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">3–5 years</th><td><ul>
+            <li>Preschool-aged children (ages 3 through 5 years) should be physically active throughout the day to enhance growth and development.</li>
+            <li>Adult caregivers of preschool-aged children should encourage active play that includes a variety of activity types.</li>
+          </ul></td></tr>
+          <tr><th scope="row">6–17 years</th><td><ul>
+            <li>It is important to provide young people opportunities and encouragement to participate in physical activities that are appropriate for their age, that are enjoyable, and that offer variety.</li>
+            <li>Children and adolescents ages 6 through 17 years should do 60 min (1 h) or more of moderate-to-vigorous physical activity daily:
+              <ul>
+                <li>Aerobic: Most of the 60 min or more per day should be either moderate- or vigorous-intensity aerobic physical activity and should include vigorous-intensity physical activity on at least 3 days a week.</li>
+                <li>Muscle-strengthening: As part of their 60 min or more of daily physical activity, children and adolescents should include muscle-strengthening physical activity on at least 3 days a week.</li>
+                <li>Bone-strengthening: As part of their 60 min or more of daily physical activity, children and adolescents should include bone-strengthening physical activity on at least 3 days a week.</li>
+              </ul></li>
+          </ul></td></tr>
+          <tr><th scope="row">18–64 years</th><td><ul>
+            <li>Adults should move more and sit less throughout the day. Some physical activity is better than none. Adults who sit less and do any amount of moderate-to-vigorous physical activity gain some health benefits.</li>
+            <li>For substantial health benefits, adults should do at least 150 min (2 h and 30 min) to 300 min (5 h) a week of moderate-intensity or 75 min (1 h and 15 min) to 150 min (2 h and 30 min) a week of vigorous-intensity aerobic physical activity, or an equivalent combination of moderate- and vigorous-intensity aerobic activity. Preferably, aerobic activity should be spread throughout the week.</li>
+            <li>Additional health benefits are gained by engaging in physical activity beyond the equivalent of 300 min (5 h) of moderate-intensity physical activity a week.</li>
+            <li>Adults should also do muscle-strengthening activities of moderate or greater intensity and that involve all major muscle groups on 2 or more days a week, as these activities provide additional health benefits.</li>
+          </ul></td></tr>
+          <tr><th scope="row">≥65 years</th><td><ul>
+            <li>The key guidelines for adults also apply to older adults. In addition, the following key guidelines are just for older adults:
+              <ul>
+                <li>As part of their weekly physical activity, older adults should do multicomponent physical activity that includes balance training as well as aerobic and muscle-strengthening activities.</li>
+                <li>Older adults should determine their level of effort for physical activity relative to their level of fitness.</li>
+                <li>Older adults with chronic conditions should understand whether and how their conditions affect their ability to do regular physical activity safely.</li>
+                <li>When older adults cannot do 150 min of moderate-intensity aerobic activity a week because of chronic conditions, they should be as physically active as their abilities and conditions allow.</li>
+              </ul></li>
+          </ul></td></tr>
+        </tbody>
+      </table>
+      <p class="table-note"><i>Moderate-intensity physical activity:</i> Aerobic activity that increases a person’s heart rate and breathing to some extent. On a scale relative to a person’s capacity, moderate-intensity activity is usually a 5 or 6 on a 0 to 10 scale. Brisk walking, dancing, swimming, or bicycling on a level terrain are examples. <i>Vigorous-intensity physical activity:</i> Aerobic activity that greatly increases a person’s heart rate and breathing. On a scale relative to a person’s capacity, vigorous-intensity activity is usually a 7 or 8 on a 0 to 10 scale. Jogging, singles tennis, swimming continuous laps, or bicycling uphill are examples. <i>Muscle-strengthening activity:</i> Physical activity, including exercise that increases skeletal muscle strength, power, endurance, and mass. It includes strength training, resistance training, and muscular strength and endurance exercises. <i>Bone-strengthening activity:</i> Physical activity that produces an impact or tension force on bones, which promotes bone growth and strength. Running, jumping rope, and lifting weights are examples.</p>
+      <p class="table-note"><i>Source:</i> Adapted from U.S. Department of Health and Human Services. <i>Physical Activity Guidelines for Americans, 2nd edition</i>. Washington, DC: U.S. Department of Health and Human Services; 2018. Available at https://health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf.</p>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip"><div class="front">Moderate intensity: how hard?</div><div class="back">Raises heart rate and breathing to some extent; usually 5 or 6 on a 0–10 scale. E.g., brisk walking, dancing, swimming, level cycling.</div></div>
+      <div class="flip"><div class="front">Vigorous intensity: how hard?</div><div class="back">Greatly increases heart rate and breathing; usually 7 or 8 on a 0–10 scale. E.g., jogging, singles tennis, continuous laps, uphill cycling.</div></div>
+      <div class="flip"><div class="front">Bone-strengthening activity</div><div class="back">Produces impact or tension force on bones, promoting bone growth and strength. E.g., running, jumping rope, lifting weights.</div></div>
+      <div class="flip"><div class="front">Muscle-strengthening activity</div><div class="back">Increases skeletal muscle strength, power, endurance and mass: strength training, resistance training, muscular strength and endurance exercises.</div></div>
+    </div>
+
+    <div class="widget" id="w-act">
+      <div class="w-head"><span class="w-badge">Checker</span><h4>Does this patient meet Table 2-2?</h4></div>
+      <div class="w-body"><noscript><p>This checker needs JavaScript; use Table 2-2 above.</p></noscript></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 7 -->
+  <section class="sec" id="sleep" data-toc="Sleep hygiene &amp; OSA">
+    <h2>Sleep hygiene</h2>
+
+    <div class="stats">
+      <div class="stat"><span class="n">7–9 h</span><span class="l">per night appears optimal for health in adults aged ≥18 years</span></div>
+      <div class="stat"><span class="n">&lt;7 h</span><span class="l">is associated with adverse outcomes</span></div>
+    </div>
+
+    <div class="compare">
+      <div><h4>Sleeping &lt;7 h is associated with</h4>
+        <ul>
+          <li>Obesity, diabetes, elevated blood pressure</li>
+          <li>Cardiovascular disease, depression</li>
+          <li>All-cause mortality</li>
+          <li>Physiologic disturbances: <b>impaired immune function, increased pain sensitivity, impaired cognitive performance</b></li>
+        </ul>
+      </div>
+      <div><h4>Appropriate sleep is associated with</h4>
+        <ul>
+          <li>More success in <b>weight loss</b></li>
+          <li>Better <b>blood pressure control</b> in patients with hypertension</li>
+          <li>Improved <b>mental health and performance</b></li>
+        </ul>
+      </div>
+    </div>
+    <p>Regular sleep of <b>more than 9 h</b> per night is appropriate for <b>children and adolescents</b> or individuals <b>recovering from sleep deprivation or illness</b>; for most individuals, its effects on health are <b>uncertain</b>.</p>
+
+    <h3 id="sleep-counsel">Counseling on sleep</h3>
+    <ul>
+      <li>Patients often worry about the <b>quantity and quality</b> of their sleep. With aging, <b>both tend to decline</b>, even without overt sleep disorders.</li>
+      <li>A <b>sleep log</b> may help in understanding different types of insomnia and sleep disorders.</li>
+      <li>Habits that may help: <b>daily activity to promote fatigue</b>, <b>avoiding eating and drinking alcohol too close to bedtime</b>, and <b>regular daily sleep habits</b>.</li>
+      <li><b>Regular use of sedative medications should generally be discouraged</b>, given the high potential for dependence, addiction and altered sleep quality.</li>
+    </ul>
+
+    <h3 id="osa">Disorders of sleep: obstructive sleep apnea</h3>
+    <p>Sleep-related breathing disorders, including <b>obstructive sleep apnea (OSA)</b>, are highly prevalent and increasing in our aging and increasingly overweight population.</p>
+    <div class="stats">
+      <div class="stat"><span class="n">9–38%</span><span class="l">possible prevalence of clinically important OSA in the general adult population (recent systematic review)</span></div>
+      <div class="stat"><span class="n">~40 million</span><span class="l">adults affected in the United States</span></div>
+      <div class="stat"><span class="n">~1 billion</span><span class="l">adults affected worldwide (“nearly a billion”)</span></div>
+    </div>
+    <p>Rates are higher in <b>men vs women</b>, <b>older vs younger adults</b>, and those with <b>higher vs lower body mass index (BMI)</b>.</p>
+
+    <ul>
+      <li><b>Who may benefit from screening</b> (before considering a formal sleep study): persistent complaints of <b>poor sleep quality</b>, <b>excessive daytime somnolence</b>, or <b>witnessed apneic spells</b>.</li>
+      <li><b>Screening tools</b> (among others):
+        <ul>
+          <li><b>Epworth Sleepiness Scale</b></li>
+          <li><b>STOP</b> Questionnaire: <b>S</b>noring, <b>T</b>iredness, <b>O</b>bserved apnea, high blood <b>P</b>ressure</li>
+          <li><b>STOP-Bang</b> Questionnaire: STOP plus assessment of <b>B</b>MI, <b>a</b>ge, <b>n</b>eck circumference and <b>g</b>ender</li>
+        </ul>
+      </li>
+    </ul>
+    <div class="acronym">
+      <div><span class="letter">S</span><div class="body"><b>Snoring</b></div></div>
+      <div><span class="letter">T</span><div class="body"><b>Tiredness</b></div></div>
+      <div><span class="letter">O</span><div class="body"><b>Observed apnea</b></div></div>
+      <div><span class="letter">P</span><div class="body"><b>High blood Pressure</b></div></div>
+      <div><span class="letter">B</span><div class="body"><b>BMI</b></div></div>
+      <div><span class="letter">A</span><div class="body"><b>Age</b></div></div>
+      <div><span class="letter">N</span><div class="body"><b>Neck circumference</b></div></div>
+      <div><span class="letter">G</span><div class="body"><b>Gender</b></div></div>
+    </div>
+    <aside class="callout evidence"><p class="callout-title">USPSTF position</p>
+      <p>The U.S. Preventive Services Task Force found the current evidence <b>insufficient to assess the balance of benefits and harms of screening for OSA in asymptomatic adults</b>, owing to a lack of validation data in primary care settings.</p>
+    </aside>
+    <aside class="callout pearl"><p class="callout-title">Clinical pearl</p>
+      <p>Despite that, the high prevalence and significant health consequences of sleep apnea mean clinicians should <b>stay alert for it</b>, particularly in <b>obese patients with excessive daytime somnolence or witnessed apnea episodes</b>. Other sleep disorders, such as <b>restless leg syndrome</b>, may be identified with simple history.</p>
+    </aside>
+  </section>
+
+  <!-- ============================================================ 8 -->
+  <section class="sec" id="weight" data-toc="Weight management">
+    <h2>Weight management</h2>
+
+    <p>Overweight and obesity are prevalent in <b>epidemic proportions</b> in the United States and other industrialized nations (Chaps. 413 and 414).</p>
+    <div class="stats">
+      <div class="stat"><span class="n">~10% → ~35%</span><span class="l">prevalence of obesity in the United States, since 1985</span></div>
+      <div class="stat"><span class="n">~40%</span><span class="l">current prevalence of overweight</span></div>
+    </div>
+    <ul>
+      <li>Overweight and obesity <b>disproportionately affect</b> people in lower socioeconomic strata and many underrepresented populations, including individuals who identify as <b>Black, Latino and American Indian</b>.</li>
+      <li>In <b>all race/ethnic groups</b>, both are associated with adverse consequences: <b>diabetes, certain cancers, cardiovascular diseases and degenerative joint disease</b>.</li>
+    </ul>
+    <aside class="callout pitfall"><p class="callout-title">Don’t miss eating disorders</p>
+      <p>Anorexia and bulimia are much less common but have major health consequences. Suspect them particularly in <b>younger women</b> with a history of <b>rapid weight shifts, electrolyte disturbances or underweight status</b>.</p>
+    </aside>
+
+    <h3 id="weight-steps">A stepwise approach</h3>
+    <p>Weight loss is one of the <b>most difficult preventive interventions</b> to achieve and sustain. Several factors help, and <b>early referral to a dietician</b> can be very helpful.</p>
+    <ol class="steps">
+      <li><b>First goal: weight stabilization</b>Many risks of overweight and obesity are driven more strongly by <b>continued weight gain</b> than by overweight/obese status per se. Finding initial strategies for weight maintenance can be a successful first step for many patients.</li>
+      <li><b>No standard solution</b>For those who can move on to weight loss, help them understand there is no standard solution. <b>Experimentation and documentation are key.</b> Tools: food and weight logs, activity logs and smart phone apps.</li>
+      <li><b>Structured options</b>Some patients respond best to structured approaches such as <b>intermittent fasting regimens</b> or <b>commercial dietary programs where meals are provided</b>. Any approach can be tried with or without social group supports.</li>
+      <li><b>Negative calorie balance</b>The key construct, achieved by <b>reduced caloric intake plus increased physical activity</b>. Patients may already know from prior attempts what combination works for them. Some cannot lose weight without more exercise; for many, cutting caloric intake is most efficient. <b>Encouraging the patient to find what works for them is most important.</b></li>
+      <li><b>Pick one diet and document</b>Well-done feeding studies show weight loss depends <b>far more on reduced caloric intake than on the relative composition of fat, protein and carbohydrate</b>. Unless there is a medical reason to prefer one approach, encourage the patient to pick one and document the results.</li>
+      <li><b>Maintain</b>Once weight loss is achieved, <b>increased activity is often required</b> to maintain it.</li>
+    </ol>
+
+    <aside class="callout evidence"><p class="callout-title">Pharmacotherapy</p>
+      <p>Newer agents (e.g., <b>GLP1 receptor agonists</b>) appear remarkably successful in helping patients achieve substantial weight loss (<b>up to 20% of baseline body weight</b>), with proven <b>short-term</b> benefits in cardiovascular risk reduction. Issues of <b>access, cost and long-term safety</b> remain.</p>
+    </aside>
+
+    <div class="reveal" data-q="A patient with obesity has gained 4 kg each year for the last 3 years and feels defeated by failed diets. What is the first therapeutic goal, and why?">
+      <p><b>Weight stabilization.</b> Many of the risks of overweight and obesity are driven more by <b>continued weight gain</b> than by overweight/obese status itself, so stopping the gain is a meaningful, achievable first success. Then, if ready, move to weight loss by experimenting (logs, apps, structured programs) and documenting what works for this patient, with early dietician referral.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 9 -->
+  <section class="sec" id="tobacco" data-toc="Tobacco cessation">
+    <h2>Tobacco cessation (see Chap. 465)</h2>
+
+    <p>Escaping nicotine dependence is another major, but critical, challenge for prevention and wellness. Nicotine’s addictive effects are well documented and <b>can last for years after successful cessation</b>.</p>
+
+    <ol class="steps">
+      <li><b>Assess history and readiness</b>A patient’s past history of cessation attempts and current readiness for change are key first steps.</li>
+      <li><b>Follow up and support</b>Frequent follow-up and reinforcement are critical elements.</li>
+      <li><b>Use medications</b>Nicotine replacement therapy and other cessation-promoting medications are additional critical elements.</li>
+      <li><b>Expect relapse</b><b>Recidivism is the rule</b>: patients should expect to resume smoking and attempt again as they journey to cessation.</li>
+    </ol>
+
+    <div class="compare">
+      <div><h4>Electronic cigarettes</h4>
+        <ul>
+          <li><b>Some evidence for benefit</b> in adult cessation of combustible tobacco.</li>
+          <li>But may <b>transfer and worsen nicotine addiction</b>.</li>
+          <li>Use by <b>adolescents and young adults who are not smokers</b> is a major public health threat: a new generation of nicotine addiction, with unknown health consequences from <b>high doses of nicotine delivered to developing organs, including the brain</b>.</li>
+        </ul>
+      </div>
+      <div><h4>Vaping other substances</h4>
+        <ul>
+          <li>Often in association with <b>flavoring compounds</b>.</li>
+          <li>Associated with <b>pulmonary and cardiovascular damage</b>.</li>
+          <li>Should be <b>actively discouraged</b>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <aside class="callout pearl"><p class="callout-title">Link back</p>
+      <p>Smoking is the chapter’s main example of why <b>positive messaging beats risk lists</b> (see <a href="#motivation">Health promotion</a>), and of a target that gives a <b>rapid fall in acute event risk</b> (see <a href="#prioritizing">Prioritizing</a>).</p>
+    </aside>
+  </section>
+
+  <!-- ============================================================ 10 -->
+  <section class="sec" id="vaccination-mental-safety" data-toc="Vaccines, mental health, safety">
+    <h2>Vaccination, mental health and addiction, accidents and suicide</h2>
+
+    <h3 id="vaccination">Vaccination (Chap. 129)</h3>
+    <p>Safe and effective vaccination against endemic and epidemic infectious diseases is one of the <b>major advances in public health</b> that has increased health and longevity worldwide. Counsel patients about <b>age-appropriate vaccinations for their children and for themselves</b>.</p>
+    <ol class="steps">
+      <li><b>Listen</b>For a patient reluctant to be vaccinated, listening to their concerns is important.</li>
+      <li><b>Explain benefits</b>To the individual, their family and their community.</li>
+      <li><b>Review harms</b>Review the low risk for potential harms.</li>
+    </ol>
+    <aside class="callout key"><p class="callout-title">Key statement</p>
+      <p>It is true to say that <b>no current vaccines are ever worse than the disease they prevent</b>, although side effects may occur rarely. Thorough knowledge of the data on side-effect rates and efficacy helps the clinician help the patient make a <b>fully informed decision</b>.</p>
+    </aside>
+
+    <h3 id="mental-health">Mental health</h3>
+    <ul>
+      <li>Assess for <b>depression and cognitive impairment</b> when patients exhibit symptoms or they or their family members express concerns.</li>
+      <li>Both are common, play a major role in <b>reducing quality of life</b>, and are high on patients’ lists of concerns, <b>even if not clearly expressed</b>.</li>
+      <li>Depression screening tools: reviewed in Chap. 463.</li>
+      <li><b>Anticipate</b> cognitive decline with aging or comorbid illness, including depression. Rapid, widely available and effective assessment tools: the <b>General Practitioner Assessment of Cognition</b> and the <b>Mini-Cog</b> test.</li>
+    </ul>
+
+    <h3 id="alcohol-opioids">Alcohol and opioids (see Chaps. 464 and 467)</h3>
+    <ul>
+      <li>Alcohol dependence and abuse are <b>common and underdiagnosed</b>. Rapid screening tools have proven efficacy in identifying patients with alcohol problems.</li>
+      <li>In a systematic review, the <b>CAGE</b> questionnaire was <b>most effective</b> at identifying alcohol abuse and dependence, with <b>reasonable sensitivity and high specificity</b>.</li>
+      <li>The present <b>opioid epidemic</b> in the United States is a new and substantial public health challenge given these drugs’ high potential for dependency and abuse. Rapid screening tools are available for opioid dependence.</li>
+    </ul>
+    <div class="acronym">
+      <div><span class="letter">C</span><div class="body"><b>Cut down</b></div></div>
+      <div><span class="letter">A</span><div class="body"><b>Annoyed</b></div></div>
+      <div><span class="letter">G</span><div class="body"><b>Guilty</b></div></div>
+      <div><span class="letter">E</span><div class="body"><b>Eye opener</b></div></div>
+    </div>
+
+    <h3 id="safety">Accidents and suicide</h3>
+    <ul>
+      <li>Regularly assess patient safety with <b>simple questions</b> about <b>seat belt use, domestic violence and gun safety in the home</b>; this remains an important part of health promotion and wellness.</li>
+      <li>Longstanding recommendations to <b>assess suicidal ideation</b> in patients with <b>depression or a history of suicide attempts</b> remain relevant.</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ 11 -->
+  <section class="sec" id="approach" data-toc="Approach to the patient">
+    <h2>Approach to the patient</h2>
+
+    <aside class="callout key"><p class="callout-title">The point</p>
+      <p>In a visit focused on health assessment, promotion and prevention, the <b>basic skills of history-taking are of paramount importance</b>, and the plan only works with the patient’s <b>engagement and buy-in</b>.</p>
+    </aside>
+
+    <ul>
+      <li>Much of the evaluation, counseling and management needs the patient’s engagement to help them <b>recognize contributing behaviors</b> and to <b>promote adherence</b> to therapeutic plans.</li>
+      <li>So, beyond standard history-taking, skills such as <b>motivational interviewing</b> and <b>eliciting patient commitments and contracting</b> may be of significant value.</li>
+      <li>Tools for screening, monitoring and chronic management, <b>online and through wearable devices and mobile health technologies</b>, are expanding rapidly, with uncertain implications. <b>Major research gaps</b> remain on how best to use these technologies to improve outcomes.</li>
+      <li><b>Behavioral economics</b> is being explored to better understand the psychology of decision-making and incentives as a way to improve lifestyle choices and adherence (Chap. 494).</li>
+    </ul>
+
+    <h3 id="wellness-time">Using the limited time of a wellness visit</h3>
+    <ol class="steps">
+      <li><b>Prioritize what matters</b>Time is limited in a wellness visit or periodic health examination (not driven by specific patient issues). Prioritize assessment and counseling for factors that affect <b>longevity, health span and quality of life</b> over low-yield approaches such as the <b>annual comprehensive physical examination in an asymptomatic patient</b>.</li>
+      <li><b>Set expectations</b>Setting clear expectations for the content of a wellness visit may be a first step.</li>
+      <li><b>Follow up</b>Scheduling follow-up visits for findings, or to continue indicated counseling, is an important step toward better health outcomes.</li>
+    </ol>
+
+    <div class="widget" id="w-plan">
+      <div class="w-head"><span class="w-badge">Planner</span><h4>Build a wellness-visit plan from a patient profile</h4></div>
+      <div class="w-body"><noscript><p>This planner needs JavaScript.</p></noscript></div>
+    </div>
+
+    <aside class="callout case"><p class="callout-title">Worked case (teaching example built from the chapter)</p>
+      <p>A 58-year-old man attends his “annual physical.” He smokes, sleeps about 5 h a night, snores loudly with witnessed pauses in breathing, is obese and has been gaining weight. BP is elevated and he has dyslipidemia. He says he is “not sure where to start.”</p>
+      <ul>
+        <li><b>Skip</b> a head-to-toe comprehensive exam; spend the time on age-appropriate screening, immunizations and counseling.</li>
+        <li><b>Start with</b> blood pressure control and smoking cessation (fastest reduction in acute event risk), using positive health goals, NRT or other cessation medications, frequent follow-up, and the expectation that relapse is normal.</li>
+        <li><b>Be alert for OSA</b> (obese, witnessed apneas): screen with Epworth, STOP or STOP-Bang before considering a sleep study. Counsel that &lt;7 h of sleep is linked to obesity, hypertension, diabetes and mortality.</li>
+        <li><b>Weight:</b> first aim for stabilization; consider dietician referral.</li>
+        <li><b>Schedule follow-up</b> to continue counseling rather than trying to cover everything at once.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- ============================================================ 12 -->
+  <section class="sec" id="further-reading" data-toc="Further reading">
+    <h2>Further reading</h2>
+    <details class="more"><summary>References cited by the chapter <span class="hint">6 items</span></summary>
+      <div class="body"><ul class="refs">
+        <li>Boulware LE et al: Systematic review: The value of the periodic health evaluation. Ann Intern Med 146:289, 2007.</li>
+        <li>Dietary Guidelines for Americans, 2020–2025. Washington, DC: U.S. Department of Agriculture and U.S. Department of Health and Human Services; 2020. Available at https://www.dietaryguidelines.gov/sites/default/files/2020-12/Dietary_Guidelines_for_Americans_2020-2025.pdf.</li>
+        <li>Krogsboll LT et al: General health checks in adults for reducing morbidity and mortality from disease. Cochrane Database Syst Rev 1:CD009009, 2019.</li>
+        <li>Lloyd-Jones DM et al: Life’s Essential 8: Updating and enhancing the American Heart Association’s Construct of Cardiovascular Health: A presidential advisory from the American Heart Association. Circulation 146:e18, 2022.</li>
+        <li>U.S. Department of Health and Human Services: Physical Activity Guidelines for Americans, 2nd ed. Washington, DC: U.S. Department of Health and Human Services; 2018. Available at https://health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf.</li>
+        <li>U.S. Preventive Services Task Force webpage. Available at https://www.uspreventiveservicestaskforce.org/uspstf/.</li>
+      </ul></div>
+    </details>
+  </section>
+
+  <section class="review" id="review">
+    <div class="review-head"><h2>Review</h2></div>
+    <div class="review-grid">
+      <script type="application/json" class="flashcards" data-title="Flashcards · Chapter 2">
+      [
+        {"q": "What does “compression of morbidity” mean?", "a": "Reducing the amount of burden and time spent with disease before dying, i.e., pushing morbidity toward the end of the life span. Since all patients eventually die, it becomes the ultimate goal of prevention."},
+        {"q": "What does “squaring the curve” refer to (Fig. 2-1)?", "a": "Changing the stock-of-health curve from normative aging (steady, accelerating decline) to a curve that stays near full health until shortly before a later death: extending both life and healthy life."},
+        {"q": "Define tertiary prevention and give the chapter’s example.", "a": "Rapid action to prevent imminent death and preserve organ function in acute illness, e.g., thrombolysis or thrombectomy in acute ischemic stroke."},
+        {"q": "Define secondary prevention and give the chapter’s example.", "a": "Avoiding recurrence of disease and death in someone already affected, e.g., tamoxifen after surgically treated early-stage ER-positive breast cancer (reduces recurrence, including contralateral, and death)."},
+        {"q": "Define primary prevention and give the chapter’s example.", "a": "Reducing the risk of incident disease in people with one or more risk factors, e.g., treating elevated BP in people without CVD, which reduces stroke, heart failure and coronary heart disease."},
+        {"q": "What is primordial prevention, and when was it introduced?", "a": "Prevention of the development of risk factors themselves (not just disease), via upstream determinants such as eating patterns, physical activity and environmental/social determinants. First introduced in 1979."},
+        {"q": "Hypertensive patients treated back to <120/<80 mmHg have what cardiovascular risk compared with people who never needed treatment?", "a": "Twice the risk of cardiovascular events (though lower than untreated hypertensives), because time spent with elevated BP causes target organ damage that cannot be fully reversed."},
+        {"q": "What happens to people who keep optimal levels of all major CV risk factors into middle age?", "a": "They essentially abolish their lifetime CVD risk, live substantially longer, and have a lower burden and later onset of other chronic illnesses (compression of morbidity)."},
+        {"q": "How does screening differ from prevention?", "a": "Screening detects disease at its earliest stages, when treatment is likely more efficacious (Chap. 6). It can serve prevention when it identifies preclinical markers such as dyslipidemia or hyperglycemia."},
+        {"q": "List the eight Life’s Essential 8 metrics.", "a": "Diet, physical activity, sleep, nicotine exposure, body mass index, blood lipids, glycemia and blood pressure."},
+        {"q": "How is the Life’s Essential 8 overall score calculated?", "a": "Each metric is scored 0–100 (higher is better); the overall score is the average of the eight (also 0–100)."},
+        {"q": "When did the AHA define “cardiovascular health”, and when was it expanded to Life’s Essential 8?", "a": "Defined in 2010; updated and expanded to eight metrics in 2022."},
+        {"q": "Why does focusing on health promotion help adherence?", "a": "Risk information alone rarely motivates behavior change; empowering patients with strategies toward positive health goals (after discussing risk) gives better adherence and long-term outcomes."},
+        {"q": "What proportion of patients take recommended secondary prevention drugs (e.g., statins) 1 year after MI?", "a": "Only ~50%, even in high-functioning health systems."},
+        {"q": "Name the barriers to secondary prevention listed in the chapter.", "a": "Costs, time, patient health literacy, and patient and caregiver capacity to organize the regimen."},
+        {"q": "If a patient has both significant hypertension and dyslipidemia and no preference, which do you treat first?", "a": "Blood pressure: it is both a chronic risk factor and an acute trigger, so controlling it reduces acute event risk fastest. Smoking cessation is similarly rapid."},
+        {"q": "What do periodic health evaluations do for total mortality?", "a": "Randomized trials consistently show no benefit (and no harm) for total mortality."},
+        {"q": "What benefits do periodic health evaluations have?", "a": "More diagnosis of conditions such as hypertension and dyslipidemia, better delivery of preventive services (Pap smears, FOBT, cholesterol screening), and less patient worry."},
+        {"q": "What should a prevention-focused periodic evaluation include?", "a": "Age-appropriate screening tests for chronic disease and risk factors, preventive interventions (immunizations, chemoprevention for at-risk people) and preventive counseling. Not a low-yield comprehensive physical exam."},
+        {"q": "What standard must a service meet for a USPSTF Guide to Clinical Preventive Services recommendation?", "a": "A high degree of certainty that it provides at least moderate net clinical benefit (benefits outweigh harms significantly and to a reasonable magnitude)."},
+        {"q": "What share of premature, preventable deaths and disability do adverse behaviors and lifestyles contribute to?", "a": ">75%."},
+        {"q": "What fraction of Americans achieve an optimal heart-healthy eating pattern (NHANES)?", "a": "Fewer than 1%."},
+        {"q": "Describe the USDA healthy plate.", "a": "50% vegetables and whole fruits; the rest whole grains and lean protein foods. It replaced the food pyramid."},
+        {"q": "What are the Table 2-1 limits for added sugars, saturated fat and sodium?", "a": "Added sugars <10% of calories/day from age 2 (none before age 2); saturated fat <10% of calories/day from age 2; sodium <2300 mg/d (less for children <14)."},
+        {"q": "Which named healthy eating pattern closely follows DASH?", "a": "The “Healthy U.S.-Style Dietary Pattern.” Alternatives: Healthy Mediterranean-Style and Healthy Vegetarian patterns (differ more in emphasis than content); the patterns suit ~97% of the population."},
+        {"q": "Recommended caloric intake range across ages (chapter example)?", "a": "From 1000 calories/d for sedentary 2-year-olds to 3200 calories/d for active 16–18-year-old young men; intake peaks in late adolescence/early adulthood, then declines."},
+        {"q": "Adult aerobic activity recommendation?", "a": "150 min moderate or 75 min vigorous per week (Table 2-2: 150–300 moderate or 75–150 vigorous, or an equivalent combination), in episodes of ≥5 min, spread through the week, plus muscle-strengthening ≥2 days/week."},
+        {"q": "Activity recommendation for ages 6–17?", "a": "≥60 min/day of moderate-to-vigorous activity, mostly aerobic, including vigorous, muscle-strengthening and bone-strengthening activity on at least 3 days a week each."},
+        {"q": "What is specific to the ≥65 activity guidelines?", "a": "Multicomponent activity with balance training plus aerobic and muscle-strengthening; effort relative to fitness; understanding how chronic conditions affect safe activity; if 150 min is not possible, be as active as abilities allow."},
+        {"q": "How is the risk of sudden cardiac death during exercise managed?", "a": "Risk rises with exercise time but is substantially mitigated by training, so increase aerobic duration gradually, aiming for ≥30 min 5 times/week; then add intervals."},
+        {"q": "What happens to troponin in endurance athletes?", "a": "Routinely elevated at the end of a race, but lower in well-trained athletes. Extreme endurance events are linked to measurable myocardial damage and other organ risks."},
+        {"q": "Optimal adult sleep duration, and what <7 h is associated with?", "a": "7–9 h. Less than 7 h: obesity, diabetes, elevated BP, CVD, depression, all-cause mortality, impaired immunity, increased pain sensitivity, impaired cognition."},
+        {"q": "What do STOP and STOP-Bang stand for?", "a": "STOP: Snoring, Tiredness, Observed apnea, high blood Pressure. STOP-Bang adds BMI, age, neck circumference and gender."},
+        {"q": "Prevalence of clinically important OSA in adults?", "a": "Possibly 9–38% (higher in men, older adults and higher BMI); ~40 million US adults and nearly a billion worldwide."},
+        {"q": "What is the first therapeutic goal in weight management?", "a": "Weight stabilization, because many risks are driven more by continued weight gain than by overweight/obese status itself."},
+        {"q": "What determines weight loss more: calories or macronutrient composition?", "a": "Reduction of caloric intake, far more than the relative fat, protein and carbohydrate composition (well-done feeding studies)."},
+        {"q": "What weight loss do GLP1 receptor agonists achieve, and what are the caveats?", "a": "Up to 20% of baseline body weight, with proven short-term CV risk reduction; issues of access, cost and long-term safety remain."},
+        {"q": "What does CAGE stand for and how does it perform?", "a": "Cut down, Annoyed, Guilty, Eye opener. Most effective at identifying alcohol abuse/dependence in a systematic review: reasonable sensitivity, high specificity."},
+        {"q": "Name two rapid cognitive assessment tools from the chapter.", "a": "The General Practitioner Assessment of Cognition and the Mini-Cog test."},
+        {"q": "Which safety questions should be asked regularly?", "a": "Seat belt use, domestic violence and gun safety in the home; plus assessment of suicidal ideation in patients with depression or prior suicide attempts."}
+      ]
+      </script>
+      <script type="application/json" class="quiz" data-title="Self-test · Chapter 2">
+      [
+        {"q": "A 64-year-old woman with acute ischemic stroke undergoes thrombectomy within hours of onset. Which level of prevention is this?", "options": ["Primordial", "Primary", "Secondary", "Tertiary"], "answer": 3, "explain": "Tertiary prevention is rapid action to prevent imminent death and preserve organ function in acute illness; the chapter’s example is thrombolysis or thrombectomy in acute ischemic stroke."},
+        {"q": "Tamoxifen for a woman after surgery for early-stage ER-positive breast cancer is an example of:", "options": ["Secondary prevention", "Primary prevention", "Screening", "Primordial prevention"], "answer": 0, "explain": "Secondary prevention aims to avoid recurrence of disease and death in someone already affected; tamoxifen reduces recurrent breast cancer (including contralateral) and death."},
+        {"q": "Which statement about primordial prevention is correct?", "options": ["It refers to treating risk factors once they appear", "It was first introduced in 2010 by the AHA", "It focuses on preventing the development of risk factors, relying heavily on public health and social policy", "It is a form of disease screening"], "answer": 2, "explain": "Primordial prevention (introduced in 1979) prevents risk factors from developing, targeting upstream determinants (eating, activity, environmental and social determinants), with strong reliance on public health and social policy. 2010 was when the AHA defined cardiovascular health."},
+        {"q": "Compared with people who maintained optimal BP without medication, hypertensive patients treated back to <120/<80 mmHg have:", "options": ["The same cardiovascular risk", "About twice the risk of cardiovascular events", "Lower risk, because treatment reverses target organ damage", "Higher risk than untreated hypertensives"], "answer": 1, "explain": "Treated patients have lower risk than untreated hypertensives but twice the risk of those who never developed hypertension; damage from time with elevated BP cannot be fully reversed."},
+        {"q": "How is the overall Life’s Essential 8 cardiovascular health score derived?", "options": ["Sum of eight metrics each scored 0–1", "The lowest of the eight metric scores", "Only the four biological metrics are averaged", "Average of eight metrics each scored 0–100"], "answer": 3, "explain": "Each of the eight metrics (diet, physical activity, sleep, nicotine exposure, BMI, blood lipids, glycemia, blood pressure) is scored 0–100, and overall health is their average, also 0–100."},
+        {"q": "Which of the following is NOT one of the Life’s Essential 8 metrics?", "options": ["Sleep", "Alcohol intake", "Nicotine exposure", "Glycemia"], "answer": 1, "explain": "The eight are diet, physical activity, sleep, nicotine exposure, body mass index, blood lipids, glycemia and blood pressure. Alcohol is not one of them."},
+        {"q": "A patient has significant hypertension and dyslipidemia and cannot decide what to tackle first. The chapter recommends starting with:", "options": ["Blood pressure control, because BP is also an acute trigger for cardiovascular events", "Lipid lowering, because statins have the strongest evidence", "Weight loss, because it improves both", "Waiting until the patient chooses"], "answer": 0, "explain": "When the patient is uncertain, focus on the risk factors whose control gives the most rapid reduction in acute events. BP is both a chronic risk factor and an acute trigger, so start there. Smoking cessation is similarly rapid."},
+        {"q": "Even in high-functioning health systems, roughly what proportion of patients take recommended secondary prevention medications such as statins 1 year after MI?", "options": ["~25%", "~75%", "~50%", "~90%"], "answer": 2, "explain": "Numerous studies show only ~50% are taking recommended, evidence-based secondary prevention medications by 1 year after MI."},
+        {"q": "According to systematic reviews of randomized trials, periodic health evaluations in unselected asymptomatic adults:", "options": ["Reduce total mortality substantially", "Increase total mortality through overtesting", "Clearly reduce cardiovascular mortality", "Show no benefit and no harm for total mortality"], "answer": 3, "explain": "Reviews consistently show lack of benefit and lack of harm for total mortality; overall no benefit for cancer- or CV-specific mortality. They still improve diagnosis and delivery of preventive services."},
+        {"q": "Which component of a wellness visit does the chapter describe as very low yield in asymptomatic adults?", "options": ["Age-appropriate screening tests", "Routine annual comprehensive physical examination", "Immunizations", "Preventive counseling"], "answer": 1, "explain": "Routine annual comprehensive physical examinations of asymptomatic adults have very low yield and take an inordinate amount of time that is better spent on assessment and counseling."},
+        {"q": "Which Table 2-1 limit is correct?", "options": ["Sodium less than 2300 mg/d, and even less for children younger than 14", "Saturated fat less than 20% of calories per day", "Added sugars less than 10% of calories from birth onward", "Alcohol up to 2 drinks/day for both men and women"], "answer": 0, "explain": "Sodium <2300 mg/d (less for children <14); saturated fat <10% from age 2; added sugars <10% from age 2 and avoided entirely before age 2; alcohol ≤2 drinks/day for men and ≤1 for women."},
+        {"q": "The USDA healthy plate recommends that half the plate consist of:", "options": ["Whole grains and lean protein", "Lean protein and low-fat dairy", "Vegetables and whole fruits", "Healthy oils, nuts and seeds"], "answer": 2, "explain": "Fifty percent of the plate should be vegetables and whole fruits, with the remaining portions for whole grains and lean protein foods."},
+        {"q": "A 45-year-old walks briskly for 150 min a week, spread through the week, but does no muscle-strengthening. Using Table 2-2, which statement is correct?", "options": ["He meets all of the adult recommendations", "He meets the aerobic target (brisk walking is moderate intensity) but should also do muscle-strengthening activity on 2 or more days a week", "He meets neither target, because brisk walking is vigorous intensity", "Muscle-strengthening is recommended only for adults aged 65 years or older"], "answer": 1, "explain": "Table 2-2 recommends at least 150 min of moderate-intensity aerobic activity a week (brisk walking is a listed example of moderate intensity), preferably spread through the week, plus muscle-strengthening activities of moderate or greater intensity involving all major muscle groups on 2 or more days a week for adults aged 18–64 years."},
+        {"q": "Regarding sudden cardiac death during exercise, the chapter advises:", "options": ["Avoiding aerobic exercise after age 50", "Starting with high-intensity intervals to build fitness fast", "Limiting all sessions to under 10 min", "Increasing aerobic duration gradually, aiming for ≥30 min 5 times a week, because training mitigates the risk"], "answer": 3, "explain": "Risk rises with time spent exercising but is substantially mitigated by training effects; build duration gradually, then add interval training once a comfortable duration is reached."},
+        {"q": "Which statement about sleep is supported by the chapter?", "options": ["Sleeping <7 h is associated with obesity, diabetes, hypertension, CVD, depression and all-cause mortality", "Regular use of sedatives is recommended for older adults with poor sleep", "Sleep >9 h is clearly beneficial for most adults", "The USPSTF recommends OSA screening in all asymptomatic adults"], "answer": 0, "explain": "7–9 h is optimal; <7 h has these associations. Sedatives should generally be discouraged; the effects of >9 h are uncertain for most people; and the USPSTF found insufficient evidence to assess OSA screening in asymptomatic adults."},
+        {"q": "In weight management, the chapter’s first therapeutic goal is:", "options": ["A low-carbohydrate diet", "Starting a GLP1 receptor agonist", "Weight stabilization", "Losing 10% of body weight in 3 months"], "answer": 2, "explain": "Aim first for weight stabilization: many risks are driven more by continued weight gain than by overweight/obese status itself. Weight loss depends far more on calorie reduction than on macronutrient composition."},
+        {"q": "Which statement about tobacco cessation is correct according to the chapter?", "options": ["Relapse means the approach has failed and should be abandoned", "Recidivism is the rule; patients should expect to relapse and try again", "E-cigarettes are recommended for adolescents who want to avoid smoking", "Listing the risks of smoking is the most effective counseling strategy"], "answer": 1, "explain": "Recidivism is the rule. E-cigarettes may help some adults quit combustible tobacco but threaten adolescents and young adults. Risk lists alone lead to inertia and therapeutic nihilism."},
+        {"q": "In a systematic review, which questionnaire was most effective at identifying alcohol abuse and dependence?", "options": ["STOP-Bang", "Mini-Cog", "Epworth Sleepiness Scale", "CAGE"], "answer": 3, "explain": "CAGE (cut down, annoyed, guilty, eye opener) was most effective, with reasonable sensitivity and high specificity. STOP-Bang and Epworth screen for sleep apnea; Mini-Cog assesses cognition."}
+      ]
+      </script>
+    </div>
+  </section>
+
+</main>
+</div>
+</body>
+</html>

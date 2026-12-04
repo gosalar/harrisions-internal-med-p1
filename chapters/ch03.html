@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 3 · Vaccine Opposition and Hesitancy — Harrison’s 22e · Part 1</title>
+<meta name="description" content="Why people delay or refuse vaccines, how measles outbreaks expose pockets of undervaccination, the vaccine acceptance continuum, and how to make strong, tailored vaccine recommendations.">
+<meta name="theme-color" content="#f6f1e6">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('hpim22.p1.theme'));}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();</script>
+<script defer src="../assets/js/search-index.js"></script>
+<script defer src="../assets/js/site.js"></script>
+<script defer src="../assets/js/chapters/ch03.js"></script>
+<style>
+  /* ---- ch03 widget styles (scoped) ---- */
+  #w-continuum .cont-wrap { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 760px) { #w-continuum .cont-wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+  #w-continuum .pyr { cursor: pointer; }
+  #w-continuum .pyr polygon { stroke: var(--surface); stroke-width: 3; transition: opacity .15s; }
+  #w-continuum .pyr text { font-weight: 700; font-size: 15px; fill: var(--ink); pointer-events: none; }
+  #w-continuum .pyr:focus { outline: none; }
+  #w-continuum .pyr:focus-visible polygon, #w-continuum .pyr[aria-pressed="true"] polygon { stroke: var(--ink); stroke-width: 3.5; }
+  #w-continuum .pyr[aria-pressed="false"] polygon { opacity: .55; }
+  #w-continuum .t0 polygon { fill: var(--green); } #w-continuum .t1 polygon { fill: var(--green-soft); }
+  #w-continuum .t2 polygon { fill: var(--blue-soft); } #w-continuum .t3 polygon { fill: var(--gold-soft); }
+  #w-continuum .t4 polygon { fill: var(--coral-soft); }
+  #w-continuum .t0 text { fill: var(--surface); }
+  #w-continuum .brace { stroke: var(--muted); fill: none; stroke-width: 2; }
+  #w-continuum .brace-l { font-size: 13px; fill: var(--muted); }
+  #w-continuum .cont-panel h5 { margin: 0 0 6px; font: 700 1.05rem/1.3 var(--serif); }
+  #w-continuum .cont-panel .appr { display: inline-block; margin: 0 6px 8px 0; padding: 4px 10px; border-radius: 99px; font-size: 13px; font-weight: 600; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line); }
+  #w-continuum .cont-panel ul { margin: 6px 0 10px; padding-left: 1.2em; }
+  #w-continuum .cont-panel li { margin: 2px 0; }
+  #w-continuum .cont-panel .lbl { font: 700 12px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 10px 0 2px; }
+  #w-outbreaks .ob-row { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 4px 10px; align-items: center; margin: 0 0 6px; }
+  #w-outbreaks .ob-row button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); cursor: pointer; border-radius: 6px; padding: 2px 0; }
+  #w-outbreaks .ob-row button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #w-outbreaks .ob-lab { font: 600 13.5px/1.2 var(--sans); color: var(--ink-soft); }
+  #w-outbreaks .ob-track { position: relative; height: 22px; background: var(--surface-2); border-radius: 5px; border: 1px solid var(--line); overflow: hidden; }
+  #w-outbreaks .ob-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px 0 0 4px; }
+  #w-outbreaks .ob-fill.us { background: var(--blue); } #w-outbreaks .ob-fill.ca { background: var(--coral); }
+  #w-outbreaks .ob-val { position: absolute; right: 6px; top: 2px; font: 700 13px/18px var(--mono); color: var(--ink); }
+  #w-outbreaks .ob-row.dim { opacity: .3; }
+  #w-outbreaks .ob-row.sel .ob-track { outline: 2px solid var(--ink); }
+  #w-outbreaks .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+  #w-outbreaks .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  #w-sort .sort-item { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); margin: 0 0 10px; }
+  #w-sort .sort-item p { margin: 0 0 8px; font-style: italic; }
+  #w-sort .sort-item .w-choices { margin: 0; }
+  #w-sort .sort-item .w-feedback { margin-top: 8px; }
+  #w-convo .cv-stem { padding: 12px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); margin: 0 0 12px; }
+  #w-convo .cv-stem .who { font: 700 12px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+  #w-convo .cv-opts { display: grid; gap: 8px; margin: 0 0 6px; }
+  #w-convo .cv-opts button { text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; line-height: 1.45; cursor: pointer; min-height: 44px; }
+  #w-convo .cv-opts button:hover { border-color: var(--accent); }
+  #w-convo .cv-opts button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #w-convo .cv-opts button.picked-ok { border-color: var(--green); background: var(--green-soft); }
+  #w-convo .cv-opts button.picked-no { border-color: var(--coral); background: var(--coral-soft); }
+  #w-convo .cv-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 12px; }
+  #w-convo .cv-prog { font: 600 13px/1 var(--sans); color: var(--muted); }
+</style>
+</head>
+<body data-ch="3" data-root="..">
+<div class="layout">
+<main class="chapter" id="main">
+
+  <header class="chapter-hero" id="top" data-num="3">
+    <p class="eyebrow">Part 1 · Chapter 3</p>
+    <h1>Vaccine Opposition and Hesitancy</h1>
+    <p class="authors">Julie A. Bettinger, Hana Mitchell</p>
+    <div class="hero-meta">
+      <span class="chip">⏱ ~30 min</span>
+      <span class="chip">1 figure (plus interactive version)</span>
+      <span class="chip">2 tables</span>
+      <span class="chip">4 interactives</span>
+      <a class="chip" href="#review">Flashcards &amp; quiz ↓</a>
+    </div>
+    <p class="hero-lede">Vaccines are one of the great public health wins of the twentieth century, yet delay and refusal are driving measles back into North America. The single thing most likely to tip a hesitant patient toward vaccination is a clear, strong recommendation from a clinician they trust — and that is a skill you can learn.</p>
+  </header>
+
+  <ul class="objectives" aria-label="What you will be able to do">
+    <li>Define vaccine hesitancy (WHO SAGE) and explain why coverage rates do not measure it.</li>
+    <li>Use measles outbreak data to explain herd immunity thresholds, hidden pockets of undervaccination and the role of returning travellers.</li>
+    <li>Place a patient on the vaccine acceptance continuum and analyse their hesitancy with the 3 Cs: complacency, convenience and confidence.</li>
+    <li>Describe the social and cultural trends (individualised care, parenting norms, traditional and social media) behind today’s crisis of confidence.</li>
+    <li>Make a recommendation that is strong, tailored, transparent, supported by resources and revisited — choosing a presumptive or participatory style appropriately.</li>
+    <li>Handle missed opportunities, newer vaccines, adverse events, access inequities, cultural safety and outright refusal.</li>
+  </ul>
+
+  <div class="tldr">
+    <h2>The big ideas</h2>
+    <ol>
+      <li><b>Hesitancy = delay or refusal despite availability.</b> It is complex and context specific, varying with time, place, patient and vaccine — and it is old (as old as Jenner’s smallpox vaccine), but today’s version is amplified into a <b>crisis of confidence</b>.</li>
+      <li><b>National averages hide pockets.</b> Measles needs <b>93–95%</b> coverage for herd immunity; US and Canadian one-dose coverage at age 2 is <b>92%</b>, and clustered unvaccinated communities plus returning travellers have produced repeated outbreaks since 2010.</li>
+      <li><b>Acceptance is a continuum</b> (active demand → minor doubts → many doubts → late and selective → refuses). Most people sit at the accepting end; where a patient sits determines how you talk.</li>
+      <li><b>The 3 Cs</b> — complacency, convenience, confidence — explain why a given person hesitates; eroding confidence is the main driver today.</li>
+      <li><b>A strong recommendation from a trusted clinician</b> is the most common reason people vaccinate. Make it at every encounter, even if you do not give vaccines yourself.</li>
+      <li><b>Five features of a good recommendation:</b> strong, tailored, transparent and accurate, backed by accessible resources, and revisited.</li>
+      <li><b>Presumptive</b> wording gets higher uptake; <b>participatory</b> wording suits patients with many doubts, late/selective patients and those inclined to refuse — and keeps the dialogue alive.</li>
+      <li><b>Don’t miss opportunities</b>: every visit, every age; follow through, report adverse events, address inequity, practise cultural safety, and keep the door open for refusers.</li>
+    </ol>
+  </div>
+
+  <!-- ============ 1. WHY IT MATTERS ============ -->
+  <section class="sec" id="why" data-toc="Why hesitancy matters">
+    <h2>Why vaccine hesitancy matters now</h2>
+    <p><b>The point:</b> vaccines have transformed the burden of infectious disease, but distrust — old in origin, newly amplified — is eroding their effect. Clinicians sit exactly where that distrust can be addressed.</p>
+
+    <div class="cards two">
+      <div class="card"><span class="tag">Achievement</span><h4>What vaccines did</h4><p>Counted among the top public health achievements of the <b>twentieth century</b>: dramatic falls in morbidity and mortality from vaccine-preventable diseases, and a contribution to eliminating, controlling and preventing infection that is hard to overstate.</p></div>
+      <div class="card"><span class="tag">Not new</span><h4>An old problem</h4><p>Hesitancy has existed since <b>Edward Jenner</b> introduced the first vaccine (against <b>smallpox</b>) in the <b>eighteenth century</b>, and was present well before COVID-19. In <b>2019</b> the <b>WHO</b> listed it among the <b>ten greatest threats to public health</b>.</p></div>
+    </div>
+
+    <h3>Is today’s hesitancy different?</h3>
+    <p>Many sociologists, public health experts and health care providers (HCPs) think so. Recent <b>social and cultural trends</b>, <b>new communication formats</b> and the amplifying effect of the <b>COVID-19 pandemic</b> have combined into an unusually potent form of hesitancy that some call a <b>crisis of confidence</b> — a lack of trust in:</p>
+    <ul>
+      <li>specific vaccines and vaccine programs;</li>
+      <li>researchers, HCPs and the health care system;</li>
+      <li>pharmaceutical companies and academics;</li>
+      <li>policymakers, governments — and authority in general.</li>
+    </ul>
+
+    <h3>Different roots, the same result</h3>
+    <p>Hesitancy and opposition (delay or rejection of vaccines even though they are available) grow from different roots depending on place and population:</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Pseudoscience</span><p>False safety claims about existing vaccines — e.g., the <b>unsupported link between measles vaccine and autism</b> — have fuelled fear and lowered acceptance.</p></div>
+      <div class="card"><span class="tag">Real safety events</span><p>Some concerns were justified: <b>narcolepsy</b> was associated with one specific <b>pandemic influenza vaccine (Pandemrix)</b>.</p></div>
+      <div class="card"><span class="tag">System failure</span><p>In a few places hesitancy follows <b>failed health systems</b> or even <b>state failure</b>.</p></div>
+      <div class="card"><span class="tag">Exclusion</span><p>In some groups — certain <b>fundamentalist religious</b> and <b>alternative-culture</b> communities — it reflects exclusion from and rejection of mainstream society and allopathic care, with deep distrust of its institutions and HCPs.</p></div>
+    </div>
+    <aside class="callout key"><p class="callout-title">Uniform outcomes</p><p>Whatever the cause, the consequences are the same: <b>less demand and uptake</b>, <b>lower coverage</b> for both childhood and adult vaccines, and <b>more vaccine-preventable disease, outbreaks and epidemics</b>. Reversing this — moving people from refusal and hesitancy to acceptance and <i>active demand</i> — needs action at three levels: the <b>individual</b>, the <b>health system</b> (including public health) and the <b>state</b>.</p></aside>
+
+    <h3>Scope of this chapter</h3>
+    <ul>
+      <li>Defines hesitancy and outlines its determinants and effects in <b>North America</b> (United States and Canada).</li>
+      <li>Focuses on the clinician: studies show an <b>unambiguous, strong recommendation by a trusted HCP</b> is most often the reason patients — hesitant ones included — choose to vaccinate.</li>
+      <li>Presents counselling strategies for hesitant and resistant patients, with examples of strong recommendations.</li>
+      <li>System- and policy-level strategies are outside its scope. Some physicians work at that level; <b>every</b> physician can influence individual patients. Individual-level work alone won’t solve hesitancy — but hesitancy can’t be solved without it.</li>
+      <li>Immunization principles and vaccine use: <b>Chap. 129</b>.</li>
+    </ul>
+
+    <div class="reveal" data-q="Two patients: one fully vaccinated but anxious about vaccine safety, the other unvaccinated because the clinic is unreachable. Which one is ‘vaccine hesitant’?">
+      <p>Only the first. Hesitancy is about attitude (delay or refusal <i>despite availability</i>), not vaccination status. The second patient has an <b>access</b> problem and needs help to reach care — which is why the chapter insists on separating hesitant refusers from people who simply cannot get vaccinated.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. COVERAGE AND OUTBREAKS ============ -->
+  <section class="sec" id="outbreaks" data-toc="Coverage &amp; measles outbreaks">
+    <h2>Vaccine coverage and outbreaks: the measles lesson</h2>
+    <p><b>The point:</b> measles outbreaks over the past 15 years show what hesitancy does in practice. High national coverage can coexist with clusters of unvaccinated people that let measles spread. (Measles in detail: <b>Chap. 211</b>.)</p>
+
+    <h3>Herd immunity and the measles threshold</h3>
+    <aside class="callout def"><p class="callout-title">Herd immunity</p><p>When enough people in a population are immune — usually through vaccination — that transmission of the infection stops. The level of immunity (or vaccine coverage) needed differs between diseases.</p></aside>
+    <div class="stats">
+      <div class="stat"><span class="n">93–95%</span><span class="l">coverage needed to interrupt measles transmission (it is highly contagious)</span></div>
+      <div class="stat"><span class="n">92%</span><span class="l">one-dose measles coverage in 2-year-olds, United States</span></div>
+      <div class="stat"><span class="n">92%</span><span class="l">one-dose measles coverage in 2-year-olds, Canada</span></div>
+      <div class="stat"><span class="n">&gt;80%</span><span class="l">of cases in Table 3-1 occurred in under- or completely unvaccinated people</span></div>
+    </div>
+    <p>Despite coverage this high in young children, both countries have had numerous measles outbreaks since <b>2010</b> (Table 3-1).</p>
+
+    <div class="table-block" id="table-3-1">
+      <p class="table-cap"><span class="t-label">Table 3-1</span><span class="t-title">Measles Outbreaks in North America</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">Year/Place</th><th scope="col">No. of cases</th><th scope="col">Reason</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2010/Canada</th><td>70</td><td>An infected traveler to the 2010 Winter Olympics transmitted infection to an under- and unvaccinated local population in British Columbia.</td></tr>
+          <tr><th scope="row">2011/Canada</th><td>776</td><td>Disease was imported from France by an unvaccinated returned traveler to Quebec. The outbreak spread in a nonvaccinating religious community and outside that community. A majority of cases occurred in under- and unvaccinated persons.</td></tr>
+          <tr><th scope="row">2011/United States</th><td>118</td><td>Of 118 cases, 46 were in returned travelers from Europe and Asia/Pacific regions; 105 cases (89%) occurred in unvaccinated persons.</td></tr>
+          <tr><th scope="row">2013/United States</th><td>58</td><td>Disease was imported by a returned unvaccinated traveler from Europe. The outbreak spread in a nonvaccinating religious community in New York.</td></tr>
+          <tr><th scope="row">2014/Canada</th><td>433</td><td>Disease was imported from the Netherlands. The outbreak spread in a nonvaccinating religious community in British Columbia.</td></tr>
+          <tr><th scope="row">2014/United States</th><td>383</td><td>The outbreak occurred in nonvaccinating religious communities in Ohio.</td></tr>
+          <tr><th scope="row">2015/United States</th><td>147</td><td>A multistate/multicountry outbreak was linked to Disneyland amusement park. More than 80% of cases occurred in unvaccinated persons.</td></tr>
+          <tr><th scope="row">2015/Canada</th><td>159</td><td>Disease was imported from the United States (part of the Disneyland outbreak) by an unvaccinated traveler. The outbreak spread in a nonvaccinating religious community in Quebec.</td></tr>
+          <tr><th scope="row">2017/United States</th><td>75</td><td>The outbreak occurred in an undervaccinated community in Minnesota; 95% of patients were unvaccinated.</td></tr>
+          <tr><th scope="row">2018/United States</th><td>375</td><td>Disease was imported by returned unvaccinated travelers from Israel. The outbreak spread in nonvaccinating religious communities in New York and New Jersey.</td></tr>
+          <tr><th scope="row">2019/Canada</th><td>31</td><td>Disease was imported from Vietnam by a returned traveler to British Columbia. The outbreak spread throughout local area schools in under- and unvaccinated persons and resulted in a province-wide measles mass immunization campaign for schoolchildren.</td></tr>
+          <tr><th scope="row">2019/United States</th><td>1282</td><td>Outbreaks occurred in 10 states; 73% of cases (~935) were linked to outbreaks in nonvaccinating religious communities in New York.</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note"><i>Source:</i> Centers for Disease Control and Prevention and Public Health Agency of Canada.</p>
+    </div>
+
+    <div class="widget" id="w-outbreaks">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Measles outbreak explorer (Table 3-1)</h4></div>
+      <div class="w-body">
+        <p class="w-note">Teaching point: the same two ingredients recur — an <b>imported case</b> (often an unvaccinated returning traveller) landing in a <b>cluster of unvaccinated people</b>. Filter the outbreaks and tap a bar to read its story.</p>
+        <noscript><p>Interactive chart needs JavaScript; Table 3-1 above has the same data.</p></noscript>
+      </div>
+    </div>
+
+    <h3>What the outbreaks reveal</h3>
+    <ol class="steps">
+      <li><b>Hidden pockets</b>Many outbreaks exposed clusters of significantly under- or unvaccinated people that national coverage figures do not show.</li>
+      <li><b>The spark: returning travellers</b>Many were started by unvaccinated travellers returning from places with ongoing outbreaks or epidemics, who brought disease into an un- or undervaccinated community.</li>
+      <li><b>The spread</b>Many stayed within the nonvaccinating community, but several spread to <b>neighbouring</b> (geographically contiguous) undervaccinated communities.</li>
+      <li><b>New clusters</b>More worrying are outbreaks in communities <b>not previously identified</b> as nonvaccinating — likely pockets of people who object for <b>cultural rather than religious</b> reasons. In the past such people were not clustered densely enough to sustain measles transmission.</li>
+      <li><b>Vaccinated people get sick too</b>Some cases occur after one or even two doses. One or two doses do not always confer full immunity: <b>individual factors</b> (e.g., age, immunocompromise) affect the response, and protection can <b>wane</b>. When <b>herd immunity breaks</b> (community immunity too low to stop transmission), even fully immunized people become cases — and as vaccination falls, these nonimmune people become more identifiable.</li>
+    </ol>
+
+    <h3>Outside North America</h3>
+    <div class="compare">
+      <div><h4>About 20 years ago</h4><ul><li>Coverage was high enough in some regions, including <b>Europe</b>, that an unvaccinated traveller from a nonvaccinating community was protected by herd immunity at most destinations.</li></ul></div>
+      <div><h4>Today</h4><ul><li>Coverage is lower in other parts of the world and fell further during COVID-19.</li><li>In <b>2022</b> only <b>34% of countries</b> met the WHO goal of one measles dose for <b>≥95% of 1-year-olds</b> — <b>10% lower</b> than before the pandemic.</li><li>Unvaccinated travellers are now likely to be infected where measles circulates, then bring it home to their communities and possibly beyond.</li></ul></div>
+    </div>
+    <aside class="callout pearl"><p class="callout-title">Who pays the price</p><p>Active measles transmission — at home or abroad — raises the risk for people who <b>depend on herd immunity</b>, such as <b>immunocompromised persons</b> and <b>young infants</b>.</p></aside>
+
+    <div class="reveal" data-q="A country reports 92% one-dose measles coverage at age 2. Why might it still have large outbreaks?">
+      <p>92% is already below the <b>93–95%</b> needed for measles herd immunity, and a national average conceals <b>clusters</b> where coverage is far lower (e.g., nonvaccinating religious or cultural communities). An imported case reaching such a cluster can spark an outbreak that may then spread to neighbouring undervaccinated communities — and, once herd immunity breaks, even vaccinated people with waning or incomplete protection can be infected.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3. DEFINING HESITANCY / CONTINUUM ============ -->
+  <section class="sec" id="continuum" data-toc="Hesitancy &amp; the continuum">
+    <h2>Defining hesitancy: the acceptance continuum</h2>
+    <p><b>The point:</b> coverage tells you who got vaccinated, not who is hesitant. Picture acceptance as a pyramid and work out where your patient stands.</p>
+
+    <h3>Coverage ≠ hesitancy</h3>
+    <ul>
+      <li>Coverage rates estimate the proportion of children or adults who have been vaccinated — <b>not</b> the proportion who are hesitant.</li>
+      <li>Someone can be <b>fully vaccinated yet hesitant</b> about safety and effectiveness; someone else can be <b>unvaccinated because of access problems</b> without being hesitant.</li>
+      <li>So when a patient is unvaccinated, first distinguish those who are <b>hesitant and refuse</b> from those who <b>need help accessing</b> the health system to complete vaccination. That requires understanding hesitancy and its determinants.</li>
+    </ul>
+
+    <aside class="callout def"><p class="callout-title">Definition — WHO SAGE Working Group on Vaccine Hesitancy</p><p>Vaccine hesitancy and opposition: a “delay in acceptance or refusal of vaccines despite availability of vaccination services.” SAGE describes it as <b>complex and context specific</b>, varying across <b>time, place and vaccines</b>.</p></aside>
+
+    <h3>The pyramid</h3>
+    <ul>
+      <li><b>Bottom (largest group):</b> active demand for all vaccines.</li>
+      <li><b>Top (smallest group):</b> outright refusal of all vaccines.</li>
+      <li><b>Middle:</b> hesitancy, with varying degrees of demand and acceptance.</li>
+      <li>Fortunately for disease control, <b>most people are in active demand</b> or, if hesitant, <b>still accept all vaccines</b>.</li>
+      <li>Hesitancy is shaped by <b>complacency, convenience and confidence</b> (Fig. 3-1 and next section).</li>
+    </ul>
+
+    <div class="widget" id="w-continuum">
+      <div class="w-head"><span class="w-badge">Figure 3-1 · Interactive</span><h4>Vaccine acceptance continuum — where does your patient sit?</h4></div>
+      <div class="w-body">
+        <p class="w-note">Teaching point: the tier tells you how long the conversation will be, which communication style fits, and what follow-up is needed. Tap a tier of the pyramid (or use the buttons).</p>
+        <div class="cont-static">
+          <h5>Static version of Figure 3-1 (bottom of pyramid → top)</h5>
+          <ul>
+            <li><b>Active demand – no doubts or concerns</b> (accepts; presumptive approach): confidence; sees vaccines as important and safe; trusts HCP, vaccines and health system; social norm is vaccinating; needs only a very short conversation in which the HCP answers any questions to keep them in active demand.</li>
+            <li><b>Hesitant – minor doubts and concerns</b> (accepts; presumptive approach): leans toward thinking about vaccine risk; complacency (low perceived benefit); can move up or down the continuum with influences such as an HCP recommendation, a vaccine scare or an outbreak; trusts HCPs and the health system; convenience — needs few barriers; longer conversation, but vaccination can likely happen at the same visit; could move to active demand.</li>
+            <li><b>Hesitant – many doubts and concerns</b> (accepts; presumptive bracket in figure): focused on vaccine risks; a conversation with a trusted HCP is strongly influential; trusts HCPs; actively looks for information and wants to verify it; wants advice specific to their child; confused by conflicting information; social norm is vaccinating but may feel conflicted by it; longer conversation, possibly over several visits.</li>
+            <li><b>Late and selective</b> (rejects; participatory approach): questions the safety and necessity of vaccines; actively seeks information from many sources; torn about whom to trust; social norm is not vaccinating; may have had a negative or traumatic experience with the health system; vaccination may not happen — needs a strong trusting relationship and many visits and conversations.</li>
+            <li><b>Refuses</b> (rejects; participatory approach): strong distrust of the health system, pharmaceutical industry and government; strong-willed and committed against vaccines; negative or traumatic experiences with HCPs and the system; may use a natural approach to health or alternative practitioners; may have strong religious or moral reasons; may cluster in communities (geographic and online); vaccination very unlikely — discuss other strategies to protect the individual and the community.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <figure class="fig" id="fig-3-1">
+      <img src="../assets/img/ch03/fig3-1.png" alt="Pyramid of five tiers, bottom to top: active demand (no doubts or concerns); hesitant with minor doubts and concerns; hesitant with many doubts and concerns; late and selective; refuses. Each tier has a list of characteristics on the left. The bottom three tiers are bracketed as accepting vaccines with a presumptive communication approach; the top two are bracketed as rejecting vaccines with a participatory communication approach." width="1592" height="881">
+      <figcaption><b>Figure 3-1</b> Vaccine acceptance continuum. HCPs, health care providers. <span class="src">(Adapted from J Leask et al: BMC Pediatrics 12:154, 2012; AL Benin et al: Pediatrics 117:1532, 2006; and E Dubé, NE MacDonald: The Vaccine Book, 2016, pp. 507-528.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p><p>Read the pyramid from the base up: width of each tier reflects group size (active demand is the largest group, refusal the smallest). The left column lists the <b>characteristics</b> of each tier; the right-hand brackets give the group (accepts or rejects vaccines) and the communication approach. “Complacency”, “convenience” and “confidence” are bold in the characteristic lists of the tiers where they feature. Use the interactive version above to explore each tier.</p><p>The figure’s brackets put “hesitant – many doubts” on the presumptive side, but the text adds that a <b>participatory/guiding</b> style may suit hesitant patients with <b>many</b> doubts and concerns, as well as late/selective patients and those inclined to refuse. Treat the boundary as soft: start from the tier, then read the person in front of you.</p></aside>
+    </figure>
+  </section>
+
+  <!-- ============ 4. THE 3 Cs ============ -->
+  <section class="sec" id="three-cs" data-toc="The 3 Cs">
+    <h2>What drives hesitancy: the 3 Cs</h2>
+    <p><b>The point:</b> three forces move people along the continuum. Identifying which one is at work tells you what to fix.</p>
+
+    <div class="acronym">
+      <div><span class="letter">C</span><div class="body"><b>Complacency</b>
+        <p>Self-satisfaction combined with unawareness of real dangers or deficiencies. It arises when the perceived risk of vaccine-preventable disease is <b>low</b> and vaccination is not seen as necessary.</p>
+        <ul>
+          <li>May apply to vaccines in general or to specific ones (e.g., <b>influenza vaccines</b>).</li>
+          <li><b>Actual or perceived efficacy and effectiveness</b> of a vaccine contribute.</li>
+          <li>Complacent patients put other lifestyle or health priorities ahead of vaccination.</li>
+          <li><b>Pushed toward</b> vaccination by a strong recommendation from a trusted HCP or a <b>local influenza outbreak</b>; <b>pushed away</b> by a vaccine scare or misinformation on social media.</li>
+          <li><b>Self-efficacy</b> — the real or perceived ability to take the steps needed to get vaccinated — modifies how much complacency matters and how willing people are to seek vaccination.</li>
+        </ul></div></div>
+      <div><span class="letter">C</span><div class="body"><b>Convenience</b>
+        <p>How far vaccination conversations and services are offered in <b>culturally safe</b> settings that are convenient and comfortable for the individual. It varies by community, clinic and even patient.</p>
+        <ul>
+          <li>People who are <b>criticized or scolded</b> for not vaccinating themselves or their children may not feel comfortable or safe using health services.</li>
+          <li>Key factors: <b>affordability, geographic accessibility, language, health literacy</b>.</li>
+          <li>Any one of these can tip a partly hesitant patient toward or away from vaccination.</li>
+        </ul></div></div>
+      <div><span class="letter">C</span><div class="body"><b>Confidence</b>
+        <p>Trust in (1) the <b>safety and efficacy</b> of vaccines, (2) the <b>health care system</b> that delivers them, including HCPs, and (3) the <b>policymakers or governments</b> who decide which vaccines are needed and used.</p>
+        <ul>
+          <li>A <b>continual erosion of confidence</b> in vaccination, health systems and governments drives today’s hesitancy.</li>
+          <li>It has been amplified by wider social and cultural trends in medicine, parenting and information availability (next section).</li>
+        </ul></div></div>
+    </div>
+
+    <aside class="callout pitfall"><p class="callout-title">Pitfall: scolding backfires</p><p>Criticizing a patient for not vaccinating is not just unkind — it reduces <b>convenience</b> by making care feel unsafe, so the patient may stop coming at all.</p></aside>
+
+    <div class="widget" id="w-sort">
+      <div class="w-head"><span class="w-badge">Practice</span><h4>Which C is it?</h4></div>
+      <div class="w-body">
+        <p class="w-note">Teaching point: naming the driver points to the fix — information and a strong recommendation for complacency, removing barriers for convenience, rebuilding trust for confidence. Classify each patient statement (illustrative statements built from the chapter’s definitions).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. SOCIAL AND CULTURAL TRENDS ============ -->
+  <section class="sec" id="trends" data-toc="Social &amp; cultural trends">
+    <h2>Social and cultural trends behind the crisis of confidence</h2>
+    <p><b>The point:</b> patients are being told by their wider culture to question everything and trust no one. Four trends explain why.</p>
+
+    <div class="tabs">
+      <div class="tab" data-label="Individualized care">
+        <ul>
+          <li>Over the past <b>30 years</b>, medicine has moved toward patient-oriented, <b>individualized care</b>, with treatment and prevention tailored to each patient.</li>
+          <li>In vaccination this shows up as requests for <b>individualized recommendations</b> and <b>customized immunization schedules</b>.</li>
+          <li>Positive overall, but it has pulled public health away from the community and the common good, creating <b>tension between individual rights and community health</b> — made worse during COVID-19.</li>
+        </ul>
+      </div>
+      <div class="tab" data-label="Parenting trends">
+        <ul>
+          <li>The wish for individualized medicine mirrors a broader culture of <b>individual risk management</b>: individuals are blamed for bad outcomes, and public institutions are not trusted to manage technological (vaccine-related) risks.</li>
+          <li>This is tied to changing norms of what makes a <b>“good parent”</b>. Investigators describe the new ideal as a <b>critical consumer</b> of health services and products who judges their own situation with little regard for the effect of their decision on <b>other children</b>.</li>
+          <li>The archetypal good parent no longer trusts HCPs and experts without question, and seeks advice tailored to their own child’s needs.</li>
+          <li>Not bad in itself — but it can collide with public health schedules designed to <b>maximize community health</b> and deliver care efficiently at community level.</li>
+        </ul>
+      </div>
+      <div class="tab" data-label="Traditional media">
+        <ul>
+          <li>Newspapers, radio and television were criticized for their vaccine coverage, especially of the alleged <b>MMR (measles-mumps-rubella)–autism</b> link.</li>
+          <li>Through the <b>early to mid-2000s</b> they gave <b>equal coverage</b> to scientific evidence and unproven claims of harm — a forum and megaphone for pseudoscience. Equal coverage creates <b>false equivalence</b>. <b>Celebrity advocates</b> amplified the message.</li>
+          <li>The resulting boost to active resistance (and, less directly, to hesitancy) has not been adequately measured but must be considered.</li>
+          <li>After outbreak headlines and sustained criticism, some outlets abandoned equal coverage and tried to discredit pseudoscience.</li>
+          <li>During <b>COVID-19</b>, outlets’ treatment of scientific evidence diverged by <b>political orientation</b>; the orientation of a patient’s news source can affect their perception of disease risk and their acceptance of vaccines.</li>
+        </ul>
+      </div>
+      <div class="tab" data-label="Internet &amp; social media">
+        <div class="stats">
+          <div class="stat"><span class="n">~92%</span><span class="l">of Americans use the Internet</span></div>
+          <div class="stat"><span class="n">95%</span><span class="l">of Canadians use the Internet</span></div>
+          <div class="stat"><span class="n">90%</span><span class="l">of Americans have an active social network profile</span></div>
+          <div class="stat"><span class="n">86%</span><span class="l">of Canadians have an active social network profile</span></div>
+        </div>
+        <ul>
+          <li>Empowering but problematic. Users <b>choose their own sources</b>, creating an <b>“echo chamber”</b> in which people pick sources that share their views, reinforcing what they already believe.</li>
+          <li>A new platform for <dfn data-tip="Inaccuracies due to error.">misinformation</dfn> and <dfn data-tip="Deliberate lies.">disinformation</dfn>, and a place where vaccine-resistant people — celebrities included — <b>organize and raise funds</b>.</li>
+          <li>Harms are well documented: <b>hesitancy rises in parents who get their information from the Internet</b>. Personal stories and anecdotes are treated as data and carry disproportionate weight, while authoritative, fact-based sources are sidelined.</li>
+        </ul>
+        <h4>Has social media changed?</h4>
+        <ul>
+          <li><b>2019:</b> antivaccine content, North American measles outbreaks and pressure from health leaders led <b>Facebook, Instagram and Pinterest</b> to de-emphasize antivaccine content — removing related ads and recommendations and lowering it in search results.</li>
+          <li>Result: an initial fall in <b>both</b> pro- and antivaccine content, but misleading content remained widely available; antivaccine users moved to <b>unrestricted platforms</b>; <b>engagement with antivaccine content did not change</b>.</li>
+          <li><b>COVID-19</b> accelerated mis- and disinformation to the point of an <b>“infodemic”</b>, forcing public health and health care institutions to respond.</li>
+        </ul>
+        <h4>Countering the infodemic</h4>
+        <ul>
+          <li>One possible approach: <b>centralized monitoring by jurisdiction</b> of vaccine mis- and disinformation, with summaries of the narratives and rebuttals supplied to HCPs.</li>
+          <li>Early examples: the <b>WHO Early AI-Supported Response with Social Listening Platform (WHO EARS)</b>, used in <b>30 countries</b> during the pandemic to monitor COVID-19 discussions on social media, and <b>WHO/CDC infodemic management training</b>.</li>
+          <li>These have seemed somewhat successful within single jurisdictions, but whether they work outside a pandemic is unknown, and continued funding is uncertain.</li>
+          <li>In practice most HCPs counter fast-moving viral messages <b>on their own, patient by patient</b>, or adapt WHO/CDC general materials to local needs with their own resources.</li>
+        </ul>
+      </div>
+    </div>
+
+    <aside class="callout key"><p class="callout-title">So what should clinicians do?</p><p>Expect patients to question vaccination, be confused by conflicting sources and be unsure whom to trust — the broader culture, social-media mis/disinformation and politicized media all reinforce this. Recent outbreaks show that <b>one-way, top-down information</b> (still the health system’s default) does not work; what works is <b>dialogue</b> that takes account of the social processes around vaccine decisions. That dialogue has the greatest impact at the <b>interface between the individual and the health system</b> — the HCP–patient conversation. <b>All</b> HCPs should discuss vaccines and recommend them strongly, including those who <b>do not give vaccines</b> but have their patients’ trust.</p></aside>
+
+    <div class="reveal" data-q="Why did the 2019 social-media crackdown on antivaccine content not reduce engagement with it?">
+      <p>Misleading content stayed widely available, and antivaccine users simply moved to platforms without restrictions. Engagement with antivaccine content stayed the same, even though overall pro- and antivaccine content initially fell.</p>
+    </div>
+  </section>
+
+  <!-- ============ 6. APPROACH TO THE PATIENT ============ -->
+  <section class="sec" id="approach" data-toc="Approach to the patient">
+    <h2>Approach to the patient</h2>
+    <p><b>The point:</b> talking with hesitant patients is hard, but it is also patient-centred care in action.</p>
+
+    <div class="cards two">
+      <div class="card"><span class="tag">Goal</span><h4>An ideal intervention achieves…</h4><ul><li>full compliance with vaccination;</li><li>the patient’s satisfaction with the encounter;</li><li>sustained trust in the HCP’s recommendations.</li></ul><p>At program level, interventions should be <b>multicomponent</b>, <b>dialogue based</b> and <b>tailored</b> to specific undervaccinated populations.</p></div>
+      <div class="card"><span class="tag">Barriers</span><h4>Why clinicians avoid the conversation</h4><ul><li>It is challenging and time-consuming.</li><li>Hesitant patients can seem to question the HCP’s personal and professional integrity, expert authority and communication skill.</li><li>Fear that a sensitive topic will damage rapport.</li><li>Feeling insufficiently trained to recommend vaccines confidently and answer questions.</li></ul></div>
+    </div>
+    <aside class="callout pearl"><p class="callout-title">Reframe it</p><p>Though not always easy, the conversation is a chance to practise patient-centred care: show interest in the patient’s views, engage in dialogue, and ideally raise their confidence in the recommendation.</p></aside>
+  </section>
+
+  <!-- ============ 7. EFFECTIVE RECOMMENDATIONS ============ -->
+  <section class="sec" id="recommend" data-toc="Effective recommendations">
+    <h2>Factors in effective vaccine recommendations</h2>
+    <p><b>The point:</b> there is no single “best practice”, but every recommendation should have five features. It works best inside an established, trusting relationship where patients feel free to ask questions and voice concerns — even views that contradict yours. It needs both <b>information</b> and <b>effective communication</b>.</p>
+
+    <ol class="steps">
+      <li><b>Strong</b>Make it clear that you support and recommend vaccination.</li>
+      <li><b>Tailored</b>Acknowledge the individual patient’s attitudes and possible concerns.</li>
+      <li><b>Transparent and accurate</b>Highlight benefits while also communicating risks.</li>
+      <li><b>Supported by trustworthy information resources</b>That patients can access and review after the visit.</li>
+      <li><b>Revisited</b>Repeated and reinforced at follow-up encounters.</li>
+    </ol>
+
+    <h3 id="strong">1. Strength of the recommendation</h3>
+    <ul>
+      <li>In the absence of medical contraindications, state explicitly that vaccination on the <b>recommended schedule is the best option</b>.</li>
+      <li>Take time to draw out questions and address concerns — but make the recommendation itself in <b>clear, unambiguous</b> terms.</li>
+    </ul>
+
+    <h3 id="tailored">2. Tailored communication</h3>
+    <p>Because hesitancy lies on a continuum (Fig. 3-1), it helps to gauge the patient’s attitude at the <b>start</b> of the appointment. Hesitancy surveys for consultation visits have <b>not been validated on a large scale</b>, but questions like these can be used, depending on the setting:</p>
+    <ol>
+      <li>Did you get a chance to look at the vaccine leaflet or online resource we gave you? Any questions about it?</li>
+      <li>Have you ever been reluctant or hesitant about vaccination for yourself or your child? Why?</li>
+      <li>Are other pressures in your life stopping you from getting yourself or your child immunized on time?</li>
+      <li>Whom or what do you trust <b>most</b> for vaccine information? Whom or what do you trust <b>least</b>?</li>
+    </ol>
+    <p>Style and content differ for active-demand patients versus those who are hesitant, late and selective, or strongly inclined to refuse. Two styles have been proposed:</p>
+    <div class="compare">
+      <div><h4>Presumptive / directive</h4><p><i>e.g., simply telling the parent their child is due for MMR today.</i></p><ul><li><b>Higher vaccine uptake</b> than the participatory style.</li><li>Used strictly, may <b>alienate</b> some — especially those higher up the pyramid, who may feel pressured before their concerns are heard and addressed.</li></ul></div>
+      <div><h4>Participatory / guiding</h4><p><i>e.g., asking the parent what they think about the MMR vaccine.</i></p><ul><li>With clarification of receptivity, may suit patients who are <b>hesitant with many doubts and concerns</b>, <b>late or selective</b>, or <b>strongly inclined to refuse</b>.</li><li>Keeps <b>rapport and dialogue</b> going with un- or undervaccinated patients even when it does not produce immediate uptake.</li></ul></div>
+    </div>
+    <aside class="callout key"><p class="callout-title">Whatever the style</p><p>A <b>strong vaccine recommendation</b> should be made at <b>every encounter</b>.</p></aside>
+
+    <h3 id="transparent">3. Transparency and accuracy</h3>
+    <ul>
+      <li>Give accurate information on <b>both benefits and risks</b>, and explain <b>why the benefits outweigh the risks</b>.</li>
+      <li>Where evidence does support a link between a vaccine and an adverse event, the event is often <b>very rare</b> and <b>resolves quickly</b> (Chap. 129).</li>
+      <li><b>US federal law</b> (the <b>National Childhood Vaccine Injury Act</b>) requires HCPs to give the current CDC <b>Vaccine Information Statement</b> — which describes benefits and risks — to an adult patient, or a child’s parent/legal representative, <b>before vaccination</b>.</li>
+      <li>The Vaccine Information Statement <b>does not replace</b> a discussion with the HCP.</li>
+      <li>Benefits and risks can be conveyed with words and numbers, graphics and <b>personal anecdotes</b> (e.g., why you vaccinate your own children). Anecdotes are powerful; many hesitant patients look for them and are swayed by them.</li>
+      <li>The discussion is a chance to correct <b>misconceptions</b> — e.g., concerns about adverse events not supported by evidence, such as <b>autism after MMR</b> or <b>myocardial infarction after influenza vaccination in the elderly</b>.</li>
+      <li><b>Most adults</b> — even those whose children are fully immunized — still have questions, misconceptions or concerns worth addressing.</li>
+    </ul>
+    <aside class="callout note"><p class="callout-title">Describe the safety system</p><p>Emphasize that vaccines are developed and approved through a highly regulated process: <b>prelicensure clinical trials</b> → review and approval by <b>regulatory authorities</b> (e.g., the US Food and Drug Administration, Health Canada) → <b>strict manufacturing regulations</b> → <b>ongoing postmarketing safety surveillance</b>.</p></aside>
+
+    <h3 id="resources">4. Support from accessible information sources</h3>
+    <ul>
+      <li>Every recommendation should be backed by information patients can look at <b>after</b> the encounter.</li>
+      <li>HCPs act as <b>information intermediaries</b>: they navigate information (and misinformation) and steer patients to reliable, appropriate resources.</li>
+      <li>Choose resources suited to the patient or population; they come in different media formats and mix images and text for different audiences. See Further Reading, or local health authority resources.</li>
+    </ul>
+
+    <h3 id="revisit">5. Revisiting and reinforcement</h3>
+    <p>Every encounter is a chance to revisit and reinforce. Follow-up depends on where the patient stands:</p>
+    <table class="data">
+      <thead><tr><th scope="col">Patient</th><th scope="col">Follow-up</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Hesitant, not accepting, but willing to review information</th><td>Offer a follow-up appointment to reinforce the recommendation and answer further questions.</td></tr>
+        <tr><th scope="row">Hesitant but accepting</th><td>Follow-up visit to confirm and document receipt (if not vaccinated at the point of care), check that the vaccine was well tolerated, and reinforce the safety and effectiveness message.</td></tr>
+        <tr><th scope="row">Active demand</th><td>Usually little beyond confirming and documenting receipt (if not given at point of care) and handling later questions or concerns — often without an office visit.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="reveal" data-q="A mother says: ‘I read that MMR causes autism.’ Which of the five features of a good recommendation are you using when you respond?">
+      <p>Mainly <b>tailored</b> (acknowledging her specific concern) and <b>transparent and accurate</b> (this adverse event is not supported by evidence; give real benefits and risks). You should still make it <b>strong</b>, offer <b>reliable resources</b> to read afterwards, and <b>revisit</b> it at the next visit if she is not ready today.</p>
+    </div>
+  </section>
+
+  <!-- ============ 8. WHAT TO SAY (TABLE 3-2) ============ -->
+  <section class="sec" id="what-to-say" data-toc="What to say (Table 3-2)">
+    <h2>What to say to vaccine-hesitant patients</h2>
+    <p><b>The point:</b> engaging hesitant people takes <b>confidence, knowledge, skills, time and creativity</b> to tailor the approach to each person. Table 3-2 gives sample wording for each of the five features.</p>
+
+    <div class="table-block" id="table-3-2">
+      <p class="table-cap"><span class="t-label">Table 3-2</span><span class="t-title">Sample Vaccine Conversations</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">Situation</th><th scope="col">Sample statement</th></tr></thead>
+        <tbody>
+          <tr class="group"><td colspan="2">Strong vaccine recommendation</td></tr>
+          <tr><th scope="row">Respiratory virus season</th><td><i>“We are headed into the respiratory virus season. Getting flu, RSV, and COVID vaccines not only protects you, but it helps protect other people around you who can get very sick from flu, RSV, or COVID. I strongly recommend you get shots. Do you know where to get them?”</i></td></tr>
+          <tr><th scope="row">Turning 50</th><td><i>“You will be turning 50 next year. This means you will be eligible for a vaccine that prevents shingles, and I strongly recommend you receive it. Have you heard about this vaccine before? Can I answer your questions about it?”</i></td></tr>
+          <tr><th scope="row">Declines today</th><td><i>“I know you are not comfortable getting vaccinated today. I do want to make it clear that I recommend vaccines because I am convinced they are the best way to protect you from some serious diseases. Is there something that would lead you to think about getting vaccinated in the future?”</i></td></tr>
+          <tr class="group"><td colspan="2">Tailored communication</td></tr>
+          <tr><th scope="row">Adult vaccines missing</th><td><i>“I recommend that children and adults stay up to date on recommended vaccines. I see from your vaccine record that you’ve had your childhood vaccines, but you haven’t gotten any adult vaccines. I wanted to clarify whether this is because you decided not to get vaccines or something else prevented you from getting vaccinated.”</i></td></tr>
+          <tr><th scope="row">Pneumococcal visit</th><td><i>“I understand that you are here for your pneumococcal vaccine. This is the best way to protect yourself and those around you from pneumonia. Do you have any questions before I give you the vaccine?”</i></td></tr>
+          <tr><th scope="row">Ethnicity concern</th><td><i>“There is strong evidence that COVID-19 vaccines work well for all people, regardless of their ethnic or genetic background. What particular concerns did you have about the vaccine?”</i></td></tr>
+          <tr><th scope="row">Needle fear</th><td><i>“Thank you for telling me about your fear of needles. This is quite common in children and in adults. Would you like to talk about some potential strategies to help you with getting vaccinated?”</i></td></tr>
+          <tr class="group"><td colspan="2">Transparency and accuracy</td></tr>
+          <tr><th scope="row">MMR risk vs measles risk</th><td><i>“Serious side effects can develop after MMR vaccination but are very rare. On average, 3 out of 10,000 children who get MMR vaccine will have a febrile seizure/convulsion in the days after vaccination. Febrile seizures can be frightening, but nearly all children who have a febrile seizure recover very quickly and without any long-term consequences. On the other hand, 1 out of 1000 children who get measles will develop encephalitis (brain inflammation) that not only causes seizures but can also lead to permanent damage.”</i></td></tr>
+          <tr><th scope="row">Influenza</th><td><i>“About 10 out of every 10,000 Americans who do not get vaccinated against flu die because of influenza every year, and many more are hospitalized. While flu vaccine does not prevent all cases of influenza, it is the most effective vaccine we have. By getting the vaccine, you also help protect people around you from getting sick.”</i></td></tr>
+          <tr><th scope="row">Aluminum</th><td><i>“You are correct, aluminum is used in some vaccines to help the body’s immune system respond. However, aluminum is also present in food and drinking water. In fact, the amount of aluminum present in vaccines is similar to or less than what is present in breast milk or infant formulas.”</i></td></tr>
+          <tr class="group"><td colspan="2">Support from accessible information sources</td></tr>
+          <tr><th scope="row">HPV, before eligibility</th><td><i>“Your child and other boys and girls his age will be eligible for the human papillomavirus vaccine this coming school year. Have you heard about this vaccine before? What questions do you have about it? Here’s a list of websites for parents and teenagers that explain what it is about.”</i></td></tr>
+          <tr><th scope="row">Vetted websites</th><td><i>“There’s a lot of information about vaccines on the Internet, and a lot of that information is not based on facts. Here is a list of websites that have been reviewed by health care professionals and accurately describe benefits and risks of each vaccine, including information resources written by the LGBTQ community that many of my patients have found useful.”</i></td></tr>
+          <tr class="group"><td colspan="2">Revisiting and reinforcement of the recommendation</td></tr>
+          <tr><th scope="row">COVID vaccine for a son</th><td><i>“During our last visit, we talked about why COVID vaccine is recommended for your son and some of the concerns you had about potential side effects, especially myocarditis. It is important to weigh the risks of side effects against the risks of infection. Have you had a chance to look at the take-home information I gave you? Was there anything else you or your partner would like to ask about?”</i></td></tr>
+          <tr><th scope="row">Pertussis in pregnancy</th><td><i>“When you were here last month, we talked about receiving a pertussis booster during pregnancy and where you can get vaccinated. Have you had a chance to get your pertussis vaccine?”</i></td></tr>
+          <tr><th scope="row">Vaccinated elsewhere</th><td><i>“I see that you got your vaccines at the public health clinic last week. How did it go? Did you have any questions?”</i></td></tr>
+          <tr><th scope="row">Possible adverse reaction</th><td><i>“It’s possible that the symptoms you experienced after receiving the vaccine were an adverse reaction to the vaccine. I will report this to the health authority. Let’s discuss what we can do next time to prevent symptoms from occurring again.”</i></td></tr>
+        </tbody>
+      </table>
+      <p class="table-note"><b>Note:</b> Specific vaccine recommendations, eligibility guidelines and the statistics used to communicate benefits and risks vary by health jurisdiction and country. Several sample statements are adapted from the Australian National Centre for Immunisation Research and Surveillance website (www.skai.org.au/healthcare-professionals). For patient vaccine information resources, see also the Immunization Action Coalition website for the public, developed in partnership with the Centers for Disease Control and Prevention (vaccineinformation.org).</p>
+    </div>
+
+    <aside class="callout pearl"><p class="callout-title">Notice the pattern</p><p>Good statements share a structure: a clear recommendation (“I strongly recommend…”), a reason that includes <b>protecting others</b>, honest <b>numbers that compare vaccine risk with disease risk</b>, and an <b>open question</b> that invites concerns (“What questions do you have?”).</p></aside>
+
+    <div class="widget" id="w-convo">
+      <div class="w-head"><span class="w-badge">Simulator</span><h4>Conversation practice: what would you say?</h4></div>
+      <div class="w-body">
+        <p class="w-note">Teaching point: apply the five features (strong, tailored, transparent, resourced, revisited) and the presumptive/participatory choice to realistic encounters. Pick a response; the feedback explains it using the chapter.</p>
+        <noscript><p>This simulator needs JavaScript.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. OTHER CONSIDERATIONS ============ -->
+  <section class="sec" id="other" data-toc="Other considerations">
+    <h2>Other considerations during clinical encounters</h2>
+    <p><b>The point:</b> beyond the conversation itself, vaccination fails at the edges — missed chances, new vaccines, adverse events, inequity, unsafe care and entrenched refusal.</p>
+
+    <h3 id="missed">Missed opportunities</h3>
+    <aside class="callout def"><p class="callout-title">Missed opportunity for vaccination (WHO)</p><p>Any contact with health services by a person of any age who is <b>eligible</b> for vaccination (e.g., unvaccinated or partly vaccinated, with no contraindication) that does <b>not</b> end with them receiving one or more of the doses they are eligible for.</p></aside>
+    <ul>
+      <li>HCPs who do not offer <b>point-of-care vaccination</b> frequently miss the chance even to recommend vaccines. Missed opportunities during routine care contribute to undervaccination.</li>
+    </ul>
+    <div class="stats">
+      <div class="stat"><span class="n">up to 45%</span><span class="l">of undervaccinated children could be up to date with all age-appropriate vaccines if every opportunity were taken</span></div>
+      <div class="stat"><span class="n">up to 90%</span><span class="l">of female adolescents could be up to date with HPV vaccination if every opportunity were taken</span></div>
+    </div>
+    <div class="cards two">
+      <div class="card"><span class="tag">All ages</span><h4>Not just young children</h4><ul><li>Build counselling and vaccination into care at every age.</li><li>Remind patients about <b>seasonal vaccines</b> (influenza, COVID-19) and <b>new vaccines</b> as they arrive, e.g., <b>respiratory syncytial virus</b> vaccine for older individuals.</li><li>Many adolescents and adults lack regular follow-up, so use <b>every encounter</b> — an <b>emergency department</b> visit, a routine <b>diabetes clinic</b> follow-up, or a visit planning <b>elective orthopedic surgery</b>.</li></ul></div>
+      <div class="card"><span class="tag">Adolescents</span><h4>Their own voice</h4><ul><li>Depending on the jurisdiction, adolescents may or may not be able legally to consent to or decline vaccines.</li><li>Their views, questions and concerns may differ from their caregivers’ and should ideally be explored as part of adolescent health care.</li></ul></div>
+      <div class="card"><span class="tag">Preemptive</span><h4>Start early</h4><ul><li>Raise vaccines <b>before</b> they are due: discuss infant vaccines <b>during pregnancy</b>; tell parents about <b>HPV vaccine before</b> their child is eligible.</li><li>Helps identify hesitant patients and gives them time to ask questions and decide.</li></ul></div>
+      <div class="card"><span class="tag">Follow-through</span><h4>Recommendation → vaccination</h4><ul><li>If you don’t vaccinate at the point of care, tell patients <b>where</b> they can: public health clinics, travel clinics, pharmacies, or a referral to another provider.</li><li><b>Follow up</b> at later appointments to confirm they were vaccinated.</li></ul></div>
+    </div>
+
+    <h3 id="newer">Newer vaccines</h3>
+    <ul>
+      <li>Safety concerns about new vaccines can be <b>anticipated</b> from experience with earlier new vaccines.</li>
+      <li>COVID-19 showed that HCPs need to understand and explain <b>newer platforms — mRNA, DNA and viral vector vaccines</b> — and give examples of older vaccines made with similar techniques.</li>
+      <li>Be able to explain, with resources, how vaccines are <b>evaluated before approval</b> and how <b>safety is monitored</b> once in use.</li>
+      <li><b>Be honest</b>: describe known rare side effects (e.g., <b>myocarditis in young males after COVID-19 vaccine</b>) and the positive outcomes in these cases.</li>
+      <li>For some patients, setting vaccine risk against the <b>known risk of the disease</b> helps.</li>
+      <li>Where relevant, explain why specific <b>high-risk groups</b> may have been prioritized.</li>
+    </ul>
+
+    <h3 id="adverse">Adverse events following vaccination</h3>
+    <ul>
+      <li>Rare (Chap. 129), but they can affect acceptance and future willingness to vaccinate.</li>
+      <li><b>Frequent, acute</b> adverse effects are captured in clinical trials; worries about <b>rare and long-term</b> effects can only be answered by direct evidence after a program starts.</li>
+      <li><b>Background rates</b> — how often common or expected health events occur in an unvaccinated population over a <b>4-week period</b> — help separate the normal and expected from a real signal.</li>
+      <li>Wherever possible, HCPs should have more specific background rates for the groups being vaccinated (e.g., <b>pregnant individuals, children, immunocompromised people</b>). HCPs, public health programs and manufacturers should anticipate these questions and prepare answers.</li>
+      <li><b>Identify and follow up every patient</b> with an adverse event, whatever their prior attitude to vaccines.</li>
+      <li><b>Report</b> to the relevant system: the US <b>Vaccine Adverse Event Reporting System</b> or the <b>Canadian Adverse Event Following Immunization Surveillance System</b>.</li>
+    </ul>
+    <div class="reveal" data-q="A week after a new vaccine campaign starts in pregnant patients, one has a miscarriage. How do background rates help you counsel her and the clinic?">
+      <p>Background rates tell you how often such events occur anyway in an <b>unvaccinated</b> comparable group over a <b>4-week</b> window, which helps judge whether the event is within the expected range or a point of concern — and the chapter stresses having group-specific rates (e.g., for pregnant individuals). Regardless, the patient should be <b>followed up</b> and the event <b>reported</b> to the national monitoring system.</p>
+    </div>
+
+    <h3 id="inequity">Addressing inequities in vaccine access</h3>
+    <ul>
+      <li>Unequal access to health services means <b>inequitable access to vaccines</b> for children and adults, contributing to undervaccination that disproportionately affects <b>Black people, Indigenous populations and people of color</b>.</li>
+      <li>Socially disadvantaged people are often at <b>greater risk of vaccine-preventable disease</b> (crowded living, limited sanitation, poor nutrition, substance abuse) <b>and</b> of <b>undervaccination</b> (limited access to services, pervasive discrimination within health care).</li>
+      <li>Some recommended vaccines are not covered by public funding or private insurance. Know alternative funding such as the <b>Vaccines for Children Program</b> — free vaccines for US children (<b>&lt;19 years</b>) with financial barriers.</li>
+    </ul>
+    <aside class="callout pitfall"><p class="callout-title">Don’t pre-judge affordability</p><p>If a vaccine is not funded and the patient feels they cannot afford it, <b>do not withhold the recommendation</b>. Explain risks and benefits, recommend strongly, and let the patient decide whether they can afford it.</p></aside>
+
+    <h3 id="cultural-safety">Providing culturally safe care</h3>
+    <aside class="callout def"><p class="callout-title">Cultural safety</p><p>An <b>outcome</b> of respectful engagement between patient and HCP that recognizes, and tries to address, the <b>power imbalances</b> built into the health care system — producing an environment free of racism and discrimination where people feel safe receiving care.</p></aside>
+    <ul>
+      <li>Be aware of the legacy of <b>discrimination, racism and medical experimentation</b>, and the vaccine distrust it has bred in many people and communities. The <b>Tuskegee Syphilis Study</b> is the most infamous example of medical experimentation in Black communities in the United States (Brandt, 1978).</li>
+      <li>Approach practice with <b>cultural humility and self-reflection</b>.</li>
+      <li>SARS-CoV-2 exposed the fractures in the health system for minority and marginalized communities; fixing them goes beyond vaccine hesitancy and is needed for <b>all</b> medical care in these communities.</li>
+    </ul>
+
+    <h3 id="refusers">Further communication with patients who refuse vaccines</h3>
+    <ol class="steps">
+      <li><b>Keep perspective</b>The proportion who refuse all vaccines and won’t talk is small — but sometimes efforts to discuss refusal are futile.</li>
+      <li><b>Protect the relationship</b>Where possible, focus on shared goals of care and preserve the therapeutic relationship.</li>
+      <li><b>Document</b>Record the refusal clearly in the chart.</li>
+      <li><b>Stay open</b>Continue tailored communication and remain open to future discussion — demand and refusal are <b>rarely static</b>.</li>
+    </ol>
+  </section>
+
+  <!-- ============ 10. CONCLUSION ============ -->
+  <section class="sec" id="conclusion" data-toc="Conclusion">
+    <h2>Conclusion</h2>
+    <aside class="callout key"><p class="callout-title">In summary</p><p>Vaccine hesitancy is <b>complex and context specific</b>, varying with <b>time, place, patient and vaccine</b>. HCPs are well placed to address it and should build the <b>skills, knowledge and confidence</b> to make strong vaccine recommendations to their patients.</p></aside>
+  </section>
+
+  <section class="sec" id="further-reading" data-toc="Further reading">
+    <h2>Further reading</h2>
+    <details class="more"><summary>References cited by the chapter <span class="hint">14 items</span></summary>
+      <div class="body"><ul class="refs">
+        <li>American Academy of Pediatrics: Talking with vaccine hesitant parents. Available at www.aap.org/en/patient-care/immunizations/communicating-with-families-and-promoting-vaccine-confidence/talking-with-vaccine-hesitant-parents/. Accessed December 15, 2023.</li>
+        <li>Brandt AM: Racism and research: The case of the Tuskegee Syphilis Study. Hastings Cent Rep 8:21, 1978.</li>
+        <li>Centers for Disease Control and Prevention: How to address COVID-19 vaccine misinformation. Available at www.cdc.gov/vaccines/covid-19/health-departments/addressing-vaccine-misinformation.html. Accessed January 15, 2024.</li>
+        <li>Centers for Disease Control and Prevention: Vaccinate with confidence: Strategy to reinforce confidence in Covid-19 vaccines. Available at www.cdc.gov/vaccines/covid-19/vaccinate-with-confidence.html. Accessed January 15, 2024.</li>
+        <li>DeStefano F et al: Principal controversies in vaccine safety in the United States. Clin Infect Dis 69:726, 2019.</li>
+        <li>Dudley MZ et al: The state of vaccine safety science: Systematic reviews of the evidence. Lancet Infect Dis 20:e80, 2020.</li>
+        <li>Immunization Action Coalition: For healthcare professionals. Available at www.immunize.org. Accessed December 15, 2023.</li>
+        <li>Immunization Action Coalition: For the public: Vaccine information you need. Available at vaccineinformation.org. Accessed December 15, 2023.</li>
+        <li>Leask J et al: Communicating with parents about vaccination: A framework for health professionals. BMC Pediatr 12:154, 2012.</li>
+        <li>Lurie N et al: Developing Covid-19 vaccines at pandemic speed. N Engl J Med 382:21, 2020.</li>
+        <li>MacDonald N et al: Vaccine hesitancy: Definition, scope and determinants. Vaccine 33:4161, 2015.</li>
+        <li>Quinn S et al: Addressing vaccine hesitancy in BIPOC communities: Toward trustworthiness, partnership, and reciprocity. N Engl J Med 385:8, 2021.</li>
+        <li>World Health Organization: Infodemic. Available at www.who.int/health-topics/infodemic#tab=tab_1. Accessed January 15, 2024.</li>
+        <li>World Health Organization: Reducing missed opportunities for vaccination (MOV). Available at www.who.int/teams/immunization-vaccines-and-biologicals/essential-programme-on-immunization/implementation/reducing-missed-opportunities-for-vaccination. Accessed December 15, 2023.</li>
+      </ul></div>
+    </details>
+  </section>
+
+  <section class="review" id="review">
+    <div class="review-head"><h2>Review</h2></div>
+    <div class="review-grid">
+      <script type="application/json" class="flashcards" data-title="Flashcards · Chapter 3">
+      [
+        {"q": "WHO SAGE definition of vaccine hesitancy?", "a": "Delay in acceptance or refusal of vaccines <b>despite availability</b> of vaccination services; complex and context specific, varying across time, place and vaccines."},
+        {"q": "In what year did WHO rank vaccine hesitancy among the ten greatest threats to public health?", "a": "<b>2019</b>."},
+        {"q": "Who introduced the first vaccine, against what, and when?", "a": "<b>Edward Jenner</b>, against <b>smallpox</b>, in the <b>eighteenth century</b> — hesitancy has existed ever since."},
+        {"q": "Name a <i>real</i> vaccine safety event that justified concern.", "a": "<b>Narcolepsy</b> associated with a specific pandemic influenza vaccine, <b>Pandemrix</b>."},
+        {"q": "Four roots of modern hesitancy?", "a": "Pseudoscience/false safety claims (e.g., MMR–autism); real safety events (Pandemrix); failed health systems or state failures; exclusion from/rejection of mainstream society (some fundamentalist religious and alternative-culture groups)."},
+        {"q": "Three uniform outcomes of hesitancy?", "a": "↓ vaccine demand and uptake; ↓ childhood and adult coverage; ↑ vaccine-preventable disease, outbreaks and epidemics."},
+        {"q": "Three levels at which hesitancy must be addressed?", "a": "The <b>individual</b>, the <b>health system</b> (including public health) and the <b>state</b>."},
+        {"q": "Most common reason patients — including hesitant ones — choose to vaccinate?", "a": "An <b>unambiguous, strong recommendation from a trusted HCP</b>."},
+        {"q": "Measles vaccine coverage needed for herd immunity?", "a": "<b>93–95%</b> (measles is highly contagious)."},
+        {"q": "One-dose measles coverage in 2-year-olds in the US and Canada?", "a": "<b>92%</b> in both."},
+        {"q": "What share of the Table 3-1 measles cases were under- or unvaccinated?", "a": "The vast majority — <b>&gt;80%</b>."},
+        {"q": "Largest North American outbreak in Table 3-1?", "a": "<b>2019, United States: 1282 cases</b> in 10 states; 73% (~935) linked to nonvaccinating religious communities in New York."},
+        {"q": "Which 2015 outbreak crossed the border?", "a": "The <b>Disneyland</b> outbreak (US, 147 cases, &gt;80% unvaccinated) was carried by an unvaccinated traveller to Quebec (Canada, 159 cases)."},
+        {"q": "Why do fully vaccinated people appear in outbreak statistics?", "a": "One or two doses don’t always give full immunity (individual factors such as age or immunocompromise; waning protection), and when herd immunity breaks, cases occur even in the fully immunized."},
+        {"q": "2022 global measles coverage figure?", "a": "Only <b>34% of countries</b> met the WHO goal of one dose for ≥95% of 1-year-olds — <b>10% lower</b> than prepandemic."},
+        {"q": "Who is most endangered by active measles transmission?", "a": "People who rely on herd immunity — e.g., <b>immunocompromised persons and young infants</b>."},
+        {"q": "The five tiers of the vaccine acceptance continuum (bottom → top)?", "a": "Active demand; hesitant – minor doubts; hesitant – many doubts; late and selective; refuses."},
+        {"q": "The 3 Cs of hesitancy?", "a": "<b>Complacency</b>, <b>convenience</b>, <b>confidence</b>."},
+        {"q": "Define complacency (vaccine context).", "a": "Self-satisfaction with lack of awareness of real dangers — low perceived disease risk, so vaccination seems unnecessary. Influenced by actual/perceived vaccine efficacy and by self-efficacy."},
+        {"q": "Four convenience factors to evaluate?", "a": "<b>Affordability, geographic accessibility, language, health literacy</b> (plus culturally safe, non-scolding settings)."},
+        {"q": "Confidence is trust in which three things?", "a": "Vaccine safety and efficacy; the health care system that delivers vaccines (incl. HCPs); the policymakers/governments who decide which vaccines are used."},
+        {"q": "Misinformation vs disinformation?", "a": "Misinformation = inaccuracies due to <b>error</b>; disinformation = <b>deliberate lies</b>."},
+        {"q": "What is the ‘echo chamber’?", "a": "Users choose information sources that share their beliefs, reinforcing existing views."},
+        {"q": "What is WHO EARS?", "a": "WHO Early AI-Supported Response with Social Listening Platform — used in <b>30 countries</b> during the pandemic to monitor COVID-19 discussion on social media."},
+        {"q": "Five features of every vaccine recommendation?", "a": "<b>Strong</b>, <b>tailored</b>, <b>transparent and accurate</b>, <b>supported by accessible information sources</b>, <b>revisited</b>."},
+        {"q": "Presumptive vs participatory — example and trade-off?", "a": "Presumptive (stating the child is due for MMR) → higher uptake but may alienate those higher on the pyramid. Participatory (asking the parent’s thoughts on MMR) → suits many-doubts, late/selective and refusing patients; preserves dialogue."},
+        {"q": "What does the National Childhood Vaccine Injury Act require?", "a": "HCPs must give the current CDC <b>Vaccine Information Statement</b> (benefits and risks) to an adult patient or a child’s parent/legal representative <b>before vaccination</b>. It does not replace discussion."},
+        {"q": "Two adverse events patients worry about that are <i>not</i> supported by evidence?", "a": "<b>Autism after MMR</b>; <b>myocardial infarction after influenza vaccination in the elderly</b>."},
+        {"q": "MMR febrile seizure risk vs measles encephalitis risk (Table 3-2)?", "a": "Febrile seizure in ~<b>3 per 10,000</b> vaccinated children (nearly all recover quickly); encephalitis in <b>1 per 1000</b> children with measles."},
+        {"q": "WHO missed opportunity for vaccination?", "a": "Any health service contact by an eligible person (e.g., un/partly vaccinated, no contraindication) that doesn’t result in receiving the doses they are eligible for."},
+        {"q": "How much could taking every opportunity help?", "a": "Up to <b>45%</b> of undervaccinated children could be fully up to date, and up to <b>90%</b> of female adolescents up to date with HPV vaccine."},
+        {"q": "What are background rates and over what period?", "a": "Incidence of common/expected health events in an <b>unvaccinated</b> population over a <b>4-week</b> period — used to judge whether a post-vaccine event is expected or concerning."},
+        {"q": "Where are adverse events reported in the US and Canada?", "a": "US <b>Vaccine Adverse Event Reporting System</b>; <b>Canadian Adverse Event Following Immunization Surveillance System</b>."},
+        {"q": "Vaccines for Children Program?", "a": "Free vaccines for US children <b>&lt;19 years</b> with financial barriers to vaccine access."},
+        {"q": "Define cultural safety.", "a": "An outcome of respectful patient–HCP engagement that recognizes and addresses power imbalances in health care, creating an environment free of racism and discrimination where people feel safe."},
+        {"q": "Four steps with a patient who refuses all vaccines?", "a": "Focus on common goals of care and preserve the relationship; document refusal well; continue tailored communication; stay open to future discussion (refusal is rarely static)."}
+      ]
+      </script>
+      <script type="application/json" class="quiz" data-title="Self-test · Chapter 3">
+      [
+        {"q": "Which statement best reflects the WHO SAGE definition of vaccine hesitancy?", "options": ["Being unvaccinated for any reason", "Delay in acceptance or refusal of vaccines despite availability of vaccination services", "Refusal of all vaccines on religious grounds", "Low national vaccine coverage"], "answer": 1, "explain": "SAGE defines hesitancy as delay or refusal <i>despite availability</i>. Being unvaccinated because of access problems is not hesitancy, and coverage rates don’t measure hesitancy."},
+        {"q": "Measles herd immunity requires coverage of about:", "options": ["80–85%", "85–90%", "93–95%", "99–100%"], "answer": 2, "explain": "Because measles is highly contagious, 93–95% coverage is needed to interrupt transmission — above the 92% one-dose coverage in US and Canadian 2-year-olds."},
+        {"q": "Which pattern recurs most in the Table 3-1 outbreaks?", "options": ["Vaccine failure in fully immunized adults", "Contaminated vaccine lots", "Outbreaks confined to hospitals", "An imported case reaching a nonvaccinating community"], "answer": 3, "explain": "Most outbreaks were ignited by (often unvaccinated) returning travellers and spread in clusters of under- or unvaccinated people, frequently nonvaccinating religious communities."},
+        {"q": "Why does the chapter find outbreaks in communities not previously identified as nonvaccinating especially concerning?", "options": ["They suggest new clusters of people objecting for cultural rather than religious reasons", "They prove vaccines have become less effective", "They occur only in travellers", "They show national coverage statistics are falsified"], "answer": 0, "explain": "These likely reflect pockets objecting for cultural reasons; previously such people were not clustered enough to sustain measles transmission."},
+        {"q": "In 2022, what proportion of countries met the WHO goal of one measles dose for ≥95% of 1-year-olds?", "options": ["14%", "54%", "34%", "74%"], "answer": 2, "explain": "Only 34% — a 10% decrease from prepandemic levels."},
+        {"q": "A patient says, “I never get the flu, so the shot isn’t worth it.” Which of the 3 Cs is most evident?", "options": ["Convenience", "Complacency", "Confidence", "Cultural safety"], "answer": 1, "explain": "Complacency: low perceived risk of the disease, so vaccination isn’t seen as necessary. A strong HCP recommendation or a local influenza outbreak can move such patients toward vaccination."},
+        {"q": "A parent was scolded at a previous visit for not vaccinating and now avoids the clinic. This mainly reflects which factor?", "options": ["Convenience — care no longer feels safe or comfortable", "Complacency", "Confidence in vaccine efficacy", "Active demand"], "answer": 0, "explain": "The chapter places being criticized or scolded under convenience: people may not feel comfortable or safe accessing services."},
+        {"q": "Which tier of the continuum typically needs only a very short conversation?", "options": ["Late and selective", "Hesitant – many doubts", "Refuses", "Active demand"], "answer": 3, "explain": "Active demand: a very short conversation in which the HCP answers any questions to maintain active-demand status."},
+        {"q": "For a patient who is late and selective, Figure 3-1 suggests:", "options": ["A presumptive approach and vaccination today", "No discussion of vaccines", "A participatory approach; a strong trust relationship and many visits may be needed", "Referral to public health only"], "answer": 2, "explain": "Late and selective patients sit in the ‘rejects’ bracket with a participatory approach; vaccination may not occur without a strong trust relationship and many conversations."},
+        {"q": "Compared with a participatory/guiding approach, a presumptive/directive approach:", "options": ["Produces higher vaccine uptake but may alienate some patients", "Produces lower uptake in all groups", "Is recommended only for refusers", "Removes the need for a strong recommendation"], "answer": 0, "explain": "Evidence shows higher uptake with presumptive wording, but used strictly it may alienate those higher on the pyramid. Either way, make a strong recommendation at each encounter."},
+        {"q": "Under the National Childhood Vaccine Injury Act, US HCPs must:", "options": ["Obtain written consent from both parents", "Report every vaccination to the FDA", "Give the current CDC Vaccine Information Statement before vaccination", "Offer vaccines free of charge"], "answer": 2, "explain": "The law requires the current CDC VIS (benefits and risks) to be given to the adult patient or child’s parent/legal representative before vaccination; it does not replace discussion."},
+        {"q": "Per Table 3-2, approximately how many children who get measles develop encephalitis?", "options": ["3 in 10,000", "1 in 1000", "10 in 10,000", "1 in 100"], "answer": 1, "explain": "1 in 1000 children with measles develop encephalitis, versus febrile seizures in about 3 in 10,000 MMR-vaccinated children (who nearly all recover quickly)."},
+        {"q": "Which follow-up does the chapter suggest for a hesitant patient who accepted vaccination elsewhere?", "options": ["None is needed", "Repeat the vaccine at your clinic", "Refer to a specialist", "Confirm and document receipt, check tolerance, and reinforce safety and effectiveness"], "answer": 3, "explain": "Hesitant patients who accept vaccines should be seen to confirm/document receipt, ascertain tolerance and reinforce the safety and effectiveness message."},
+        {"q": "Background rates used to interpret possible adverse events describe expected events in an unvaccinated population over:", "options": ["24 hours", "1 week", "4 weeks", "1 year"], "answer": 2, "explain": "Background rates over a 4-week period help distinguish what is normal and expected from a point of concern; group-specific rates (pregnancy, children, immunocompromise) are ideal."},
+        {"q": "A patient cannot afford a vaccine that isn’t publicly funded or insured. The chapter advises:", "options": ["Still make a strong recommendation, explain risks and benefits, and let the patient decide", "Don’t mention the vaccine to avoid embarrassment", "Substitute a different vaccine", "Document refusal and move on"], "answer": 0, "explain": "HCPs should not withhold a recommendation; they should also know alternative funding such as the Vaccines for Children Program (US children &lt;19 years)."},
+        {"q": "Which is the best approach to a patient who refuses all vaccines and will not discuss them?", "options": ["Dismiss them from the practice", "Repeat the presumptive recommendation more forcefully at every visit until they agree", "Stop raising vaccines permanently", "Preserve the relationship, document refusal, keep tailored communication and stay open to future discussion"], "answer": 3, "explain": "The chapter advises focusing on common goals of care, preserving the therapeutic relationship and documenting refusal — vaccine demand and refusal are rarely static."},
+        {"q": "Which newer vaccine side effect does the chapter say should be honestly described, together with its positive outcomes?", "options": ["Narcolepsy after MMR", "Myocarditis in young males after COVID-19 vaccine", "Autism after MMR", "Myocardial infarction after flu vaccine"], "answer": 1, "explain": "Myocarditis in young males after COVID-19 vaccine is a known rare effect to describe honestly. Autism after MMR and MI after flu vaccine in the elderly are not supported by evidence."},
+        {"q": "Up to what proportion of female adolescents could be up to date with HPV vaccine if all opportunities were taken?", "options": ["45%", "60%", "75%", "90%"], "answer": 3, "explain": "Up to 90% of female adolescents (and up to 45% of undervaccinated children for all age-appropriate vaccines)."}
+      ]
+      </script>
+    </div>
+  </section>
+
+</main>
+</div>
+</body>
+</html>

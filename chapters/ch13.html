@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 13 · Palliative and End-of-Life Care (1 of 3: Foundations, communication &amp; planning) — Harrison’s 22e · Part 1</title>
+<meta name="description" content="Epidemiology of death, the hospice and palliative care framework, comprehensive assessment, P-SPIKES for breaking bad news, goals of care and advance care planning.">
+<meta name="theme-color" content="#f6f1e6">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('hpim22.p1.theme'));}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();</script>
+<script defer src="../assets/js/search-index.js"></script>
+<script defer src="../assets/js/site.js"></script>
+<script defer src="../assets/js/chapters/ch13.js"></script>
+<style>
+  /* ch13 page 1 widgets — scoped, CSS variables only */
+  #w-sod .sod-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+  #w-sod .sod-legend button { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 600 14px/1 var(--sans); cursor: pointer; }
+  #w-sod .sod-legend button[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+  #w-sod .sod-legend i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+  #w-sod svg { touch-action: pan-y; cursor: crosshair; }
+  #w-sod .sod-read { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 10px; margin: 10px 0; }
+  #w-sod .sod-read .w-out { padding: 10px 12px; }
+  #w-sod .sod-read b { display: block; font: 700 1.4rem/1.1 var(--serif); }
+  #w-sod .sod-read span { font-size: 13px; color: var(--muted); }
+  #w-spikes .sp-strip { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+  #w-spikes .sp-strip button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 700 18px/1 var(--serif); cursor: pointer; }
+  #w-spikes .sp-strip button[aria-current="step"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  #w-spikes .sp-strip button.done-ok { border-color: var(--green); box-shadow: inset 0 -4px 0 var(--green); }
+  #w-spikes .sp-strip button.done-no { border-color: var(--coral); box-shadow: inset 0 -4px 0 var(--coral); }
+  #w-spikes .sp-title { display: flex; gap: 12px; align-items: baseline; margin: 0 0 6px; }
+  #w-spikes .sp-title .big { font: 700 2.2rem/1 var(--serif); color: var(--accent); }
+  #w-spikes .sp-title h5 { margin: 0; font: 600 1.15rem/1.3 var(--serif); }
+  #w-spikes .sp-sit { font-size: 15.5px; margin: 0 0 12px; }
+  #w-spikes .sp-opts { display: grid; gap: 8px; margin: 0 0 6px; }
+  #w-spikes .sp-opts button { text-align: left; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 15px/1.45 var(--sans); cursor: pointer; min-height: 44px; }
+  #w-spikes .sp-opts button:hover:not(:disabled) { border-color: var(--accent); }
+  #w-spikes .sp-opts button.pick-ok { border-color: var(--green); background: var(--green-soft); }
+  #w-spikes .sp-opts button.pick-no { border-color: var(--coral); background: var(--coral-soft); }
+  #w-spikes .sp-opts button:disabled { cursor: default; }
+  #w-spikes .sp-book { margin-top: 12px; }
+  #w-spikes .sp-book ul { margin: 6px 0 0; padding-left: 20px; font-size: 14.5px; }
+  #w-spikes .sp-nav { display: flex; gap: 8px; justify-content: space-between; margin-top: 14px; flex-wrap: wrap; }
+  .sorter .so-card { padding: 16px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface-2); font: 1.02rem/1.5 var(--serif); margin: 10px 0 12px; }
+  .sorter .so-cats { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+  .sorter .so-cats button { min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 600 14px/1.3 var(--sans); cursor: pointer; text-align: left; }
+  .sorter .so-cats button:hover:not(:disabled) { border-color: var(--accent); }
+  .sorter .so-cats button.pick-ok { border-color: var(--green); background: var(--green-soft); }
+  .sorter .so-cats button.pick-no { border-color: var(--coral); background: var(--coral-soft); }
+  .sorter .so-cats button:disabled { cursor: default; }
+  .sorter .so-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; font-size: 14px; color: var(--muted); }
+  .sorter .so-top .meter { flex: 1; max-width: 260px; }
+  .sorter .so-sum h5 { margin: 14px 0 4px; font: 600 1rem/1.3 var(--serif); color: var(--accent); }
+  .sorter .so-sum ul { margin: 0; padding-left: 20px; font-size: 14.5px; }
+  .sorter .so-sum li.miss { color: var(--coral); }
+  .goal-spectrum { display: flex; flex-wrap: wrap; gap: 8px; margin: 1em 0; padding: 0; list-style: none; }
+  .goal-spectrum li { padding: 8px 12px; border-radius: 99px; border: 1px solid var(--line-strong); background: var(--surface-2); font-size: 14.5px; }
+</style>
+</head>
+<body data-ch="13" data-root="..">
+<div class="layout">
+<main class="chapter" id="main">
+
+  <header class="chapter-hero" id="top" data-num="13">
+    <p class="eyebrow">Part 1 · Chapter 13 · Page 1 of 3</p>
+    <h1>Palliative and End-of-Life Care</h1>
+    <p class="authors">Ezekiel J. Emanuel, John W. Urwin</p>
+    <div class="hero-meta">
+      <span class="chip">⏱ ~35 min</span>
+      <span class="chip">1 figure</span>
+      <span class="chip">3 tables</span>
+      <span class="chip">4 interactives</span>
+      <a class="chip" href="#review">Flashcards &amp; quiz ↓</a>
+    </div>
+    <p class="hero-lede">Most deaths in wealthier countries now follow a recognizable illness, so dying is something patients, families and doctors can plan for — and palliative care belongs in every specialty, not just oncology. This chapter is split into three pages: <b>this page</b> covers who dies of what and where, the hospice and palliative care framework, comprehensive assessment, breaking bad news (P-SPIKES), goals of care and advance care planning; <a href="ch13-symptoms.html">page 2</a> turns to interventions for physical and psychological symptoms and the patient’s other needs; <a href="ch13-final.html">page 3</a> covers palliative care services, withdrawing and withholding treatment, futile care, euthanasia and physician-assisted suicide, and care in the last hours.</p>
+  </header>
+
+  <ul class="objectives" aria-label="What you will be able to do">
+    <li>Describe how the leading causes and the usual place of death have changed in the United States (Table 13-1, Figure 13-1), and explain the paradox of rising late hospital and ICU use and the racial disparities in hospice use.</li>
+    <li>Explain the palliative care framework: an interdisciplinary team, palliative care started months before death and phased into hospice, and the four domains of need.</li>
+    <li>Carry out a comprehensive four-domain assessment with short validated instruments and targeted questions, avoiding burdensome tests.</li>
+    <li>Break bad news using P-SPIKES (Table 13-2) and run a seven-step goals-of-care discussion.</li>
+    <li>Lead advance care planning through its six steps (Table 13-3), and distinguish living wills, health care proxies, combined directives, POLST and statutory versus advisory documents, including the legal and billing context.</li>
+  </ul>
+
+  <div class="tldr">
+    <h2>The big ideas</h2>
+    <ol>
+      <li><b>Dying is usually foreseeable.</b> An estimated 70% of deaths in upper-middle- and upper-income countries are preceded by a disease or condition. Heart failure, COPD, liver failure and dementia have recognizable terminal phases just as cancer does, so every specialty needs a systematic approach to end-of-life care.</li>
+      <li><b>Death has moved out of the hospital, but care at the end has not become less intensive.</b> About 70% of U.S. cancer patients died in hospital in the early 1980s; today it is closer to 25%. Hospice use has risen to 51.6% of Medicare decedents (2019). Yet hospitalizations in the last 90 days and ICU admission in the last 30 days have increased, and minority patients get less hospice care.</li>
+      <li><b>Start palliative care early and phase it into hospice.</b> Begin months before death, with the focus on symptom relief, and switch to hospice in the last few months. The care is delivered by an interdisciplinary team across four domains: physical, psychological, social and existential/spiritual.</li>
+      <li><b>Assess all four domains, repeatedly and gently.</b> Use short validated instruments (e.g., the revised Edmonton scale, PHQ-9, GAD-7), avoid invasive tests and skip uncomfortable examination that will not change management.</li>
+      <li><b>Bad news is a procedure to prepare for.</b> P-SPIKES: Preparation, Setting, Perception, Invitation, Knowledge, Empathy, Summary.</li>
+      <li><b>Goals of care are reassessed at every encounter.</b> A seven-step protocol helps. When a goal is unrealistic, help the patient refocus: hope for the best, but plan for other outcomes.</li>
+      <li><b>Advance care planning has six steps:</b> introduce, structure the discussion, review, document, update, apply. Directives name instructions (living will), a decision-maker (proxy) or both. About 80% of Americans endorse it, but most have not completed documents. Billing codes 99497/99498 have not changed that much.</li>
+    </ol>
+  </div>
+
+  <!-- ============================================================ 1 -->
+  <section class="sec" id="causes" data-toc="Causes of death">
+    <h2>Epidemiology: what people die of</h2>
+    <p><b>The point:</b> most Americans now die old, of chronic disease. Because that dying is usually preceded by a recognizable illness, it can be planned for, and planning for it is part of every doctor’s job.</p>
+
+    <div class="stats">
+      <div class="stat"><span class="n">2,854,838</span><span class="l">people died in the United States in 2019, before the COVID-19 pandemic</span></div>
+      <div class="stat"><span class="n">~74%</span><span class="l">of those deaths were in people aged ≥65 years</span></div>
+      <div class="stat"><span class="n">~70%</span><span class="l">of deaths in upper-middle- and upper-income countries are preceded by a disease or condition</span></div>
+      <div class="stat"><span class="n">&lt;0.18%</span><span class="l">of all U.S. deaths in 2019 were due to HIV/AIDS</span></div>
+    </div>
+
+    <h3>How the causes of death have changed</h3>
+    <p>The epidemiology of death has changed significantly since 1900, and even since 1980:</p>
+    <ol class="timeline">
+      <li><span class="when">1900</span>Heart disease caused <b>~8%</b> of all deaths; cancer accounted for <b>&lt;4%</b>.</li>
+      <li><span class="when">1980</span>Heart disease <b>38.2%</b> of all deaths, cancer <b>20.9%</b>, cerebrovascular disease <b>8.6%</b>.</li>
+      <li><span class="when">By 2019</span>A <b>dramatic drop</b> in deaths from cardiovascular and cerebrovascular disease: <b>23.1%</b> of all deaths were from cardiovascular disease and just <b>5.3%</b> from cerebrovascular disease. Cancer deaths, however, had <b>increased slightly to 21.0%</b>.</li>
+      <li><span class="when">Rising</span>The proportions of deaths due to <b>chronic lower respiratory disease, diabetes, Alzheimer’s and suicide</b> have increased.</li>
+      <li><span class="when">2020–2021</span><b>COVID-19</b> caused <b>&gt;600,000</b> deaths. The official figure is almost certainly an undercount of the actual death toll. COVID-19 is unlikely to remain a leading cause of death in the future.</li>
+    </ol>
+    <p class="w-note">Note on the source: the book’s text says “In 2021, 23.1% of all deaths were from cardiovascular disease and just 5.3% from cerebrovascular disease.” These are the same percentages that Table 13-1 gives for 2019 (heart disease 23.1%, cerebrovascular 5.3%).</p>
+
+    <div class="table-block" id="table-13-1">
+      <p class="table-cap"><span class="t-label">Table 13-1</span><span class="t-title">Ten Leading Causes of Death in the United States and Britain</span></p>
+      <table class="data wide-cols">
+        <thead>
+          <tr><th rowspan="2" scope="col">Cause of death</th><th colspan="2" scope="colgroup">United States (2019)</th><th colspan="2" scope="colgroup">England and Wales (2019)</th></tr>
+          <tr><th scope="col">Number of deaths, all ages (%)</th><th scope="col">Number of deaths, people ≥65 years of age</th><th scope="col">Number of deaths, all ages (%)</th><th scope="col">Number of deaths, people ≥65 years of age</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">All deaths</th><td>2,854,838</td><td>2,117,332</td><td>530,841</td><td>449,047</td></tr>
+          <tr><th scope="row">Heart disease<sup>a</sup></th><td>659,041 (23.1)</td><td>531,583 (25.1)</td><td>87,095 (16.4)</td><td>74,967 (16.7)</td></tr>
+          <tr><th scope="row">Malignant neoplasms</th><td>599,601 (21.0)</td><td>435,462 (20.6)</td><td>147,419 (27.8)</td><td>118,982 (26.5)</td></tr>
+          <tr><th scope="row">Chronic lower respiratory diseases</th><td>156,979 (5.5)</td><td>133,246 (6.3)</td><td>31,221 (5.9)</td><td>28,235 (6.3)</td></tr>
+          <tr><th scope="row">Accidents</th><td>173,040 (6.1)</td><td>60,527 (2.9)</td><td>15,141 (2.9)</td><td>8999 (2.0)</td></tr>
+          <tr><th scope="row">Cerebrovascular diseases</th><td>150,005 (5.3)</td><td>129,193 (6.1)</td><td>29,816 (5.6)</td><td>27,210 (6.0)</td></tr>
+          <tr><th scope="row">Alzheimer’s disease</th><td>121,499 (4.3)</td><td>120,090 (5.7)</td><td>20,400 (3.8)</td><td>20,279 (4.5)</td></tr>
+          <tr><th scope="row">Diabetes mellitus</th><td>87,647 (3.1)</td><td>62,397 (2.9)</td><td>6528 (1.2)</td><td>5552 (1.2)</td></tr>
+          <tr><th scope="row">Influenza and pneumonia</th><td>49,783 (1.7)</td><td>40,399 (1.9)</td><td>26,398 (5.0)</td><td>24,269 (5.4)</td></tr>
+          <tr><th scope="row">Nephritis, nephritic syndrome, nephrosis</th><td>51,565 (1.8)</td><td>42,230 (2.0)</td><td>3575 (0.7)</td><td>3323 (0.7)</td></tr>
+          <tr><th scope="row">Intentional self-harm</th><td>47,511 (1.7)</td><td>—</td><td>4832 (0.9)</td><td>751 (0.2)</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note"><sup>a</sup>Calculated using International Classification of Diseases codes I00–I09, I11, I13, I20–I51.<br><i>Source:</i> National Center for Health Statistics (United States, 2019), <i>http://www.cdc.gov/nchs</i>; National Statistics (Great Britain, 2019), <i>http://www.statistics.gov.uk</i>.</p>
+    </div>
+
+    <div class="reveal" data-q="Look across Table 13-1. Which cause of death leads in England and Wales, and which leads in the United States? Which cause kills a much smaller share of older people than of all ages in the U.S.?">
+      <p><b>Leading cause:</b> malignant neoplasms in England and Wales (147,419 deaths, 27.8%), heart disease in the United States (659,041, 23.1%). Influenza and pneumonia also stand out: 5.0% of deaths in England and Wales against 1.7% in the U.S.</p>
+      <p><b>Accidents</b> are 6.1% of all U.S. deaths but only 2.9% of deaths in people ≥65. Only 60,527 of the 173,040 accident deaths (about a third) were in older people, so accidents mainly kill younger people. Intentional self-harm shows no figure (“—”) for U.S. people ≥65.</p>
+    </div>
+
+    <h3>What this means for costs</h3>
+    <p>The changed epidemiology of death shows up in the costs of illness. In the United States:</p>
+    <ul>
+      <li>about <b>90%</b> of all health care spending goes to patients with <b>chronic illnesses</b>;</li>
+      <li>around <b>10%</b> of total personal health care spending, slightly <b>&lt;$450 billion in 2022</b>, goes to the <b>0.98%</b> of the population who are in the <b>last year of their lives</b>.</li>
+    </ul>
+
+    <h3>Cancer is not the only “terminal” illness</h3>
+    <aside class="callout key"><p class="callout-title">Key point</p>
+      <p>Because an estimated <b>70%</b> of deaths in upper-middle- and upper-income countries are preceded by a disease or condition, it is reasonable to <b>plan for dying</b> in the foreseeable future. Cancer has served as the paradigm for terminal care, but <b>heart failure, chronic obstructive pulmonary disease (COPD), chronic liver failure, dementia</b> and many other conditions also have recognizable, predictable terminal phases. A systematic approach to end-of-life care should therefore be <b>part of all medical specialties</b>.</p>
+    </aside>
+    <ul>
+      <li>Many patients with symptoms and suffering from chronic illness benefit from palliative care <b>regardless of prognosis</b>.</li>
+      <li>Palliative care is an <b>essential part of comprehensive care for all chronically ill patients</b>.</li>
+      <li>Strong evidence shows that palliative care improves with <b>coordination between caregivers, doctors and patients for advance care planning</b>, and with <b>dedicated teams</b> of physicians, nurses and other providers.</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ 2 -->
+  <section class="sec" id="site-of-death" data-toc="Site of death &amp; hospice use">
+    <h2>Where people die, and who uses hospice</h2>
+    <p><b>The point:</b> deaths have moved out of the hospital, towards home and hospice, as patients and families name their own homes as the preferred place to die. But treatment in the final weeks has become <i>more</i> intensive, and minority patients get less hospice care.</p>
+
+    <h3>Site of death varies by country and is shifting</h3>
+    <ul>
+      <li>In <b>Belgium and Canada</b>, for instance, <b>over half</b> of all cancer patients still die in the hospital.</li>
+      <li>In the <b>United States</b> and in countries such as <b>the Netherlands</b>, deaths have shifted steadily out of the hospital over the past few decades, as patients and families list <b>their own homes</b> as the preferred site of death.</li>
+      <li>In the early 1980s approximately <b>70%</b> of American cancer patients died in the hospital; <b>today it is closer to 25%</b> (Fig. 13-1).</li>
+      <li>Since 2000, the U.S. has seen a shift from inpatient to <b>home</b> deaths, especially for patients with <b>cancer, COPD, congestive heart failure (CHF) and dementia</b>.</li>
+    </ul>
+
+    <div class="stats">
+      <div class="stat"><span class="n">30.1%</span><span class="l">of Medicare beneficiaries’ cancer deaths occurred in acute care hospitals in 2000</span></div>
+      <div class="stat"><span class="n">22.1%</span><span class="l">… in 2009</span></div>
+      <div class="stat"><span class="n">19.8%</span><span class="l">… in 2015</span></div>
+    </div>
+
+    <figure class="fig">
+      <img src="../assets/img/ch13/fig13-1.png" alt="Line graph of the percentage of U.S. cancer decedents by site of death, 1999 to 2019. The y-axis shows decedents, percent, from 0 to 50; the x-axis shows each year from 1999 to 2019. Decedent's home (blue squares) is the highest line throughout, rising from about 38% in 1999 to about 43% by 2018 to 2019. Inpatient (red circles) falls steadily from about 37% in 1999 to about 25% by 2013, then levels off around 24 to 25%. Hospice facility (brown triangles) first appears in 2003 at under 1%, rises to about 11% by 2012 and about 14% from 2015 onward." width="1336" height="707" loading="lazy">
+      <figcaption><b>Figure 13-1</b> Graph showing trends in cancer decedents’ site of death 1999–2019. <span class="src">(Source: Centers for Disease Control and Prevention, National Center for Health Statistics. Underlying Cause of Death 1999-2019 on CDC WONDER Online Database. http://wonder.cdc.gov.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p><p>Each line is the share of all cancer deaths that happened in one place. Home was already the most common site in 1999 and kept growing. The inpatient line fell by roughly a third, and hospice facilities, which first appear on the graph in 2003, grew to about one in seven cancer deaths. The three lines do not add to 100%, because only these three sites are plotted.</p></aside>
+    </figure>
+
+    <div class="widget" id="w-sod">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Explore Figure 13-1: where cancer patients died, 1999–2019</h4></div>
+      <div class="w-body">
+        <p class="w-note"><b>Teaching point:</b> follow one year at a time to see the shift from hospital to home and hospice described in the text. Drag the slider, tap the chart, or use the arrow keys on the slider. Values were read from the printed graph and are approximate (about ±0.5 percentage points); the book prints no table of values.</p>
+        <noscript><p>The interactive chart needs JavaScript; the original figure is shown above.</p></noscript>
+      </div>
+    </div>
+
+    <h3>The paradox: fewer hospital deaths, more aggressive final weeks</h3>
+    <aside class="callout pitfall"><p class="callout-title">Paradox</p>
+      <p>Deaths in acute care hospitals have declined in the United States since 2000. Over the same period, <b>hospitalizations in the last 90 days of life</b> and, more troublingly, <b>admission to the ICU in the last 30 days</b> have <b>increased</b>.</p>
+      <ul>
+        <li><b>Over 40%</b> of U.S. cancer patients are admitted to the <b>ICU in their last 6 months</b> of life.</li>
+        <li><b>&gt;25%</b> of cancer patients are admitted to the <b>hospital in the last 30 days</b>.</li>
+      </ul>
+    </aside>
+
+    <div class="reveal" data-q="Fewer cancer patients die in hospital, yet more are admitted to hospital and ICU near the end of life. How can both trends be true at once?">
+      <p>The two figures measure different things. <b>Site of death</b> records only where the final moment happens. <b>Hospital and ICU use in the last 30–90 days</b> records how intensive treatment was in the weeks before death. A patient can be admitted to the ICU in the last month and still die at home or in hospice. So a falling share of hospital deaths does not prove that end-of-life care has become less aggressive. The book calls the rise in late ICU admissions especially troubling.</p>
+    </div>
+
+    <h3>The growth of hospice</h3>
+    <p>The move of deaths out of the hospital has been accompanied by more use of hospice in the United States:</p>
+    <ol class="timeline">
+      <li><span class="when">2000</span><b>21.6%</b> of Medicare decedents used hospice at the time of death.</li>
+      <li><span class="when">2009</span><b>42.2%</b> were using hospice.</li>
+      <li><span class="when">2019</span><b>51.6%</b> of Medicare decedents were enrolled in hospice at the time of death.</li>
+      <li><span class="when">2021</span>Among those aged <b>85 or older</b>, <b>60.8%</b> of Medicare decedents were enrolled in hospice.</li>
+    </ol>
+    <p class="w-note">The book then adds: “Since the COVID-19 pandemic, this number has been a 29% over the 2021-2023 time period.” The sentence is garbled in the source and its exact meaning is unclear, so it is quoted here as printed.</p>
+    <ul>
+      <li>Among <b>cancer patients</b>, <b>~60%</b> were using hospice at the time of death.</li>
+      <li>Hospice is increasingly used by <b>noncancer</b> patients. Today, cancer patients make up <b>only 25%</b> of hospice users.</li>
+      <li>Since 2014, the share of hospice patients with other diagnoses has grown substantially. <b>Cardiovascular disease</b> rose from <b>14% in 2014 to 29% in 2021</b>, and <b>neurocognitive disorders</b> now account for <b>24%</b> of cases.</li>
+    </ul>
+
+    <h4>Where 2019 Medicare hospice decedents died</h4>
+    <div class="hbars" role="list" aria-label="Site of death among 2019 Medicare hospice decedents">
+      <div class="hbar" role="listitem"><span class="lab">Home</span><span class="track"><span class="fill" style="--v:51.5%"></span><span class="val">51.5%</span></span></div>
+      <div class="hbar" role="listitem"><span class="lab">Nursing facility</span><span class="track"><span class="fill" style="--v:17.4%"></span><span class="val">17.4%</span></span></div>
+      <div class="hbar" role="listitem"><span class="lab">Hospice inpatient facility</span><span class="track"><span class="fill" style="--v:12.8%"></span><span class="val">12.8%</span></span></div>
+      <div class="hbar" role="listitem"><span class="lab">Assisted living</span><span class="track"><span class="fill" style="--v:12.3%"></span><span class="val">12.3%</span></span></div>
+    </div>
+
+    <h3>Racial disparities</h3>
+    <aside class="callout evidence"><p class="callout-title">Evidence</p>
+      <p>Significant racial disparities exist in end-of-life care and the use of hospice, <b>especially for noncancer deaths</b>. Racial and ethnic minorities are <b>less likely to receive hospice services</b> than white decedents, and <b>more likely to receive invasive or aggressive care</b> at the end of life.</p>
+      <ul>
+        <li><b>Head and neck cancers</b>: among people who died of these cancers between 1999 and 2017, African Americans and Asians/Pacific Islanders were less likely to die at home or in hospice.</li>
+        <li><b>Pancreatic cancer</b>: among Medicare beneficiaries who had a pancreatectomy and lived at least 30 days, racial and ethnic minority patients remained <b>22% less likely</b> than white patients to have hospice care before death.</li>
+      </ul>
+    </aside>
+
+    <h3>A specialty, delivered in many settings</h3>
+    <ul>
+      <li>In <b>2008</b>, for the first time, the <b>American Board of Medical Specialties (ABMS)</b> offered certification in <b>hospice and palliative medicine</b>.</li>
+      <li>With shorter hospital stays, many serious conditions are now treated <b>at home or as outpatients</b>. Optimal palliative and end-of-life care therefore requires that appropriate services be available in a variety of settings, <b>especially noninstitutional settings</b>.</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ 3 -->
+  <section class="sec" id="framework" data-toc="Hospice &amp; palliative framework">
+    <h2>Hospice and the palliative care framework</h2>
+    <p><b>The point:</b> palliative care is delivered by a <b>team</b>, starts <b>early</b> (months before death), moves into <b>hospice</b> near the end, and covers <b>four domains</b> of need.</p>
+
+    <h3>An interdisciplinary team</h3>
+    <p>Central to this type of care is an <b>interdisciplinary team approach</b> that typically includes:</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Body</span><h4>Pain and symptom management</h4></div>
+      <div class="card"><span class="tag">Mind &amp; spirit</span><h4>Spiritual and psychological care for the patient</h4></div>
+      <div class="card"><span class="tag">Family</span><h4>Support for family caregivers</h4><p>During the patient’s illness <b>and</b> through the bereavement period.</p></div>
+    </div>
+
+    <h3>Start palliative care early; phase into hospice</h3>
+    <p>One of the more important changes in the field is to <b>begin palliative care many months before death</b>, focused on symptom relief, and then <b>switch to hospice in the patient’s last few months</b>.</p>
+    <ol class="steps">
+      <li><b>Months before death: palliative care</b>Focus on symptom relief. Patients often receive palliative interventions long before they are formally diagnosed as <dfn data-tip="In this chapter, terminally ill means likely to die within 6 months.">terminally ill</dfn>, or likely to die within 6 months.</li>
+      <li><b>Last few months: hospice</b>The switch comes after patients and families have had time to adjust. Hospice is not left until the very end.</li>
+      <li><b>After death: bereavement</b>The team’s support for family caregivers continues through the bereavement period.</li>
+    </ol>
+    <aside class="callout pearl"><p class="callout-title">Why phase it in?</p><p>Introducing palliative care earlier avoids leaving hospice until the very end and <b>gives patients and families time to accommodate and transition</b>. The section on goals of care below adds that early palliative care stops signalling failure, “no more treatments” or “giving up hope”, and makes the later move to hospice feel less hasty and unexpected.</p></aside>
+
+    <h3>The four domains of quality palliative care</h3>
+    <div class="cards two">
+      <div class="card"><span class="tag">1</span><h4>Physical symptoms</h4><p>Covered in detail on <a href="ch13-symptoms.html">page 2</a>.</p></div>
+      <div class="card"><span class="tag">2</span><h4>Psychological symptoms</h4><p>Covered in detail on <a href="ch13-symptoms.html">page 2</a>.</p></div>
+      <div class="card"><span class="tag">3</span><h4>Social needs</h4><p>Interpersonal relationships, caregiving and economic concerns.</p></div>
+      <div class="card"><span class="tag">4</span><h4>Existential or spiritual needs</h4><p>Distress, meaning and purpose.</p></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 4 -->
+  <section class="sec" id="assessment" data-toc="Comprehensive assessment">
+    <h2>Assessment: a comprehensive, four-domain evaluation</h2>
+    <p><b>The point:</b> assess <b>physical, psychological, social and spiritual</b> needs with short validated tools, and repeat the assessment to see whether interventions are working. Keep the work-up gentle: avoid invasive tests and skip uncomfortable examination that will not change management.</p>
+
+    <h3>How to assess</h3>
+    <ul>
+      <li>Standardized methods for comprehensive assessment evaluate the patient’s condition in <b>all four domains affected by the illness</b>: physical, psychological, social and spiritual.</li>
+      <li>Follow a <b>modified version of the traditional history and physical examination</b>, emphasizing <b>both physical and psychological or mental symptoms</b>.</li>
+      <li>Questions should aim to <b>elucidate symptoms</b>, <b>discern sources of suffering</b> and <b>gauge how much those symptoms interfere with quality of life</b>.</li>
+      <li><b>Standardized and repeated assessments</b> to evaluate whether interventions are working are critical.</li>
+    </ul>
+
+    <h3>Shorter, validated symptom instruments</h3>
+    <p>Because assessment must be repeated, clinicians should use <b>shorter, validated instruments</b>, such as:</p>
+    <ol>
+      <li>the revised <b>Edmonton Symptom Assessment Scale</b>;</li>
+      <li><b>Condensed Memorial Symptom Assessment Scale</b> (MSAS);</li>
+      <li><b>MD Anderson Brief Symptom Inventory</b>;</li>
+      <li><b>Rotterdam Symptom Checklist</b>;</li>
+      <li><b>Symptom Distress Scale</b>;</li>
+      <li><b>Patient-Reported Outcomes Measurement Information System</b>;</li>
+      <li><b>Interactive Symptom Assessment and Collection (ISAAC)</b> tool.</li>
+    </ol>
+
+    <div class="cards two">
+      <div class="card"><span class="tag">Mental health</span><h4>Screen routinely</h4><p>Many practices use the <b>Patient Health Questionnaire-9 (PHQ-9)</b> to screen for <b>depression</b> and the <b>Generalized Anxiety Disorder-7 (GAD-7)</b> to screen for <b>anxiety</b>. Using such tools keeps the assessment comprehensive, so that it does not focus excessively on pain alone.</p></div>
+      <div class="card"><span class="tag">Invasive tests</span><h4>Weigh benefit against burden</h4><p>Invasive tests are <b>best avoided</b> in end-of-life care. Even minimally invasive tests should be evaluated carefully for their <b>benefit-to-burden ratio</b> for the patient. Parts of the physical examination that are <b>uncomfortable and unlikely to yield information that changes management</b> should be omitted.</p></div>
+    </div>
+
+    <h3>Questions for the social, existential and perception-of-care domains</h3>
+    <div class="tabs">
+      <div class="tab" data-label="Social needs">
+        <p>Assess the status of <b>important relationships, financial burdens, caregiving needs and access to medical care</b>. Relevant questions:</p>
+        <ul>
+          <li><i>How often is there someone to feel close to?</i></li>
+          <li><i>How has this illness been for your family?</i></li>
+          <li><i>How has it affected your relationships?</i></li>
+          <li><i>How much help do you need with things like getting meals and getting around?</i></li>
+          <li><i>How much trouble do you have getting the medical care you need?</i></li>
+        </ul>
+      </div>
+      <div class="tab" data-label="Existential needs">
+        <p>Assess <b>distress</b>, the patient’s sense of <b>emotional and existential well-being</b>, and whether the patient believes they have found <b>purpose or meaning</b>. Helpful questions:</p>
+        <ul>
+          <li><i>How much are you able to find meaning since your illness began?</i></li>
+          <li><i>What things are most important to you at this stage?</i></li>
+        </ul>
+      </div>
+      <div class="tab" data-label="Perception of care">
+        <p>It can also help to ask how the patient <b>perceives their care</b>:</p>
+        <ul>
+          <li><i>How much do you feel your doctors and nurses respect you?</i></li>
+          <li><i>How clear is the information from us about what to expect regarding your illness?</i></li>
+          <li><i>How much do you feel that the medical care you are getting fits with your goals?</i></li>
+        </ul>
+      </div>
+    </div>
+    <aside class="callout key"><p class="callout-title">Then go deeper</p><p>If concern is detected in any of these areas, <b>deeper evaluative questions are warranted</b>.</p></aside>
+
+    <div class="widget" id="w-assess">
+      <div class="w-head"><span class="w-badge">Sorter</span><h4>Which domain does this question probe?</h4></div>
+      <div class="w-body">
+        <p class="w-note"><b>Teaching point:</b> each screening question from the chapter targets one need. Knowing which one tells you where to go deeper when the answer is worrying. Read each question and choose its domain.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 5 -->
+  <section class="sec" id="communication" data-toc="Communication &amp; P-SPIKES">
+    <h2>Communication: breaking bad news with P-SPIKES</h2>
+    <p><b>The point:</b> “bad news” conversations are predictable, high-stakes events. Prepare for them the way a surgeon prepares for an operation, and follow a structured framework. The most widely used is SPIKES, extended to P-SPIKES in Table 13-2.</p>
+
+    <h3>“Bad news” situations</h3>
+    <p>In life-threatening illness there are many emotionally charged and potentially conflict-creating moments, collectively called <b>“bad news” situations</b>, in which empathic and effective communication is essential:</p>
+    <div class="cards">
+      <div class="card"><h4>Sharing a terminal diagnosis</h4><p>with the patient and/or family</p></div>
+      <div class="card"><h4>Discussing prognosis and any treatment failures</h4></div>
+      <div class="card"><h4>Deemphasizing cure and life prolongation</h4><p>and focusing more on symptom management and palliation</p></div>
+      <div class="card"><h4>Advance care planning</h4></div>
+      <div class="card"><h4>The patient’s actual death</h4></div>
+    </div>
+    <aside class="callout evidence"><p class="callout-title">Why have these conversations</p><p>Although these conversations can be difficult, research indicates that <b>end-of-life discussions can lead to earlier hospice referrals rather than overly aggressive treatment</b>. This ultimately benefits patients’ <b>quality of life</b> and improves the <b>bereavement process for families</b>.</p></aside>
+
+    <h3>Prepare, and mind the setting</h3>
+    <ul>
+      <li>Just as surgeons prepare for major operations and investigators rehearse a presentation of research results, clinicians caring for patients with significant or advanced illness should develop a <b>standardized approach</b> for sharing important information and planning interventions.</li>
+      <li>Families care not only about <b>how prepared the physician was</b> to deliver bad news but also about the <b>setting</b> in which it was delivered. One study found that <b>27%</b> of families making critical decisions for ICU patients wanted <b>better and more private physical space</b> to talk with physicians.</li>
+    </ul>
+
+    <h3>Frameworks for serious illness conversations</h3>
+    <p>Several frameworks and guides help clinicians prepare for and conduct these conversations: <b>SPIKES, GUIDE, BREAKS, SHARE, ABCDE</b> and the <b>Serious Illness Conversation Guide</b>. <b>SPIKES</b> is the oldest and perhaps the most commonly used in practice. It is a six-step process for communicating bad news:</p>
+    <div class="acronym">
+      <div><span class="letter">S</span><div class="body"><b>Setting</b>Set up a suitable environment.</div></div>
+      <div><span class="letter">P</span><div class="body"><b>Perception</b>Begin by finding out the patient’s and/or family’s perception and understanding of the condition.</div></div>
+      <div><span class="letter">I</span><div class="body"><b>Invitation</b>Obtain the patient’s invitation to receive new information, and determine how much they want to know.</div></div>
+      <div><span class="letter">K</span><div class="body"><b>Knowledge</b>Provide the needed new knowledge accordingly.</div></div>
+      <div><span class="letter">E</span><div class="body"><b>Emotions / Empathy</b>Allow for emotional responses, empathetically.</div></div>
+      <div><span class="letter">S</span><div class="body"><b>Summary</b>Summarize and share the next steps in care.</div></div>
+    </div>
+    <p>Table 13-2 puts an extra <b>P</b>, for <b>Preparation</b>, in front: P-SPIKES.</p>
+
+    <div class="table-block" id="table-13-2">
+      <p class="table-cap"><span class="t-label">Table 13-2</span><span class="t-title">Elements of Communicating Bad News—The P-SPIKES Approach</span></p>
+      <table class="data wide-cols">
+        <thead><tr><th scope="col">Acronym</th><th scope="col">Steps</th><th scope="col">Aim of the interaction</th><th scope="col">Preparations, questions, or phrases</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">P</th><td>Preparation</td><td>Mentally prepare for the interaction with the patient and/or family.</td><td>Review what information needs to be communicated.<br>Plan how you will provide emotional support.<br>Rehearse key steps and phrases in the interaction.</td></tr>
+          <tr><th scope="row">S</th><td>Setting of the interaction</td><td>Ensure the appropriate setting for a serious and potentially emotionally charged discussion.</td><td>Ensure that patient, family, and appropriate social supports are present.<br>Devote sufficient time.<br>Ensure privacy and prevent interruptions by people or beeper.<br>Bring a box of tissues.</td></tr>
+          <tr><th scope="row">P</th><td>Patient’s perception and preparation</td><td>Begin the discussion by establishing the baseline and whether the patient and family can grasp the information.<br>Ease tension by having the patient and family contribute.</td><td>Start with open-ended questions to encourage participation.<br>Possible questions to use:<br><i>What do you understand about your illness?<br>When you first had symptom X, what did you think it might be?<br>What did Dr. X tell you when Dr. X sent you here?<br>What do you think is going to happen?</i></td></tr>
+          <tr><th scope="row">I</th><td>Invitation and information needs</td><td>Discover what information needs the patient and/or family have and what limits they want regarding the bad information.</td><td>Possible questions to use:<br><i>If this condition turns out to be something serious, do you want to know?<br>Would you like me to tell you all the details of your condition? If not, who would you like me to talk to?</i></td></tr>
+          <tr><th scope="row">K</th><td>Knowledge of the condition</td><td>Provide the bad news or other information to the patient and/or family sensitively.</td><td>Do not just dump the information on the patient and family.<br>Check for patient and family understanding.<br>Possible phrases to use:<br><i>I feel badly to have to tell you this, but…<br>Unfortunately, the tests showed…<br>I’m afraid the news is not good…</i></td></tr>
+          <tr><th scope="row">E</th><td>Empathy and exploration</td><td>Identify the cause of the emotions—e.g., poor prognosis.<br>Empathize with the patient’s and/or family’s feelings.<br>Explore by asking open-ended questions.</td><td>Strong feelings in reaction to bad news are normal.<br>Acknowledge what the patient and family are feeling.<br>Remind them such feelings are normal, even if frightening.<br>Give them time to respond.<br>Remind the patient and family you won’t abandon them.<br>Possible phrases to use:<br><i>I imagine this is very hard for you to hear.<br>You look very upset. Tell me how you are feeling.<br>I wish the news were different.<br>We’ll do whatever we can to help you.</i></td></tr>
+          <tr><th scope="row">S</th><td>Summary and planning</td><td>Delineate for the patient and the family the next steps, including additional tests or interventions.</td><td>It is the unknown and uncertain that can increase anxiety. Recommend a schedule with goals and landmarks. Provide your rationale for the patient and/or family to accept (or reject).<br>If the patient and/or family are not ready to discuss the next steps, schedule a follow-up visit.</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note"><i>Source:</i> Adapted from R Buckman: <i>How to Break Bad News: A Guide for Health Care Professionals</i>. Baltimore, Johns Hopkins University Press, 1992.</p>
+    </div>
+
+    <div class="widget" id="w-spikes">
+      <div class="w-head"><span class="w-badge">Role-play</span><h4>Walk through a bad-news conversation with P-SPIKES</h4></div>
+      <div class="w-body">
+        <p class="w-note"><b>Teaching point:</b> each step of Table 13-2 has a distinct aim. At each step, pick the response that best meets that aim, then compare it with the book’s own questions and phrases. The scenario is a teaching device; the feedback comes from Table 13-2 and the chapter text.</p>
+        <noscript><p>The role-play needs JavaScript. Table 13-2 above contains all of its content.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 6 -->
+  <section class="sec" id="goals" data-toc="Continuous goal assessment">
+    <h2>Continuous goal assessment</h2>
+    <p><b>The point:</b> do not wait for a single “goals of care” conversation. Fold palliative care in early, and reassess goals at <b>most encounters</b>, using a seven-step protocol.</p>
+
+    <h3>The barriers, and a practical solution</h3>
+    <div class="compare">
+      <div><h4>Major barriers to high-quality palliative and end-of-life care</h4><ul>
+        <li>Difficulty in determining an <b>accurate prognosis</b>.</li>
+        <li><b>Emotional resistance</b> of patients and families to accepting the implications of a poor prognosis.</li>
+      </ul></div>
+      <div><h4>Practical solution</h4><ul>
+        <li>Integrate <b>palliative care interventions</b>, or <b>home visits from a palliative care visiting nurse</b>, <b>months before</b> the estimated final 6 months of life.</li>
+        <li>Palliative care then no longer conveys the message of failure, of having no more treatments, or of “giving up hope.”</li>
+        <li>The transition from palliative care to end-of-life care or hospice feels <b>less hasty and unexpected</b> to the family.</li>
+      </ul></div>
+    </div>
+    <aside class="callout key"><p class="callout-title">Key point</p><p>To integrate palliative care with curative therapy, include a <b>continuous goal assessment</b> in the <b>routine patient reassessments</b> that happen at most patient–physician encounters.</p></aside>
+
+    <h3>The range of possible goals</h3>
+    <p>Goals for care are numerous. They range from:</p>
+    <ul class="goal-spectrum">
+      <li>curing a specific disease</li>
+      <li>prolonging life</li>
+      <li>relieving a particular symptom</li>
+      <li>adapting to a progressive disability without disrupting the family</li>
+      <li>finding peace of mind or personal meaning</li>
+      <li>dying in a manner that leaves loved ones with positive memories</li>
+    </ul>
+
+    <h3>A seven-step protocol for discerning goals of care</h3>
+    <ol class="steps">
+      <li><b>Ensure information is complete and understood</b>Make sure medical and other information is as complete as reasonably possible and is understood by all relevant parties (the communication skills above).</li>
+      <li><b>Explore hopes</b>Explore what the patient and/or family is hoping for, while also identifying relevant and realistic goals.</li>
+      <li><b>Share all the options</b>with the patient and family.</li>
+      <li><b>Respond with empathy</b>as they adjust to changing expectations.</li>
+      <li><b>Make a plan</b>that emphasizes what <i>can</i> be done to achieve the realistic goals.</li>
+      <li><b>Follow through</b>with the plan.</li>
+      <li><b>Review periodically</b>At every encounter, consider whether the goals of care should be revised with the patient and/or family.</li>
+    </ol>
+    <p>The steps <b>need not be followed in rote order</b>, but together they provide a helpful framework for talking with patients and families about their goals for care.</p>
+
+    <aside class="callout pitfall"><p class="callout-title">When a goal is unrealistic</p><p>These conversations are especially hard when a patient or family member has <b>difficulty letting go of an unrealistic goal</b>. Help them <b>refocus on more realistic goals</b>, and suggest that <b>while it is fine to hope for the best, it is still prudent to plan for other outcomes as well</b>.</p></aside>
+
+    <div class="reveal" data-q="A daughter says, “We’re not giving up — Dad is going to beat this,” although every option for cure has been exhausted. Using the chapter, what do you say and do?">
+      <p>Respond with empathy as she adjusts to changing expectations (step 4). Then help her refocus on realistic goals, for example relieving symptoms or finding peace of mind, and make a plan built on what <i>can</i> be done (step 5). The chapter suggests framing it this way: it is fine to hope for the best, and it is still prudent to plan for other outcomes. Revisit the goals at later encounters (step 7). If palliative care began months earlier, it will not feel like “giving up hope.”</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 7 -->
+  <section class="sec" id="acp" data-toc="Advance care planning">
+    <h2>Advance care planning: practices and steps</h2>
+    <p><b>The point:</b> most people lose decision-making capacity just when decisions are needed. Almost everyone endorses planning ahead, yet most have not done it, so raise the topic routinely and follow six steps.</p>
+
+    <aside class="callout def"><p class="callout-title">Definition</p><p><b>Advance care planning</b> is the process of planning for future medical care in case the patient becomes incapable of making medical decisions. Ideally it happens <b>before a health care crisis</b> or the terminal phase of an illness. Unfortunately, diverse barriers prevent this.</p></aside>
+
+    <aside class="callout evidence"><p class="callout-title">Why it matters: a 2010 study</p><p>A 2010 study of adults aged ≥60 who died between 2000 and 2006 found that <b>42%</b> were required to make treatment decisions in their final days of life, but <b>70%</b> of them <b>lacked decision-making capacity</b>. Among those lacking capacity, <b>approximately one-third</b> did not have advance planning directives.</p></aside>
+
+    <h3>Endorsed by most, completed by few</h3>
+    <div class="stats">
+      <div class="stat"><span class="n">~80%</span><span class="l">of Americans endorse advance care planning and living wills</span></div>
+      <div class="stat"><span class="n">38.2% vs 32.7%</span><span class="l">completed documents: chronically ill patients vs healthy adults (2017 systematic review)</span></div>
+      <div class="stat"><span class="n">45.6%</span><span class="l">of older adults completed documents (same review), but fewer than a third of people under 65</span></div>
+      <div class="stat"><span class="n">45%</span><span class="l">of American adults claim to have a living will (2020 Gallup survey)</span></div>
+      <div class="stat"><span class="n">26%</span><span class="l">some estimates of adults who have filled out advance care directives are as low as this</span></div>
+      <div class="stat"><span class="n">55–67%</span><span class="l">of adults overall have not completed advance care documents</span></div>
+      <div class="stat"><span class="n">50–70%</span><span class="l">of adults claim to have talked with someone about their treatment wishes</span></div>
+      <div class="stat"><span class="n">46 vs 32%</span><span class="l">completed an advance directive: Americans aged ≥65 vs younger adults; still a minority of those likely to need it</span></div>
+    </div>
+
+    <h3>Six key steps</h3>
+    <p>Effective advance care planning follows six key steps (Table 13-3):</p>
+    <ol class="steps">
+      <li><b>Introduce the topic</b></li>
+      <li><b>Structure a discussion</b></li>
+      <li><b>Review the plans</b>that the patient and family have discussed</li>
+      <li><b>Document the plans</b></li>
+      <li><b>Update them periodically</b></li>
+      <li><b>Implement the advance care directives</b></li>
+    </ol>
+
+    <h3>Two main barriers, and how to get past them</h3>
+    <div class="compare">
+      <div><h4>Barrier 1: raising the topic</h4><ul>
+        <li>Raise it <b>efficiently, as a routine matter</b>, noting that it is <b>recommended for all patients</b>.</li>
+        <li>Compare it to <b>buying insurance or estate planning</b>.</li>
+        <li>Remember that many of the most difficult cases have involved <b>unexpected, acute episodes of brain damage in young individuals</b>.</li>
+      </ul></div>
+      <div><h4>Barrier 2: structuring a succinct discussion</h4><p>Structuring a focused discussion is an important communication skill. The sequence:</p>
+        <ol>
+          <li>Identify the <b>health care proxy</b> and recommend their involvement in the planning process.</li>
+          <li>Select a <b>worksheet</b> that has been shown to produce reliable and valid expressions of patient preferences (general and disease-specific versions exist), and orient the patient and proxy to it.</li>
+          <li>Discuss <b>one example scenario</b> with the patient and proxy to show how to think about the issues. It often helps to start with a scenario in which the patient is likely to have <b>settled preferences</b>, such as a <b>persistent vegetative state</b>.</li>
+          <li>Once those preferences are known, suggest that the patient and proxy <b>discuss and complete the worksheet for each other</b>; if appropriate, involve other family members.</li>
+          <li>At a <b>return visit</b>, go over the patient’s preferences, checking for and resolving any <b>inconsistencies</b>.</li>
+          <li>Have the patient and proxy <b>sign</b> the document, place it in the <b>medical chart</b>, and make sure copies go to relevant <b>family members and care sites</b>.</li>
+          <li>Because preferences can change, <b>review the documents periodically</b>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="table-block" id="table-13-3">
+      <p class="table-cap"><span class="t-label">Table 13-3</span><span class="t-title">Steps in Advance Care Planning</span></p>
+      <table class="data wide-cols">
+        <thead><tr><th scope="col">Step</th><th scope="col">Goals to be achieved and measures to cover</th><th scope="col">Useful phrases or points to make</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" rowspan="6">Introduce advance care planning</th><td>Ask the patient what they know about advance care planning and if they have already completed an advance care directive.</td><td><i>I’d like to talk with you about something I try to discuss with all my patients. It’s called advance care planning. In fact, I feel that this is such an important topic that I have done this myself. Are you familiar with advance care planning or living wills?</i></td></tr>
+          <tr><td>Indicate that you as a physician have completed advance care planning.</td><td><i>Have you thought about the type of care you would want if you ever became too sick to speak for yourself? That is the purpose of advance care planning.</i></td></tr>
+          <tr><td>Indicate that you try to perform advance care planning with all patients regardless of prognosis.</td><td><i>There is no change in health that we have not discussed. I am bringing this up now because it is sensible for everyone, no matter how well or ill, old or young.</i></td></tr>
+          <tr><td>Explain the goals of the process as empowering the patient and ensuring that you and the proxy understand the patient’s preferences.</td><td><i>Have many copies of advance care directives available, including in the waiting room, for patients and families.</i></td></tr>
+          <tr><td>Provide the patient relevant literature, including the advance care directive that you prefer to use.</td><td><i>Know resources for state-specific forms (available at www.nhpco.org).</i></td></tr>
+          <tr><td>Recommend the patient identify a proxy decision-maker who should attend the next meeting.</td><td></td></tr>
+          <tr><th scope="row" rowspan="2">Have a structured discussion of scenarios with the patient</th><td>Affirm that the goal of the process is to follow the patient’s wishes if the patient loses decision-making capacity.</td><td><i>Use a structured worksheet with typical scenarios.</i></td></tr>
+          <tr><td>Elicit the patient’s overall goals related to health care.<br>Elicit the patient’s preferences for specific interventions in a few salient and common scenarios.<br>Help the patient define the threshold for withdrawing and withholding interventions.<br>Define the patient’s preference for the role of the proxy.</td><td><i>Begin the discussion with persistent vegetative state and consider other scenarios, such as recovery from an acute event with serious disability; then ask the patient about their preferences regarding specific interventions, such as ventilators, artificial nutrition, and CPR; finally, proceeding to less invasive interventions, such as blood transfusions and antibiotics.</i></td></tr>
+          <tr><th scope="row">Review the patient’s preferences</th><td>After the patient has made choices of interventions, review them to ensure they are consistent and the proxy is aware of them.</td><td></td></tr>
+          <tr><th scope="row" rowspan="3">Document the patient’s preferences</th><td>Formally complete the advance care directive and have a witness sign it.</td><td rowspan="3"></td></tr>
+          <tr><td>Provide a copy for the patient and the proxy.</td></tr>
+          <tr><td>Insert a copy into the patient’s medical record and summarize it in a progress note.</td></tr>
+          <tr><th scope="row">Update the directive</th><td>Periodically, and with major changes in health status, review the directive with the patient and make any modifications.</td><td></td></tr>
+          <tr><th scope="row" rowspan="3">Apply the directive</th><td>The directive goes into effect only when the patient becomes unable to make medical decisions for themself.</td><td rowspan="3"></td></tr>
+          <tr><td>Reread the directive to be sure about its content.</td></tr>
+          <tr><td>Discuss your proposed actions based on the directive with the proxy.</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note"><i>Abbreviation:</i> CPR, cardiopulmonary resuscitation.</p>
+    </div>
+
+    <aside class="callout pearl"><p class="callout-title">Order of scenarios in the structured discussion</p><p>Begin with <b>persistent vegetative state</b>, where preferences are most likely settled. Then consider <b>recovery from an acute event with serious disability</b>. Next ask about <b>specific interventions</b>: ventilators, artificial nutrition and CPR. Finish with <b>less invasive interventions</b> such as blood transfusions and antibiotics.</p></aside>
+
+    <div class="widget" id="w-acp">
+      <div class="w-head"><span class="w-badge">Sorter</span><h4>Which step of advance care planning is this?</h4></div>
+      <div class="w-body">
+        <p class="w-note"><b>Teaching point:</b> each task in Table 13-3 belongs to one of the six steps. In particular, the directive is applied <i>only</i> once the patient loses capacity. Assign each task to its step; the cards are shuffled each time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 8 -->
+  <section class="sec" id="documents" data-toc="Documents &amp; legal aspects">
+    <h2>Advance directives: types of documents and legal aspects</h2>
+    <p><b>The point:</b> a directive can state <b>what</b> the patient wants (living will), <b>who</b> decides (health care proxy), or <b>both</b>. A clear directive is constitutionally protected even if it is not on an “official” form.</p>
+
+    <h3>Two broad types of document</h3>
+    <div class="compare">
+      <div><h4>1. Living will (instructional directive)</h4><ul>
+        <li><b>Advisory documents</b> that describe the types of decisions that should direct the patient’s care.</li>
+        <li><b>More specific</b> versions set out different scenarios and interventions for the patient to choose from. Some are for <b>general use</b>; others are designed for patients with a <b>specific disease</b>, such as cancer, renal failure or HIV.</li>
+        <li><b>Less specific</b> versions can be general statements, such as not wanting life-sustaining interventions, or forms that describe the <b>values</b> that should guide specific discussions about terminal care.</li>
+      </ul></div>
+      <div><h4>2. Health care proxy</h4><ul>
+        <li>Designates a <b>health care proxy</b>, sometimes also called a <dfn data-tip="Another name used for the health care proxy.">durable attorney for health care</dfn>: an individual selected by the patient to make decisions.</li>
+      </ul></div>
+    </div>
+    <ul>
+      <li><b>The choice is not either/or.</b> A <b>combined directive</b> that includes a living will and designates a proxy is often used. The directive should state clearly <b>whether the patient’s specified preferences or the proxy’s choice takes precedence</b> if they conflict.</li>
+      <li>Some states have begun to use a <b>“Physician Orders for Life-Sustaining Treatment (POLST)”</b> directive. It builds on communication between providers and patients by putting guidance for end-of-life care on a <b>color-coordinated form that follows the patient across treatment settings</b>.</li>
+      <li>The procedures for completing advance care planning documents <b>vary according to state law</b>.</li>
+    </ul>
+
+    <h3>Statutory vs advisory: a potentially misleading distinction</h3>
+    <div class="compare">
+      <div><h4>Statutory documents</h4><p>Drafted to <b>fulfill relevant state laws</b>. Legal under <b>state law</b>.</p></div>
+      <div><h4>Advisory documents</h4><p>Drafted to <b>reflect the patient’s wishes</b>. Legal under <b>common or constitutional law</b>.</p></div>
+    </div>
+    <aside class="callout pitfall"><p class="callout-title">Don’t be misled</p><p><b>Both are legal.</b> An advisory document is not “unofficial” in the sense of having no legal force.</p></aside>
+
+    <h3>Legal aspects (as of 2024)</h3>
+    <div class="cards two">
+      <div class="card"><span class="tag">Living wills</span><h4>48 states + DC</h4><p>had enacted living will legislation. <b>Massachusetts and Michigan</b> are the two states without it. <b>Indiana</b> has a <i>life-prolonging procedures declaration</i>.</p></div>
+      <div class="card"><span class="tag">Formalities</span><h4>Vary by state</h4><p>States differ in their requirements for advance directives: whether they must be <b>witnessed</b>, by <b>how many witnesses</b>, and whether they must be <b>notarized</b>.</p></div>
+      <div class="card"><span class="tag">Pregnancy</span><h4>26 states</h4><p>have laws stating that the <b>living will is not valid if a woman is pregnant</b>.</p></div>
+      <div class="card"><span class="tag">Proxy laws</span><h4>All states except Alaska</h4><p>have enacted <b>durable power of attorney for health care</b> laws that let patients designate a proxy decision-maker with authority to <b>terminate life-sustaining treatments</b>. Only in <b>Alaska</b> does the law <b>prohibit proxies from terminating life-sustaining treatments for pregnant women</b>.</p></div>
+    </div>
+
+    <h3>The constitutional basis</h3>
+    <ul>
+      <li>The <b>U.S. Supreme Court</b> has ruled that patients have a <b>constitutional right</b> to decide any issue related to refusing or terminating medical interventions, <b>including life-sustaining interventions</b>.</li>
+      <li><b>Mentally incompetent</b> patients can exercise this right by providing <b>“clear and convincing evidence”</b> of their preferences.</li>
+      <li>Because advance care directives allow patients to provide such evidence, commentators agree that directives are <b>constitutionally protected</b>.</li>
+      <li>Most commentators believe a state is required to <b>honor any clear advance care directive</b>, whether or not it is written on an “official” form.</li>
+      <li>Many states have enacted laws specifically to <b>honor out-of-state directives</b>.</li>
+      <li>If a patient is not using a statutory form, it may be advisable to <b>attach a statutory form</b> to the directive being used.</li>
+    </ul>
+    <aside class="callout note"><p class="callout-title">Resources</p><p>State-specific forms are available <b>free of charge</b> to providers, patients and families from the <b>National Hospice and Palliative Care Organization</b> (<i>http://www.nhpco.org</i>). The NHPCO has also created <b>CaringInfo</b> (<i>https://www.caringinfo.org/</i>), a free online resource of patient-centered educational materials on end-of-life care and advance care planning.</p></aside>
+
+    <div class="reveal" data-q="A patient from another state brings in a typed, signed letter clearly refusing mechanical ventilation. It is not on your state’s statutory form. Is it worthless?">
+      <p>No. The chapter notes that advisory documents are legal under common or constitutional law. Clear directives are regarded as constitutionally protected, because they provide “clear and convincing evidence” of the patient’s wishes. Most commentators believe a state must honor any clear directive regardless of the form, and many states have laws to honor out-of-state directives. It may still be advisable to attach a statutory form to the directive.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 9 -->
+  <section class="sec" id="reimbursement" data-toc="Reimbursement">
+    <h2>Reimbursement for advance care planning</h2>
+    <p><b>The point:</b> Medicare pays for advance care planning conversations, but payment alone has not made them common. Clinicians’ discomfort, lack of skill and lack of time are the bigger obstacles.</p>
+    <ul>
+      <li>As of <b>January 1, 2016</b>, the <b>Centers for Medicare and Medicaid Services</b> amended the physician fee schedule to reimburse advance care planning discussions under Current Procedural Terminology codes <b>99497 and 99498</b>.</li>
+      <li>The session must be <b>voluntary</b> and include an <b>explanation of advance care planning</b>. It <b>need not include a completed advance care document</b>.</li>
+      <li>There can be <b>multiple bills</b> if the discussion extends over several encounters.</li>
+    </ul>
+    <aside class="callout evidence"><p class="callout-title">Evidence</p>
+      <ul>
+        <li>Patients who had a <b>billed advance care planning encounter</b> were <b>more likely to be enrolled in hospice</b> and <b>less likely to receive intensive therapies</b>, even though they were <b>more likely to be hospitalized in the ICU</b>.</li>
+        <li>A billing incentive on its own may not increase these discussions. In <b>2016</b>, just <b>1.6%</b> of Medicare Advantage patients had a billed advance care planning discussion.</li>
+        <li>A retrospective study of Medicare claims from <b>2016 to 2018</b> found that only <b>15% of practices</b> billed for any advance care planning visits.</li>
+      </ul>
+    </aside>
+    <aside class="callout key"><p class="callout-title">The real barriers</p><p>Factors beyond reimbursement seem to hold back advance care planning discussions: clinicians’ <b>lack of comfort and skill</b> in having them, and <b>lack of time</b>.</p></aside>
+
+    <aside class="callout note"><p class="callout-title">Continue</p><p>The chapter continues with <b>interventions</b>, starting with physical symptoms and their management, on <a href="ch13-symptoms.html">page 2</a>. The chapter’s Further Reading and Websites lists are on <a href="ch13-final.html">page 3</a>.</p></aside>
+  </section>
+
+  <section class="review" id="review">
+    <div class="review-head"><h2>Review</h2></div>
+    <div class="review-grid">
+      <script type="application/json" class="flashcards" data-title="Flashcards · Chapter 13 (page 1)">
+      [
+        {"q": "How many people died in the United States in 2019, and what share were aged ≥65?", "a": "2,854,838 deaths; approximately 74% were in people aged ≥65 years."},
+        {"q": "Share of U.S. deaths from heart disease and cancer in 1900 vs 1980?", "a": "1900: heart disease ~8%, cancer &lt;4%. 1980: heart disease 38.2%, cancer 20.9%, cerebrovascular disease 8.6%."},
+        {"q": "Leading cause of death in England and Wales in 2019 (Table 13-1)?", "a": "Malignant neoplasms: 147,419 deaths (27.8%). In the U.S. heart disease leads (659,041; 23.1%), with cancer second (599,601; 21.0%)."},
+        {"q": "Which causes of death have grown as a proportion of U.S. deaths?", "a": "Chronic lower respiratory disease, diabetes, Alzheimer’s and suicide. Cancer rose slightly to 21.0%, while cardiovascular and cerebrovascular deaths dropped dramatically."},
+        {"q": "What share of U.S. health spending goes to people in their last year of life?", "a": "Around 10% of total personal health care spending (slightly &lt;$450 billion in 2022) goes to the 0.98% of the population in the last year of life. About 90% of all spending goes to patients with chronic illnesses."},
+        {"q": "What fraction of deaths in upper-middle- and upper-income countries is preceded by a disease or condition, and why does it matter?", "a": "An estimated 70%. This makes it reasonable to plan for dying, and since heart failure, COPD, chronic liver failure and dementia also have recognizable terminal phases, every specialty needs a systematic approach to end-of-life care."},
+        {"q": "Proportion of American cancer patients dying in hospital: early 1980s vs today?", "a": "Approximately 70% in the early 1980s; today closer to 25% (Fig. 13-1)."},
+        {"q": "Medicare cancer deaths in acute care hospitals: 2000, 2009, 2015?", "a": "30.1% → 22.1% → 19.8%."},
+        {"q": "What is the paradox in U.S. end-of-life hospital use?", "a": "Hospital deaths have fallen since 2000, but hospitalizations in the last 90 days and ICU admissions in the last 30 days have increased. Over 40% of cancer patients are admitted to the ICU in their last 6 months, and &gt;25% are hospitalized in the last 30 days."},
+        {"q": "Medicare decedents using hospice at death: 2000, 2009, 2019?", "a": "21.6% → 42.2% → 51.6%. Among those ≥85, 60.8% were enrolled in 2021; among cancer patients ~60% used hospice at death."},
+        {"q": "Who uses hospice today, by diagnosis?", "a": "Cancer patients are only 25% of users. Cardiovascular disease rose from 14% (2014) to 29% (2021), and neurocognitive disorders account for 24%."},
+        {"q": "Where did 2019 Medicare hospice decedents die?", "a": "Home 51.5%, nursing facility 17.4%, hospice inpatient facility 12.8%, assisted living 12.3%."},
+        {"q": "Give two examples of racial disparity in end-of-life care from the chapter.", "a": "African Americans and Asians/Pacific Islanders who died of head and neck cancers (1999–2017) were less likely to die at home or in hospice. After pancreatectomy for pancreatic cancer (surviving ≥30 days), minority Medicare patients were 22% less likely to receive hospice care before death."},
+        {"q": "When did ABMS first offer certification in hospice and palliative medicine?", "a": "2008."},
+        {"q": "The four domains of quality palliative and end-of-life care?", "a": "(1) Physical symptoms; (2) psychological symptoms; (3) social needs: relationships, caregiving, economic concerns; (4) existential or spiritual needs."},
+        {"q": "Why start palliative care months before death?", "a": "It focuses on symptom relief, avoids leaving hospice until the very end and gives patients and families time to accommodate and transition. Palliative care then no longer signals failure or “giving up hope,” and the later move to hospice feels less hasty."},
+        {"q": "Name the seven short, validated symptom instruments listed.", "a": "Revised Edmonton Symptom Assessment Scale; Condensed Memorial Symptom Assessment Scale (MSAS); MD Anderson Brief Symptom Inventory; Rotterdam Symptom Checklist; Symptom Distress Scale; Patient-Reported Outcomes Measurement Information System; Interactive Symptom Assessment and Collection (ISAAC) tool."},
+        {"q": "Which tools screen for depression and anxiety, and why use them?", "a": "PHQ-9 (depression) and GAD-7 (anxiety). They keep the assessment comprehensive so it does not focus excessively on pain alone."},
+        {"q": "What does the chapter say about tests and examination at the end of life?", "a": "Invasive tests are best avoided. Even minimally invasive tests need a careful benefit-to-burden assessment. Omit parts of the examination that are uncomfortable and unlikely to change management."},
+        {"q": "Two questions to assess existential needs?", "a": "“How much are you able to find meaning since your illness began?” and “What things are most important to you at this stage?”"},
+        {"q": "What share of ICU families wanted better, more private space to talk with physicians?", "a": "27% of families making critical decisions for ICU patients."},
+        {"q": "Expand P-SPIKES.", "a": "Preparation; Setting of the interaction; Patient’s perception and preparation; Invitation and information needs; Knowledge of the condition; Empathy and exploration; Summary and planning."},
+        {"q": "Name the communication frameworks listed besides SPIKES.", "a": "GUIDE, BREAKS, SHARE, ABCDE and the Serious Illness Conversation Guide. SPIKES is the oldest and perhaps the most commonly used."},
+        {"q": "P-SPIKES “E” step: what should you do?", "a": "Identify the cause of the emotions, empathize and explore with open-ended questions. Acknowledge feelings, remind them strong feelings are normal, give time to respond, and remind them you won’t abandon them (“I wish the news were different”)."},
+        {"q": "Seven steps for discerning goals of care?", "a": "(1) Ensure information is complete and understood; (2) explore hopes and identify realistic goals; (3) share all options; (4) respond with empathy; (5) plan what can be done; (6) follow through; (7) review periodically, at every encounter."},
+        {"q": "2010 study of adults ≥60 who died 2000–2006: key findings?", "a": "42% had to make treatment decisions in their final days, but 70% lacked decision-making capacity; about one-third of those lacking capacity had no advance directive."},
+        {"q": "Six key steps of advance care planning?", "a": "Introduce the topic, structure a discussion, review the plans, document them, update them periodically and implement (apply) the directives."},
+        {"q": "Which scenario should a structured ACP discussion begin with, and why?", "a": "Persistent vegetative state, because patients are likely to have settled preferences there. Then recovery from an acute event with serious disability, then specific interventions (ventilators, artificial nutrition, CPR), and finally less invasive ones (blood transfusions, antibiotics)."},
+        {"q": "Living will vs health care proxy?", "a": "A living will (instructional directive) is an advisory document that describes the decisions that should direct care. A health care proxy (durable attorney for health care) is a person the patient picks to make decisions. A combined directive is common and should say which takes precedence if they conflict."},
+        {"q": "What is a POLST?", "a": "Physician Orders for Life-Sustaining Treatment: a color-coordinated form with guidance for end-of-life care that follows the patient across treatment settings, used in some states."},
+        {"q": "Living will laws as of 2024?", "a": "48 states and DC have them; Massachusetts and Michigan do not; Indiana has a life-prolonging procedures declaration. In 26 states a living will is not valid if the woman is pregnant."},
+        {"q": "Which state lacks a durable power of attorney for health care law?", "a": "Alaska. It is also the only state whose law prohibits proxies from terminating life-sustaining treatment for pregnant women."},
+        {"q": "Billing for advance care planning?", "a": "Since January 1, 2016, CMS reimburses it under CPT codes 99497 and 99498. The session must be voluntary and explain ACP but needs no completed document, and it can be billed over several encounters. Uptake is low: 1.6% of Medicare Advantage patients in 2016, and only 15% of practices billed in 2016–2018."}
+      ]
+      </script>
+      <script type="application/json" class="quiz" data-title="Self-test · Chapter 13 (page 1)">
+      [
+        {"q": "According to Table 13-1, which statement about 2019 deaths is correct?", "options": ["Heart disease was the leading cause of death in England and Wales", "Malignant neoplasms caused 27.8% of deaths in England and Wales", "Accidents caused a larger share of deaths among U.S. people ≥65 than among all ages", "Influenza and pneumonia caused a larger share of U.S. deaths than of deaths in England and Wales"], "answer": 1, "explain": "In England and Wales cancer led (147,419; 27.8%), with heart disease at 16.4%. U.S. accidents were 6.1% at all ages but 2.9% at ≥65. Influenza and pneumonia were 1.7% in the U.S. vs 5.0% in England and Wales."},
+        {"q": "Approximately what percentage of American cancer patients die in hospital today, compared with ~70% in the early 1980s?", "options": ["~50%", "~40%", "~25%", "~10%"], "answer": 2, "explain": "The chapter states the share has fallen from approximately 70% in the early 1980s to closer to 25% today (Fig. 13-1)."},
+        {"q": "Which trend has INCREASED in the United States since 2000, despite fewer deaths in acute care hospitals?", "options": ["ICU admission in the last 30 days of life", "Deaths in acute care hospitals among Medicare cancer decedents", "The share of hospice users who have cancer", "Hospital deaths among cancer patients in Fig. 13-1"], "answer": 0, "explain": "Paradoxically, hospitalizations in the last 90 days and ICU admission in the last 30 days have increased. Over 40% of cancer patients are admitted to the ICU in the last 6 months of life."},
+        {"q": "In 2019, what proportion of Medicare decedents were enrolled in hospice at the time of death?", "options": ["21.6%", "42.2%", "60.8%", "51.6%"], "answer": 3, "explain": "21.6% (2000) → 42.2% (2009) → 51.6% (2019). The 60.8% figure is for decedents aged ≥85 in 2021."},
+        {"q": "Which statement about today’s hospice users is correct?", "options": ["Cancer patients make up about three-quarters of hospice users", "Cancer patients make up only 25% of users, and the share with cardiovascular disease rose from 14% (2014) to 29% (2021)", "Neurocognitive disorders account for 4% of cases", "Most 2019 Medicare hospice decedents died in a hospice inpatient facility"], "answer": 1, "explain": "Cancer patients are only 25% of hospice users; cardiovascular disease rose from 14% to 29%; neurocognitive disorders are 24%. Of 2019 Medicare hospice decedents, 51.5% died at home and 12.8% in a hospice inpatient facility."},
+        {"q": "Which of the following is NOT one of the four domains of palliative and end-of-life care in this chapter?", "options": ["Physical symptoms", "Existential or spiritual needs", "Prognostic accuracy", "Social needs, including caregiving and economic concerns"], "answer": 2, "explain": "The four domains are physical symptoms, psychological symptoms, social needs and existential or spiritual needs. The difficulty of accurate prognosis is a barrier to care, not a domain."},
+        {"q": "A frail patient with advanced disease is being assessed. Which approach matches the chapter’s guidance?", "options": ["Use a short validated instrument such as the revised Edmonton Symptom Assessment Scale, repeat it, and add PHQ-9 and GAD-7", "Concentrate the assessment on pain, the symptom that matters most", "Do a full head-to-toe examination at each visit, even if it is uncomfortable", "Order minimally invasive tests freely, since they carry little burden"], "answer": 0, "explain": "Use short, validated instruments repeatedly to judge whether interventions work, and screen mood with PHQ-9 and GAD-7 so the assessment does not focus excessively on pain. Weigh even minimally invasive tests by benefit-to-burden, and omit uncomfortable examination that will not change management."},
+        {"q": "“How clear is the information from us about what to expect regarding your illness?” assesses which area?", "options": ["Social needs", "Existential needs", "Mental health", "Perception of care"], "answer": 3, "explain": "The chapter lists it among questions about how the patient perceives their care, along with respect from doctors and nurses and whether care fits the patient’s goals."},
+        {"q": "In P-SPIKES, the question “Would you like me to tell you all the details of your condition? If not, who would you like me to talk to?” belongs to which step?", "options": ["Patient’s perception and preparation", "Invitation and information needs", "Knowledge of the condition", "Summary and planning"], "answer": 1, "explain": "The Invitation step discovers what information the patient and family want and what limits they set on bad information."},
+        {"q": "During the Summary and planning step of P-SPIKES, the family is not ready to discuss next steps. What does Table 13-2 advise?", "options": ["Schedule a follow-up visit", "Proceed anyway, because uncertainty increases anxiety", "Defer all planning to the hospice team", "Ask the patient to decide alone"], "answer": 0, "explain": "Table 13-2: the unknown and uncertain can increase anxiety, so recommend a schedule with goals and landmarks and give your rationale. If the patient or family is not ready to discuss next steps, schedule a follow-up visit."},
+        {"q": "Which is the chapter’s practical solution to the barriers of uncertain prognosis and emotional resistance?", "options": ["Delay palliative care until death is clearly within days", "Refer to hospice as soon as a cancer is diagnosed", "Integrate palliative care interventions or palliative visiting-nurse home visits months before the estimated final 6 months of life", "Avoid discussing prognosis until the family asks"], "answer": 2, "explain": "Introducing palliative care months before the final 6 months removes the message of failure or “giving up hope,” and makes the later move to hospice feel less hasty and unexpected."},
+        {"q": "Which statement about advance care planning statistics is correct?", "options": ["About 80% of Americans have completed advance care documents", "A 2017 review found healthy adults completed documents more often than chronically ill patients", "Americans aged ≥65 complete advance directives less often than younger adults", "Between 55% and 67% of adults have not completed advance care documents"], "answer": 3, "explain": "About 80% endorse ACP, but completion is low: 38.2% of chronically ill vs 32.7% of healthy adults; 46% of those ≥65 vs 32% of younger adults; overall 55–67% have not completed documents."},
+        {"q": "According to Table 13-3, when does an advance care directive go into effect?", "options": ["As soon as it is signed by a witness", "Only when the patient becomes unable to make medical decisions for themself", "When the patient enters hospice", "When the proxy decides it should"], "answer": 1, "explain": "“The directive goes into effect only when the patient becomes unable to make medical decisions for themself.” Then reread it and discuss proposed actions with the proxy."},
+        {"q": "Which statement about advance directive documents is correct?", "options": ["Advisory documents have no legal force unless they are on a statutory form", "A patient must choose between a living will and a health care proxy", "Both statutory and advisory documents are legal: the former under state law, the latter under common or constitutional law", "POLST is a federal form required in all states"], "answer": 2, "explain": "The statutory/advisory distinction is potentially misleading, because both are legal. Combined directives are often used. POLST is used in some states as a color-coordinated form that follows the patient across settings."},
+        {"q": "Which statement about billing for advance care planning is correct?", "options": ["CPT codes 99497 and 99498 require a completed advance directive", "Only one bill is allowed per patient", "Since 2016, most practices have billed for ACP visits", "Billed ACP encounters were linked to more hospice enrollment and fewer intensive therapies"], "answer": 3, "explain": "The session must be voluntary and explain ACP but needs no completed document, and multiple bills are allowed across encounters. Billed encounters were linked to more hospice and fewer intensive therapies (despite more ICU hospitalization). Only 15% of practices billed for any ACP visit in 2016–2018."}
+      ]
+      </script>
+    </div>
+  </section>
+
+</main>
+</div>
+</body>
+</html>

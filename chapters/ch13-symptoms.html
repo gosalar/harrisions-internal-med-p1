@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 13 · Palliative and End-of-Life Care (2/3): Physical &amp; psychological symptoms — Harrison’s 22e · Part 1</title>
+<meta name="description" content="Managing symptoms at the end of life: pain and opioids, constipation, nausea, dyspnea, fatigue, palliative sedation, depression, delirium and insomnia, with every dose from Harrison’s 22e Chapter 13.">
+<meta name="theme-color" content="#f6f1e6">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('hpim22.p1.theme'));}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();</script>
+<script defer src="../assets/js/search-index.js"></script>
+<script defer src="../assets/js/site.js"></script>
+<script defer src="../assets/js/chapters/ch13-symptoms.js"></script>
+<style>
+  .hero-sub { position: relative; z-index: 1; margin: -4px 0 12px; font: 600 clamp(1.05rem, 1rem + .5vw, 1.3rem)/1.35 var(--serif); color: var(--accent); }
+  /* pain prevalence range chart */
+  #pain-ranges { display: grid; gap: 10px; margin: 1.2em 0; max-width: var(--read-w); }
+  #pain-ranges .rr { display: grid; grid-template-columns: minmax(96px, 30%) 1fr; gap: 10px; align-items: center; font-size: 14px; }
+  #pain-ranges .rt { position: relative; height: 26px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); }
+  #pain-ranges .rf { position: absolute; top: 3px; bottom: 3px; left: var(--a); width: calc(var(--b) - var(--a)); border-radius: 4px; background: color-mix(in srgb, var(--accent) 55%, transparent); }
+  #pain-ranges .rv { position: absolute; top: 50%; transform: translateY(-50%); left: calc(var(--b) + 6px); font: 600 12.5px/1 var(--mono); color: var(--ink-soft); white-space: nowrap; }
+  #pain-ranges .rr.in .rv { left: auto; right: 8px; color: var(--ink); }
+  #pain-ranges .rr.hi .rv { left: auto; right: calc(100% - var(--a) + 6px); }
+  #pain-ranges .axis { display: grid; grid-template-columns: minmax(96px, 30%) 1fr; gap: 10px; font: 12px var(--mono); color: var(--muted); }
+  #pain-ranges .axis span:last-child { display: flex; justify-content: space-between; }
+  /* ECOG ladder */
+  .ecog { list-style: none; padding: 0; margin: 1em 0; display: grid; gap: 6px; max-width: var(--read-w); }
+  .ecog li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); }
+  .ecog b.g { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 16px var(--sans); }
+  [data-theme="dark"] .ecog b.g { color: var(--brand-ink); }
+  /* widgets */
+  #w-painflow .pf-wrap, #w-titrate .tt-wrap { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
+  #w-painflow .pf-node { cursor: pointer; }
+  #w-painflow .pf-node rect { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
+  #w-painflow .pf-node.on rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; }
+  #w-painflow .pf-node.done rect { fill: var(--surface-2); }
+  #w-painflow .pf-node text { font-size: 15px; font-weight: 700; fill: var(--ink); }
+  #w-painflow .pf-node text.s { font-size: 12px; font-weight: 400; fill: var(--muted); }
+  #w-painflow .pf-node:focus { outline: none; }
+  #w-painflow .pf-node:focus-visible rect { stroke: var(--coral); stroke-width: 3; }
+  #w-painflow .pf-arrow { stroke: var(--accent); stroke-width: 2; fill: none; }
+  #w-painflow .pf-arrow-head { fill: var(--accent); }
+  #w-painflow .pf-lab { font-size: 11.5px; font-weight: 600; fill: var(--accent) !important; }
+  #w-painflow .pf-card { border: 1.5px solid var(--accent); border-radius: var(--radius-sm); padding: 14px 16px; background: var(--surface); }
+  #w-painflow .pf-card h5, #w-painflow .pf-type h5 { margin: 0 0 6px; font: 700 13px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  #w-painflow .pf-card ul { margin: 0 0 8px; padding-left: 1.1em; font-size: 15px; }
+  #w-painflow .pf-type { margin-top: 12px; border: 1px dashed var(--line-strong); border-radius: var(--radius-sm); padding: 12px 14px; background: var(--surface-2); font-size: 14.5px; }
+  #w-painflow .pf-why { margin-top: 12px; font-size: 14.5px; }
+  #w-painflow .pf-why li { margin: .25em 0; }
+  #w-painflow .pf-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  #w-titrate .tt-res { display: grid; gap: 10px; }
+  #w-titrate .tt-res .w-out b { color: var(--accent); }
+  #w-titrate label.f { display: block; font-size: 14.5px; font-weight: 600; margin: 0 0 4px; }
+  #w-titrate .fld { margin: 0 0 14px; }
+  #w-titrate .w-input { width: 100%; }
+  #w-finder .fd-controls { display: grid; gap: 10px; margin-bottom: 12px; }
+  #w-finder .fd-list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+  #w-finder .fd-item { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 10px 12px; background: var(--surface); font-size: 14.5px; line-height: 1.45; }
+  #w-finder .fd-item h5 { margin: 0 0 2px; font: 700 15.5px/1.3 var(--sans); color: var(--ink); }
+  #w-finder .fd-item .meta { font-size: 12px; color: var(--muted); letter-spacing: .02em; margin-bottom: 4px; }
+  #w-finder .fd-item .dose { font-family: var(--mono); font-size: 13.5px; color: var(--accent); }
+  #w-finder .fd-item.warn { border-left-color: var(--coral); }
+  #w-finder .fd-count { font-size: 13.5px; color: var(--muted); }
+  #w-cases .cs-stem { font: 400 1.05rem/1.55 var(--serif); margin: 0 0 12px; }
+  #w-cases .cs-opts { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  #w-cases .cs-opts button { width: 100%; text-align: left; min-height: 44px; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: 15px; line-height: 1.4; cursor: pointer; }
+  #w-cases .cs-opts button:hover:not(:disabled) { border-color: var(--accent); }
+  #w-cases .cs-opts button.correct { border-color: var(--green); background: var(--green-soft); }
+  #w-cases .cs-opts button.wrong { border-color: var(--coral); background: var(--coral-soft); }
+  #w-cases .cs-nav { display: flex; gap: 8px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  #w-cases .cs-nav .grow { flex: 1; }
+  #w-cases .cs-tag { font: 700 12px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+</style>
+</head>
+<body data-ch="13" data-root="..">
+<div class="layout">
+<main class="chapter" id="main">
+
+  <header class="chapter-hero" id="top" data-num="13">
+    <p class="eyebrow">Part 1 · Chapter 13 · Page 2 of 3</p>
+    <h1>Palliative and End-of-Life Care</h1>
+    <p class="hero-sub">Physical &amp; psychological symptoms and their management</p>
+    <p class="authors">Ezekiel J. Emanuel, John W. Urwin</p>
+    <div class="hero-meta">
+      <span class="chip">⏱ ~50 min</span>
+      <span class="chip">1 figure</span>
+      <span class="chip">4 tables</span>
+      <span class="chip">4 interactives</span>
+      <a class="chip" href="#review">Flashcards &amp; quiz ↓</a>
+    </div>
+    <p class="hero-lede">Good palliative care is much more than good pain management — dying patients carry an average of 11.5 physical and psychological symptoms. This page covers how the chapter assesses and treats each one, from the analgesic ladder and opioid titration to terminal delirium, with every dose, route and interval as printed.</p>
+  </header>
+
+  <ul class="objectives" aria-label="What you will be able to do">
+    <li>Classify a dying patient’s pain (somatic, visceral, neuropathic), assess it systematically, and step through the terminal pain management flow chart (Figure 13-2).</li>
+    <li>Prescribe opioids the way the chapter recommends: around the clock, short-acting first, 20% rescue doses, titration by rescue use or by 50%/100%, and switching at 50–75% of the equianalgesic dose — while preventing constipation, nausea and drowsiness.</li>
+    <li>Choose symptomatic treatment for constipation, nausea, dyspnea and fatigue using Tables 13-5 and 13-6 and the site/receptor logic of nausea.</li>
+    <li>State when palliative sedation is appropriate, how it can be abused, and the drugs and doses used.</li>
+    <li>Recognize and treat depression, delirium (Table 13-7) and insomnia in terminally ill patients, avoiding the common diagnostic traps.</li>
+  </ul>
+
+  <div class="tldr">
+    <h2>The big ideas</h2>
+    <ol>
+      <li><b>Symptoms are many and mostly diagnosed clinically.</b> Pain, fatigue, insomnia, anorexia, dyspnea, depression, anxiety, nausea and vomiting top the list; evaluation is usually limited to the history and physical examination.</li>
+      <li><b>Prevent pain rather than chase it.</b> Opioids remain the cornerstone at the end of life — given around the clock, with rescue doses (~20% of baseline), no ceiling dose, and nonopioids combined because they potentiate opioids.</li>
+      <li><b>Treat opioid side effects preemptively.</b> Nearly everyone gets constipated; start laxatives with the opioid. Nausea and drowsiness usually abate within a week.</li>
+      <li><b>Dyspnea is subjective</b> — oximetry rarely guides therapy, oxygen may be “no more than an expensive placebo,” and low-dose opioids relieve the sensation; benzodiazepines only if anxiety is present.</li>
+      <li><b>Fatigue will not be “cured”</b>: treat reversible causes, adjust expectations, and consider dexamethasone or psychostimulants.</li>
+      <li><b>Palliative sedation is a last resort</b> for refractory or catastrophic symptoms, never to hasten death or at the family’s (rather than the patient’s) request.</li>
+      <li><b>Depression is not “normal” in the dying.</b> Screen with PHQ-2/PHQ-9, focus on mood and anhedonia rather than vegetative symptoms, and use psychostimulants when time is short.</li>
+      <li><b>Terminal delirium should be treated aggressively</b> (haloperidol first line) — and at its first sign, tell the family it is time to say everything they want to say.</li>
+    </ol>
+  </div>
+
+  <!-- ================================================================ 1 -->
+  <section class="sec" id="overview" data-toc="Symptom burden">
+    <h2>Physical symptoms: the overall burden</h2>
+    <p class="read">This page belongs to the chapter’s <b>Interventions</b> part. It starts with a warning against tunnel vision: <b>good palliative care requires much more than good pain management.</b></p>
+
+    <h3>Pain as the “fifth vital sign” — and its limits</h3>
+    <ul>
+      <li>To emphasize its importance, <b>pain assessment has frequently been included as the fifth vital sign</b>, advocated by large health care systems such as the <b>Veterans’ Administration</b> and accrediting bodies such as <b>The Joint Commission</b>.</li>
+      <li>This was symbolically important, but available data suggest that making pain the fifth vital sign <b>does not lead to improved pain management practices</b>.</li>
+      <li>In light of the <b>opioid crisis</b> in the United States, the emphasis on pain management has begun to be reexamined. In its <b>2017 standards</b>, The Joint Commission recommends <b>nonpharmacologic pain treatment</b> as well as <b>identification of psychosocial risk factors for addiction</b>.</li>
+    </ul>
+
+    <h3>Which symptoms, and how many?</h3>
+    <p>The frequency of symptoms varies by disease and other factors.</p>
+    <div class="cards two">
+      <div class="card"><span class="tag">Most common overall</span><h4>Among all terminally ill patients</h4><p>Pain, fatigue, insomnia, anorexia, dyspnea, depression, anxiety, nausea, and vomiting.</p></div>
+      <div class="card"><span class="tag">Last days of life</span><h4>Also common at the very end</h4><p><b>Terminal delirium</b> and <b>excessive secretions</b>.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="n">11.5</span><span class="l">different physical and psychological symptoms, on average, in assessments of patients with advanced cancer</span></div>
+    </div>
+
+    <div class="table-block" id="table-13-4">
+      <p class="table-cap"><span class="t-label">Table 13-4</span><span class="t-title">Common Physical and Psychological Symptoms of Terminally Ill Patients</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">Physical symptoms</th><th scope="col">Psychological symptoms</th></tr></thead>
+        <tbody>
+          <tr><td>Pain</td><td>Anxiety</td></tr>
+          <tr><td>Fatigue and weakness</td><td>Depression</td></tr>
+          <tr><td>Dyspnea</td><td>Hopelessness</td></tr>
+          <tr><td>Insomnia</td><td>Meaninglessness</td></tr>
+          <tr><td>Dry mouth</td><td>Irritability</td></tr>
+          <tr><td>Anorexia</td><td>Impaired concentration</td></tr>
+          <tr><td>Nausea and vomiting</td><td>Confusion</td></tr>
+          <tr><td>Constipation</td><td>Delirium</td></tr>
+          <tr><td>Cough</td><td>Loss of libido</td></tr>
+          <tr><td>Swelling of arms or legs</td><td></td></tr>
+          <tr><td>Itching</td><td></td></tr>
+          <tr><td>Diarrhea</td><td></td></tr>
+          <tr><td>Dysphagia</td><td></td></tr>
+          <tr><td>Dizziness</td><td></td></tr>
+          <tr><td>Fecal and urinary incontinence</td><td></td></tr>
+          <tr><td>Numbness/tingling in hands/feet</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>How far to investigate</h3>
+    <aside class="callout key"><p class="callout-title">Key point</p><p>In the vast majority of cases, evaluations to determine the etiology of these symptoms should be <b>limited to the history and physical examination</b>. In some cases, radiologic or other diagnostic examinations will provide sufficient benefit in directing optimal palliative care to <b>warrant the risks, potential discomfort, and inconvenience</b>, especially to a seriously ill patient.</p></aside>
+    <p class="read">Only a few of the common symptoms that present difficult management issues are addressed in this chapter. Management of other symptoms — <b>nausea and vomiting, insomnia, and diarrhea</b> — is covered in Chaps. <b>48, 33, and 49</b>, respectively; management of patients with cancer is in Chaps. <b>73 and 74</b>.</p>
+
+    <div class="reveal" data-q="A colleague says, “We chart pain as the fifth vital sign, so our pain management is fine.” What does the chapter say?">
+      <p>Making pain the fifth vital sign was symbolically important, but available data suggest it <b>does not lead to improved pain management practices</b>. And good palliative care requires much more than good pain management — the average patient with advanced cancer has 11.5 different symptoms.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 2 -->
+  <section class="sec" id="pain" data-toc="Pain: types &amp; assessment">
+    <h2>Pain: frequency, types and assessment</h2>
+
+    <h3>Frequency</h3>
+    <p>The frequency of pain among terminally ill patients <b>varies significantly</b>. Cancer, CHF and HIV/AIDS carry a higher prevalence than other advanced illnesses:</p>
+    <div class="hbars" aria-label="Approximate prevalence of pain by condition">
+      <div class="hbar"><span class="lab">Cancer</span><span class="track"><span class="fill" style="--v:85%"></span><span class="val">~85%</span></span></div>
+      <div class="hbar"><span class="lab">CHF</span><span class="track"><span class="fill" style="--v:75%"></span><span class="val">~75%</span></span></div>
+      <div class="hbar"><span class="lab">COPD</span><span class="track"><span class="fill" style="--v:45%"></span><span class="val">~45%</span></span></div>
+      <div class="hbar"><span class="lab">Chronic kidney disease</span><span class="track"><span class="fill" style="--v:40%"></span><span class="val">~40%</span></span></div>
+      <div class="hbar"><span class="lab">Dementia</span><span class="track"><span class="fill" style="--v:40%"></span><span class="val">~40%</span></span></div>
+    </div>
+    <p class="w-note">HIV/AIDS is also named among the higher-prevalence conditions; no single figure is given for it in this sentence.</p>
+    <p>One <b>meta-analysis</b> of adults with advanced or terminal illness found wide ranges of pain prevalence:</p>
+    <div id="pain-ranges" role="img" aria-label="Pain prevalence ranges from a meta-analysis: cancer 30–94%, COPD 21–77%, CHF 14–78%, end-stage renal disease 11–83%, dementia 14–63%, AIDS 30–98%">
+      <div class="rr in"><span>Cancer</span><span class="rt"><span class="rf" style="--a:30%;--b:94%"></span><span class="rv" style="--b:94%">30–94%</span></span></div>
+      <div class="rr"><span>COPD</span><span class="rt"><span class="rf" style="--a:21%;--b:77%"></span><span class="rv" style="--b:77%">21–77%</span></span></div>
+      <div class="rr"><span>CHF</span><span class="rt"><span class="rf" style="--a:14%;--b:78%"></span><span class="rv" style="--b:78%">14–78%</span></span></div>
+      <div class="rr in"><span>End-stage renal disease</span><span class="rt"><span class="rf" style="--a:11%;--b:83%"></span><span class="rv" style="--b:83%">11–83%</span></span></div>
+      <div class="rr"><span>Dementia</span><span class="rt"><span class="rf" style="--a:14%;--b:63%"></span><span class="rv" style="--b:63%">14–63%</span></span></div>
+      <div class="rr hi"><span>AIDS</span><span class="rt"><span class="rf" style="--a:30%;--b:98%"></span><span class="rv" style="--a:30%;--b:98%">30–98%</span></span></div>
+      <div class="axis" aria-hidden="true"><span></span><span><i>0%</i><i>50%</i><i>100%</i></span></div>
+    </div>
+
+    <h3>Etiology: two types of pain</h3>
+    <p>There are two types of pain — <b>nociceptive</b> and <b>neuropathic</b>. Nociceptive pain is further divided into <b>somatic</b> or <b>visceral</b> pain.</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Nociceptive</span><h4>Somatic pain</h4><p>Result of <b>direct mechanical or chemical stimulation of nociceptors</b> and normal neural signaling to the brain. Tends to be <b>localized, aching, throbbing, and cramping</b>.</p><p><b>Classic example:</b> bone metastases.</p></div>
+      <div class="card"><span class="tag">Nociceptive</span><h4>Visceral pain</h4><p>Caused by <b>nociceptors in gastrointestinal (GI), respiratory, and other organ systems</b>. A <b>deep or colicky</b> type of pain.</p><p><b>Classically associated with</b> pancreatitis, myocardial infarction, or tumor invasion of viscera.</p></div>
+      <div class="card"><span class="tag">Neuropathic</span><h4>Neuropathic pain</h4><p>Arises from <b>disordered nerve signals</b>. Described by patients as <b>burning, electrical, or shock-like</b>.</p><p><b>Classic examples:</b> poststroke pain, tumor invasion of the brachial plexus, and herpetic neuralgia.</p></div>
+    </div>
+
+    <h3>Assessment</h3>
+    <p class="read">Pain is a <b>subjective experience</b>. Depending on the patient’s circumstances, perspective, and physiologic condition, the <b>same physical lesion or disease state can produce different levels of reported pain</b> and need for pain relief. Systematic assessment elicits eight things:</p>
+    <ol class="steps">
+      <li><b>Type</b>throbbing, cramping, burning, etc.</li>
+      <li><b>Periodicity</b>continuous, with or without exacerbations, or incident</li>
+      <li><b>Location</b></li>
+      <li><b>Intensity</b></li>
+      <li><b>Modifying factors</b></li>
+      <li><b>Effects of treatments</b></li>
+      <li><b>Functional impact</b></li>
+      <li><b>Impact on patient</b></li>
+    </ol>
+    <div class="compare">
+      <div><h4>Validated pain assessment measures</h4><ul><li>Visual Analogue Scale (<b>VAS</b>)</li><li>Defense and Veterans Pain Rating Scale (<b>DVPRS</b>)</li><li>Brief Pain Inventory (<b>BPI</b>)</li><li>Numerical Pain Rating Scale (<b>NRS-11</b>)</li></ul></div>
+      <div><h4>Scales developed for neuropathic pain</h4><ul><li>Neuropathic Pain Scale</li><li>DN4 Questionnaire</li></ul></div>
+    </div>
+    <aside class="callout pearl"><p class="callout-title">Pearl</p><p><b>Frequent reassessments on a consistent scale</b> are essential to assess the impact of, and need to readjust, interventions.</p></aside>
+
+    <div class="flip-grid">
+      <div class="flip"><div class="front">“Burning, electrical, shock-like” pain after tumor invades the brachial plexus</div><div class="back"><b>Neuropathic pain</b> — disordered nerve signals. Classic examples: poststroke pain, brachial plexus invasion, herpetic neuralgia.</div></div>
+      <div class="flip"><div class="front">Localized, aching, throbbing pain from bone metastases</div><div class="back"><b>Somatic (nociceptive) pain</b> — direct mechanical or chemical stimulation of nociceptors with normal neural signaling.</div></div>
+      <div class="flip"><div class="front">Deep, colicky pain from tumor invading viscera</div><div class="back"><b>Visceral (nociceptive) pain</b> — nociceptors in GI, respiratory and other organ systems; also pancreatitis, MI.</div></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 3 -->
+  <section class="sec" id="pain-ladder" data-toc="Pain: flow chart &amp; nonopioids">
+    <h2>Pain interventions: the ladder, Figure 13-2 and nonopioids</h2>
+
+    <h3>Principles</h3>
+    <ul>
+      <li>Interventions must be <b>tailored to each individual</b>, with the goal of <b>preempting chronic pain and relieving breakthrough pain</b>.</li>
+      <li>At the end of life, there is <b>rarely reason to doubt a patient’s report of pain</b>.</li>
+      <li>With the opioid crisis there is more emphasis on making opioids <b>one component of multimodal analgesia</b>. Nevertheless, at the end of life, <b>pain medications, especially opioids, remain the cornerstone of management</b> (Fig. 13-2).</li>
+      <li>If they are failing and <b>nonpharmacologic interventions</b> are required — including <b>radiotherapy</b> and anesthetic or neurosurgical procedures such as <b>peripheral nerve blocks or epidural medications</b> — a <b>pain consultation</b> is appropriate.</li>
+    </ul>
+    <p class="read">Pharmacologic interventions still largely follow the <b>World Health Organization three-step “analgesic ladder”</b>: nonopioid analgesics, “mild” opioids, and “strong” opioids, with or without adjuvants (Chap. 14).</p>
+
+    <figure class="fig" id="fig-13-2">
+      <img src="../assets/img/ch13/fig13-2.png" alt="Flow chart. Left column, top to bottom: MILD PAIN box — Acetaminophen 500 mg 2 tablets every 4–6 h; Ibuprofen 400 mg every 6 h, max 8 tablets per day (2400 mg/d qid). Arrow labelled ‘Pain persists or increases’ to MODERATE PAIN box — Codeine 30–60 mg every 4–8 h, maximum daily dose for pain 240 mg; Tramadol 25 mg PO every 6 h, max 400 mg/d; add to acetaminophen, NSAIDs. Arrow ‘Pain persists or increases’ to SEVERE PAIN box — Morphine 2.5–5 mg every 3–6 h orally; Hydromorphone 1–2 mg every 3–6 h orally; Fentanyl transdermal 1000-µg patch for 72 h; Hydrocodone 5–10 mg every 3–6 h orally; add to acetaminophen, NSAIDs. Arrow ‘Difficult to Control Pain’ to Specialist Consultation (consideration of surgical procedures such as nerve blocks). A bracket from the left column branches right to two boxes: NOCICEPTIVE PAIN — cramping, throbbing, aching, sharp, prickling, stabbing, deep and constant, dull and gnawing; e.g., pancreatitis, bone metastases, tumor invasion, obstruction (of ureters, colon, gastric outlet, gallbladder, etc.); treatment NSAIDs or acetaminophen with opioids. NEUROPATHIC PAIN — burning, electrical, shock-like; e.g., poststroke pain, tumor invasion of brachial plexus, herpetic neuralgia; treatment Gabapentin 100–300 mg bid or tid, with 50–100% dose increments every 3 days; 3600 mg/d in 2 or 3 days." width="1556" height="1000">
+      <figcaption><b>Figure 13-2</b> Terminal pain management flow chart. NSAIDs, nonsteroidal anti-inflammatory drugs.</figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p><p>Read the <b>left column</b> downward: each time “pain persists or increases,” step up in severity (mild → moderate → severe), and when pain is “difficult to control,” get a specialist consultation. In parallel, the <b>right column</b> asks what <em>type</em> of pain it is: nociceptive pain is treated with NSAIDs or acetaminophen with opioids; neuropathic pain with gabapentin. Note that the opioid boxes say “add to acetaminophen, NSAIDs” — the nonopioid is continued, not replaced. The gabapentin line is printed in the figure as “3600 mg/d in 2 or 3 days”; the text states that usually <b>900–3600 mg/d in two or three doses</b> is effective.</p></aside>
+    </figure>
+
+    <div class="widget" id="w-painflow">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Step through the terminal pain flow chart</h4></div>
+      <div class="w-body">
+        <noscript><p>This interactive needs JavaScript. Use Figure 13-2 above.</p></noscript>
+      </div>
+    </div>
+
+    <h3>Nonopioid analgesics (step 1: mild pain)</h3>
+    <p class="read">Nonopioid analgesics, especially <b>NSAIDs</b>, are the initial treatments for mild pain. They work primarily by <b>inhibiting peripheral prostaglandins and reducing inflammation</b> but may also have central nervous system (CNS) effects. NSAIDs have a <b>ceiling effect</b>.</p>
+    <div class="compare">
+      <div>
+        <h4>Ibuprofen</h4>
+        <ul>
+          <li>Up to <b>2400 mg/d qid</b>; minimal risk of causing bleeding and renal impairment — a <b>good initial choice</b>.</li>
+          <li><b>Avoid</b> in patients with a history of <b>severe GI or other bleeding</b>.</li>
+          <li>History of <b>mild gastritis or GERD</b>: use acid-lowering therapy, such as a <b>proton pump inhibitor</b>.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Acetaminophen</h4>
+        <ul>
+          <li>An <b>alternative in patients with a history of GI bleeding</b>; can be used safely at up to <b>4 g/d qid</b>.</li>
+          <li><b>Reduce doses</b> in liver dysfunction (due to metastases or other causes) and in heavy alcohol use.</li>
+          <li>Patients with <b>cirrhosis</b> can receive doses <b>up to 2 g/d</b>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="reveal" data-q="Your patient with bone metastases has a past history of a major GI bleed. Mild pain. Which nonopioid?">
+      <p><b>Acetaminophen</b> (up to 4 g/d qid; reduce if liver dysfunction or heavy alcohol use; up to 2 g/d with cirrhosis). Ibuprofen should be avoided after severe GI or other bleeding.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 4 -->
+  <section class="sec" id="opioids" data-toc="Opioids: how to prescribe">
+    <h2>Opioids: pharmacology, dosing and titration</h2>
+    <p class="read">If nonopioid analgesics are insufficient, <b>opioids should be introduced</b>.</p>
+
+    <h3>How opioids work</h3>
+    <p class="read">Opioids primarily work by interacting with <b>μ opioid receptors</b> to activate pain-inhibitory neurons in the CNS, although they also interact variably with <b>δ and κ receptors</b>.</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Agonists</span><h4>Morphine, codeine, fentanyl</h4><p>Produce analgesia by activating pain-inhibitory neurons in the CNS.</p></div>
+      <div class="card"><span class="tag">Partial agonists</span><h4>Buprenorphine</h4><p>Ceiling effect for analgesia and lower potential for abuse. Useful for <b>postacute pain</b> but <b>should not be used for chronic pain in end-of-life care</b>.</p></div>
+      <div class="card"><span class="tag">Pure antagonists</span><h4>Naloxone, methylnaltrexone</h4><p>Used for reversal of opioid effects.</p></div>
+    </div>
+
+    <h3>“Weak” versus “strong” opioids</h3>
+    <ul>
+      <li><b>Traditionally</b>, “weak” opioids such as codeine were used first. If they failed after dose escalation, “strong” opioids like <b>morphine were used in doses of 5–10 mg every 4 h</b>.</li>
+      <li>This breakdown is <b>no longer commonly accepted</b>: smaller doses of “stronger” opioids are frequently preferred over similar or larger doses of “weaker” opioids, and different pain syndromes have different preferred therapies.</li>
+      <li>Regardless, <b>nonopioid analgesics should be combined with opioids</b>, as they potentiate the effect of opioids.</li>
+    </ul>
+
+    <h3>Dosing rules</h3>
+    <ol class="steps">
+      <li><b>Aim to prevent pain</b>For continuous pain, give opioids on a <b>regular, around-the-clock basis</b> consistent with their duration of analgesia; the next dose should occur <b>before the effect of the previous dose wears off</b>. Do not give them only when the patient experiences pain.</li>
+      <li><b>Provide rescue medication</b>For breakthrough pain, e.g., <b>liquid morphine</b>, generally at <b>20% of the baseline dose</b>. Tell patients that using the rescue medication <b>does not obviate the need to take the next standard dose</b>.</li>
+      <li><b>Titrate after 24 h</b>If pain remains uncontrolled after <b>24 h</b> and recurs before the next dose, requiring rescue medication, the daily opioid dose can be increased by <b>the total dose of rescue medications used</b>, or by <b>50% of the standing opioid daily dose for moderate pain</b> and <b>100% for severe pain</b>.</li>
+      <li><b>Start short-acting, then switch</b>It is <b>inappropriate to start with extended-release preparations</b>. Use short-acting preparations to determine how much is required in the <b>first 24–48 h</b>; once pain relief is obtained, switch to extended-release preparations.</li>
+      <li><b>Cover incident pain</b>Even on a stable extended-release regimen, patients may have incident pain (e.g., during movement or dressing changes). <b>Short-acting preparations should be taken before such predictable episodes.</b></li>
+      <li><b>Watch for end-of-dose failure</b>Less common: pain develops <b>after 8 h</b> with an every-12-h medication. A trial of giving the <b>every-12-h medication every 8 h</b> is appropriate.</li>
+      <li><b>Rotate when needed</b>Cross-tolerance among opioids is <b>incomplete</b> (differences in opioid receptors), and side effects differ. If there is no relief or too many side effects, change to another opioid, beginning with <b>50–75% of the published equianalgesic dose</b> of the new opioid.</li>
+    </ol>
+
+    <aside class="callout key"><p class="callout-title">No ceiling</p><p>Unlike NSAIDs, opioids have <b>no ceiling effect</b>; there is <b>no maximum dose</b>, no matter how many milligrams the patient is receiving. The appropriate dose is the <b>dose needed to achieve pain relief</b> — an important point to explain to patients and families. Addiction or excessive respiratory depression is <b>extremely unlikely in the terminally ill</b>; fear of these should neither prevent escalation when relief is insufficient nor justify using opioid antagonists.</p></aside>
+
+    <div class="widget" id="w-titrate">
+      <div class="w-head"><span class="w-badge">Worked example</span><h4>Rescue dose, titration and rotation arithmetic</h4></div>
+      <div class="w-body">
+        <noscript><p>This interactive needs JavaScript. The rules: rescue ≈ 20% of the baseline dose; after 24 h of uncontrolled pain, increase the daily dose by the total rescue used, or by 50% (moderate) / 100% (severe) of the standing daily dose; when switching, start at 50–75% of the published equianalgesic dose.</p></noscript>
+      </div>
+    </div>
+
+    <h3>Anticipate and treat side effects</h3>
+    <div class="tabs">
+      <div class="tab" data-label="Constipation">
+        <p><b>Nearly all patients</b> on opioids experience constipation, which can be debilitating; failure to prevent it often results in <b>noncompliance with opioid therapy</b>. The preferred treatment is <b>prevention</b>.</p>
+        <ul>
+          <li><b>First-line:</b> fiber supplementation with bulk-forming agents (<b>psyllium 1 tbsp qd</b>), osmotic laxatives (<b>polyethylene glycol 1 tbsp qd</b>) and stimulant laxatives (<b>senna 2 tbsp qhs</b>).</li>
+          <li><b>Refractory cases:</b> opioid antagonists or other therapies, such as <b>lubiprostone</b>.</li>
+          <li><b>Methylnaltrexone</b> is the <b>best-studied opioid antagonist</b> for refractory opioid-induced constipation. It blocks <b>peripheral</b> opioid receptors, but not central receptors for analgesia. In placebo-controlled trials it caused <b>laxation within 24 h</b>.</li>
+        </ul>
+        <p class="w-note">Note: in the constipation section the chapter also says fiber is contraindicated in the presence of opioid use — see the <a href="#constipation">Constipation</a> section.</p>
+      </div>
+      <div class="tab" data-label="Nausea">
+        <ul>
+          <li>As with opioids, <b>about a third</b> of patients using methylnaltrexone experience nausea and vomiting — but, unlike with opioid usage, <b>tolerance usually develops within a week</b>.</li>
+          <li>Therefore, when beginning opioids, an antiemetic such as <b>metoclopramide or a serotonin antagonist</b> is often prescribed <b>prophylactically and stopped after 1 week</b>.</li>
+          <li><b>Olanzapine</b> also has antinausea properties and can counter delirium or anxiety, with the advantage of <b>some weight gain</b>.</li>
+        </ul>
+      </div>
+      <div class="tab" data-label="Drowsiness">
+        <ul>
+          <li>A common side effect that <b>usually abates within a week</b>.</li>
+          <li>For refractory or severe cases, consider pharmacologic therapy. The best-studied agents are the psychostimulants <b>dextroamphetamine, methylphenidate, and modafinil</b>, although evidence for efficacy is <b>weak</b>.</li>
+          <li><b>Modafinil</b> has the advantage of <b>once-a-day dosing</b> compared to methylphenidate’s twice daily dosing.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Addiction, tolerance and dependence</h3>
+    <div class="cards">
+      <div class="card"><span class="tag">Addiction</span><h4>Rare in this setting</h4><p>Seriously ill patients who require chronic pain relief <b>rarely become addicted</b>. Suspicion of addiction should <b>not be a reason to withhold</b> pain medications from terminally ill patients.</p></div>
+      <div class="card"><span class="tag">Definition</span><h4>Tolerance</h4><p>The need to increase medication dosage for the same pain relief <b>without a concurrent change in disease</b>. In advanced disease, rising opioid needs are usually caused by <b>disease progression rather than tolerance</b>.</p></div>
+      <div class="card"><span class="tag">Definition</span><h4>Physical dependence</h4><p>Indicated by symptoms resulting from the <b>abrupt withdrawal</b> of opioids; it <b>should not be confused with addiction</b>.</p></div>
+    </div>
+    <aside class="callout pitfall"><p class="callout-title">Pitfall: the family withholding doses</p><p>Patients and families may withhold prescribed opioids for fear of addiction or dependence. Reassure them that the patient <b>will not become addicted if opioids are used as prescribed for pain relief</b>; this fear should not prevent taking the medications <b>around the clock</b>. However, <b>diversion</b> (use by other family members or illicit sale) may occur: advise the patient and caregiver about <b>secure storage</b>. <b>Contract writing</b> with the patient and family can help; if that fails, <b>transfer to a safe facility</b> may be necessary.</p></aside>
+
+    <h3>Reducing the risk of aberrant drug use</h3>
+    <p class="read">In recent years the potential dangers of opioid drugs have become increasingly apparent. Several strategies should be used:</p>
+    <div class="compare">
+      <div><h4>Assess every patient’s risk</h4><ul>
+        <li>Multiple surveys exist, including the <b>Opioid Risk Tool</b>, but <b>none have gained widespread use or validation</b>.</li>
+        <li>Screen for <b>prior substance use disorder</b>, <b>major psychiatric disorders</b>, and <b>in-state and out-of-state controlled substance fill histories</b>.</li>
+      </ul></div>
+      <div><h4>For high-risk patients — a multidisciplinary effort</h4><ul>
+        <li><b>Prescribing:</b> select opioids with <b>longer durations of action and lower street values, such as methadone</b>; prescribe <b>smaller quantities with more frequent follow-up</b>.</li>
+        <li><b>Monitoring:</b> periodic <b>urine screening</b>; referral to <b>pain specialists</b>.</li>
+        <li>In some cases, consider <b>not offering short-acting opioids for breakthrough pain</b>.</li>
+      </ul></div>
+    </div>
+    <aside class="callout key"><p class="callout-title">Bottom line</p><p>In <b>no situation</b> should adequate pain relief be withheld due to risk.</p></aside>
+
+    <div class="reveal" data-q="A patient on a long-acting every-12-h opioid reliably develops pain about 8 h after each dose. What is this, and what does the chapter suggest?">
+      <p>This is <b>end-of-dose failure</b>. A trial of giving the every-12-h medication <b>every 8 h</b> is appropriate.</p>
+    </div>
+    <div class="reveal" data-q="Morphine has stopped working and the patient is nauseated. You plan to switch opioids. Why might this help, and how do you choose the starting dose?">
+      <p>Cross-tolerance among opioids is <b>incomplete</b> because of differences in opioid receptors, and patients may experience different side effects with different opioids. Start the new opioid at <b>50–75% of the published equianalgesic dose</b>.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 5 -->
+  <section class="sec" id="adjuvants" data-toc="Adjuvants &amp; bone pain">
+    <h2>Adjuvant analgesics, methadone and bone pain</h2>
+    <p class="read"><dfn data-tip="Nonopioids that potentiate the analgesic effects of opioids.">Adjuvant analgesic medications</dfn> are nonopioids that <b>potentiate the analgesic effects of opioids</b>. They are especially important in the management of <b>neuropathic pain</b>.</p>
+
+    <h3>Neuropathic pain adjuvants</h3>
+    <div class="table-block" id="adjuvant-summary">
+      <p class="table-cap"><span class="t-label">Summary</span><span class="t-title">Adjuvants for neuropathic pain, as described in the text</span></p>
+      <table class="data wide-cols">
+        <thead><tr><th scope="col">Agent</th><th scope="col">Place / dosing in the text</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Gabapentin</th><td><b>First-line</b> for neuropathic pain from a variety of causes. Begin at <b>100–300 mg bid or tid</b>, with <b>50–100% dose increments every 3 days</b>. Usually <b>900–3600 mg/d in two or three doses</b> is effective.</td><td>Anticonvulsant initially studied in herpetic neuralgia. Combination with <b>nortriptyline</b> may be more effective than gabapentin alone. Side effects to watch: <b>confusion and drowsiness</b>, especially in the elderly.</td></tr>
+          <tr><th scope="row">Pregabalin</th><td>Other effective adjuvant</td><td>Same mechanism of action as gabapentin but <b>absorbed more efficiently from the GI tract</b>.</td></tr>
+          <tr><th scope="row">Antidepressants</th><td>Shown to be beneficial</td><td><b>Duloxetine, venlafaxine, nortriptyline, and amitriptyline</b>.</td></tr>
+          <tr><th scope="row">Topical agents</th><td><b>Second-line</b></td><td><b>Capsaicin cream</b> and <b>lidocaine patches</b>.</td></tr>
+          <tr><th scope="row">Lamotrigine</th><td>Begin at <b>25–50 mg/d</b>, increasing to <b>100 mg/d</b></td><td>Novel agent; mechanism of action <b>unknown</b> but shown to be effective.</td></tr>
+          <tr><th scope="row">Carbamazepine</th><td>—</td><td>First-generation agent; <b>proven effective in randomized trials</b> for neuropathic pain.</td></tr>
+          <tr><th scope="row">Topiramate</th><td><b>25–50 mg qd or bid</b>, rising to <b>100–300 mg/d</b></td><td>Other potentially effective anticonvulsant adjuvant.</td></tr>
+          <tr><th scope="row">Oxcarbazepine</th><td><b>75–300 mg bid</b>, rising to <b>1200 mg bid</b></td><td>Other potentially effective anticonvulsant adjuvant.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Glucocorticoids and other adjuvants</h3>
+    <ul>
+      <li><b>Glucocorticoids, preferably dexamethasone given once a day</b>, reduce inflammation that causes pain while also <b>elevating mood, energy, and appetite</b>. Main side effects: <b>confusion, sleep difficulties, and fluid retention</b>. Especially effective for <b>bone pain</b> and <b>abdominal pain from distention of the GI tract or liver</b>.</li>
+      <li><b>Clonidine and baclofen</b> can also be effective in providing pain relief.</li>
+    </ul>
+    <aside class="callout pitfall"><p class="callout-title">Adjuvant means “added to”</p><p>These drugs are adjuvants and generally should be used <b>in conjunction with — not instead of — opioids</b>.</p></aside>
+
+    <h3>Methadone</h3>
+    <p class="read">Methadone has activity at the <b>N-methyl-D-aspartame (NMDA) receptor</b> and is useful for <b>complex pain syndromes and neuropathic pain</b>. It must be <b>carefully dosed because of its unpredictable half-life</b> in many patients. It is generally <b>reserved</b> for cases in which first-line opioids (<b>morphine, oxycodone, hydromorphone</b>) are either ineffective or unavailable.</p>
+
+    <h3>Bone pain</h3>
+    <div class="cards">
+      <div class="card"><span class="tag">Single lesion</span><h4>Radiation therapy</h4><p>Can treat bone pain from <b>single metastatic lesions</b>.</p></div>
+      <div class="card"><span class="tag">Multiple metastases</span><h4>Radiopharmaceuticals</h4><p><b>Strontium-89</b> and <b>samarium-153</b>.</p></div>
+      <div class="card"><span class="tag">Slow onset</span><h4>Bisphosphonates and calcitonin</h4><p><b>Pamidronate (90 mg every 4 weeks)</b> and <b>calcitonin (200 IU intranasally once or twice a day)</b> also relieve bone pain but have <b>multiday onsets of action</b>.</p></div>
+    </div>
+
+    <div class="reveal" data-q="An elderly patient started on gabapentin for postherpetic neuralgia becomes confused and sleepy. What should you think of first?">
+      <p>The two side effects of gabapentin the chapter flags are <b>confusion and drowsiness, especially in the elderly</b>. (Starting dose 100–300 mg bid or tid, increments of 50–100% every 3 days.)</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 6 -->
+  <section class="sec" id="constipation">
+    <h2>Constipation</h2>
+    <div class="stats">
+      <div class="stat"><span class="n">70–100%</span><span class="l">of patients requiring palliative care report constipation</span></div>
+    </div>
+
+    <h3>Etiology</h3>
+    <ul>
+      <li>Hypercalcemia and other factors can cause it, but it is <b>most frequently a predictable consequence</b> of:
+        <ul>
+          <li><b>opioids</b> for pain and dyspnea relief;</li>
+          <li>the <b>anticholinergic effects of tricyclic antidepressants</b>;</li>
+          <li>the <b>inactivity and poor diets</b> common among seriously ill patients.</li>
+        </ul>
+      </li>
+      <li>Untreated, constipation can cause <b>substantial pain and vomiting</b> and is associated with <b>confusion and delirium</b>.</li>
+      <li>Whenever opioids and other constipating medications are used, <b>preemptive treatment</b> should be instituted.</li>
+    </ul>
+
+    <h3>Assessment</h3>
+    <p class="read">Assessment can be difficult because <b>people describe constipation differently</b>.</p>
+    <div class="compare">
+      <div><h4>Four commonly used scales</h4><ul><li>Bristol Stool Form Scale</li><li>Constipation Assessment Scale</li><li>Constipation Visual Analogue Scale</li><li>Eton Scale Risk Assessment for Constipation</li></ul><p>The <b>Bowel Function Index</b> can quantify <b>opioid-induced</b> constipation.</p></div>
+      <div><h4>Bedside assessment</h4><ul><li>Establish <b>previous bowel habits</b> and any changes in subjective and objective qualities (e.g., bloating, decreased frequency).</li><li><b>Abdominal and rectal examinations</b> to exclude <b>impaction or an acute abdomen</b>.</li><li>Radiographs beyond a <b>simple flat plate of the abdomen</b> (when obstruction is suspected) are <b>rarely necessary</b>.</li></ul></div>
+    </div>
+
+    <h3>Intervention</h3>
+    <ul>
+      <li>Aim to <b>reestablish comfortable bowel habits</b> and <b>relieve pain or discomfort</b>.</li>
+      <li>Physical activity, adequate hydration and dietary fiber can help, but each is <b>limited in effectiveness</b> for most seriously ill patients. Fiber may <b>exacerbate problems with dehydration</b> or if <b>impaired motility</b> is the cause. <b>Fiber is contraindicated in the presence of opioid use.</b></li>
+      <li><b>Mainstays:</b> stimulant and osmotic laxatives, stool softeners, fluids, and enemas (Table 13-5).</li>
+      <li><b>Prevention</b> with opioids and other constipating drugs: a <b>laxative plus a stool softener (such as senna and docusate)</b>.</li>
+      <li>No bowel movement after <b>several days</b> of treatment → <b>rectal examination</b> to remove impacted stool and place a <b>suppository</b>.</li>
+      <li><b>Impending bowel obstruction or gastric stasis</b> → <b>octreotide</b> to reduce secretions.</li>
+      <li>Suspected <b>dysmotility</b> → <b>metoclopramide</b>.</li>
+    </ul>
+    <aside class="callout pitfall"><p class="callout-title">Two statements to reconcile</p><p>The chapter lists bulk-forming fiber (psyllium 1 tbsp qd) among first-line options for preventing opioid constipation in the pain section, yet states here that “fiber is contraindicated in the presence of opioid use” and may worsen dehydration or dysmotility. Both statements are printed; the constipation section’s mainstays are stimulant and osmotic laxatives, stool softeners, fluids and enemas.</p></aside>
+
+    <div class="table-block" id="table-13-5">
+      <p class="table-cap"><span class="t-label">Table 13-5</span><span class="t-title">Medications for the Management of Constipation</span></p>
+      <table class="data wide-cols">
+        <thead><tr><th scope="col">Intervention</th><th scope="col">Dose</th><th scope="col">Comment</th></tr></thead>
+        <tbody>
+          <tr class="group"><td>Stimulant laxatives</td><td></td><td style="text-transform:none;letter-spacing:0;font-weight:600">These agents directly stimulate peristalsis and may reduce colonic absorption of water.</td></tr>
+          <tr><th scope="row">Prune juice</th><td>120–240 mL/d</td><td>Work in 6–12 h.</td></tr>
+          <tr><th scope="row">Senna (Senokot)</th><td>2–8 tablets PO bid</td><td></td></tr>
+          <tr><th scope="row">Bisacodyl</th><td>5–15 mg/d PO, PR</td><td></td></tr>
+          <tr class="group"><td>Osmotic laxatives</td><td></td><td style="text-transform:none;letter-spacing:0;font-weight:600">These agents are not absorbed. They attract and retain water in the gastrointestinal tract.</td></tr>
+          <tr><th scope="row">Lactulose</th><td>15–30 mL PO q4–8h</td><td>Lactulose may cause flatulence and bloating.</td></tr>
+          <tr><th scope="row">Magnesium hydroxide (Milk of Magnesia)</th><td>15–30 mL/d PO</td><td>Lactulose works in 1 day, magnesium products in 6 h.</td></tr>
+          <tr><th scope="row">Magnesium citrate</th><td>125–250 mL/d PO</td><td></td></tr>
+          <tr class="group"><td>Stool softeners</td><td></td><td style="text-transform:none;letter-spacing:0;font-weight:600">These agents work by increasing water secretion and as detergents, increasing water penetration into the stool.</td></tr>
+          <tr><th scope="row">Sodium docusate (Colace)</th><td>300–600 mg/d PO</td><td>Work in 1–3 days.</td></tr>
+          <tr><th scope="row">Calcium docusate</th><td>300–600 mg/d PO</td><td></td></tr>
+          <tr class="group"><td>Suppositories and enemas</td><td></td><td></td></tr>
+          <tr><th scope="row">Bisacodyl</th><td>10–15 PR qd</td><td></td></tr>
+          <tr><th scope="row">Sodium phosphate enema</th><td>PR qd</td><td>Fixed dose, 4.5 oz, Fleet’s.</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note">Reproduced as printed (the suppository bisacodyl dose is printed “10–15 PR qd” without a unit).</p>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip"><div class="front">Fastest-acting in Table 13-5?</div><div class="back"><b>Magnesium products work in 6 h</b>; prune juice and stimulants in 6–12 h; lactulose in 1 day; docusate in 1–3 days.</div></div>
+      <div class="flip"><div class="front">How do stool softeners work?</div><div class="back">By <b>increasing water secretion</b> and acting <b>as detergents</b>, increasing water penetration into the stool.</div></div>
+      <div class="flip"><div class="front">Side effects of lactulose?</div><div class="back"><b>Flatulence and bloating.</b></div></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 7 -->
+  <section class="sec" id="nausea">
+    <h2>Nausea</h2>
+    <div class="stats">
+      <div class="stat"><span class="n">Up to 70%</span><span class="l">of patients with advanced cancer have nausea</span></div>
+    </div>
+    <aside class="callout def"><p class="callout-title">Definition</p><p><b>Nausea</b> is the subjective sensation of wanting to vomit.</p></aside>
+
+    <h3>Etiology: four sites, each with its own receptors</h3>
+    <p class="read">Nausea and vomiting are both caused by stimulation at <b>one of four sites</b>. Medical treatments are aimed at the receptors at each site. Tap a site:</p>
+    <div class="tabs">
+      <div class="tab" data-label="GI tract">
+        <p><b>Receptors:</b> mechanoreceptors, chemoreceptors, and <b>5-hydroxytryptamine type 3 (5-HT<sub>3</sub>)</b> receptors.</p>
+        <p><b>Treatment links in the text:</b> decreased motility → <b>metoclopramide</b>; inflammation of the GI tract → <b>glucocorticoids, such as dexamethasone</b>.</p>
+      </div>
+      <div class="tab" data-label="Vestibular system">
+        <p><b>Receptors:</b> probably <b>histamine and acetylcholine</b> receptors.</p>
+        <p><b>Treatment:</b> when a vestibular cause (such as “motion sickness” or labyrinthitis) is suspected, <b>antihistamines, such as meclizine</b> (primary side effect: drowsiness), or <b>anticholinergics, such as scopolamine</b>.</p>
+      </div>
+      <div class="tab" data-label="Chemoreceptor trigger zone">
+        <p><b>Receptors:</b> chemoreceptors, <b>dopamine type 2</b> receptors, and <b>5-HT<sub>3</sub></b> receptors.</p>
+        <p><b>Drug classes aimed here in the text:</b> 5-HT<sub>3</sub> receptor antagonists and dopamine antagonists (see below).</p>
+      </div>
+      <div class="tab" data-label="Cerebral cortex">
+        <p><b>Example:</b> <b>anticipatory nausea</b> before a dose of chemotherapy or other noxious stimuli is most likely mediated by the cortex.</p>
+        <p><b>Treatment:</b> nonpharmacologic interventions, such as <b>biofeedback and hypnosis</b>; the most common pharmacologic intervention is a <b>benzodiazepine, such as lorazepam</b> (main side effects: drowsiness and confusion).</p>
+      </div>
+    </div>
+
+    <h3>Specific causes</h3>
+    <div class="cards two">
+      <div class="card"><h4>Disease-related</h4><ul><li><b>Metabolic changes</b>: liver failure, uremia from renal failure, hypercalcemia</li><li>Bowel obstruction</li><li>Constipation</li><li>Infection</li><li>GERD</li><li>Vestibular disease</li><li>Brain metastases</li></ul></div>
+      <div class="card"><h4>Treatment-related and other</h4><ul><li><b>Medications</b>: antibiotics, NSAIDs, proton pump inhibitors, opioids, and chemotherapy</li><li>Radiation therapy</li><li><b>Anxiety</b> can also contribute</li></ul></div>
+    </div>
+
+    <h3>Intervention: match the drug to the cause</h3>
+    <p class="read">Treatment is directed at the <b>anatomic and receptor-mediated cause</b> revealed by a careful history and physical examination.</p>
+    <div class="table-block" id="nausea-matching">
+      <p class="table-cap"><span class="t-label">Summary</span><span class="t-title">Antiemetic choice by situation (from the text)</span></p>
+      <table class="data wide-cols">
+        <thead><tr><th scope="col">Situation</th><th scope="col">Recommended</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">No specific cause identified</th><td>Many advocate beginning with <b>metoclopramide</b>; a <b>5-HT<sub>3</sub> receptor antagonist</b> such as ondansetron, granisetron, palonosetron, dolasetron, tropisetron, or ramosetron; or a <b>dopamine antagonist</b> such as chlorpromazine, haloperidol, or prochlorperazine.</td></tr>
+          <tr><th scope="row">Decreased motility suspected</th><td><b>Metoclopramide</b></td></tr>
+          <tr><th scope="row">Inflammation of the GI tract suspected</th><td><b>Glucocorticoids</b>, such as dexamethasone</td></tr>
+          <tr><th scope="row">After chemotherapy and radiation therapy</th><td>One of the <b>5-HT<sub>3</sub> receptor antagonists</b> or <b>neurokinin-1 antagonists</b>, such as aprepitant or fosaprepitant. Attempt <b>prevention</b> of postchemotherapy nausea rather than treatment after the fact; guidelines tailor the strength of treatment to the <b>specific emetic risk</b> of the chemotherapy drug.</td></tr>
+          <tr><th scope="row">Vestibular cause (“motion sickness,” labyrinthitis)</th><td><b>Antihistamines</b>, such as meclizine (primary side effect drowsiness), or <b>anticholinergics</b>, such as scopolamine</td></tr>
+          <tr><th scope="row">Anticipatory nausea</th><td>Nonpharmacologic: <b>biofeedback, hypnosis</b>. Most common drug: a <b>benzodiazepine, such as lorazepam</b> (drowsiness and confusion are the main side effects, as with antihistamines)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="callout evidence"><p class="callout-title">Evidence: cannabinoids</p><p>Medical marijuana or oral cannabinoids for palliative nausea are <b>controversial</b> — there are <b>no controlled trials</b> showing effectiveness at the end of life. A <b>2018 meta-analysis</b> concluded that “there is reasonable evidence that cannabinoids improve nausea and vomiting after chemotherapy,” but such treatments are <b>not as good as 5-HT<sub>3</sub> receptor antagonists</b> and can sometimes even cause <b>cannabis hyperemesis syndrome</b>. <b>Older patients</b>, who make up the vast majority of dying patients, seem to <b>tolerate cannabinoids poorly</b>.</p></aside>
+
+    <div class="reveal" data-q="A patient with brain metastases has nausea that worsens when he turns his head, with a spinning sensation. Which receptor site and drug classes fit?">
+      <p>A <b>vestibular</b> cause — the vestibular system probably contains <b>histamine and acetylcholine</b> receptors, so use an <b>antihistamine such as meclizine</b> (drowsiness) or an <b>anticholinergic such as scopolamine</b>.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 8 -->
+  <section class="sec" id="dyspnea">
+    <h2>Dyspnea</h2>
+    <aside class="callout def"><p class="callout-title">Definition</p><p><b>Dyspnea</b> is the subjective experience of being short of breath.</p></aside>
+    <div class="stats">
+      <div class="stat"><span class="n">&gt;50% (up to 75%)</span><span class="l">of dying patients experience dyspnea at some point near the end of life</span></div>
+    </div>
+    <ul>
+      <li>Especially those with <b>lung cancer, metastases to the lung, CHF, and COPD</b>.</li>
+      <li>Among the <b>most distressing</b> physical symptoms — <b>can be even more distressing than pain</b>.</li>
+    </ul>
+
+    <h3>Assessment</h3>
+    <ul>
+      <li>As with pain, dyspnea is subjective and <b>may not correlate with objective measures</b> of PO<sub>2</sub>, PCO<sub>2</sub>, or respiratory rate. So <b>pulse oximetry or blood gases are rarely helpful in guiding therapy</b>.</li>
+      <li>Despite these limitations, <b>regularly assess and document</b> the patient’s experience of dyspnea and its intensity. Guidelines recommend <b>visual analogue dyspnea scales</b> to assess severity and the effects of treatment.</li>
+      <li><b>Potentially reversible or treatable causes:</b> infection, pleural effusions, pulmonary emboli, pulmonary edema, asthma, and tumor encroachment on the airway.</li>
+      <li>But weigh the <b>risk-versus-benefit ratio</b> of diagnostic and therapeutic interventions carefully for patients with little time left. Frequently the specific etiology cannot be identified and dyspnea reflects <b>progression of untreatable underlying disease</b>.</li>
+    </ul>
+    <aside class="callout key"><p class="callout-title">A vicious cycle</p><p>The <b>anxiety</b> caused by dyspnea and the <b>choking sensation</b> can significantly exacerbate the underlying dyspnea in a <b>negatively reinforcing cycle</b>.</p></aside>
+
+    <h3>Interventions</h3>
+    <p class="read"><b>Treat reversible causes</b> as long as the side effects of treatment (such as <b>repeated drainage of effusions or anticoagulants</b>) are less burdensome than the dyspnea itself. More aggressive treatments, such as <b>stenting a bronchial lesion</b>, may be warranted if it is clear the dyspnea is due to tumor invasion at that site and the patient and family understand the risks.</p>
+    <p class="read">Usually, treatment will be <b>symptomatic</b> (Table 13-6):</p>
+    <div class="cards two">
+      <div class="card"><span class="tag">Not effective</span><h4>Supplemental oxygen</h4><p>“A systematic review of the literature failed to demonstrate a consistent beneficial effect of oxygen inhalation over air inhalation for study participants with dyspnea due to end-stage cancer or cardiac failure.” Oxygen may be <b>no more than an expensive placebo</b>.</p></div>
+      <div class="card"><span class="tag">Symptomatic</span><h4>Low-dose opioids</h4><p>Reduce the sensitivity of the <b>central respiratory center</b> and relieve the sensation of dyspnea. <b>Not on opioids</b> → weak opioids can be initiated; <b>already on opioids</b> → morphine or other stronger opioids. Controlled trials <b>do not support nebulized opioids</b> at the end of life.</p></div>
+      <div class="card"><span class="tag">Add-on</span><h4>Phenothiazines, chlorpromazine</h4><p>May be helpful <b>when combined with opioids</b>.</p></div>
+      <div class="card"><span class="tag">Only with anxiety</span><h4>Benzodiazepines</h4><p>Helpful <b>only if anxiety is present</b>. Not first-line therapy, and not used if there is no anxiety.</p></div>
+      <div class="card"><span class="tag">By cause</span><h4>Targeted drugs</h4><ul><li>COPD or asthma → <b>inhaled bronchodilators and glucocorticoids</b></li><li>Pulmonary edema from heart failure → <b>diuresis</b> (e.g., furosemide)</li><li>Excess secretions → dried <b>transdermally or intravenously with scopolamine</b></li></ul></div>
+      <div class="card"><span class="tag">Nursing measures</span><h4>General interventions</h4><ul><li>Sit the patient <b>upright</b></li><li>Remove <b>smoke or other irritants</b> like perfume</li><li>Ensure <b>fresh air with sufficient humidity</b></li><li>Minimize other factors that increase <b>anxiety</b></li></ul></div>
+    </div>
+
+    <div class="table-block" id="table-13-6">
+      <p class="table-cap"><span class="t-label">Table 13-6</span><span class="t-title">Medications for the Management of Dyspnea</span></p>
+      <table class="data wide-cols">
+        <thead><tr><th scope="col">Intervention</th><th scope="col">Dose</th><th scope="col">Comments</th></tr></thead>
+        <tbody>
+          <tr class="group"><td>Weak opioids</td><td></td><td style="text-transform:none;letter-spacing:0;font-weight:600">For patients with mild dyspnea</td></tr>
+          <tr><th scope="row">Codeine (or codeine with 325 mg acetaminophen)</th><td>30 mg PO q4h</td><td>For opioid-naïve patients</td></tr>
+          <tr><th scope="row">Hydrocodone</th><td>5 mg PO q4h</td><td></td></tr>
+          <tr class="group"><td>Strong opioids</td><td></td><td style="text-transform:none;letter-spacing:0;font-weight:600">For opioid-naïve patients with moderate to severe dyspnea</td></tr>
+          <tr><th scope="row">Morphine</th><td>5–10 mg PO q4h</td><td>For patients already taking opioids for pain or other symptoms</td></tr>
+          <tr><th scope="row"></th><td>30–50% of baseline opioid dose q4h</td><td></td></tr>
+          <tr><th scope="row">Oxycodone</th><td>5–10 mg PO q4h</td><td></td></tr>
+          <tr><th scope="row">Hydromorphone</th><td>1–2 mg PO q4h</td><td></td></tr>
+          <tr class="group"><td>Anxiolytics</td><td></td><td style="text-transform:none;letter-spacing:0;font-weight:600">Give a dose every hour until the patient is relaxed; then provide a dose for maintenance</td></tr>
+          <tr><th scope="row">Lorazepam</th><td>0.5–2.0 mg PO/SL/IV qh then q4–6h</td><td></td></tr>
+          <tr><th scope="row">Clonazepam</th><td>0.25–2.0 mg PO q12h</td><td></td></tr>
+          <tr><th scope="row">Midazolam</th><td>0.5 mg IV q15min</td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="table-note">Layout reproduced as printed: the comment “For patients already taking opioids for pain or other symptoms” sits on the morphine row, and the dose line “30–50% of baseline opioid dose q4h” follows directly beneath it. Read together, the strong-opioid block gives a fixed starting dose for opioid-naïve patients and a dose expressed as a fraction of the baseline opioid for patients already on opioids.</p>
+    </div>
+
+    <div class="reveal" data-q="A dying patient with lung metastases is breathless; SpO₂ is 95% on air. The family asks for oxygen and a sedative. What does the chapter support?">
+      <p>The saturation does not tell you how breathless she feels — dyspnea may not correlate with PO<sub>2</sub>, and oximetry rarely guides therapy. Oxygen has not shown consistent benefit over air (“an expensive placebo”). <b>Low-dose opioids</b> reduce the sensitivity of the central respiratory center and relieve the sensation of dyspnea; a <b>benzodiazepine only if anxiety is present</b>. Add upright positioning, fresh humid air, no irritants, and attention to anxiety.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 9 -->
+  <section class="sec" id="fatigue">
+    <h2>Fatigue</h2>
+    <div class="stats">
+      <div class="stat"><span class="n">&gt;90%</span><span class="l">of terminally ill patients experience fatigue and/or weakness</span></div>
+    </div>
+    <p class="read">Fatigue is one of the most commonly reported symptoms not only of <b>cancer treatment</b> but also of the palliative care of <b>multiple sclerosis, COPD, heart failure, and HIV</b>. It is frequently cited as one of the <b>most distressing</b> symptoms.</p>
+
+    <h3>Etiology</h3>
+    <div class="cards">
+      <div class="card"><span class="tag">1</span><h4>The underlying disease</h4></div>
+      <div class="card"><span class="tag">2</span><h4>Disease-induced factors</h4><p>Such as <b>tumor necrosis factor and other cytokines</b>.</p></div>
+      <div class="card"><span class="tag">3</span><h4>Secondary factors</h4><p><b>Dehydration, anemia, infection, hypothyroidism</b>, and <b>drug side effects</b>.</p></div>
+    </div>
+    <ul>
+      <li>Besides <b>low caloric intake</b>, <b>loss of muscle mass</b> and <b>changes in muscle enzymes</b> may play an important role.</li>
+      <li>Changes in the <b>CNS, especially the reticular activating system</b>, have been hypothesized — based on fatigue in patients receiving <b>cranial radiation</b>, experiencing <b>depression</b>, or having <b>chronic pain</b> in the absence of cachexia or other physiologic changes.</li>
+      <li><b>Depression and other psychological distress</b> can contribute.</li>
+    </ul>
+
+    <h3>Assessment</h3>
+    <p class="read">Like pain and dyspnea, fatigue is <b>subjective</b> — a sense of tiredness and decreased capacity for physical work. Objective changes, even in body mass, may be absent, so assessment must rely on <b>patient self-report</b>.</p>
+    <div class="compare">
+      <div><h4>Research scales (usually not for clinical use)</h4><ul><li>Edmonton Functional Assessment Tool</li><li>Fatigue Self-Report Scales</li><li>Rhoten Fatigue Scale</li></ul><p class="w-note">A 2008 review by the European Association of Palliative Care described longer tools of 9–20 items: the Piper Fatigue Inventory, the Multidimensional Fatigue Inventory, and the Brief Fatigue Inventory (BFI).</p></div>
+      <div><h4>Clinical practice: may be the best measure</h4><ul><li><b>Karnofsky performance status</b></li><li><b>ECOG</b>’s question: “How much of the day does the patient spend in bed?”</li></ul></div>
+    </div>
+    <p><b>ECOG 0–4 performance status</b> — allows assessment over time and <b>correlates with overall disease severity and prognosis</b>:</p>
+    <ol class="ecog" start="0">
+      <li><b class="g">0</b><span>Normal activity</span></li>
+      <li><b class="g">1</b><span>Symptomatic without being bedridden</span></li>
+      <li><b class="g">2</b><span>Requiring some, but &lt;50%, bed time</span></li>
+      <li><b class="g">3</b><span>Bedbound more than half the day</span></li>
+      <li><b class="g">4</b><span>Bedbound all the time</span></li>
+    </ol>
+
+    <h3>Interventions</h3>
+    <aside class="callout key"><p class="callout-title">Set realistic goals</p><p>Treat reversible causes (such as <b>anemia and infection</b>), but at the end of life, it must be realistically acknowledged that fatigue <b>will not be “cured.”</b> The goal is to <b>ameliorate fatigue</b> and help patients and families <b>adjust expectations</b>.</p></aside>
+    <ul>
+      <li><b>Behavioral interventions</b>: avoid blaming the patient for inactivity; educate family and patient that the underlying disease causes <b>physiologic changes that produce low energy levels</b>. Understanding it is <b>physiologic, not psychological</b> helps alter expectations.</li>
+      <li><b>Practically:</b> reduce routine activities such as housework, cooking and social events outside the house; make it acceptable to <b>receive guests while lying on a couch</b>.</li>
+      <li><b>Exercise regimens and physical therapy</b> can raise endorphins, reduce muscle wasting, and decrease the risk of depression.</li>
+      <li>Ensure <b>good hydration without worsening edema</b>.</li>
+      <li>Emphasize <b>sleep hygiene</b>; eliminate poor sleep hygiene behaviors.</li>
+      <li><b>Discontinue medications that worsen fatigue</b>: cardiac medications, benzodiazepines, certain antidepressants, or opioids if pain is well-controlled.</li>
+      <li>In the final stages, fatigue <b>may protect patients from further suffering</b>, and continued treatment could be detrimental.</li>
+    </ul>
+    <h4>Drugs (only a few target fatigue and weakness)</h4>
+    <div class="table-block" id="fatigue-drugs">
+      <p class="table-cap"><span class="t-label">Summary</span><span class="t-title">Pharmacologic options for fatigue (from the text)</span></p>
+      <table class="data wide-cols">
+        <thead><tr><th scope="col">Drug</th><th scope="col">Dose in text</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Dexamethasone (glucocorticoid)</th><td>8 mg/d</td><td>RCTs suggest glucocorticoids can <b>increase energy and enhance mood</b>. Dexamethasone preferred for <b>once-a-day dosing and minimal mineralocorticoid activity</b>. Benefit, if any, usually within the <b>first month</b>.</td></tr>
+          <tr><th scope="row">Megestrol</th><td>480–800 mg</td><td>For fatigue <b>related to anorexia</b>.</td></tr>
+          <tr><th scope="row">Dextroamphetamine</th><td>5–10 mg PO</td><td rowspan="2">May enhance energy, but controlled trials have <b>not shown effectiveness for fatigue induced by mild to moderate cancer</b>. Give in the <b>morning and at noon</b> to minimize counterproductive insomnia.</td></tr>
+          <tr><th scope="row">Methylphenidate</th><td>2.5–5 mg PO</td></tr>
+          <tr><th scope="row">Modafinil, armodafinil</th><td>—</td><td>Developed for narcolepsy; <b>mixed results</b>; advantage of <b>once-daily dosing</b>. Precise role not documented but may be worth trying if other interventions fail.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================================================================ 10 -->
+  <section class="sec" id="sedation">
+    <h2>Palliative sedation</h2>
+    <aside class="callout def"><p class="callout-title">When it is used</p><p>Palliative sedation is used in distressing situations that <b>cannot be addressed in other ways</b> — severe symptoms such as <b>pain or dyspnea</b> that cannot be relieved by conventional interventions, or <b>acute catastrophic symptoms</b> such as <b>uncontrolled seizures</b>. It should be considered an <b>intervention of last resort</b>.</p></aside>
+
+    <h3>How it can be abused</h3>
+    <ul>
+      <li>If done to <b>hasten death</b> (which it usually does not).</li>
+      <li>When done at the <b>request of the family rather than according to the patient’s wishes</b>.</li>
+      <li>When there are <b>other interventions that could still be tried</b>.</li>
+    </ul>
+    <p class="read">Its use in cases of <b>extreme existential or spiritual distress remains controversial</b>.</p>
+    <ol class="steps">
+      <li><b>Exhaust alternatives</b>Introduce palliative sedation only after the patient and family have been assured that <b>all other interventions have been tried</b>.</li>
+      <li><b>Allow goodbyes</b>…and after the patient and their loved ones have been able to <b>“say goodbye.”</b></li>
+      <li><b>Sedate</b>Using one of the regimens below.</li>
+    </ol>
+
+    <h3>Regimens</h3>
+    <div class="table-block" id="sedation-drugs">
+      <p class="table-cap"><span class="t-label">Summary</span><span class="t-title">Medications for palliative sedation (from the text)</span></p>
+      <table class="data wide-cols">
+        <thead><tr><th scope="col">Approach</th><th scope="col">Regimen</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Opioids</th><td>Significantly increase opioid doses until the patient becomes unconscious, then a <b>continuous infusion</b></td></tr>
+          <tr><th scope="row">Midazolam (commonly used)</th><td><b>1–5 mg IV every 5–15 min</b> to calm the patient, followed by a continuous IV or subcutaneous infusion of <b>1 mg/h</b></td></tr>
+          <tr><th scope="row">Propofol (hospital settings)</th><td>Continuous infusion of <b>5 μg/kg per min</b></td></tr>
+          <tr><th scope="row">Less commonly used</th><td>Levomepromazine, chlorpromazine, and phenobarbital</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="reveal" data-q="The daughter of a lucid patient with well-controlled pain asks you to “put him to sleep” because watching him decline is unbearable. Is palliative sedation appropriate?">
+      <p>No. Palliative sedation is a last resort for symptoms that cannot be relieved otherwise. It is open to abuse when done at the <b>request of the family rather than according to the patient’s wishes</b>, to hasten death, or when other interventions could still be tried.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 11 -->
+  <section class="sec" id="depression">
+    <h2>Psychological symptoms: depression</h2>
+
+    <h3>Frequency and impact</h3>
+    <p class="read">Depression at the end of life is an apparent paradox. Many believe depression is <b>normal</b> because the patient is dying — “Wouldn’t you be depressed?”</p>
+    <div class="compare">
+      <div><h4>Normal responses</h4><p>Sadness, anxiety, anger, and irritability — typically of <b>modest intensity and transient</b>.</p></div>
+      <div><h4>Abnormal: suggests major depression</h4><p><b>Persistent</b> sadness and anxiety, and the <b>physically disabling symptoms</b> they can lead to.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="n">≤75%</span><span class="l">of terminally ill patients experience depressive symptoms</span></div>
+      <div class="stat"><span class="n">~25%</span><span class="l">of terminally ill patients have major depression</span></div>
+    </div>
+    <p class="read">The precise number is uncertain, primarily due to a <b>lack of consistent diagnostic criteria and screening</b>. Depression matters because it can <b>decrease quality of life</b>, <b>interfere with closure</b> in relationships and other separation work, <b>obstruct adherence</b> to medical interventions, and <b>amplify the suffering</b> associated with pain and other symptoms.</p>
+
+    <h3>Etiology and risk factors</h3>
+    <ul>
+      <li><b>Personal and family history:</b> previous depression, family history of depression or bipolar disorder, prior suicide attempts.</li>
+      <li><b>Other symptoms:</b> pain and fatigue are associated with higher rates; uncontrolled pain can exacerbate depression, and depression can make patients more distressed by pain.</li>
+      <li><b>Medications:</b> glucocorticoids, and some anticancer agents — <b>tamoxifen, interleukin 2, interferon α, and vincristine</b>.</li>
+      <li><b>Conditions</b> reported (controversially) to have higher rates: <b>pancreatic cancer, certain strokes, and heart failure</b>.</li>
+      <li><b>Losses:</b> grief over the loss of a role or function, social isolation, or loneliness.</li>
+    </ul>
+
+    <h3>Assessment</h3>
+    <aside class="callout pitfall"><p class="callout-title">The diagnostic trap</p><p>Most depressed patients at the end of life are <b>not diagnosed</b>, or if diagnosed, <b>not properly treated</b>. Many vegetative symptoms in the DSM-V criteria — <b>insomnia, anorexia and weight loss, fatigue, decreased libido, and difficulty concentrating</b> — are associated with the process of dying itself. So focus instead on <b>dysphoric mood, helplessness, hopelessness, and lack of interest, enjoyment, and concentration in normal activities</b>.</p></aside>
+    <div class="cards two">
+      <div class="card"><span class="tag">Recommended screen</span><h4>PHQ-9 or PHQ-2</h4><p>The PHQ-2 asks: “Over the past 2 weeks, how often have you been bothered by any of the following problems? (1) Little interest or pleasure in doing things and (2) feeling down, depressed or hopeless.”</p><p><b>Answer categories:</b> not at all, several days, more than half the days, and nearly every day.</p></div>
+      <div class="card"><span class="tag">Other tools</span><h4>Alternatives</h4><p>The short form of the <b>Beck Depression Index</b> or a <b>visual analogue scale</b>.</p></div>
+    </div>
+    <p><b>Exclude mimics:</b> endocrinopathies (<b>hypothyroidism, Cushing’s syndrome</b>), electrolyte abnormalities (<b>hypercalcemia</b>), and <b>akathisia</b>, especially from dopamine-blocking antiemetics such as <b>metoclopramide and prochlorperazine</b>.</p>
+
+    <h3>Interventions</h3>
+    <ul>
+      <li><b>Undertreatment is common.</b> Treat any physical symptom, such as pain, that may be causing or exacerbating depression.</li>
+      <li>Fostering <b>adaptation to the many losses</b> can help. There are few randomized trials, so treatment typically follows that used for non–terminally ill depressed patients.</li>
+      <li><b>Nonpharmacologic:</b> group or individual psychological counseling, and behavioral therapies such as relaxation and imagery — especially combined with drug therapy.</li>
+      <li><b>Pharmacologic interventions remain at the core of therapy</b>; the same medications are used as in non–terminally ill patients.</li>
+    </ul>
+
+    <div class="tabs">
+      <div class="tab" data-label="Short prognosis: psychostimulants">
+        <p>Preferred for patients with a <b>poor prognosis</b> or with <b>fatigue or opioid-induced somnolence</b>. Comparatively <b>fast-acting — within a few days</b> instead of the weeks required for SSRIs.</p>
+        <ul>
+          <li><b>Dextroamphetamine or methylphenidate:</b> start at <b>2.5–5.0 mg in the morning and at noon</b> (the same starting doses used for fatigue); can be escalated up to <b>15 mg bid</b>.</li>
+          <li><b>Modafinil:</b> start at <b>100 mg qd</b>; increase to <b>200 mg</b> if no effect at the lower dose.</li>
+          <li><b>Pemoline:</b> a nonamphetamine psychostimulant with <b>minimal abuse potential</b>; effective as an antidepressant beginning at <b>18.75 mg in the morning and at noon</b>. Absorbed through the <b>buccal mucosa</b>, so preferred with <b>intestinal obstruction or dysphagia</b>. With prolonged use, <b>monitor liver function</b>.</li>
+          <li>Can be <b>combined with traditional antidepressants</b> while waiting for them to work, then tapered after a few weeks if necessary.</li>
+          <li><b>Side effects:</b> initial anxiety, insomnia, and very rarely paranoia — may require lowering the dose or stopping.</li>
+        </ul>
+      </div>
+      <div class="tab" data-label="Mirtazapine">
+        <p>An antagonist at the <b>postsynaptic serotonin receptors</b>; described as a <b>promising psychostimulant</b>.</p>
+        <ul>
+          <li>Start at <b>7.5 mg before bed</b>; titrate up <b>no more than once every 1–2 weeks</b> to a maximum of <b>45 mg/d</b>.</li>
+          <li><b>Sedating, antiemetic, and anxiolytic</b> properties; few drug interactions.</li>
+          <li>Side effect of <b>weight gain</b> may be beneficial; available as <b>orally disintegrating tablets</b>.</li>
+        </ul>
+      </div>
+      <div class="tab" data-label="Months or longer: SSRIs/SNRIs">
+        <p>For a prognosis of <b>several months or longer</b>, SSRIs (<b>fluoxetine, sertraline, paroxetine, escitalopram, citalopram</b>) and SNRIs (<b>venlafaxine, duloxetine</b>) are preferred — efficacy and comparatively few side effects.</p>
+        <ul>
+          <li>Use <b>half the usual starting dose</b> for healthy adults — low doses may be effective. <b>Fluoxetine starts at 10 mg once a day.</b> Once-a-day dosing is usually possible.</li>
+          <li>Choose by (1) the patient’s <b>past success or failure</b> with the drug and (2) the most favorable <b>side-effect profile</b>: fatigue prominent → <b>activating SSRI (fluoxetine)</b>; anxiety and sleeplessness prominent → <b>sedating SSRI (paroxetine)</b>.</li>
+          <li>Can take <b>up to 4 weeks</b> to work.</li>
+        </ul>
+      </div>
+      <div class="tab" data-label="Atypicals &amp; others">
+        <p><b>Atypical antidepressants</b>: only in select circumstances, usually with a <b>specialty consultation</b>.</p>
+        <ul>
+          <li><b>Trazodone:</b> effective but sedating; can cause <b>orthostatic hypotension</b> and, occasionally, <b>priapism</b>. Use before bed and only when sedation is desired; often for patients with insomnia, starting at <b>25 mg</b>.</li>
+          <li><b>Bupropion:</b> energizing — useful with fatigue — but can cause <b>seizures</b>, preventing its use with a risk of <b>CNS neoplasms or terminal delirium</b>.</li>
+          <li><b>Alprazolam</b> (benzodiazepine): starting at <b>0.25–1.0 mg tid</b>, for combined <b>anxiety and depression</b>. Potent and quick, but many <b>drug interactions</b> and may cause <b>delirium</b> in very ill patients, because of strong binding to the benzodiazepine–γ-aminobutyric acid (GABA) receptor complex.</li>
+        </ul>
+        <p><b>Not recommended:</b> <b>tricyclic antidepressants</b> (unless as adjuvants for pain — therapeutic window and serious side effects limit their use) and <b>MAO inhibitors</b> (side effects and dangerous drug interactions).</p>
+      </div>
+      <div class="tab" data-label="Psychedelics">
+        <p>Psychedelic drugs such as <b>psylocibin</b> (spelled as printed) have been tried for patients with cancer and major depressive disorder and shown promise.</p>
+        <ul>
+          <li>In smaller trials, <b>a single dose of 25 mg</b> was effective in <b>up to 70%</b> of patients.</li>
+          <li>Relatively <b>rapid onset — within 1 week</b> — with relief that can <b>last for months</b>.</li>
+          <li>Still <b>not FDA approved</b> for general clinical use; multiple trials may be available to patients.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reveal" data-q="A patient with ~3 weeks to live is depressed and exhausted. Why would an SSRI be a poor first choice, and what would you use?">
+      <p>SSRIs can take <b>up to 4 weeks</b> to work. With a <b>poor prognosis</b> and <b>fatigue</b>, a <b>psychostimulant</b> is preferred — e.g., methylphenidate or dextroamphetamine 2.5–5.0 mg in the morning and at noon (up to 15 mg bid), or modafinil 100 mg qd — because they work within a few days.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 12 -->
+  <section class="sec" id="delirium">
+    <h2>Delirium</h2>
+    <p class="w-note">The chapter cross-refers to Chap. 29 for delirium in general.</p>
+
+    <h3>Frequency</h3>
+    <ul>
+      <li>In the <b>weeks or months</b> before death, delirium is <b>uncommon</b>, although it may be significantly underdiagnosed.</li>
+      <li>It becomes relatively common in the <b>days and hours immediately before death</b>.</li>
+    </ul>
+    <div class="stats"><div class="stat"><span class="n">Up to 85%</span><span class="l">of patients dying from cancer may experience terminal delirium</span></div></div>
+
+    <h3>What delirium is</h3>
+    <aside class="callout def"><p class="callout-title">Definition</p><p><b>Delirium</b> is a <b>global cerebral dysfunction</b> characterized by alterations in <b>cognition and consciousness</b>. It is frequently preceded by <b>anxiety, changes in sleep patterns (especially reversal of day and night), and decreased attention</b>.</p></aside>
+    <div class="compare">
+      <div><h4>Delirium</h4><ul><li><b>Acute</b> onset</li><li><b>Fluctuating consciousness</b> and inattention</li><li><b>Reversible</b> — although reversibility may be more theoretical than real near death</li></ul></div>
+      <div><h4>Dementia</h4><ul><li>Not acute; consciousness usually not altered</li><li>Delirium <b>may occur in a patient with dementia</b>; patients with dementia are <b>more vulnerable</b> to delirium</li></ul></div>
+    </div>
+
+    <h3>Causes</h3>
+    <div class="cards two">
+      <div class="card"><h4>Disease-related</h4><ul><li>Metabolic encephalopathy from <b>liver or renal failure, hypoxemia, or infection</b></li><li>Electrolyte imbalances such as <b>hypercalcemia</b></li><li><b>Paraneoplastic</b> syndromes</li><li><b>Dehydration</b></li><li>Primary brain tumors, brain metastases, or <b>leptomeningeal spread</b></li></ul></div>
+      <div class="card"><h4>Treatment-related (common among dying patients)</h4><ul><li><b>Radiation</b> for brain metastases</li><li><b>Medications:</b> opioids, glucocorticoids, anticholinergic drugs, antihistamines, antiemetics, benzodiazepines, and chemotherapeutic agents</li></ul><p>Often <b>multifactorial</b> — e.g., dehydration may exacerbate opioid-induced delirium.</p></div>
+    </div>
+
+    <h3>Assessment</h3>
+    <ul>
+      <li>Recognize delirium in any terminally ill patient with <b>new onset of disorientation, impaired cognition, somnolence, fluctuating levels of consciousness, or delusions</b> with or without agitation.</li>
+      <li>Distinguish it from <b>acute anxiety, depression, and dementia</b>; the central distinguishing feature is <b>altered consciousness</b>, which usually is not seen in those conditions.</li>
+      <li><b>“Hyperactive” delirium</b> (overt confusion and agitation) is probably more common, but also assess for <b>“hypoactive” delirium</b> — <b>sleep-wake reversal and decreased alertness</b>.</li>
+      <li>Formal tools may help: the <b>Mini-Mental Status Examination</b> (does <b>not</b> distinguish delirium from dementia) and the <b>Delirium Rating Scale</b> (<b>does</b> distinguish delirium from dementia).</li>
+      <li><b>Evaluate the medication list carefully.</b> Nonetheless, a reversible cause is found in <b>fewer than half</b> of terminally ill patients.</li>
+      <li>Because most are very close to death and often at home, extensive evaluations such as <b>lumbar punctures and neuroradiologic examinations are inappropriate</b>.</li>
+    </ul>
+
+    <h3>Interventions</h3>
+    <aside class="callout key"><p class="callout-title">Why treat aggressively</p><p>One of the most important objectives of terminal care is to give patients the <b>lucidity to say goodbye</b> to the people they love. Delirium — especially with agitation in the final days — distresses family and caregivers, and <b>witnessing a difficult death is a strong determinant of bereavement difficulties</b>. Thus, terminal delirium should be <b>treated aggressively</b>.</p></aside>
+    <aside class="callout pearl"><p class="callout-title">At the first sign</p><p>At the first sign of delirium — such as <b>day-night reversal with slight changes in mentation</b> — tell family members that it is time to be sure <b>everything they want to say has been said</b>, and that delirium is <b>common just before death</b>.</p></aside>
+    <ol class="steps">
+      <li><b>Remove and reverse</b>Discontinue unnecessary medications suspected of causing it; treat other reversible causes such as <b>constipation, urinary retention, and metabolic abnormalities</b>.</li>
+      <li><b>Familiar environment</b>Restrict visits to people the patient knows and eliminate new experiences; orient with a <b>clock and calendar</b> if possible; <b>gently correct</b> hallucinations or cognitive mistakes.</li>
+      <li><b>Neuroleptic — haloperidol first line</b>Usually controlled with a low dose (<b>1–3 mg/d</b>), given <b>every 6 h</b>, though some need as much as <b>20 mg/d</b>. Give <b>PO, SC, or IV</b>; <b>IM injections should not be used</b> except when this is the only way to address the delirium.</li>
+      <li><b>Alternatives</b><b>Olanzapine</b> (atypical) — usual dose <b>2.5–5 mg PO bid</b>. <b>Chlorpromazine</b> (<b>10–25 mg every 4–6 h</b>) if sedation is desired; can be given <b>IV or PR</b> as well as PO.</li>
+      <li><b>No response?</b>Obtain a <b>specialty consultation</b> to change to a different medication. If no improvement after a <b>second neuroleptic</b>, sedation with an anesthetic such as <b>propofol</b> or <b>continuous-infusion midazolam</b> may be necessary.</li>
+    </ol>
+    <div class="compare">
+      <div><h4>Olanzapine: advantages</h4><ul><li>Significant effectiveness in <b>completely resolving delirium</b> in cancer patients</li><li>Also <b>antinausea, antianxiety, and weight gain</b></li><li>Useful with <b>longer anticipated life expectancy</b>: less likely to cause <b>dysphoria</b>; lower risk of <b>dystonic reactions</b></li><li>Metabolized through multiple pathways, so usable in <b>hepatic and renal dysfunction</b></li></ul></div>
+      <div><h4>Olanzapine: disadvantages</h4><ul><li><b>Only available orally</b></li><li>Takes <b>a week to reach steady state</b></li></ul></div>
+    </div>
+    <ul>
+      <li><b>Dystonic reactions</b> from dopamine blockade are a neuroleptic side effect, reportedly <b>rare</b> in terminal delirium; if they occur, give <b>benztropine</b>.</li>
+      <li>Neuroleptics may be combined with <b>lorazepam</b> to reduce agitation when delirium results from <b>alcohol or sedative withdrawal</b>.</li>
+      <li>By some estimates, <b>as many as 25%</b> of patients at the very end of life with delirium — especially <b>restless delirium with myoclonus or convulsions</b> — may require sedation.</li>
+    </ul>
+    <aside class="callout pitfall"><p class="callout-title">Restraints</p><p>Physical restraints should be used with <b>great reluctance</b> and only when the patient’s <b>violence is threatening to themselves or others</b>. If used, their appropriateness should be <b>frequently reevaluated</b>.</p></aside>
+
+    <div class="table-block" id="table-13-7">
+      <p class="table-cap"><span class="t-label">Table 13-7</span><span class="t-title">Medications for the Management of Delirium</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">Interventions</th><th scope="col">Dose</th></tr></thead>
+        <tbody>
+          <tr class="group"><td colspan="2">Neuroleptics</td></tr>
+          <tr><th scope="row">Haloperidol</th><td>0.5–5 mg q2–12h, PO/IV/SC/IM</td></tr>
+          <tr><th scope="row">Thioridazine</th><td>10–75 mg q4–8h, PO</td></tr>
+          <tr><th scope="row">Chlorpromazine</th><td>12.5–50 mg q4–12h, PO/IV/IM</td></tr>
+          <tr class="group"><td colspan="2">Atypical neuroleptics</td></tr>
+          <tr><th scope="row">Olanzapine</th><td>2.5–5 mg qd or bid, PO</td></tr>
+          <tr><th scope="row">Risperidone</th><td>1–3 mg q12h, PO</td></tr>
+          <tr class="group"><td colspan="2">Anxiolytics</td></tr>
+          <tr><th scope="row">Lorazepam</th><td>0.5–2 mg q1–4h, PO/IV/IM</td></tr>
+          <tr><th scope="row">Midazolam</th><td>1–5 mg/h continuous infusion, IV/SC</td></tr>
+          <tr class="group"><td colspan="2">Anesthetics</td></tr>
+          <tr><th scope="row">Propofol</th><td>0.3–2.0 mg/h continuous infusion, IV</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note">Note the table’s dose ranges differ from the doses given in the text (e.g., haloperidol 1–3 mg/d every 6 h, up to 20 mg/d; chlorpromazine 10–25 mg every 4–6 h; olanzapine 2.5–5 mg PO bid). The table lists IM among haloperidol routes, while the text says IM injections should not be used except when it is the only way to address the delirium. Both are reproduced as printed.</p>
+    </div>
+
+    <div class="reveal" data-q="Day 2 of a home death vigil: the patient has become sleepy by day and awake at night, with slight confusion. What two things should you do first?">
+      <p>Recognize possible (hypoactive) <b>delirium</b>. Tell the family it is time to <b>make sure everything they want to say has been said</b> and that delirium is common just before death. Then look for reversible contributors — unnecessary medications, constipation, urinary retention, metabolic abnormalities — without extensive tests; use haloperidol if treatment is needed.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 13 -->
+  <section class="sec" id="insomnia">
+    <h2>Insomnia</h2>
+    <aside class="callout def"><p class="callout-title">Definition used</p><p><b>Sleep disorders</b>: difficulty initiating or maintaining sleep, sleep difficulty <b>at least 3 nights a week</b>, or sleep difficulty that causes <b>impairment of daytime functioning</b>.</p></aside>
+    <div class="stats">
+      <div class="stat"><span class="n">19–63%</span><span class="l">of patients with advanced cancer</span></div>
+      <div class="stat"><span class="n">30–74%</span><span class="l">of patients with other end-stage conditions (HIV/AIDS, heart disease, COPD, renal disease)</span></div>
+    </div>
+
+    <h3>Etiology</h3>
+    <ul>
+      <li>Patients with cancer may have changes in sleep efficiency, such as an <b>increase in stage I sleep</b>.</li>
+      <li>Coexisting <b>physical</b> (e.g., thyroid disease) and <b>psychological</b> illnesses (depression, anxiety).</li>
+      <li><b>Medications:</b> antidepressants, psychostimulants, glucocorticoids, and β agonists; also <b>caffeine and alcohol</b>.</li>
+      <li>Many <b>over-the-counter medications contain caffeine and antihistamines</b>.</li>
+    </ul>
+
+    <h3>Assessment</h3>
+    <ul>
+      <li>Ask specifically about <b>sleep onset, sleep maintenance, and early-morning wakening</b> — clues to both cause and management.</li>
+      <li>Ask about <b>previous sleep problems</b>; screen for <b>depression and anxiety</b>; ask about symptoms of <b>thyroid disease</b>.</li>
+      <li>Take a careful history of <b>caffeine and alcohol</b> — both <b>excessive use and withdrawal from alcohol</b> can cause sleep problems.</li>
+    </ul>
+
+    <h3>Interventions</h3>
+    <div class="cards">
+      <div class="card"><span class="tag">Mainstay 1</span><h4>Sleep hygiene</h4><p>Regular time for sleep, fewer nighttime distractions, and elimination of caffeine, other stimulants and alcohol.</p></div>
+      <div class="card"><span class="tag">Mainstay 2</span><h4>Treat anxiety and depression</h4><p>With insomnia and anxiety in depression, a <b>sedating antidepressant such as mirtazapine</b> can help.</p></div>
+      <div class="card"><span class="tag">Mainstay 3</span><h4>Treat the insomnia itself</h4><ul><li><b>Elderly:</b> <b>trazodone, beginning at 25 mg at nighttime</b>, is an effective sleep aid at doses lower than its antidepressant doses.</li><li><b>Zolpidem</b> may have a decreased incidence of delirium compared with traditional benzodiazepines — <b>not clearly established</b>.</li><li>If benzodiazepines: <b>short-acting (lorazepam)</b> favored over <b>longer-acting (diazepam)</b>.</li></ul></div>
+    </div>
+    <aside class="callout pitfall"><p class="callout-title">Watch for</p><p>Patients receiving these medications should be observed for signs of <b>increased confusion and delirium</b>.</p></aside>
+  </section>
+
+  <!-- ================================================================ 14 -->
+  <section class="sec" id="toolkit" data-toc="Drug finder &amp; cases">
+    <h2>Put it together: drug finder and case practice</h2>
+    <p class="read">Two tools to rehearse the whole page. The finder gathers every drug, dose and comment from Figure 13-2, Tables 13-5 to 13-7 and the text into one searchable list; the cases make you choose the next step the chapter recommends.</p>
+
+    <div class="widget" id="w-finder">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Symptom → treatment finder</h4></div>
+      <div class="w-body">
+        <noscript><p>This interactive needs JavaScript. All doses are in Figure 13-2 and Tables 13-5, 13-6 and 13-7 above.</p></noscript>
+      </div>
+    </div>
+
+    <div class="widget" id="w-cases">
+      <div class="w-head"><span class="w-badge">Practice</span><h4>Bedside cases: what does the chapter say to do?</h4></div>
+      <div class="w-body">
+        <noscript><p>This interactive needs JavaScript.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="further-reading" data-toc="Further reading">
+    <h2>Further reading</h2>
+    <p class="read">The chapter’s complete Further Reading and Websites lists are on <a href="ch13-final.html#further-reading">page 3</a>. The reference most relevant to this page:</p>
+    <details class="more"><summary>Reference cited by the chapter <span class="hint">1 item on this page</span></summary>
+      <div class="body"><ul class="refs">
+        <li>Van Den Beuken-VanEverdingen MH et al: Update on prevalence of pain in patients with cancer: Systematic review and meta-analysis. J Pain Symptom Manage 51:1070, 2016.</li>
+      </ul></div>
+    </details>
+  </section>
+
+  <section class="review" id="review">
+    <div class="review-head"><h2>Review</h2></div>
+    <div class="review-grid">
+      <script type="application/json" class="flashcards" data-title="Flashcards · Chapter 13 · Symptoms">
+      [
+        {"q": "What are the most common physical and psychological symptoms among all terminally ill patients?", "a": "Pain, fatigue, insomnia, anorexia, dyspnea, depression, anxiety, nausea, and vomiting. In the last days of life, terminal delirium and excessive secretions are also common."},
+        {"q": "Average number of physical and psychological symptoms in patients with advanced cancer?", "a": "<b>11.5</b> different symptoms."},
+        {"q": "Has making pain the “fifth vital sign” improved pain management?", "a": "No — available data suggest it does not lead to improved pain management practices. The Joint Commission’s 2017 standards recommend nonpharmacologic pain treatment and identifying psychosocial risk factors for addiction."},
+        {"q": "How far should you investigate the cause of a symptom in a dying patient?", "a": "In the vast majority of cases, limit evaluation to the <b>history and physical examination</b>; use imaging or other tests only when the benefit in directing palliative care warrants the risks, discomfort and inconvenience."},
+        {"q": "Approximate pain prevalence: cancer, CHF, COPD, CKD, dementia?", "a": "Cancer ~85%, CHF ~75%, COPD ~45%, chronic kidney disease ~40%, dementia ~40% (HIV/AIDS also high)."},
+        {"q": "Somatic vs visceral vs neuropathic pain — classic examples?", "a": "Somatic: bone metastases. Visceral: pancreatitis, myocardial infarction, tumor invasion of viscera. Neuropathic: poststroke pain, tumor invasion of the brachial plexus, herpetic neuralgia."},
+        {"q": "The eight elements of a systematic pain assessment?", "a": "(1) Type, (2) periodicity, (3) location, (4) intensity, (5) modifying factors, (6) effects of treatments, (7) functional impact, (8) impact on patient."},
+        {"q": "Figure 13-2: drugs and doses for MILD pain?", "a": "Acetaminophen 500 mg 2 tablets every 4–6 h; ibuprofen 400 mg every 6 h, max 8 tablets per day (2400 mg/d qid)."},
+        {"q": "Figure 13-2: drugs and doses for MODERATE pain?", "a": "Codeine 30–60 mg every 4–8 h (maximum daily dose for pain 240 mg); tramadol 25 mg PO every 6 h (max 400 mg/d); add to acetaminophen, NSAIDs."},
+        {"q": "Figure 13-2: drugs and doses for SEVERE pain?", "a": "Morphine 2.5–5 mg every 3–6 h orally; hydromorphone 1–2 mg every 3–6 h orally; fentanyl transdermal 1000-µg patch for 72 h; hydrocodone 5–10 mg every 3–6 h orally; add to acetaminophen, NSAIDs."},
+        {"q": "Acetaminophen maximum dose — usual, and with cirrhosis?", "a": "Up to <b>4 g/d qid</b>; reduce in liver dysfunction or heavy alcohol use; with cirrhosis up to <b>2 g/d</b>."},
+        {"q": "Ibuprofen: when to avoid, and when to add a PPI?", "a": "Avoid with a history of severe GI or other bleeding. With mild gastritis or GERD, use acid-lowering therapy such as a proton pump inhibitor."},
+        {"q": "Buprenorphine in end-of-life care?", "a": "A partial agonist with a ceiling effect and lower abuse potential — useful for postacute pain but should <b>not</b> be used for chronic pain in end-of-life care."},
+        {"q": "Breakthrough (rescue) dose?", "a": "Generally <b>20% of the baseline dose</b> (e.g., liquid morphine); it does not replace the next standard dose."},
+        {"q": "How do you increase the daily opioid dose when pain remains uncontrolled after 24 h?", "a": "Increase by the <b>total dose of rescue medication used</b>, or by <b>50%</b> of the standing daily dose for moderate pain and <b>100%</b> for severe pain."},
+        {"q": "Should you start with an extended-release opioid?", "a": "No — it is inappropriate. Use short-acting preparations to determine needs over the first 24–48 h, then switch to extended-release."},
+        {"q": "What is end-of-dose failure and its fix?", "a": "Pain after 8 h with an every-12-h long-acting opioid; trial of giving the every-12-h medication every 8 h."},
+        {"q": "Starting dose when rotating to a new opioid?", "a": "<b>50–75%</b> of the published equianalgesic dose (cross-tolerance is incomplete)."},
+        {"q": "Is there a maximum opioid dose in the terminally ill?", "a": "No — opioids have no ceiling effect; the appropriate dose is the dose needed to achieve pain relief."},
+        {"q": "First-line preventive regimen for opioid constipation in the pain section?", "a": "Psyllium 1 tbsp qd, polyethylene glycol 1 tbsp qd, and senna 2 tbsp qhs; refractory cases: opioid antagonists (methylnaltrexone, best studied) or lubiprostone."},
+        {"q": "Methylnaltrexone: mechanism and onset?", "a": "Blocks peripheral (not central) opioid receptors; laxation within 24 h in placebo-controlled trials. About a third get nausea and vomiting."},
+        {"q": "Tolerance vs physical dependence vs addiction?", "a": "Tolerance: needing more drug for the same relief without a change in disease (in advanced disease, rising need is usually progression). Physical dependence: withdrawal symptoms on abrupt stopping — not addiction. Addiction is rare in seriously ill patients."},
+        {"q": "Prescribing strategies for patients at high risk of aberrant opioid use?", "a": "Longer-acting, lower-street-value opioids such as methadone; smaller quantities with more frequent follow-up; periodic urine screening; pain specialist referral; possibly no short-acting opioids for breakthrough pain. Never withhold adequate pain relief due to risk."},
+        {"q": "Gabapentin for neuropathic pain: dosing?", "a": "Begin 100–300 mg bid or tid, 50–100% dose increments every 3 days; usually 900–3600 mg/d in two or three doses is effective. Side effects: confusion and drowsiness, especially in the elderly."},
+        {"q": "Topiramate and oxcarbazepine adjuvant doses?", "a": "Topiramate 25–50 mg qd or bid, rising to 100–300 mg/d. Oxcarbazepine 75–300 mg bid, rising to 1200 mg bid."},
+        {"q": "Bone pain options and doses?", "a": "Radiation for single lesions; strontium-89 or samarium-153 for multiple metastases; pamidronate 90 mg every 4 weeks; calcitonin 200 IU intranasally once or twice a day (multiday onset)."},
+        {"q": "Laxative plus softener combination to prevent opioid constipation?", "a": "Senna and docusate. No bowel movement after several days → rectal exam to remove impacted stool and place a suppository."},
+        {"q": "Four sites where nausea is triggered, with receptors?", "a": "GI tract (mechanoreceptors, chemoreceptors, 5-HT<sub>3</sub>); vestibular system (probably histamine and acetylcholine); CTZ (chemoreceptors, D<sub>2</sub>, 5-HT<sub>3</sub>); cerebral cortex (e.g., anticipatory nausea)."},
+        {"q": "Anticipatory nausea treatment?", "a": "Biofeedback and hypnosis; most common drug is a benzodiazepine such as lorazepam (drowsiness and confusion)."},
+        {"q": "Is supplemental oxygen effective for dyspnea at the end of life?", "a": "It does not appear to be; a systematic review found no consistent benefit over air in end-stage cancer or cardiac failure — “no more than an expensive placebo.”"},
+        {"q": "Table 13-6: lorazepam dosing for dyspnea with anxiety?", "a": "0.5–2.0 mg PO/SL/IV qh then q4–6h (dose every hour until relaxed, then maintenance)."},
+        {"q": "ECOG performance status 0–4?", "a": "0 normal activity; 1 symptomatic without being bedridden; 2 requiring some, but &lt;50%, bed time; 3 bedbound more than half the day; 4 bedbound all the time."},
+        {"q": "Dexamethasone for fatigue: dose and why it is preferred?", "a": "8 mg/d; once-a-day dosing and minimal mineralocorticoid activity; benefit, if any, within the first month."},
+        {"q": "Palliative sedation with midazolam?", "a": "1–5 mg IV every 5–15 min to calm the patient, then continuous IV or subcutaneous infusion of 1 mg/h. (Propofol 5 μg/kg per min in hospital.)"},
+        {"q": "Depression screening tool recommended near the end of life?", "a": "PHQ-9 or PHQ-2 (little interest or pleasure; feeling down, depressed or hopeless — over the past 2 weeks)."},
+        {"q": "Mirtazapine for depression: dosing?", "a": "Start 7.5 mg before bed; titrate no more than once every 1–2 weeks to a maximum of 45 mg/d."},
+        {"q": "Haloperidol for terminal delirium: usual dose, maximum, routes?", "a": "1–3 mg/d given every 6 h; some need up to 20 mg/d; PO, SC or IV — avoid IM unless it is the only way."},
+        {"q": "Which scale distinguishes delirium from dementia — MMSE or Delirium Rating Scale?", "a": "The <b>Delirium Rating Scale</b> does; the Mini-Mental Status Examination does not."},
+        {"q": "Trazodone as a sleep aid in the elderly?", "a": "Beginning at 25 mg at nighttime — effective at doses lower than those causing its antidepressant effect."}
+      ]
+      </script>
+      <script type="application/json" class="quiz" data-title="Self-test · Chapter 13 · Symptoms">
+      [
+        {"q": "A patient on around-the-clock oral morphine for severe cancer pain still has uncontrolled pain after 24 h and has needed several rescue doses before scheduled doses. Which adjustment matches the chapter?", "options": ["Switch immediately to a fentanyl patch at the same total dose", "Increase the daily dose by the total rescue dose used, or by 100% of the standing daily dose for severe pain", "Add naloxone to prevent respiratory depression before escalating", "Increase the daily dose by 20% and stop rescue doses"], "answer": 1, "explain": "The chapter: if pain remains uncontrolled after 24 h and recurs before the next dose, increase the daily opioid dose by the total rescue used, or by 50% (moderate pain) / 100% (severe pain) of the standing daily dose. Fear of respiratory depression should not justify antagonists; 20% is the rescue-dose size."},
+        {"q": "Which statement about opioid preparations is correct according to the chapter?", "options": ["Start with extended-release preparations to avoid peaks and troughs", "Short-acting preparations should be used for the first 24–48 h to determine needs, then switched to extended-release", "Rescue doses replace the next scheduled dose", "Opioids should be given only when the patient reports pain"], "answer": 1, "explain": "It is inappropriate to start with extended-release preparations. Opioids for continuous pain are given around the clock; rescue medication does not obviate the next standard dose."},
+        {"q": "When rotating from one opioid to another because of side effects, you should begin the new opioid at:", "options": ["100% of the equianalgesic dose", "125% of the equianalgesic dose", "50–75% of the published equianalgesic dose", "20% of the previous daily dose"], "answer": 2, "explain": "Cross-tolerance among opioids is incomplete, so start at 50–75% of the published equianalgesic dose of the new opioid."},
+        {"q": "Which agent should NOT be used for chronic pain in end-of-life care?", "options": ["Morphine", "Buprenorphine", "Hydromorphone", "Methadone"], "answer": 1, "explain": "Buprenorphine, a partial agonist with a ceiling effect, is useful for postacute pain but should not be used for chronic pain in end-of-life care. Methadone is reserved for when first-line opioids fail or are unavailable."},
+        {"q": "A patient has burning, shock-like arm pain from tumor invasion of the brachial plexus. First-line adjuvant and starting dose?", "options": ["Gabapentin 100–300 mg bid or tid", "Lamotrigine 100 mg/d", "Capsaicin cream", "Carbamazepine as first-line"], "answer": 0, "explain": "Gabapentin is first-line for neuropathic pain, begun at 100–300 mg bid or tid with 50–100% increments every 3 days. Topicals are second-line; lamotrigine starts at 25–50 mg/d."},
+        {"q": "In a terminally ill patient taking opioids, which constipation statement does the chapter make?", "options": ["Radiographs beyond a flat plate are usually needed", "Fiber is the mainstay of therapy", "A laxative plus a stool softener (such as senna and docusate) should be used to prevent opioid constipation", "Treatment should wait until the patient has had no bowel movement for a week"], "answer": 2, "explain": "Preventive combination: senna and docusate. Fiber is contraindicated with opioid use; extra imaging is rarely necessary; treatment is preemptive."},
+        {"q": "According to Table 13-5, which works fastest?", "options": ["Lactulose", "Sodium docusate", "Magnesium products", "Calcium docusate"], "answer": 2, "explain": "Magnesium products work in 6 h; lactulose in 1 day; docusates in 1–3 days."},
+        {"q": "Anticipatory nausea before chemotherapy is mediated mainly by which site, and what is the most common drug used?", "options": ["Chemoreceptor trigger zone; haloperidol", "Cerebral cortex; lorazepam", "Vestibular system; meclizine", "GI tract; metoclopramide"], "answer": 1, "explain": "Anticipatory nausea is most likely cortically mediated; besides biofeedback and hypnosis, the most common drug is a benzodiazepine such as lorazepam."},
+        {"q": "A dying patient with lung cancer is breathless. Which is supported by the chapter?", "options": ["Supplemental oxygen as the main treatment", "Nebulized morphine", "Benzodiazepines as first-line even without anxiety", "Low-dose opioids, which reduce the sensitivity of the central respiratory center"], "answer": 3, "explain": "Low-dose opioids relieve the sensation of dyspnea. Oxygen may be an expensive placebo, nebulized opioids are not supported by controlled trials, and benzodiazepines help only if anxiety is present."},
+        {"q": "ECOG performance status 2 means:", "options": ["Bedbound all the time", "Requiring some, but <50%, bed time", "Bedbound more than half the day", "Symptomatic without being bedridden"], "answer": 1, "explain": "ECOG: 0 normal; 1 symptomatic, not bedridden; 2 some but <50% bed time; 3 bedbound >half the day; 4 bedbound all the time."},
+        {"q": "Which is an appropriate use of palliative sedation?", "options": ["Uncontrolled seizures that cannot be relieved otherwise, after other interventions have been tried", "A family request to sedate a lucid patient who is comfortable", "To hasten death in a patient with weeks to live", "As first-line therapy for moderate pain"], "answer": 0, "explain": "It is a last resort for refractory or acute catastrophic symptoms. It is abused if done to hasten death, at the family’s request rather than the patient’s wishes, or when other options remain."},
+        {"q": "In diagnosing depression in a dying patient, which feature is most useful?", "options": ["Weight loss", "Insomnia", "Fatigue", "Hopelessness and loss of interest in normal activities"], "answer": 3, "explain": "Vegetative symptoms (insomnia, anorexia/weight loss, fatigue, decreased libido, poor concentration) overlap with dying itself; focus on dysphoric mood, helplessness, hopelessness and anhedonia."},
+        {"q": "A depressed patient has an estimated prognosis of 2–3 weeks and marked opioid-induced somnolence. Best initial choice?", "options": ["Fluoxetine 10 mg daily", "A tricyclic antidepressant", "Methylphenidate 2.5–5.0 mg in the morning and at noon", "An MAO inhibitor"], "answer": 2, "explain": "Psychostimulants are preferred with poor prognosis or fatigue/opioid-induced somnolence because they act within days; SSRIs can take up to 4 weeks. TCAs and MAOIs are not recommended."},
+        {"q": "What is the first-line drug for terminal delirium, and which route should generally be avoided?", "options": ["Olanzapine; oral", "Haloperidol; intramuscular", "Lorazepam; intravenous", "Propofol; subcutaneous"], "answer": 1, "explain": "Haloperidol remains first-line (usually 1–3 mg/d every 6 h, up to 20 mg/d), given PO, SC or IV; IM injections should not be used except when it is the only way."},
+        {"q": "Which statement about delirium in the terminally ill is correct?", "options": ["A reversible cause is found in most patients", "Lumbar puncture and neuroimaging are usually appropriate", "The Mini-Mental Status Examination distinguishes delirium from dementia", "Up to 85% of patients dying from cancer may experience terminal delirium"], "answer": 3, "explain": "Reversible causes are found in fewer than half; extensive diagnostic evaluations are inappropriate; the MMSE does not distinguish delirium from dementia (the Delirium Rating Scale does)."},
+        {"q": "For an elderly patient with insomnia, which does the chapter describe as an effective sleep aid?", "options": ["Diazepam at night", "Trazodone beginning at 25 mg at nighttime", "Bupropion at bedtime", "Caffeine-containing OTC products"], "answer": 1, "explain": "Trazodone 25 mg at night is effective at doses below its antidepressant range. Short-acting benzodiazepines (lorazepam) are favored over long-acting ones (diazepam); bupropion is energizing."}
+      ]
+      </script>
+    </div>
+  </section>
+
+</main>
+</div>
+</body>
+</html>

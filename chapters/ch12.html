@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 12 · Ethical Issues in Clinical Medicine — Harrison’s 22e · Part 1</title>
+<meta name="description" content="Respect for patients, beneficence and justice; consent, capacity, surrogates and confidentiality; conscience, gatekeeping, conflicts of interest, errors, research and emerging technologies.">
+<meta name="theme-color" content="#f6f1e6">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('hpim22.p1.theme'));}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();</script>
+<script defer src="../assets/js/search-index.js"></script>
+<script defer src="../assets/js/site.js"></script>
+<script defer src="../assets/js/chapters/ch12.js"></script>
+<style>
+/* ch12 widgets — scoped, CSS variables only */
+#w-sorter .s-item, #w-cases .c-vig, #w-tests .t-verdict { padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface-2); }
+#w-sorter .s-item { font: 600 1.05rem/1.45 var(--serif); margin: 0 0 12px; min-height: 3.2em; }
+#w-sorter .s-bins { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 0 0 6px; }
+#w-sorter .s-bins[hidden] { display: none; }
+#w-sorter .s-bins .btn { width: 100%; text-align: center; white-space: normal; line-height: 1.3; padding: 10px 12px; }
+#w-sorter .s-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+#w-sorter .s-tally { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin-top: 14px; }
+#w-sorter .s-tally > div { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; background: var(--surface); }
+#w-sorter .s-tally h5 { margin: 0 0 6px; font: 700 13px/1.2 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+#w-sorter .s-tally ul { margin: 0; padding-left: 1.1em; font-size: 14px; line-height: 1.45; }
+#w-sorter .s-tally li.miss { color: var(--coral); }
+#w-cases .c-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+#w-cases .c-vig { margin: 0 0 12px; font-size: 15.5px; line-height: 1.55; }
+#w-cases .c-vig b { color: var(--accent); }
+#w-cases .c-stepno { font: 700 12px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+#w-cases .c-q { font-weight: 600; margin: 0 0 10px; line-height: 1.45; }
+#w-cases .c-opts { display: grid; gap: 8px; margin: 0 0 4px; }
+#w-cases .c-opts button { text-align: left; white-space: normal; line-height: 1.4; padding: 10px 14px; width: 100%; }
+#w-cases .c-trail { margin: 12px 0 0; padding-left: 1.2em; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+#w-cases .c-trail li { margin: 0 0 4px; }
+#w-cases .c-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#w-cases .c-done { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--accent-soft); border-left: 4px solid var(--accent); font-size: 15px; }
+#w-tests .t-crit { margin: 0 0 10px; }
+#w-tests .t-rule { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+#w-tests .t-verdict { margin-top: 12px; font-size: 15px; line-height: 1.5; }
+#w-tests .t-verdict.ok { background: var(--green-soft); border-color: var(--green); }
+#w-tests .t-verdict.no { background: var(--coral-soft); border-color: var(--coral); }
+#w-tests .t-verdict.mid { background: var(--gold-soft); border-color: var(--gold); }
+</style>
+</head>
+<body data-ch="12" data-root="..">
+<div class="layout">
+<main class="chapter" id="main">
+
+  <header class="chapter-hero" id="top" data-num="12">
+    <p class="eyebrow">Part 1 · Chapter 12</p>
+    <h1>Ethical Issues in Clinical Medicine</h1>
+    <p class="authors">Christine Grady, Bernard Lo</p>
+    <div class="hero-meta">
+      <span class="chip">⏱ ~35 min</span>
+      <span class="chip">No figures</span>
+      <span class="chip">No tables</span>
+      <span class="chip">3 interactives</span>
+      <a class="chip" href="#review">Flashcards &amp; quiz ↓</a>
+    </div>
+    <p class="hero-lede">Every ward round contains ethical judgments — what to tell a patient, who decides when the patient cannot, whom to treat first, when a secret must be broken. This chapter gives the internist a working toolkit: three ethical principles, three supporting sources of guidance, and practical rules for the recurring hard cases of consent, capacity, conscience, conflicts of interest, errors, research and new technology.</p>
+  </header>
+
+  <ul class="objectives" aria-label="What you will be able to do">
+    <li>Apply the three ethical principles — <b>respecting patients</b>, <b>beneficence</b> and <b>acting justly</b> — to a clinical dilemma, and say where each falls short on its own.</li>
+    <li>Run the practical rules for <b>informed consent</b>, the <b>emergency exception</b>, <b>decision-making capacity</b> and <b>surrogate</b> decision-making.</li>
+    <li>State the three conditions that justify overriding <b>confidentiality</b>, and the conditions under which a physician should decline a patient’s request.</li>
+    <li>Describe how claims of conscience, financial incentives, industry relationships, trainee learning, errors and impairment create conflicts — and how each should be managed.</li>
+    <li>Explain the ethical safeguards for clinical research and the physician’s duties with gene/cell therapies and artificial intelligence.</li>
+  </ul>
+
+  <div class="tldr">
+    <h2>The big ideas</h2>
+    <ol>
+      <li>Principles, codes and oaths guide, but they <b>must be interpreted and applied</b> to each situation; physicians should articulate their reasoning, listen to others, and use resources such as the team and ethics consultation.</li>
+      <li><b>Respect</b> means honest information, shared decisions, informed and voluntary consent, respecting informed refusals and protecting confidentiality — but it does <b>not</b> entitle patients to insist on any treatment they want.</li>
+      <li>A refusal is <b>not</b> proof of incapacity: probe it, try to persuade, call on institutional resources — but a capacitated patient’s informed choice prevails.</li>
+      <li>Confidentiality may be overridden only when the risk is <b>serious and probable</b>, <b>no less restrictive measure</b> will avert it, and the harms of disclosure are <b>minimized and socially acceptable</b>.</li>
+      <li><b>Justice</b> forbids discrimination and requires fair allocation; first-come, first-served is often unfair, and ad hoc bedside rationing is inconsistent and ineffective.</li>
+      <li>Patients’ interests are <b>paramount</b> over self-interest and third parties: recommend what is in the patient’s best interests — “no more and no less.”</li>
+      <li>Errors are mostly system failures: <b>disclose, explain, apologize, compensate and improve</b>; colleagues must act on impairment.</li>
+      <li>New technologies (gene and cell therapy, AI, LLMs) still need rigorous evidence; keep patients’ best interests and informed preferences at the forefront.</li>
+    </ol>
+  </div>
+
+  <!-- ============================================================ INTRO -->
+  <section class="sec" id="intro" data-toc="Why ethics is hard">
+    <h2>Ethics in everyday practice</h2>
+    <p><b>The point:</b> ethical dilemmas are a daily part of medicine, can cause <b>moral distress</b>, and are best handled by reasoning openly, tolerating uncertainty and using available help — not by applying a rule mechanically.</p>
+
+    <h3>Where the dilemmas come from</h3>
+    <p>Physicians face both <b>enduring</b> and <b>novel</b> ethical dilemmas that can be perplexing and emotionally draining and can sometimes lead to moral distress.</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Enduring</span><h4>Classic bedside worries</h4><ul>
+        <li>The <b>intensity of care</b> appropriate at the end of life</li>
+        <li>How to <b>distribute time</b> between critically ill patients</li>
+        <li>Responsibilities for patients with <b>limited access</b> to needed care</li>
+      </ul></div>
+      <div class="card"><span class="tag">New technology</span><h4>Artificial intelligence and more</h4><p>Promises more coordinated and efficient care, but raises concerns about <b>confidentiality</b>, the <b>doctor–patient relationship</b> and <b>accountability</b>.</p></div>
+      <div class="card"><span class="tag">Social &amp; economic</span><h4>A changing landscape</h4><p>Greater attention to <b>health disparities</b> and the growth of <b>for-profit enterprises</b> present additional issues.</p></div>
+    </div>
+    <p>This chapter suggests how physicians can address the important, vexing ethical issues they encounter in their work.</p>
+
+    <h3>How physicians should respond</h3>
+    <p>Physicians make ethical judgments about clinical situations <b>every day</b> and should prepare for <b>lifelong learning</b> about ethical issues so they can respond appropriately. Traditional professional codes and ethical principles provide instructive guidance but <b>need to be interpreted and applied to each situation</b>.</p>
+    <ol class="steps">
+      <li><b>Examine yourself</b>When facing a challenging ethical issue, physicians may need to reevaluate their basic convictions, <b>tolerate uncertainty</b>, and act in a manner that maintains their <b>integrity</b>.</li>
+      <li><b>Speak and listen</b>Articulate your concerns and reasoning; listen to and respect the views of others involved in the patient’s care.</li>
+      <li><b>Use resources</b>Members of the interdisciplinary health care team, and in some cases <b>ethics consultants</b>.</li>
+      <li><b>Get structured help when needed</b>Ethics consultation services or a hospital ethics committee can help to clarify issues and identify strategies for resolution, including <b>improving communication</b> and <b>dealing with strong or conflicting emotions</b>.</li>
+    </ol>
+    <aside class="callout key"><p class="callout-title">Goal of the process</p><p>Through these efforts, physicians can gain deeper insight into the ethical issues they face and reach <b>mutually acceptable resolutions</b> to complex problems.</p></aside>
+  </section>
+
+  <!-- ============================================================ APPROACHES -->
+  <section class="sec" id="approaches" data-toc="Approaches to ethical problems">
+    <h2>Approaches to ethical problems</h2>
+    <p><b>The point:</b> four sources of guidance are useful — <b>ethical principles</b>, <b>virtue ethics</b>, <b>professional oaths</b> and <b>personal values</b>. They may seem to conflict, and different people in a diverse society may turn to different ones.</p>
+    <p>Several approaches are useful for addressing ethical issues. Sometimes these various sources of guidance may <b>seem to conflict</b>. In a diverse society, different individuals may turn to different sources of moral guidance. In addition, general moral precepts often need to be <b>interpreted and applied</b> to particular clinical situations.</p>
+
+    <div class="cards two">
+      <div class="card"><span class="tag">1 · Principles</span><h4>Ethical principles</h4><p>General guidelines to help physicians determine the right thing to do: <b>respecting patients</b>, <b>beneficence</b> (acting in patients’ best interests, with “first do no harm”) and <b>acting justly</b>. <a href="#respect">Detailed below ↓</a></p></div>
+      <div class="card"><span class="tag">2 · Character</span><h4>Virtue ethics</h4><p>Focuses on the physician’s character: compassion, trustworthiness, intellectual honesty, humility, integrity. <a href="#other-guides">See ↓</a></p></div>
+      <div class="card"><span class="tag">3 · Pledges</span><h4>Professional oaths and codes</h4><p>Oaths taken in training and codes of professional societies — a public pledge. <a href="#other-guides">See ↓</a></p></div>
+      <div class="card"><span class="tag">4 · Self</span><h4>Personal values</h4><p>Personal values, cultural traditions and religious beliefs — essential, but alone a limited guide in clinical practice. <a href="#other-guides">See ↓</a></p></div>
+    </div>
+
+    <h3>The three ethical principles at a glance</h3>
+    <p><dfn data-tip="General guidelines to help physicians determine the right thing to do.">Ethical principles</dfn> serve as general guidelines to help physicians determine the right thing to do. Tap each card to check the definition.</p>
+    <div class="flip-grid">
+      <div class="flip"><div class="front">Respecting patients</div><div class="back">Understanding patients’ goals, providing information, communicating effectively, obtaining informed and voluntary consent, respecting informed refusals, and protecting confidentiality.</div></div>
+      <div class="flip"><div class="front">Beneficence</div><div class="back">Requires physicians to act for the patient’s benefit; a fiduciary duty to act in patients’ best interests, prevailing over self-interest or the interests of third parties such as hospitals or insurers.</div></div>
+      <div class="flip"><div class="front">“First do no harm”</div><div class="back">A principle related to beneficence: prevent unnecessary harm by recommending interventions that maximize benefit and minimize harm; forbids known ineffective interventions or acting without due care. Alone it gives limited guidance.</div></div>
+      <div class="flip"><div class="front">Justice</div><div class="back">Fairness: people should receive what they deserve or are owed; similar treatment of people who are similar in ethically relevant ways; forbids discrimination.</div></div>
+      <div class="flip"><div class="front">Distributive justice</div><div class="back">Fair and equitable allocation of limited health care resources — distributed equally or according to relevant moral considerations such as need, probability of benefit, or other factors.</div></div>
+      <div class="flip"><div class="front">Fiduciary duty</div><div class="back">Because patients lack expertise, are made vulnerable by illness and trust physicians, physicians have a duty to act in their best interests, which should prevail over the physician’s self-interest or third parties’ interests.</div></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ RESPECT -->
+  <section class="sec" id="respect" data-toc="Respecting patients &amp; consent">
+    <h2>Respecting patients: information, shared decisions and consent</h2>
+    <p><b>The point:</b> physicians should <b>always</b> treat patients with respect and generally honour their values and informed choices — but respect has limits: it does not oblige physicians to provide whatever is requested.</p>
+
+    <h3>What respect entails</h3>
+    <div class="acronym">
+      <div><span class="letter">1</span><div class="body"><b>Understanding patients’ goals</b></div></div>
+      <div><span class="letter">2</span><div class="body"><b>Providing information</b></div></div>
+      <div><span class="letter">3</span><div class="body"><b>Communicating effectively</b></div></div>
+      <div><span class="letter">4</span><div class="body"><b>Obtaining informed and voluntary consent</b></div></div>
+      <div><span class="letter">5</span><div class="body"><b>Respecting informed refusals</b></div></div>
+      <div><span class="letter">6</span><div class="body"><b>Protecting confidentiality</b></div></div>
+    </div>
+    <p>Why respect matters so much: different clinical goals and approaches are often feasible, and interventions can result in <b>both benefit and harm</b>. Individuals differ in how they value health and medical care and how they weigh the benefits and risks of medical interventions. Generally, physicians should respect patients’ <b>values and informed choices</b>.</p>
+    <ul>
+      <li>Respect is <b>especially important</b> when patients are responding to experiences of, or concerns about, <b>disrespect and discrimination</b>.</li>
+      <li>Physicians should consider patient <b>confidentiality</b>, <b>professional boundaries</b> and <b>therapeutic relationships</b> in <b>all spoken and written communications</b>.</li>
+    </ul>
+
+    <h3>Goals and treatment decisions: telling the truth</h3>
+    <p>Physicians should provide <b>relevant and accurate information</b> about:</p>
+    <div class="cards">
+      <div class="card"><h4>What patients need to hear</h4><ul><li>Current clinical circumstances</li><li>Diagnoses</li><li>Expected future course</li><li>Prognosis</li><li>Treatment options</li><li>Uncertainties</li></ul><p>— and discuss how different options might realize the patient’s <b>goals of care</b>.</p></div>
+      <div class="card"><h4>The temptation</h4><p>Physicians may be tempted to <b>withhold</b> a serious diagnosis, <b>misrepresent</b> it with ambiguous terms, or <b>limit</b> discussions of prognosis or risks for fear that patients will become anxious or depressed.</p><p><b>But:</b> honest information about clinical situations promotes patients’ <b>autonomy and trust</b>.</p></div>
+      <div class="card"><h4>Sharing bad news</h4><ul><li>Adjust the <b>pace</b> of disclosure</li><li>Offer <b>empathy and hope</b></li><li>Provide <b>emotional support</b></li><li>Call on other resources such as <b>spiritual care</b> or <b>social work</b></li></ul></div>
+    </div>
+    <aside class="callout note"><p class="callout-title">Patients who prefer not to know</p><p>Some patients may <b>choose not to receive</b> such information or may <b>ask surrogates to make decisions</b> on their behalf, as is common with serious diagnoses in some cultures.</p></aside>
+
+    <h3>Shared decision-making and informed consent</h3>
+    <p>Physicians should engage in <dfn data-tip="Physicians inform and educate, elicit and answer questions, check understanding, make recommendations and help patients deliberate.">shared decision-making</dfn> with patients whenever appropriate. Physicians promote it by:</p>
+    <ol class="steps">
+      <li><b>Informing and educating</b> patients</li>
+      <li><b>Eliciting and answering</b> their questions</li>
+      <li><b>Checking</b> that they understand key issues</li>
+      <li><b>Making recommendations</b></li>
+      <li><b>Helping them to deliberate</b></li>
+    </ol>
+    <div class="compare">
+      <div><h4>What overwhelms patients</h4><ul><li>Medical jargon</li><li>Needlessly complicated explanations</li><li>Too much information at once</li></ul></div>
+      <div><h4>What helps: decision aids</h4><ul><li>Help patients play a more active role in decision-making</li><li>Improve the accuracy of their perception of risk and benefit</li><li>Help them clarify their values and goals</li></ul></div>
+    </div>
+    <aside class="callout def"><p class="callout-title">Informed consent</p><p>Informed consent is <b>more than obtaining signatures on consent forms</b>; it involves disclosure of <b>honest and understandable information</b> to promote <b>understanding and choice</b>. Competent, informed patients <b>may refuse</b> recommended interventions and choose among reasonable alternatives.</p></aside>
+
+    <h3>The emergency exception</h3>
+    <p>In an emergency, treatment can be given <b>without informed consent</b> if <b>both</b> conditions hold:</p>
+    <ul>
+      <li>patients <b>cannot give their own consent</b>, <b>and</b></li>
+      <li>delaying treatment while surrogates are contacted <b>would jeopardize patients’ lives or health</b>.</li>
+    </ul>
+    <p>People are <b>presumed to want</b> such emergency care unless they have previously indicated otherwise, such as through a <dfn data-tip="Portable order for life-sustaining treatment.">portable order for life-sustaining treatment (POLST)</dfn>.</p>
+
+    <h3>The limits of respect</h3>
+    <aside class="callout pitfall"><p class="callout-title">Respect ≠ “anything the patient wants”</p><p>Respect for patients does <b>not</b> entitle patients to insist on any care or treatment that they want. Physicians are <b>not obligated</b> to provide interventions that:</p><ul><li>have <b>no physiologic rationale</b>,</li><li>have <b>already failed</b>, or</li><li>are <b>contrary to evidence-based practice recommendations or good clinical judgment</b>.</li></ul></aside>
+    <p><b>Public policies and laws</b> also dictate certain decisions — e.g.:</p>
+    <ul>
+      <li>allocation of <b>scarce medical resources</b> during public health crises such as the <b>COVID-19 pandemic</b>;</li>
+      <li>use of <b>cadaveric organs</b> for transplantation;</li>
+      <li>responding to requests for <b>physician aid in dying</b>.</li>
+    </ul>
+
+    <div class="reveal" data-q="A family asks you to keep a newly diagnosed metastatic cancer from their mother because the news will ‘make her depressed.’ What does the chapter say about the physician’s temptation to withhold — and is there any legitimate version of not telling?">
+      <p>The chapter names the temptation explicitly (withholding, ambiguous terms, limiting prognosis talk for fear of anxiety or depression) and rejects it: <b>honest information promotes autonomy and trust</b>. The bad news should be delivered at an adjusted pace with empathy, hope, emotional support and help from spiritual care or social work. The legitimate exception comes from the <b>patient</b>, not the family: <b>some patients may themselves choose not to receive</b> such information or <b>ask surrogates to decide</b> for them — common with serious diagnoses in some cultures.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ CAPACITY -->
+  <section class="sec" id="capacity" data-toc="Capacity &amp; surrogates">
+    <h2>Patients who lack decision-making capacity</h2>
+    <p><b>The point:</b> physicians — not courts — usually judge capacity for a <b>particular decision</b>; disagreement is not incapacity; reversible impairment means wait if possible; and surrogates decide by the patient’s own values, with narrow room for best-interest overrides.</p>
+
+    <h3>What capacity means</h3>
+    <aside class="callout def"><p class="callout-title">Decision-making capacity</p><p>Patients with decision-making capacity can <b>express choices</b> and <b>appreciate</b>:</p><ul><li>their medical situation;</li><li>the nature, risks and benefits of proposed care; and</li><li>the consequences of each alternative.</li></ul><p>Patient choices should be <b>consistent with their values</b> and <b>not the result of delusions, hallucinations, or misinformation</b>.</p></aside>
+
+    <h3>Assessing capacity</h3>
+    <div class="cards">
+      <div class="card"><span class="tag">How</span><h4>Tools of assessment</h4><ul><li>Available and <b>validated assessment tools</b></li><li>Resources such as <b>psychiatry</b> or <b>ethics consultation</b></li><li><b>Clinical judgment</b></li></ul></div>
+      <div class="card"><span class="tag">Why lost</span><h4>Common causes of incapacity</h4><ul><li>Unconsciousness</li><li>Advanced dementia</li><li>Delirium</li><li>Other medical conditions that impair cognition</li></ul></div>
+      <div class="card"><span class="tag">Who decides</span><h4>Physicians vs courts</h4><p><b>Courts</b> have the legal authority to determine that a patient is <b>legally incompetent</b>. But <b>physicians usually</b> determine when patients lack the capacity to make <b>particular</b> health care decisions and arrange for authorized surrogates — <b>without involving the courts</b>.</p></div>
+    </div>
+    <aside class="callout pitfall"><p class="callout-title">Refusal is not incapacity</p><p>Patients who <b>disagree</b> with recommendations or <b>refuse</b> treatment should <b>not be assumed to lack capacity</b>. Such decisions should be <b>probed</b>, however, to ensure the patient is not deciding based on misunderstandings and has the capacity to make an informed decision.</p></aside>
+    <aside class="callout pearl"><p class="callout-title">Fluctuating or reversible impairment</p><p>When impairments are fluctuating or reversible, decisions should be <b>postponed if possible</b> and <b>revisited when the patient recovers</b> decision-making capacity.</p></aside>
+
+    <h3>Choosing a surrogate</h3>
+    <p>Physicians seek an appropriate surrogate for patients who lack decision-making capacity:</p>
+    <ol class="steps">
+      <li><b>A designated health care proxy</b>Patients may designate a health care proxy through a <b>POLST</b> or an <b>advance directive</b>; such choices should be respected (see Chap. 13).</li>
+      <li><b>Family members</b>For patients who lack capacity and have not designated a proxy, family members usually serve as surrogate decision-makers. <b>Statutes in most U.S. states</b> delineate a <b>priority order of relatives</b> to make medical decisions.</li>
+      <li><b>Unrepresented patients</b>No relatives or friends who can be found and no previously appointed proxy: decisions present difficult dilemmas and should follow a <b>fair and careful institutional or legal process</b>.</li>
+    </ol>
+
+    <h3>How surrogates should decide</h3>
+    <p>Patients’ <b>values, goals and previously expressed preferences</b>, when known, should guide surrogate decisions.</p>
+    <p>However, the patient’s <b>current best interests</b> may sometimes justify <b>overriding earlier preferences</b> if:</p>
+    <ul>
+      <li>an intervention is likely to provide <b>significant benefit</b>,</li>
+      <li><b>previous statements do not fit</b> the situation well, or</li>
+      <li>the patient gave the surrogate <b>leeway</b> in decisions.</li>
+    </ul>
+
+    <div class="reveal" data-q="A patient with hyperactive delirium from sepsis refuses an elective colonoscopy scheduled for next week. Which two rules from this section apply?">
+      <p>(1) <b>Refusal is not proof of incapacity</b> — the refusal should be probed, not dismissed. (2) The impairment (delirium) is <b>fluctuating and potentially reversible</b> and the decision is not urgent, so it should be <b>postponed if possible and revisited</b> when capacity returns, rather than handing it to a surrogate now.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ CONFIDENTIALITY -->
+  <section class="sec" id="confidentiality" data-toc="Confidentiality">
+    <h2>Maintaining confidentiality</h2>
+    <p><b>The point:</b> confidentiality protects autonomy and privacy and keeps patients coming for care — but it can be overridden to prevent serious harm, if a three-part test is met.</p>
+    <div class="compare">
+      <div><h4>Why it matters</h4><ul><li>Essential to respecting patients’ <b>autonomy and privacy</b></li><li>Encourages patients to <b>seek treatment</b></li><li>Encourages patients to <b>discuss problems candidly</b></li></ul></div>
+      <div><h4>When it yields</h4><ul><li>May be overridden to prevent <b>serious harm to third parties</b></li><li>… or <b>to the patient</b></li></ul></div>
+    </div>
+    <aside class="callout key"><p class="callout-title">Exceptions are justified only when all three hold</p><ol><li>The risk is <b>serious and probable</b>;</li><li><b>No less restrictive measures</b> can avert the risk; and</li><li>The adverse effects of overriding confidentiality are <b>minimized</b> and <b>deemed acceptable by society</b>.</li></ol></aside>
+    <p><b>Legally required reporting (examples):</b> laws require physicians to report cases of</p>
+    <div class="cards">
+      <div class="card"><h4>Tuberculosis</h4></div>
+      <div class="card"><h4>Sexually transmitted infections</h4></div>
+      <div class="card"><h4>Elder or child abuse</h4></div>
+      <div class="card"><h4>Domestic violence</h4></div>
+    </div>
+    <p class="w-note">Try the three-part test on your own scenarios in the <a href="#w-tests">“Three ethical tests” checker</a> below.</p>
+  </section>
+
+  <!-- ============================================================ BENEFICENCE -->
+  <section class="sec" id="beneficence" data-toc="Beneficence &amp; best interests">
+    <h2>Beneficence: acting in patients’ best interests</h2>
+    <p><b>The point:</b> physicians are fiduciaries — the patient’s interests come before their own and before hospitals or insurers. This duty extends to teamwork, persuading patients who refuse beneficial care, affordability, workplace conditions and knowing when a guideline does not fit.</p>
+
+    <h3>The fiduciary duty</h3>
+    <p>The principle of <dfn data-tip="Requires physicians to act for the patient’s benefit.">beneficence</dfn> requires physicians to <b>act for the patient’s benefit</b>. Why:</p>
+    <ul>
+      <li>Patients typically <b>lack medical expertise</b>, and illness often makes them <b>vulnerable</b>.</li>
+      <li>Patients <b>rely on and trust</b> physicians to treat them with compassion and provide sound recommendations and treatments aimed to promote their well-being.</li>
+      <li>Physicians encourage such trust and have a <b>fiduciary duty</b> to act in the best interests of patients, which should <b>prevail over physicians’ self-interest or the interests of third parties such as hospitals or insurers</b>.</li>
+    </ul>
+    <aside class="callout note"><p class="callout-title">“First do no harm” — useful but incomplete</p><p>This related principle obliges physicians to prevent unnecessary harm by recommending interventions that <b>maximize benefit and minimize harm</b>, and <b>forbids</b> providing <b>known ineffective interventions</b> or <b>acting without due care</b>. Although often cited, this precept <b>alone provides limited guidance</b> because many beneficial interventions also pose serious risks.</p></aside>
+
+    <h3>Working in teams</h3>
+    <p>Physicians often provide care within <b>interdisciplinary teams</b> and rely on consultation with or referral to specialists. Team members and consultants contribute different expertise to the provision of comprehensive, high-quality care. Physicians should <b>collaborate with and respect</b> the contributions of team members and should <b>initiate and participate in regular communication and planning</b> to avoid <b>diffusion of responsibility</b> and ensure <b>accountability</b> for quality patient care.</p>
+
+    <h3>Influences on patients’ best interests</h3>
+    <div class="tabs">
+      <div class="tab" data-label="Self-defeating refusals">
+        <p>Conflicts arise when patients’ refusals or requests for interventions <b>thwart their own goals for care</b>, <b>cause serious harm</b>, or <b>jeopardize their best medical interests</b>.</p>
+        <aside class="callout case"><p class="callout-title">The chapter’s example</p><p>A <b>young asthmatic adult</b> refuses mechanical ventilation for <b>readily reversible respiratory failure</b>. Simply accepting that refusal “in the name of respecting autonomy” is, in the chapter’s words, <b>morally constricted</b>.</p></aside>
+        <ol class="steps">
+          <li><b>Elicit</b> the patient’s expectations and concerns</li>
+          <li><b>Correct</b> their misunderstandings</li>
+          <li><b>Try to persuade</b> them to accept beneficial therapies</li>
+          <li><b>If disagreement persists</b>, call on institutional resources for assistance — but patients’ <b>informed choices and views of their own best interests should prevail</b>.</li>
+        </ol>
+      </div>
+      <div class="tab" data-label="Cost &amp; affordability">
+        <p>Drug prices and out-of-pocket expenses have <b>escalated in many parts of the world</b> and may compromise care in patients’ best interests. Patients — especially those with <b>high copayments or inadequate insurance</b> — may not be able to afford prescribed tests and interventions.</p>
+        <ul>
+          <li><b>Prescribe</b> indicated medications that are <b>affordable and acceptable</b> to the patient.</li>
+          <li><b>Know the insurance</b>: what kind (if any) the patient has and whether certain medications are likely to be covered helps determine appropriate prescriptions.</li>
+          <li><b>Follow up</b> (physician or team) with patients who don’t fill prescriptions, don’t take their medications, or skip doses — to explore whether <b>cost and affordability</b> are obstacles.</li>
+          <li><b>Use the team</b>: clinical pharmacists, technicians or social workers can help appeal for coverage or find funding.</li>
+          <li><b>Advocate</b>: it may be reasonable to advocate for coverage of <b>nonformulary</b> products for sound reasons, such as when formulary drugs are <b>ineffective or not tolerated</b>.</li>
+        </ul>
+      </div>
+      <div class="tab" data-label="Workplace &amp; policies">
+        <p>Organizational policies and workplace conditions may sometimes conflict with patients’ best interests. Physicians’ focus and dedication may be negatively influenced by perceived or actual:</p>
+        <ul><li>staffing inadequacies</li><li>unfair wages</li><li>deficiencies in equipment or infrastructure</li><li>work-hour limitations</li><li>corporate culture</li><li>violence and other risks in the workplace</li></ul>
+        <p><b>Response:</b> work with institutional leaders to ensure that policies and practices support the ability to provide quality care focused on patients’ best interests.</p>
+      </div>
+      <div class="tab" data-label="Guidelines">
+        <p>Patients’ interests are served by the increasing use of <b>evidence-based practice guidelines</b> and <b>performance benchmarking</b>. However, guideline recommendations may not serve <b>each individual patient</b> when another plan of care would provide <b>substantially greater benefits</b>.</p>
+        <p>To prioritize the duty to the individual patient, physicians should:</p>
+        <ol class="steps"><li><b>Know</b> the relevant practice guidelines</li><li><b>Recognize</b> situations that might justify exceptions</li><li><b>Advocate</b> for reasonable exceptions</li></ol>
+      </div>
+    </div>
+
+    <div class="reveal" data-q="Respect for patients and beneficence seem to collide in the asthmatic refusing ventilation. How does the chapter resolve the collision — which principle wins in the end?">
+      <p>Beneficence demands active effort — eliciting concerns, correcting misunderstandings, persuading and, if needed, calling institutional resources. Passive acceptance is “morally constricted.” But if the patient is informed and capacitated and disagreement persists, <b>the patient’s informed choice and own view of their best interests prevail</b>.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ JUSTICE -->
+  <section class="sec" id="justice" data-toc="Justice &amp; allocation">
+    <h2>Acting justly and allocating resources</h2>
+    <p><b>The point:</b> justice governs how patients are treated and how scarce things — including the physician’s own time — are shared. Allocation should follow fair, transparent policy rather than bedside improvisation, and must never use race, gender, disability, insurance or wealth.</p>
+
+    <h3>What justice means</h3>
+    <ul>
+      <li>The principle of <b>justice</b> guides how to ethically treat patients and make decisions about allocating important resources, <b>including their own time</b>.</li>
+      <li>In a general sense, justice means <b>fairness</b>: people should receive what they <b>deserve or are owed</b>.</li>
+      <li>It entails <b>similar treatment of people who are similar in ethically relevant ways</b>, to avoid arbitrary, biased and unfair decisions.</li>
+      <li>It <b>forbids discrimination</b> in health care based on race, religion, gender, sexual orientation, disability, age, or other personal characteristics (Chap. 11).</li>
+      <li><b>Distributive justice</b> requires fair and equitable allocation of limited health care resources, distributed <b>equally</b> or according to relevant moral considerations such as <b>need</b>, <b>probability of benefit</b>, or other factors.</li>
+    </ul>
+
+    <h3>Access to care</h3>
+    <p><b>Universal access</b> to medically needed health care remains an <b>unrealized moral aspiration</b> in the United States and around the world.</p>
+    <ul>
+      <li>Patients with no or inadequate insurance, <b>especially those with chronic diseases</b>, often cannot afford needed care and lack access to safety-net services.</li>
+      <li>Even among insured patients, insurers sometimes <b>deny coverage</b> for interventions recommended by their physician.</li>
+    </ul>
+    <p><b>Physicians should:</b> advocate for patients’ <b>affordable access</b> to indicated care, try to help patients obtain needed care, and work with institutions and policies to <b>promote wider access</b>.</p>
+
+    <h3>When resources are scarce</h3>
+    <p>Allocation is <b>unavoidable</b> when resources are limited — such as during <b>medication shortages</b> due to manufacturing and quality problems, or during <b>public health crises</b>. Difficult decisions about allocation of available scarce resources are inevitable.</p>
+    <div class="compare">
+      <div><h4>Allocation <em>policies</em> should be…</h4><ul><li>Fair</li><li>Transparent</li><li>Accountable</li><li>Responsive to the concerns of those affected</li><li>Proportionate to the situation, including the supply relative to the need</li></ul></div>
+      <div><h4>A fair <em>process</em> should aim to…</h4><ul><li>Prioritize patients likely to have a <b>large and irreversible decrement</b> in health outcomes without the interventions</li><li>Avoid discrimination</li><li>Mitigate health disparities</li><li>Save the most lives</li><li>Promote the good of the community</li></ul></div>
+    </div>
+    <aside class="callout pitfall"><p class="callout-title">First-come, first-served is often not fair</p><p>It <b>disadvantages patients who experience barriers to accessing care</b>. To avoid discrimination, allocation decisions should <b>not</b> consider personal social characteristics such as <b>race, gender, or disability</b>, nor <b>insurance status or wealth</b>. Allocation policies should aspire to <b>reduce health care disparities</b>, often due to social determinants of health including <b>poverty, unhealthy living conditions, and poor access to health care</b>.</p></aside>
+    <h3>Who should make allocation decisions</h3>
+    <ul>
+      <li><b>Fair and well-considered guidelines</b> help mitigate emotional and moral distress for clinicians and patients when difficult allocation decisions are made.</li>
+      <li>Physicians should act as <b>patient advocates within constraints</b> set by society, reasonable insurance policies, and evidence-based practice.</li>
+      <li><b>Ad hoc</b> resource allocation by individual physicians may be <b>inconsistent, unfair, and ineffective</b>.</li>
+      <li>Many allocation decisions are made at the <b>institutional or public policy level</b> with physician and public input — for example, decisions and criteria for allocating <b>cadaveric organs</b> for transplantation.</li>
+    </ul>
+
+    <div class="reveal" data-q="During a drug shortage, a colleague proposes giving the remaining supply to whoever arrived in clinic first that morning. What two objections does the chapter supply?">
+      <p>(1) <b>First-come, first-served is often unfair</b> because it disadvantages patients facing barriers to accessing care. (2) <b>Ad hoc allocation by individual physicians</b> may be inconsistent, unfair and ineffective — allocation should follow a fair, transparent, accountable, responsive and proportionate policy, ideally made at the institutional or public-policy level, prioritizing those facing a large and irreversible decrement in outcome.</p>
+    </div>
+
+    <div class="widget" id="w-sorter">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Principles sorter: which principle is speaking?</h4></div>
+      <div class="w-body"><noscript><p>This sorter needs JavaScript. Each statement in it is taken from the sections on respecting patients, beneficence and justice above.</p></noscript></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ OTHER GUIDES -->
+  <section class="sec" id="other-guides" data-toc="Virtue, oaths, personal values">
+    <h2>Beyond principles: virtue, oaths and personal values</h2>
+    <p><b>The point:</b> principles need a person of good character to apply them; oaths are a public pledge; personal morality matters but is not enough, because doctors carry role-specific duties and work among people whose beliefs differ.</p>
+
+    <h3>Virtue ethics</h3>
+    <p>Virtue ethics focuses on the physician’s <b>character and qualities</b>, with the expectation that doctors will cultivate virtues such as:</p>
+    <div class="cards">
+      <div class="card"><h4>Compassion</h4></div>
+      <div class="card"><h4>Trustworthiness</h4></div>
+      <div class="card"><h4>Intellectual honesty</h4></div>
+      <div class="card"><h4>Humility</h4></div>
+      <div class="card"><h4>Integrity</h4></div>
+    </div>
+    <ul>
+      <li>Proponents argue that, if such characteristics become <b>ingrained</b>, they help guide physicians in <b>unforeseen situations</b>.</li>
+      <li>Moreover, simply following ethical precepts or principles <b>without</b> any of these virtues could lead to <b>uncaring doctor–patient relationships</b>.</li>
+    </ul>
+
+    <h3>Professional oaths and codes</h3>
+    <p>Professional oaths and codes are useful guides. Most physicians <b>take oaths during their medical training</b>, and many are members of professional societies with <b>codes of ethics</b>. Physicians <b>pledge to the public and to their patients</b> that they will be guided by the principles and values in these oaths or codes and commit to the <b>spirit</b> of the ethical ideals and precepts they represent.</p>
+
+    <h3>Personal values</h3>
+    <p>Personal values, cultural traditions and religious beliefs are important sources of personal morality that help physicians address ethical issues and <b>cope with moral distress</b>.</p>
+    <aside class="callout pitfall"><p class="callout-title">Why personal morality alone is not enough</p><ul><li>While essential, personal morality alone is a <b>limited ethical guide</b> in clinical practice.</li><li>Physicians have <b>role-specific ethical obligations</b> that go beyond their obligations as good people — including the duties to <b>obtain informed consent</b> and <b>maintain confidentiality</b>.</li><li>In a culturally and religiously diverse world, physicians should expect that many patients and colleagues will have <b>personal moral beliefs that differ from their own</b>.</li></ul></aside>
+  </section>
+
+  <!-- ============================================================ PROFESSIONAL ISSUES -->
+  <section class="sec" id="professional" data-toc="Conscience, gatekeeping, distress">
+    <h2>Ethically complex professional issues</h2>
+    <p><b>The point:</b> physicians’ own consciences, patients’ problematic requests, workplace risks and moral distress all test professional ethics. Each has a defined response — and limits.</p>
+
+    <h3>Claims of conscience</h3>
+    <p>Some physicians, based on personal values, have <b>legally protected conscientious objections</b> to providing, or referring patients for, certain treatments such as <b>contraception, abortion, or physician aid in dying</b>.</p>
+    <div class="compare">
+      <div><h4>The physician’s side</h4><p>Physicians should not be asked to violate deeply held moral beliefs or religious convictions.</p></div>
+      <div><h4>The patient’s side</h4><p>Patients need medically appropriate and <b>timely</b> care, rely on physicians for medical advice, and should <b>always be treated with respect</b>.</p></div>
+    </div>
+    <ul>
+      <li><b>Institutions</b> (clinics and hospitals) have a <b>collective ethical duty</b> to provide care that will avert serious risks and suffering while accommodating health care workers’ objections — e.g., when possible, by <b>arranging for another professional</b> to provide the service or by <b>referral to another institution</b>.</li>
+      <li><b>Advance notice:</b> ethically, patients seeking a relationship with a doctor or institution should be <b>notified in advance</b> of any conscientious objections to specific interventions — because insurance often constrains patients’ choice of physicians or facilities, so <b>switching providers can be problematic after an illness is recognized</b>.</li>
+    </ul>
+    <aside class="callout pitfall"><p class="callout-title">Limits on claims of conscience</p><ul><li>Health care workers <b>may not insist</b> that patients receive <b>unwanted</b> medical interventions.</li><li>They may not <b>refuse to treat or illegally discriminate</b> against patients because of their <b>race, ethnicity, disability, genetic information, or diagnosis</b>.</li><li>Refusal to treat patients because of personal characteristics such as <b>sexual orientation, gender identity, or immigration status</b> is ethically inappropriate because it <b>falls short of helping patients in need and respecting them as persons</b>.</li></ul></aside>
+    <aside class="callout note"><p class="callout-title">Conscience in the other direction</p><p>Some physicians may object to <b>laws, institutional policies, or insurance policies</b> that restrict them from providing — or even describing — medically appropriate care. In some of these cases, <b>workarounds are justified</b> on the ethical basis of sound clinical practice.</p></aside>
+
+    <h3>Physician as gatekeeper</h3>
+    <p>Patients may ask physicians to facilitate access to services the physician has <b>ethical and clinical qualms</b> about providing. The chapter’s examples:</p>
+    <div class="cards two">
+      <div class="card"><span class="tag">Enhancement</span><h4>Cognitive enhancer for an exam</h4><p>A prescription for a cognitive enhancing medication to temporarily augment cognitive abilities in order to take an exam or apply for employment.</p></div>
+      <div class="card"><span class="tag">Paperwork</span><h4>Disability form</h4><p>A request to sign a disability form when the patient does not meet disability criteria.</p></div>
+      <div class="card"><span class="tag">Analgesia</span><h4>More pain medication</h4><p>More pain medication than the physician believes is warranted for the situation.</p></div>
+      <div class="card"><span class="tag">Paediatrics</span><h4>ADHD medication for a young child</h4><p>The physician is uncomfortable prescribing attention-deficit/hyperactivity disorder medications to a young child because the possible benefit may not justify the risks, despite the parent’s request.</p></div>
+    </div>
+    <ol class="steps">
+      <li><b>Understand the request</b>Work with the patient or parent to understand their reasons — some of which might be <b>legitimate</b>.</li>
+      <li><b>Weigh more than the patient</b>Beyond risks and benefits to the patient, consider how meeting the request might affect <b>other patients</b>, <b>societal values</b> and <b>public trust</b> in the medical profession.</li>
+      <li><b>Decline and explain if needed</b>Decline and explain the reasons to the patient if fulfilling the request: requires <b>deception</b>; is <b>unfair</b>; <b>jeopardizes professional responsibilities</b>; could <b>undermine the physician’s credibility or trustworthiness</b>; or is <b>inconsistent with the patient’s best medical interests</b>.</li>
+    </ol>
+
+    <div class="widget" id="w-tests">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Three ethical tests: “all of” or “any of”?</h4></div>
+      <div class="w-body"><noscript><p>Confidentiality may be overridden only when all three conditions hold; a physician should decline a gatekeeping request if any one of five conditions holds; a patient’s current best interests may justify overriding earlier preferences if any of three conditions holds.</p></noscript></div>
+    </div>
+
+    <h3>Occupational risks and burdens</h3>
+    <p>Physicians accept some risks in fulfilling their professional responsibilities:</p>
+    <ul><li>exposure to <b>infectious agents or toxic substances</b></li><li><b>abuse</b> from patients or families</li><li><b>distress</b></li><li><b>violence or threats</b> in the workplace</li></ul>
+    <p>Nonetheless, most physicians, nurses and other hospital staff <b>willingly care for patients</b> despite personal risk, grueling hours, and sometimes inadequate resources or information.</p>
+    <div class="compare">
+      <div><h4>Institutions are responsible for</h4><ul><li>Preventing and addressing occupational risks and burdens</li><li>Proper information, training and supervision</li><li>Resources</li><li>Infrastructure and workflow modifications</li><li>Emotional and psychological support</li></ul></div>
+      <div><h4>Clinical leaders should</h4><ul><li>Acknowledge fears about personal safety</li><li>Take steps to mitigate the impact of work on <b>family responsibilities</b>, <b>moral distress</b> and <b>burnout</b></li></ul></div>
+    </div>
+
+    <h3>Moral distress and well-being</h3>
+    <aside class="callout def"><p class="callout-title">Moral distress</p><p>Experienced by clinicians — including residents, medical students and experienced physicians — when they feel that <b>ethically appropriate action is hindered</b> by institutional policies or culture, decision-making hierarchies, limited resources, or other reasons.</p></aside>
+    <p><b>Consequences:</b> anger, anxiety, depression, frustration, fatigue, work dissatisfaction and burnout. A physician’s health and well-being can affect how they <b>care for patients</b> and <b>interact with colleagues</b>.</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Mitigation</span><h4>Talk and ask</h4><p>Discuss complex or unfamiliar clinical situations with colleagues and seek assistance with difficult decisions.</p></div>
+      <div class="card"><span class="tag">Mitigation</span><h4>A healthy work environment</h4><p>Open communication, mutual respect, adequate support and resources, and an emphasis on the common goal of good patient care.</p></div>
+      <div class="card"><span class="tag">Self</span><h4>Physicians</h4><p>Take good care of their own health and well-being; be aware of the personal and system factors associated with stress, burnout and depression.</p></div>
+      <div class="card"><span class="tag">Organization</span><h4>Health care organizations</h4><p>Provide a supportive work environment, counseling, and other support services as needed.</p></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ COI -->
+  <section class="sec" id="coi" data-toc="Conflicts of interest">
+    <h2>Conflicts of interest</h2>
+    <p><b>The point:</b> from an ethical viewpoint, <b>patients’ interests are paramount</b>. Conflicts — financial or not, individual or institutional — must be recognized and managed by transparency, disclosure, management or recusal.</p>
+
+    <h3>Individual physicians</h3>
+    <p>Acting in patients’ best interests may sometimes conflict with a physician’s <b>self-interest</b> or the interests of <b>third parties such as insurers or hospitals</b>.</p>
+    <ul>
+      <li><b>Transparency, appropriate disclosure and management</b> of conflicts are essential to maintain the trust of patients, colleagues and the public.</li>
+      <li>Disclosure requirements <b>vary for different purposes</b>, and available <b>software</b> can assist physicians in complying with specific requirements.</li>
+      <li><b>Not all conflicts are financial.</b> <dfn data-tip="Conflicts between the patient’s interests and the physician’s own personal interests, professional goals, responsibilities and aspirations, or those of employing institutions or corporations.">Conflicts of commitment</dfn> arise between the patient’s interests and the physician’s own personal interests, professional goals, responsibilities and aspirations — or the interests of the health care institutions or corporations that employ them.</li>
+    </ul>
+    <aside class="callout key"><p class="callout-title">Managing a conflict</p><p>Prioritize patients’ interests while recognizing possible conflicts, and use <b>disclosure</b>, <b>discussion with institutional officials</b>, and <b>management of the conflict</b> or <b>recusal</b> when appropriate.</p></aside>
+
+    <h3>Institutional conflicts</h3>
+    <p>Medical institutions themselves may have conflicts of interest arising from:</p>
+    <ul><li>patent rights</li><li>industry-funded research programs</li><li>donations from individuals and companies</li><li>priorities of the health care system, pharmacy benefits managers, insurers, and private equity or corporate owners</li></ul>
+    <p>Institutions should be <b>transparent</b> about the presence and amount of such relationships and about the steps taken to prevent them from influencing clinical or financial decisions. Institutions should take steps <b>not to benefit from donations or honor donors</b> when there is good evidence that a donor <b>breached ethical or legal standards</b>.</p>
+
+    <h3>Financial incentives</h3>
+    <div class="compare">
+      <div><h4>Incentives to improve quality or efficiency</h4><p>Might lead some physicians to <b>avoid</b> patients who are older, chronically ill, or have more complicated problems — or to focus on <b>benchmarked outcomes</b> even when not in individual patients’ best interests.</p></div>
+      <div><h4>Fee-for-service payments</h4><p>Might encourage physicians to <b>order more interventions than necessary</b> or to <b>refer patients</b> to laboratory, imaging or surgical facilities in which they have a <b>financial stake</b>.</p></div>
+    </div>
+    <blockquote class="quote">Regardless of financial incentives, physicians should recommend available care that is in the patient’s best interests—no more and no less.<cite>Grady &amp; Lo, Harrison’s 22e, Chap. 12</cite></blockquote>
+
+    <h3>Relationships with pharmaceutical companies</h3>
+    <ul>
+      <li>Financial relationships between physicians and industry are <b>increasingly scrutinized</b>.</li>
+      <li>Many medical centers have <b>banned drug-company gifts</b> — including <b>branded pens or notepads or meals</b> — to reduce the risk of undue influence or <b>subconscious feelings of reciprocity</b>, and to decrease possible influences on public trust or the costs of health care.</li>
+      <li>The federal <b>Open Payments</b> website provides public information on the payments and amounts that drug and device companies give to individual physicians.</li>
+    </ul>
+    <div class="compare">
+      <div><h4>Should be encouraged</h4><p>Payments for <b>scientific consulting</b> and <b>research contracts</b> — they promote professional and academic missions.</p></div>
+      <div><h4>The concern</h4><p>Payments for <b>promotional speaking</b> and other activities that aim to <b>increase sales</b> of company products.</p></div>
+    </div>
+    <p>The challenge is to distinguish the two.</p>
+
+    <h3>Learning clinical skills</h3>
+    <p>Trainees’ and physicians’ interest in learning fosters the <b>long-term goal of benefiting future patients</b> but may conflict with the <b>short-term goal of optimal care for current patients</b>. Learners lack the proficiency of experienced physicians, so patients may experience <b>inconvenience, discomfort, longer procedures, or increased risk</b>.</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Safeguard</span><h4>Simulation first</h4><p>Institutions increasingly develop simulation-based clinical skills laboratories and require students to demonstrate proficiency before procedures such as <b>venipuncture and intravenous lines</b> in patients.</p></div>
+      <div class="card"><span class="tag">Safeguard</span><h4>Proceduralist services</h4><p>Procedure-specialist faculty <b>directly supervise interns</b> for procedures such as <b>lumbar puncture and thoracentesis</b> and <b>certify their proficiency</b>.</p></div>
+      <div class="card"><span class="tag">Safeguard</span><h4>Deferral</h4><p>Medical students may need to <b>defer learning such invasive procedures until internship</b>.</p></div>
+    </div>
+    <aside class="callout key"><p class="callout-title">Consent for trainee participation</p><ul><li>It is <b>always</b> important to seek patients’ consent for trainee participation — particularly for <b>intimate examinations</b> (<b>pelvic, rectal, breast and testicular</b>) and for <b>invasive procedures</b>.</li><li>Patients should be told <b>who is providing care</b> and <b>how trainees are supervised</b>.</li><li>Failing to introduce students or trainees who will perform procedures <b>undermines trust</b>, may lead to <b>more elaborate deception</b>, and <b>hinders informed choices</b>.</li><li><b>Most patients, when informed, allow trainees to play an active role</b> in their care.</li></ul></aside>
+
+    <h3>Response to medical errors</h3>
+    <p>Errors are <b>inevitable</b> in clinical medicine, and some cause harm. <b>Most</b> are caused by <b>lapses of attention or flaws in the system</b> of delivering care; only a <b>small number</b> result from blameworthy individual behavior.</p>
+    <div class="compare">
+      <div><h4>Communication and resolution system</h4><p>Adopted by many institutions: encourages <b>open and honest reporting</b> of errors as essential to quality, and shifts the focus from <b>individual blame</b> to <b>system redesign</b> for improvement in quality and safety (Chap. 7). More likely than a punitive approach to improve patient safety.</p></div>
+      <div><h4>When discipline <em>is</em> appropriate</h4><ul><li>Gross incompetence</li><li>Reckless behavior</li><li>Physician impairment</li><li>Boundary violations</li></ul></div>
+    </div>
+    <p>Physicians and students may <b>fear</b> that disclosing errors will damage their careers. Yet physicians and institutions show respect for patients by:</p>
+    <ol class="steps"><li><b>Disclosing and explaining</b> errors</li><li><b>Offering apologies</b></li><li><b>Offering appropriate compensation</b> for harm done</li><li><b>Using errors as opportunities</b> to improve the quality of care</li></ol>
+
+    <h3>Physician impairment</h3>
+    <p>Physicians may <b>hesitate to intervene</b> when colleagues impaired by <b>alcohol, drugs, or psychiatric or medical illness</b> place patients at risk. However, <b>society relies on physicians to regulate themselves</b>.</p>
+    <aside class="callout key"><p class="callout-title">What colleagues and institutions must do</p><p>Colleagues should take steps to <b>protect patients</b> and <b>help their impaired colleague</b>, starting with <b>reporting their concerns to their clinical supervisor or director</b>. Institutions should have <b>programs in place for assessing physician competence</b>.</p></aside>
+
+    <div class="reveal" data-q="Why does the chapter favour a communication-and-resolution approach over punishment for errors — and when is discipline still right?">
+      <p>Because most errors come from lapses of attention or system flaws, not blameworthy conduct, an open, non-punitive reporting system that redesigns the system is <b>more likely to improve safety</b>. Discipline remains appropriate for <b>gross incompetence, reckless behavior, physician impairment and boundary violations</b>.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ RESEARCH -->
+  <section class="sec" id="research" data-toc="Clinical research">
+    <h2>Ethical issues in clinical research</h2>
+    <p><b>The point:</b> research participants bear risks for knowledge that may not benefit them, so research needs rigorous design, minimized risk, informed voluntary consent and IRB approval — and physician-investigators must manage the tension between research and care.</p>
+    <p>Clinical research is <b>essential</b> to translate scientific discoveries into beneficial interventions. It raises ethical concerns because participants face <b>inconvenience and risks</b> in research designed to <b>advance scientific knowledge</b> and <b>not specifically to benefit them</b>.</p>
+    <h3>What ethical guidelines require of researchers</h3>
+    <div class="acronym">
+      <div><span class="letter">1</span><div class="body"><b>Rigorous design and conduct</b> of research</div></div>
+      <div><span class="letter">2</span><div class="body"><b>Minimize risk</b> to participants</div></div>
+      <div><span class="letter">3</span><div class="body"><b>Informed and voluntary</b> participant consent</div></div>
+      <div><span class="letter">4</span><div class="body"><b>Approval from an institutional review board (IRB)</b> — IRBs determine whether risks are acceptable and adequately minimized, and recommend appropriate additional safeguards when research includes <b>vulnerable participants</b>.</div></div>
+    </div>
+    <h3>The physician-investigator</h3>
+    <p>Physicians may be investigators themselves or in a position to refer or recommend research participation to their patients. Physician-investigators are likely to feel some <b>inherent tension between conducting research and providing health care</b>. What helps mitigate it:</p>
+    <ul><li>Awareness of this tension</li><li>Familiarity with research ethics</li><li>Collaboration with research and clinical team members</li><li>Utilizing research ethics consultation</li></ul>
+    <ul>
+      <li><b>Before starting</b> clinical research, investigators should complete <b>training in the ethics of clinical research</b>, which is widely available.</li>
+      <li>Physicians should also be <b>critical consumers</b> of research results and keep up with advances that <b>change standards of practice</b>.</li>
+    </ul>
+    <h3>Research without physical risk</h3>
+    <p>Forms of research that generate knowledge useful for improving health might pose concerns about <b>informed consent</b>, <b>privacy and confidentiality</b>, and <b>psychosocial risk without physical risks</b>.</p>
+    <div class="compare">
+      <div><h4>Data sources</h4><ul><li>Routinely collected clinical data in electronic health records</li><li>Leftover clinical specimens</li><li>Data from mobile devices</li><li>Administrative data</li><li>Combinations of these</li></ul></div>
+      <div><h4>Could encompass</h4><ul><li>Traditional discovery research</li><li>Quality improvement</li><li>Comparative effectiveness research</li><li>Learning health care systems</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ TECH -->
+  <section class="sec" id="technology" data-toc="Emerging technologies">
+    <h2>Emerging technologies</h2>
+    <p><b>The point:</b> promising does not mean proven. Physicians should stay current, help patients separate approved therapies from unproven claims, push for fair access to costly therapies, and use AI only when it is clinically meaningful, unbiased and safe.</p>
+    <p>Scientific advances in <b>genome sequencing</b>, <b>gene editing</b> (e.g., with <b>CRISPR-Cas9</b>), <b>machine learning</b>, <b>artificial intelligence</b>, <b>brain–computer interfaces</b>, <b>cell-based therapies</b> and other technologies offer great promise for research and clinical care, with the ultimate goal of improving the <b>prediction, prevention, and treatment</b> of disease. Groundbreaking innovations that have strong scientific plausibility <b>still need to be evaluated in rigorous clinical studies</b> for efficacy and safety.</p>
+    <h3>The physician’s role</h3>
+    <ul>
+      <li>Keep up to date on novel and often complex technologies as research evolves, data emerge and technologies enter practice.</li>
+      <li>Help patients <b>understand research findings and the evidence</b> for clinical use, <b>correct misunderstandings</b>, facilitate <b>shared decision-making</b>, and advocate for <b>fair access</b> to such therapies.</li>
+      <li>Engage in professional and public discussion about <b>allocation of resources</b> and fair access to expensive new therapies and emerging technologies, and their impact on <b>overall health care affordability</b>.</li>
+    </ul>
+
+    <div class="tabs">
+      <div class="tab" data-label="Cell &amp; gene therapy">
+        <ul>
+          <li><b>Approved cell-based therapies</b> — e.g., <b>peripheral blood stem cell transplantation</b> (Chap. 119) and <b>chimeric antigen receptor (CAR)-T cell therapy</b> (Chap. 78) — are approved for several serious hematologic disorders.</li>
+          <li><b>Somatic cell gene therapies</b> have been approved as safe and effective in <b>β thalassemia</b>, <b>hemophilia A</b>, <b>sickle cell disease</b>, and some rare pediatric-onset diseases.</li>
+          <li>Numerous other gene therapy applications are <b>under review</b> by regulatory agencies.</li>
+          <li>The approved therapies have a <b>very high cost</b>, which often limits access.</li>
+          <li><b>Germline gene editing</b> in blastocysts or embryos raises many ethical questions and is <b>not permitted in the United States and many other countries</b>.</li>
+        </ul>
+        <aside class="callout pitfall"><p class="callout-title">Unproven “therapies”</p><p>Some patients may request cell-based, gene, or other complex, highly technical and expensive therapies for <b>unproven indications</b>. Claims of cures through unproven stem cell or gene-based “therapies” pose <b>significant health and financial risks</b> without evidence of benefit. Physicians should help patients <b>distinguish approved therapies from unproven claims</b> and <b>refer interested patients to well-designed clinical trials</b>.</p></aside>
+      </div>
+      <div class="tab" data-label="AI &amp; machine learning">
+        <div class="flip-grid">
+          <div class="flip"><div class="front">Artificial intelligence (AI)</div><div class="back">Using computers to carry out tasks typically done by humans.</div></div>
+          <div class="flip"><div class="front">Machine learning (ML)</div><div class="back">A type of AI that automatically learns and improves its performance without explicit programming.</div></div>
+        </div>
+        <p>AI clinical algorithms are increasingly used to:</p>
+        <ul>
+          <li><b>Make diagnoses</b> from images — radiology studies, retinal scans, pathology slides, or skin photographs;</li>
+          <li><b>Search for potential diagnoses</b> associated with a genomic sequence;</li>
+          <li><b>Predict outcomes</b> — surgical complications, hospital readmissions, or not coming to scheduled appointments.</li>
+        </ul>
+        <aside class="callout key"><p class="callout-title">When to use a predictive algorithm</p><p>When physicians are confident that it is <b>clinically meaningful</b>, is <b>unbiased</b>, and does <b>not lead to worse patient outcomes</b>.</p></aside>
+      </div>
+      <div class="tab" data-label="Generative AI &amp; LLMs">
+        <p><b>Generative AI, large language models (LLMs), or chatbots</b> (Chap. 501) promise to reduce burdensome administrative tasks that contribute to <b>health care worker burnout</b>, such as:</p>
+        <ul><li>drafting clinical notes and summaries for patients;</li><li>writing letters to obtain authorization or appeal denials of insurance coverage.</li></ul>
+        <aside class="callout pitfall"><p class="callout-title">Hallucination</p><p>Although rapidly evolving in sophistication, LLMs can sometimes <b>“hallucinate”</b> and provide false information. Physicians should be <b>confident that the LLM or bots they use are providing medically accurate information and advice</b>.</p></aside>
+        <ul>
+          <li>Collaboration between <b>AI developers and clinicians</b> can utilize the strengths of each.</li>
+          <li>The impact of AI on <b>clinician workflow and satisfaction</b>, as well as <b>patient outcomes</b>, needs to be assessed.</li>
+        </ul>
+      </div>
+    </div>
+    <aside class="callout key"><p class="callout-title">Bottom line</p><p>Physicians should stay informed of emerging evidence about such technologies and the ethical challenges that accompany their use and <b>always keep their patients’ best interests and informed preferences at the forefront</b>.</p></aside>
+  </section>
+
+  <!-- ============================================================ GLOBAL -->
+  <section class="sec" id="global" data-toc="Global considerations">
+    <h2>Global considerations and conclusion</h2>
+    <p><b>The point:</b> across borders, norms differ — so know the rules, partner locally, respect local customs and recognize your limits.</p>
+    <div class="cards two">
+      <div class="card"><span class="tag">Research</span><h4>International research</h4>
+        <p>Clinical research is often conducted across multiple sites and national borders. Societal, legal and cultural norms and perspectives about research may vary, and there are many ethical challenges.</p>
+        <p>Physician-investigators should be familiar with:</p>
+        <ul><li>federal regulations;</li><li>applicable international regulatory and good clinical practice guidelines;</li><li>national and local laws where research is taking place.</li></ul>
+        <p><b>Partnering with local researchers and communities</b> is essential — not only to demonstrate respect but also to facilitate successful research.</p></div>
+      <div class="card"><span class="tag">Care</span><h4>International clinical experiences</h4>
+        <p>Patient care in international settings can be a <b>humanitarian service</b> and/or <b>broaden clinical experience</b>, but raises ethical challenges from differences in:</p>
+        <ul><li>beliefs about health and illness;</li><li>expectations regarding health care and physicians’ roles;</li><li>standards of clinical practice;</li><li>resource limitations;</li><li>cultural norms regarding disclosure and other issues.</li></ul>
+        <p>Visiting physicians and trainees should <b>receive training and mentoring</b> about cultural and clinical practices in the host community, <b>respect local customs and values</b>, <b>collaborate closely</b> with local professionals and staff, and <b>recognize their own limits</b>.</p></div>
+    </div>
+    <h3>Conclusion</h3>
+    <aside class="callout key"><p class="callout-title">The chapter in one line</p><p>Ethical issues are common in clinical medicine and occur in circumstances that may be <b>foreseeable, novel, or unexpected</b>. Physicians address them by being <b>prepared, informed, and reflective</b>, and using <b>appropriate available resources</b>.</p></aside>
+  </section>
+
+  <!-- ============================================================ CASES -->
+  <section class="sec" id="cases" data-toc="Case navigator">
+    <h2>Case navigator: apply the chapter</h2>
+    <p>Each case is built around an example the chapter itself uses. Choose what you would do at each step; the feedback explains the chapter’s reasoning. Wrong answers can be retried.</p>
+    <div class="widget" id="w-cases">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Ethics case navigator</h4></div>
+      <div class="w-body"><noscript><p>The case navigator needs JavaScript. All of its content is drawn from the sections above.</p></noscript></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ FURTHER READING -->
+  <section class="sec" id="further-reading" data-toc="Further reading">
+    <h2>Further reading</h2>
+    <details class="more"><summary>References cited by the chapter <span class="hint">5 items</span></summary>
+      <div class="body"><ul class="refs">
+        <li>Beauchamp T, Childress J: <i>Principles of Biomedical Ethics</i>, 8th ed. New York, Oxford University Press, 2019.</li>
+        <li>Berwick D: <i>Salve Lucrum</i>: The existential threat of greed in US health care. JAMA 329:629, 2023.</li>
+        <li>Harris L: Divisions, new and old: Conscience and religious freedom at HHS. N Engl J Med 378:1369, 2018.</li>
+        <li>Hightower M et al: Is medicine ready for AI: Intention to treat episode 6. N Engl J Med 388:e49, 2023.</li>
+        <li>National Academy of Medicine. Action Collaborative on Clinician Wellbeing and Resilience. <i>https://nam.edu/initiatives/clinician-resilience-and-well-being/</i>.</li>
+      </ul></div>
+    </details>
+  </section>
+
+  <section class="review" id="review">
+    <div class="review-head"><h2>Review</h2></div>
+    <div class="review-grid">
+      <script type="application/json" class="flashcards" data-title="Flashcards · Chapter 12">
+      [
+        {"q": "Name the four approaches to ethical problems described in the chapter.", "a": "Ethical principles, virtue ethics, professional oaths (and codes), and personal values."},
+        {"q": "What does respecting patients entail? (six elements)", "a": "Understanding patients’ goals, providing information, communicating effectively, obtaining informed and voluntary consent, respecting informed refusals, and protecting confidentiality."},
+        {"q": "Why might physicians be tempted to withhold or soften a serious diagnosis — and why shouldn’t they?", "a": "For fear that patients will become anxious or depressed. Honest information promotes patients’ <b>autonomy and trust</b>."},
+        {"q": "Four things to do when sharing bad news.", "a": "Adjust the pace of disclosure; offer empathy and hope; provide emotional support; call on other resources such as spiritual care or social work."},
+        {"q": "Five ways physicians promote shared decision-making.", "a": "Informing and educating patients, eliciting and answering questions, checking understanding of key issues, making recommendations, and helping them deliberate."},
+        {"q": "What three things can decision aids do?", "a": "Help patients play a more active role in decision-making, improve the accuracy of their perception of risk and benefit, and help them clarify their values and goals."},
+        {"q": "Informed consent is more than…?", "a": "…obtaining signatures on consent forms. It is disclosure of honest and understandable information to promote understanding and choice."},
+        {"q": "When may treatment be given without informed consent?", "a": "In an emergency, if the patient cannot consent <b>and</b> delaying treatment while surrogates are contacted would jeopardize the patient’s life or health. People are presumed to want such care unless they indicated otherwise (e.g., POLST)."},
+        {"q": "What does POLST stand for?", "a": "Portable order for life-sustaining treatment."},
+        {"q": "Three kinds of interventions physicians are not obligated to provide.", "a": "Those with no physiologic rationale, those that have already failed, and those contrary to evidence-based practice recommendations or good clinical judgment."},
+        {"q": "What can a patient with decision-making capacity do?", "a": "Express choices and appreciate their medical situation; the nature, risks and benefits of proposed care; and the consequences of each alternative — with choices consistent with their values, not from delusions, hallucinations or misinformation."},
+        {"q": "Who usually determines decision-making capacity — courts or physicians?", "a": "Physicians, for particular decisions, without involving courts. Courts have authority to declare a patient legally <b>incompetent</b>."},
+        {"q": "What should happen when impairment of capacity is fluctuating or reversible?", "a": "Postpone the decision if possible and revisit it when the patient recovers capacity."},
+        {"q": "Sources of a surrogate for a patient lacking capacity.", "a": "(1) Designated health care proxy (via POLST or advance directive); (2) family members, often by a state statutory priority order; (3) for unrepresented patients, a fair and careful institutional or legal process."},
+        {"q": "Three circumstances in which current best interests may justify overriding a patient’s earlier preferences.", "a": "The intervention is likely to provide significant benefit; previous statements do not fit the situation well; or the patient gave the surrogate leeway."},
+        {"q": "The three conditions that justify an exception to confidentiality.", "a": "Risk is serious and probable; no less restrictive measures can avert it; adverse effects of overriding confidentiality are minimized and deemed acceptable by society."},
+        {"q": "Examples of conditions physicians are legally required to report.", "a": "Tuberculosis, sexually transmitted infections, elder or child abuse, and domestic violence."},
+        {"q": "Why is “first do no harm” alone of limited guidance?", "a": "Because many beneficial interventions also pose serious risks."},
+        {"q": "Why do physicians have a fiduciary duty?", "a": "Patients lack expertise, illness makes them vulnerable, and they rely on and trust physicians; the duty to act in their best interests prevails over self-interest and third parties’ interests."},
+        {"q": "Young asthmatic refuses ventilation for readily reversible respiratory failure. What should the physician do?", "a": "Elicit expectations and concerns, correct misunderstandings, try to persuade; if disagreement persists, call institutional resources — but the informed choice prevails. Simply accepting the refusal is “morally constricted.”"},
+        {"q": "When may a physician reasonably advocate for a nonformulary drug?", "a": "For sound reasons, such as when the formulary drugs are ineffective or not tolerated."},
+        {"q": "Define distributive justice.", "a": "Fair and equitable allocation of limited resources — distributed equally or according to relevant moral considerations such as need, probability of benefit, or other factors."},
+        {"q": "Five qualities of allocation policies.", "a": "Fair, transparent, accountable, responsive to the concerns of those affected, and proportionate to the situation (including supply relative to need)."},
+        {"q": "Why is first-come, first-served allocation often unfair?", "a": "It disadvantages patients who experience barriers to accessing care."},
+        {"q": "Five virtues named under virtue ethics.", "a": "Compassion, trustworthiness, intellectual honesty, humility, and integrity."},
+        {"q": "Why is personal morality alone a limited guide?", "a": "Physicians have role-specific obligations (e.g., informed consent, confidentiality) beyond being good people, and patients and colleagues may hold different moral beliefs."},
+        {"q": "Two institutional ways to accommodate a conscientious objector.", "a": "When possible, arrange for another professional to provide the service, or refer to another institution. Patients should be notified of objections in advance."},
+        {"q": "Five reasons to decline a patient’s gatekeeping request.", "a": "Fulfilling it requires deception, is unfair, jeopardizes professional responsibilities, could undermine the physician’s credibility or trustworthiness, or is inconsistent with the patient’s best medical interests."},
+        {"q": "What is moral distress?", "a": "Distress when clinicians feel ethically appropriate action is hindered by institutional policies or culture, decision-making hierarchies, limited resources, or other reasons."},
+        {"q": "What should a physician recommend regardless of financial incentives?", "a": "Available care that is in the patient’s best interests — no more and no less."},
+        {"q": "What does the Open Payments website show?", "a": "Public information on the payments and amounts that drug and device companies give to individual physicians."},
+        {"q": "Four situations in which professional discipline for errors is appropriate.", "a": "Gross incompetence, reckless behavior, physician impairment, and boundary violations."},
+        {"q": "First step when a colleague appears impaired.", "a": "Report concerns to their clinical supervisor or director — protecting patients and helping the colleague."},
+        {"q": "Four requirements of research ethics guidelines.", "a": "Rigorous design and conduct, minimizing risk, informed and voluntary consent, and IRB approval."},
+        {"q": "Somatic cell gene therapies have been approved for which conditions?", "a": "β thalassemia, hemophilia A, sickle cell disease, and some rare pediatric-onset diseases."},
+        {"q": "When should physicians use predictive AI algorithms?", "a": "When confident they are clinically meaningful, unbiased, and do not lead to worse patient outcomes."}
+      ]
+      </script>
+      <script type="application/json" class="quiz" data-title="Self-test · Chapter 12">
+      [
+        {"q": "A 28-year-old with asthma, alert and oriented, refuses intubation for readily reversible respiratory failure. Which response best reflects the chapter?", "options": ["Accept the refusal immediately, out of respect for autonomy", "Declare that he lacks capacity because his refusal is irrational", "Elicit his concerns, correct misunderstandings and try to persuade him; if he still refuses, involve institutional resources but respect his informed choice", "Intubate under the emergency exception"], "answer": 2, "explain": "Simply accepting the refusal is called “morally constricted,” and refusal should not be assumed to mean incapacity. The emergency exception applies only when the patient cannot consent. After persuasion and institutional help, the capacitated patient’s informed choice prevails."},
+        {"q": "Which is required before treating without informed consent in an emergency?", "options": ["The patient cannot consent and delay to contact surrogates would jeopardize life or health", "A court order", "Two physicians’ signatures", "Written agreement from a family member"], "answer": 0, "explain": "Both conditions — inability to consent and danger from delay — are needed. People are presumed to want emergency care unless they indicated otherwise, e.g., via a POLST."},
+        {"q": "Which statement about decision-making capacity is correct?", "options": ["Only a court can decide that a patient lacks capacity", "Patients who refuse recommended treatment should be presumed to lack capacity", "A patient with any degree of dementia lacks capacity for all decisions", "Physicians usually determine capacity for particular decisions and arrange surrogates without involving courts"], "answer": 3, "explain": "Courts determine legal incompetence; physicians usually determine capacity for a particular health care decision. Refusal is not proof of incapacity."},
+        {"q": "A patient with delirium from a reversible cause must decide about a non-urgent procedure. Best approach?", "options": ["Ask the next of kin to decide today", "Postpone the decision if possible and revisit it when capacity recovers", "Proceed, since delirium does not affect capacity", "Obtain a court ruling"], "answer": 1, "explain": "When impairments are fluctuating or reversible, decisions should be postponed if possible and revisited when the patient recovers capacity."},
+        {"q": "For an incapacitated patient with no proxy, no family and no friends who can be found, decisions should follow:", "options": ["The attending physician’s personal judgment alone", "The hospital administrator’s preference", "A fair and careful institutional or legal process", "The default of providing no treatment"], "answer": 2, "explain": "The chapter says decisions for unrepresented patients present difficult dilemmas and should follow a fair and careful institutional or legal process."},
+        {"q": "Which is NOT one of the three conditions justifying an exception to confidentiality?", "options": ["The risk is serious and probable", "No less restrictive measures can avert the risk", "The adverse effects of disclosure are minimized and acceptable to society", "The patient’s family requests disclosure"], "answer": 3, "explain": "The three conditions are a serious and probable risk, no less restrictive alternative, and minimized, socially acceptable adverse effects. A family request is not a criterion."},
+        {"q": "According to the chapter, why does “first do no harm” alone give limited guidance?", "options": ["It applies only to surgery", "Many beneficial interventions also pose serious risks", "It conflicts with confidentiality", "It has been replaced by justice"], "answer": 1, "explain": "The precept forbids ineffective interventions and acting without due care, but many beneficial interventions carry serious risks, so it cannot decide cases on its own."},
+        {"q": "Which allocation approach does the chapter call “often not fair”?", "options": ["Prioritizing those with a large and irreversible decrement in outcome without treatment", "Policies made at the institutional level with public input", "First-come, first-served", "Policies proportionate to supply relative to need"], "answer": 2, "explain": "First-come, first-served disadvantages patients who face barriers to accessing care. The other options are features the chapter endorses."},
+        {"q": "According to the chapter, which factor should allocation decisions NOT consider?", "options": ["Insurance status or wealth", "Likelihood of a large, irreversible decrement in outcome", "Saving the most lives", "Mitigating health disparities"], "answer": 0, "explain": "To avoid discrimination, allocation decisions should not consider race, gender, disability, insurance status, or wealth. The other three are aims of a fair process."},
+        {"q": "A physician has a conscientious objection to contraception. Which is ethically required by the chapter?", "options": ["Refusing to see patients who use contraception", "Notifying prospective patients in advance and, where possible, ensuring another professional or institution provides the service", "Insisting patients stop contraception", "Nothing, because conscience claims are absolute"], "answer": 1, "explain": "Institutions should accommodate objections while averting serious risks to patients — e.g., by arranging another professional or referral — and patients should be notified in advance. Conscience claims have limits."},
+        {"q": "A healthy student asks for a cognitive enhancing drug before an exam. Which is the chapter’s FIRST step?", "options": ["Prescribe it to preserve the relationship", "Refuse without discussion", "Report the student to the university", "Understand the reasons for the request, some of which may be legitimate"], "answer": 3, "explain": "The physician should first work with the patient to understand the reasons, then weigh effects on other patients, societal values and public trust, and decline with an explanation if the request involves deception, unfairness, etc."},
+        {"q": "Fee-for-service payment, according to the chapter, might encourage physicians to:", "options": ["Avoid older or chronically ill patients", "Order more interventions than necessary or self-refer to facilities in which they have a financial stake", "Focus exclusively on benchmarked outcomes", "Refuse nonformulary drugs"], "answer": 1, "explain": "Quality/efficiency incentives risk avoidance of complex patients and benchmark-chasing; fee-for-service risks overuse and self-referral. Either way: recommend care in the patient’s best interests — no more and no less."},
+        {"q": "Which industry payment does the chapter say should be encouraged?", "options": ["Promotional speaking fees", "Branded gifts such as pens and notepads", "Scientific consulting and research contracts", "Sponsored meals"], "answer": 2, "explain": "Payments for scientific consulting and research contracts promote professional and academic missions; promotional speaking aims to increase sales, and many centers have banned gifts and meals."},
+        {"q": "Which statement about trainees performing procedures is consistent with the chapter?", "options": ["Consent for trainee participation is needed only for surgery", "Patients should not be told that a student is performing the procedure, to avoid anxiety", "Most patients refuse trainee involvement when informed", "Consent is particularly important for intimate examinations and invasive procedures, and most informed patients allow trainees an active role"], "answer": 3, "explain": "Failing to introduce trainees undermines trust and may lead to more elaborate deception. Most patients, when informed, allow trainees to play an active role."},
+        {"q": "Most medical errors, according to the chapter, are caused by:", "options": ["Lapses of attention or flaws in the system", "Reckless behavior", "Physician impairment", "Boundary violations"], "answer": 0, "explain": "Only a small number result from blameworthy individual behavior; discipline is reserved for gross incompetence, recklessness, impairment and boundary violations."},
+        {"q": "Which is the recommended first step when a colleague appears impaired by alcohol?", "options": ["Confront the colleague publicly", "Report concerns to the clinical supervisor or director", "Wait for a patient to be harmed", "Contact the press"], "answer": 1, "explain": "Society relies on physicians to regulate themselves; colleagues should protect patients and help the impaired colleague, starting with reporting to the clinical supervisor or director."},
+        {"q": "Which is true of gene and cell therapies according to the chapter?", "options": ["Germline gene editing in embryos is routinely permitted in the United States", "Somatic cell gene therapies are approved in β thalassemia, hemophilia A and sickle cell disease", "Approved gene therapies are inexpensive and widely accessible", "Unproven stem cell therapies carry health but not financial risks"], "answer": 1, "explain": "Somatic gene therapies are approved for β thalassemia, hemophilia A, sickle cell disease and some rare pediatric-onset diseases; they are very costly; germline editing is not permitted in the US; unproven therapies carry health and financial risks."},
+        {"q": "Before relying on a large language model to draft a patient summary, the physician should:", "options": ["Assume its output is accurate because it is sophisticated", "Avoid all AI tools", "Be confident it is providing medically accurate information, since LLMs can hallucinate", "Use it only for billing"], "answer": 2, "explain": "LLMs can sometimes “hallucinate” and provide false information; physicians should be confident the LLM or bots they use are medically accurate."}
+      ]
+      </script>
+    </div>
+  </section>
+
+</main>
+</div>
+</body>
+</html>

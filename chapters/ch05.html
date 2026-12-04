@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 5 · Precision Medicine and Clinical Care — Harrison’s 22e · Part 1</title>
+<meta name="description" content="From Oslerian nosology and reductionism to phenotyping, endophenotyping, multi-omics, network medicine, reticulotypes and predictive enrichment.">
+<meta name="theme-color" content="#f6f1e6">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('hpim22.p1.theme'));}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();</script>
+<script defer src="../assets/js/search-index.js"></script>
+<script defer src="../assets/js/site.js"></script>
+<script defer src="../assets/js/chapters/ch05.js"></script>
+<style>
+  /* ---- ch05 widget styles (scoped) ---- */
+  #w-universe .uv-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); margin: 0 0 14px; }
+  #w-universe .uv-grid button { text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 600 14px/1.3 var(--sans); cursor: pointer; min-height: 44px; }
+  #w-universe .uv-grid button .k { display: block; font: 600 11px/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+  #w-universe .uv-grid button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  #w-universe .uv-grid button.cross { border-style: dashed; }
+  #w-universe .uv-grid button.out { background: var(--gold-soft); }
+  #w-universe .uv-detail h5 { margin: 0 0 6px; font: 700 1rem/1.3 var(--serif); }
+  #w-universe .uv-detail ul { margin: 6px 0 0; padding-left: 1.2em; }
+  #w-universe .uv-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+  #w-universe .uv-meta span { font: 600 12px/1 var(--sans); padding: 6px 8px; border-radius: 999px; background: var(--surface-3); color: var(--ink-soft); }
+  #w-universe .uv-meta span.yes { background: var(--green-soft); color: var(--green); }
+  #w-universe .uv-meta span.no { background: var(--coral-soft); color: var(--coral); }
+  #w-sorter .so-card { padding: 14px 16px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--line); margin: 0 0 12px; }
+  #w-sorter .so-card .so-n { font: 600 12px/1 var(--sans); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  #w-sorter .so-card p { margin: 6px 0 0; font-size: 16px; }
+  #w-sorter .so-score { font: 700 14px/1 var(--mono); color: var(--accent); }
+  #w-sorter .so-bins { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin-top: 14px; }
+  #w-sorter .so-bin { border: 1px dashed var(--line-strong); border-radius: 10px; padding: 10px 12px; min-height: 60px; }
+  #w-sorter .so-bin h5 { margin: 0 0 6px; font: 700 13px/1.2 var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  #w-sorter .so-bin ul { margin: 0; padding-left: 1.1em; font-size: 14px; }
+  #w-net .net-ctrl { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 0 0 10px; }
+  #w-net svg .edge { stroke: var(--line-strong); stroke-width: 1.6; }
+  #w-net svg .edge.path { stroke: var(--coral); stroke-width: 4; }
+  #w-net svg .edge.dim, #w-net svg .node.dim { opacity: .15; }
+  #w-net svg .module { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 1.5; }
+  #w-net svg .node circle { fill: var(--gold-soft); stroke: var(--gold); stroke-width: 1.6; }
+  #w-net svg .node.dz circle { fill: var(--coral); stroke: var(--coral); }
+  #w-net svg .node.tg polygon { fill: var(--blue); stroke: var(--blue); cursor: pointer; }
+  #w-net svg .node.tg.sel polygon { fill: var(--green); stroke: var(--ink); stroke-width: 2; }
+  #w-net svg .node.tg:focus { outline: none; }
+  #w-net svg .node.tg:focus-visible polygon { stroke: var(--ink); stroke-width: 3; }
+  #w-net svg text { font-size: 20px; fill: var(--ink); pointer-events: none; }
+  #w-net svg .lab-mod { font-size: 18px; fill: var(--blue); font-style: italic; }
+  #w-enrich .en-dots { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; max-width: 420px; margin: 4px 0 12px; }
+  #w-enrich .en-dots i { aspect-ratio: 1; border-radius: 50%; display: block; border: 2px solid transparent; }
+  #w-enrich .en-dots i.r { background: var(--green); }
+  #w-enrich .en-dots i.n { background: var(--line-strong); }
+  #w-enrich .en-dots i.hr { border-color: var(--coral); }
+  #w-enrich .en-dots i.out { opacity: .12; }
+  #w-enrich .en-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  #w-enrich .en-legend b { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 5px; }
+</style>
+</head>
+<body data-ch="5" data-root="..">
+<div class="layout">
+<main class="chapter" id="main">
+
+  <header class="chapter-hero" id="top" data-num="5">
+    <p class="eyebrow">Part 1 · Chapter 5</p>
+    <h1>Precision Medicine and Clinical Care</h1>
+    <p class="authors">The Editors</p>
+    <div class="hero-meta">
+      <span class="chip">⏱ ~35 min</span>
+      <span class="chip">8 figures</span>
+      <span class="chip">0 tables</span>
+      <span class="chip">4 interactives</span>
+      <a class="chip" href="#review">Flashcards &amp; quiz ↓</a>
+    </div>
+    <p class="hero-lede">Patients who carry the same diagnosis often behave like different diseases, and different diseases can look identical at the bedside. This chapter explains why, and how phenotyping, multi-omic profiling and network medicine are being combined so that diagnosis and therapy fit the individual patient rather than the average one.</p>
+  </header>
+
+  <ul class="objectives" aria-label="What you will be able to do">
+    <li>Explain why organ-based, clinicopathologic (Oslerian) nosology and single-cause reductionism both hit limits, using the chapter’s sickle cell and tuberculosis examples.</li>
+    <li>Distinguish <b>phenotype</b>, <b>endophenotype</b>, <b>orthogonal phenotyping</b> and <b>genomic context</b>, and classify examples as <b>convergent</b> or <b>divergent</b> phenotypes.</li>
+    <li>List the layers of genomic profiling, which are available clinically, which are tissue-specific, and the special case of cancer.</li>
+    <li>Describe the interactome, disease modules, the reticulotype and the proximity hypothesis for drug repurposing.</li>
+    <li>Give pregenomic and postgenomic examples (diabetes, heart failure, PAH, neurology, cancer, infection) and the four cancer-specific challenges.</li>
+    <li>Explain the three requirements for the future of precision medicine and why predictive enrichment answers “how precise is precise enough?”</li>
+  </ul>
+
+  <div class="tldr">
+    <h2>The big ideas</h2>
+    <ol>
+      <li>Classic nosology names diseases by the end organ and late-stage pathology; it lumps different causes under one label and leaves many patients on drugs that do not work for them (upward of 60% non-response by some estimates).</li>
+      <li>Pure reductionism disappointed: even a single known mutation (sickle cell β-globin) does not predict which complications a patient will get. The answer is an <b>integrative</b> holism that accounts for each person’s <b>genomic context</b> (modifier genes), epigenetics and exposures.</li>
+      <li><b>Convergent</b> phenotypes (different diseases → same picture) and <b>divergent</b> phenotypes (same disease → different pictures) are the two confounders any precision strategy must handle.</li>
+      <li>The ingredients are <b>deep phenotyping</b>, <b>endophenotyping</b>, <b>genomic profiling</b> and <b>social determinants of health</b>, integrated as a “network of networks”.</li>
+      <li>A variant matters functionally only if its <b>binding partners</b> are coexpressed in the same tissue. Mapping variants onto the <b>interactome</b> yields disease modules and a patient-specific <b>reticulotype</b>, which can point to drug targets or repurposed drugs.</li>
+      <li>Precision is worth pursuing only where it is <b>actionable</b>. Because biologic networks are redundant (overdetermined), complete knowledge is unnecessary; the goal is a <b>minimal predictive data set</b>.</li>
+      <li><b>Predictive enrichment</b> (big data–defined clusters of likely responders) makes precision medicine practical even though its boundaries are not exact.</li>
+    </ol>
+  </div>
+
+  <!-- ============ 1 ============ -->
+  <section class="sec" id="nosology" data-toc="Nosology &amp; reductionism">
+    <h2>From Morgagni to molecules: how we came to define disease</h2>
+
+    <aside class="callout key"><p class="callout-title">The point</p>
+      <p>Disease classification has swung from holistic description, to organ pathology, to ever-finer molecular reductionism. Each step helped, but none alone explains why individual patients differ. Precision medicine is the next step: a <b>return to holism that is integrative</b>, built on each person’s genomic context.</p>
+    </aside>
+
+    <h3>Clinicopathologic (Oslerian) nosology</h3>
+    <ul>
+      <li>Modern nosology emerged in the <b>late nineteenth century</b>, breaking with the holistic but limited descriptions that went back to <b>Galen</b>.</li>
+      <li>Diseases were defined mainly by <b>clinicopathologic observation</b>. Matching signs and symptoms to pathoanatomy needed <b>autopsy</b> material, so diseases came to be described by the <b>end organ</b> in which the main syndrome appeared and by their <b>late-stage</b> presentation.</li>
+      <li><b>Morgagni</b> institutionalized this in <i>De Sedibus et Causis Morborum per Anatomen Indagatis</i> (<b>1761</b>), correlating clinical features with <b>more than 600 autopsies</b> at the <b>University of Padua</b> and showing an anatomic basis for pathophysiology.</li>
+      <li>The method: inductive generalization from those observations, plus <b>Occam’s razor</b>, reducing disease complexity to its simplest form.</li>
+    </ul>
+
+    <div class="compare">
+      <div><h4>What it achieved</h4><ul>
+        <li>Dominated for over a century.</li>
+        <li>Helped conquer many diseases once regarded as incurable.</li>
+      </ul></div>
+      <div><h4>Where overly inclusive Oslerian diagnosis falls short</h4><ul>
+        <li>It cannot separate <b>different etiologies that share one pathophenotype</b>. Many different diseases end in <b>end-stage kidney disease</b> or <b>heart failure</b>.</li>
+        <li>Classifications of <b>neurodegenerative disorders</b>, <b>lymphomas</b> and many others are being refined as molecular causes are found. This matters for giving individual patients a predictable prognosis, even in very common diseases.</li>
+        <li>Therapies may fail because the subtle molecular complexity of the specific disease drivers is not understood.</li>
+      </ul></div>
+    </div>
+
+    <h3>Molecular medicine and the limits of reductionism</h3>
+    <ol class="steps">
+      <li><b>Mid-twentieth century: molecular medicine</b>The ideal was to find the molecular basis of every disease. Physician-scientists used a reductionist approach, probing mechanism at ever greater molecular depth to find a single cause (or a few causes).</li>
+      <li><b>The problem</b>The approach uncovered many mechanisms, but the clinical picture of very few diseases could be explained by one molecular mechanism. Knowing the <b>globin β-chain mutation</b> of <b>sickle cell disease</b> does not predict its many manifestations: <b>stroke syndrome, painful crises, hemolytic crisis</b> and others.</li>
+      <li><b>The diagnosis of the problem</b>The profession expected too much of oversimplified reductionism and ignored the huge biologic variety, and the molecular and genetic complexity, behind both normal and pathologic diversity.</li>
+      <li><b>The Human Genome Project</b>It brought new tools and a drive to find a <b>monogenic, oligogenic or polygenic</b> cause for every disease (allowing for environment). Again disappointment: the pool of sequenced genomes grew without the expected revelations, apart from <b>rare variants</b>.</li>
+      <li><b>Part of the reason: epigenetics</b>Epigenetic regulation is strongly modulated by <b>environmental exposures</b> and <b>individual experience</b>.</li>
+      <li><b>A humbling plateau</b>The arc of progressive reductionism (Fig. 5-1, traced for tuberculosis) levelled off. New approaches to the etiology, manifestations and progression of most diseases were needed, setting the stage for a return to holism. Unlike the holism of ancient physicians, it must be <b>integrative</b> and take <b>genomic context into account in all dimensions</b>. Disease definitions therefore have to become more precise and more individualized: <b><i>precision medicine</i></b>.</li>
+    </ol>
+
+    <figure class="fig">
+      <img src="../assets/img/ch05/fig5-1.jpg" alt="Illustrated arc of reductionism for tuberculosis. Five circular vignettes are arranged in an arc connected by a large blue arrow, each with red arrows pointing into a central image of a whole human body overlaid with networks. 18th century: a sick person in bed, phthisis. Early 19th century: lungs with lesions, lesions of organs and tissues, caseating granulomata. Late 19th century: a granuloma with cells, lesions of cells and microbes, M. tuberculosis identification. Late 20th century: cells and molecules, lesions detected at molecular level, interferon testing. Final vignette shows a protein molecule. Central image labelled 21st century: the challenge of reassembly." width="1619" height="1376" loading="lazy">
+      <figcaption><b>Figure 5-1</b> Arc of reductionism in medicine (illustrated for tuberculosis). <span class="src">(From JA Greene, J Loscalzo: Putting the patient back together—social medicine, network medicine, and the limits of reductionism. N Engl J Med 377:2493, 2017. Copyright © 2017 Massachusetts Medical Society. Reprinted with permission from Massachusetts Medical Society.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p>
+        <p>Follow the blue arrow clockwise: each era looked at tuberculosis at a smaller scale.</p>
+        <ul>
+          <li><b>18th century</b>: the sick person, <i>phthisis</i>.</li>
+          <li><b>Early 19th century</b>: lesions of organs and tissues, <i>caseating granulomata</i>.</li>
+          <li><b>Late 19th century</b>: lesions of cells and microbes, identification of <i>M. tuberculosis</i>.</li>
+          <li><b>Late 20th century</b>: lesions detected at the molecular level, <i>interferon testing</i>.</li>
+        </ul>
+        <p>The red arrows all converge on the <b>21st century</b> task, <i>the challenge of reassembly</i>: putting the pieces back together into a whole patient.</p>
+      </aside>
+    </figure>
+
+    <div class="reveal" data-q="Sickle cell disease has one well-known causal mutation. Why is it the chapter’s favourite example of the failure of simple reductionism?">
+      <p>Because a single known mutation still does not tell you what will happen to a given patient. Stroke, painful crises, hemolytic crises and acute chest syndrome are distributed differently among people with the same mutation. The chapter attributes this to each person’s <b>genomic context</b> (modifier genes) together with exposures, which is a <b>divergent phenotype</b> problem that reductionism alone cannot solve.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section class="sec" id="phenotype" data-toc="Phenotype &amp; genomic context">
+    <h2>Phenotype, endophenotype and genomic context</h2>
+
+    <h3>Why medicine oversimplifies phenotype</h3>
+    <ul>
+      <li>Oversimplification follows naturally from the <b>observational scientific method</b>. Sorting patients into reasonably similar groups makes diagnosis easier and lets “specific” therapies be applied widely.</li>
+      <li>Biomedicine has been seen as less quantitative and precise than other sciences. Biologic and pathobiologic diversity (biologic <b>“noise”</b>) was treated as the norm, so complexity was boiled down to a core set of symptoms and signs that are roughly constant across sick people.</li>
+      <li>This has been the basis of diagnosis and treatment since medicine began, and it continues into the twenty-first century as the basis for <b>standard diagnostic tests</b> and <b>broadly applied drugs</b>. Targeting large groups is <b>efficient</b> across large populations.</li>
+    </ul>
+    <div class="stats">
+      <div class="stat"><span class="n">&gt;60%</span><span class="l">“upward of 60%” of a disease population may not respond to the most “effective” drugs, by some estimates</span></div>
+      <div class="stat"><span class="n">2</span><span class="l">key limitations: significant predictive inaccuracy, and large non-responding subgroups</span></div>
+    </div>
+    <p>A more nuanced approach to diagnosis and therapy is therefore needed for better prognostic and therapeutic outcomes.</p>
+
+    <h3>Refining phenotype: what good clinicians already do</h3>
+    <div class="cards two">
+      <div class="card"><span class="tag">Overt differences</span><h4>New subclasses from new technology</h4><p>Visible differences in presentation can create new subclasses, e.g., <b>heart failure with preserved</b> vs <b>reduced ejection fraction</b>. These fairly crude refinements are often driven by new technologies, or new uses of existing ones.</p></div>
+      <div class="card"><span class="tag">Subtle differences</span><h4>Endophenotype-driven distinctions</h4><p>Other differences are subtle, not necessarily clinically apparent, and depend on measures of <dfn data-tip="Characteristics of a disorder that are not readily observable, assessed by objective laboratory and functional tests.">endophenotype</dfn>, e.g., separating <b>vasculitides</b> through refined <b>serologies</b> or <b>immunophenotyping</b>.</p></div>
+    </div>
+    <p>Subclasses are created mainly to <b>improve prognosis</b> and to apply <b>more precise and effective therapy</b>. Many experienced clinicians argue, rightly, that they have practised personalized, precision medicine throughout their careers: they characterize each illness in detail and choose treatment guided by that patient’s clinical and laboratory features, however limited those features are.</p>
+
+    <h3>Genomic context: the core concept</h3>
+    <ul>
+      <li>For many diseases, <b>genomic variation, inherited or acquired</b>, allows diagnostic precision with even greater fidelity and predictive accuracy.</li>
+      <li>Precision medicine has entered a new era that combines last century’s <b>molecular reductionism</b> with an <b>integrative, systems-level</b> understanding of pathophenotype.</li>
+      <li>Modern genomics shows that <b>genomic context</b>, sometimes called <dfn data-tip="Genetic background of an individual that modifies how a primary disease driver is expressed.">modifier genes</dfn>, is <b>distinctive for each person</b>. Knowing that context helps predict how a primary disease driver (or drivers) will show up clinically, e.g., why some people with <b>sickle cell anemia</b> develop <b>stroke</b> and others <b>acute chest syndrome</b>.</li>
+    </ul>
+    <aside class="callout def"><p class="callout-title">Definition — the basis of precision medicine</p>
+      <p>Primary <b>genetic and/or environmental drivers</b> of a disease affect how that disease is expressed differently according to each person’s <b>unique genomic context</b>. The chapter calls this the ultimate basis for much of what is now called precision medicine.</p>
+    </aside>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section class="sec" id="convergent-divergent" data-toc="Convergent vs divergent">
+    <h2>Two confounders: convergent and divergent phenotypes</h2>
+    <p>Before designing a precision strategy for any disease, the clinician must allow for two confounding principles.</p>
+    <div class="compare">
+      <div><h4>1 · Convergent phenotypes</h4>
+        <p><b>Different diseases → similar pathophenotype.</b></p>
+        <ul>
+          <li><b>Hypertrophied myocardium</b> in hypertrophic cardiomyopathy, infiltrative cardiomyopathies, critical aortic stenosis, and untreated long-standing hypertension.</li>
+          <li><b>Thrombotic microangiopathy</b> in malignant hypertension, scleroderma renal crisis, thrombotic thrombocytopenic purpura, eclampsia and antiphospholipid syndrome.</li>
+          <li><b>Tumours of one organ with one name</b>: genetic analysis shows substantial heterogeneity, often with consequences for pathophysiology and therapy.</li>
+        </ul>
+      </div>
+      <div><h4>2 · Divergent phenotypes</h4>
+        <p><b>Same basic disease → very different pathophenotypes</b> (Chap. 479).</p>
+        <ul>
+          <li>The different clinical manifestations of <b>cystic fibrosis</b> or <b>sickle cell disease</b>.</li>
+          <li>The <b>incomplete penetrance</b> of many common genetic diseases.</li>
+        </ul>
+      </div>
+    </div>
+    <aside class="callout key"><p class="callout-title">One cause for both</p>
+      <p>Common presentations of different diseases, and different presentations of the same disease, both result from <b>genomic context combined with unique lifetime exposures</b> (Fig. 5-2). Precision medicine depends on understanding how these complex molecular determinants of disease expression interact.</p>
+    </aside>
+
+    <figure class="fig">
+      <img src="../assets/img/ch05/fig5-2.jpg" alt="Two-panel figure. Panel A, convergent phenotypes: a list (mutations in more than 11 sarcomeric proteins with more than 1400 variants, hypertensive heart disease, aortic stenosis, Fabry's disease, Pompe's disease) points to a gross pathology photograph labelled hypertrophic cardiomyopathy; a second list (TTP, HUS, malignant hypertension, scleroderma renal crisis, preeclampsia/eclampsia, HELLP, antiphospholipid syndrome) points to a histology image of an occluded arteriole labelled thrombotic microangiopathy. Panel B, divergent phenotypes: a photograph of a calcified aortic valve labelled aortic stenosis points to syncope, heart failure and angina pectoris; an illustration of antibodies among red cells labelled antiphospholipid syndrome points to venous thromboembolism, thrombotic stroke, mesenteric thrombosis, coronary thrombosis and livedo reticularis." width="1039" height="1269" loading="lazy">
+      <figcaption><b>Figure 5-2</b> Convergent and divergent phenotypes. Examples of the former (<b>A</b>) include hypertrophic cardiomyopathy and thrombotic microangiopathy, and examples of the latter (<b>B</b>) include aortic stenosis and antiphospholipid syndrome, each of which can have several distinct clinical presentations. HELLP, hemolysis, elevated liver enzymes, and a low platelet count; HUS, hemolytic-uremic syndrome; TTP, thrombotic thrombocytopenic purpura.</figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p>
+        <p><b>A (many → one):</b></p>
+        <ul>
+          <li><b>Hypertrophic cardiomyopathy picture</b>: mutations in &gt;11 sarcomeric proteins (&gt;1400 variants), hypertensive heart disease, aortic stenosis, Fabry’s disease, Pompe’s disease.</li>
+          <li><b>Thrombotic microangiopathy</b>: TTP, HUS, malignant hypertension, scleroderma renal crisis, preeclampsia/eclampsia, HELLP, antiphospholipid syndrome.</li>
+        </ul>
+        <p><b>B (one → many):</b></p>
+        <ul>
+          <li><b>Aortic stenosis</b> → syncope, heart failure, angina pectoris.</li>
+          <li><b>Antiphospholipid syndrome</b> → venous thromboembolism, thrombotic stroke, mesenteric thrombosis, coronary thrombosis, livedo reticularis.</li>
+        </ul>
+        <p>Aortic stenosis and antiphospholipid syndrome appear on <i>both</i> sides: each is one of several causes of a shared picture (A) and also a single disease with several presentations (B). Whether a phenotype counts as convergent or divergent depends on which direction you look from.</p>
+      </aside>
+    </figure>
+
+    <div class="widget" id="w-sorter">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Convergent or divergent? Sort the chapter’s examples</h4></div>
+      <div class="w-body">
+        <p class="w-note"><b>Teaching point:</b> before you can personalize therapy, decide whether you face <i>many diseases wearing one phenotype</i> (convergent) or <i>one disease wearing many phenotypes</i> (divergent). Every scenario below comes from the chapter or Fig. 5-2.</p>
+        <noscript><p>Enable JavaScript to use the sorter. The examples are listed in the comparison above.</p></noscript>
+      </div>
+    </div>
+
+    <div class="reveal" data-q="A patient has a thrombotic microangiopathy on renal biopsy. Why should the convergent-phenotype principle stop you from treating ‘TMA’ as one disease?">
+      <p>Because TMA is a shared end-phenotype of distinct diseases: malignant hypertension, scleroderma renal crisis, TTP, HUS, preeclampsia/eclampsia, HELLP and antiphospholipid syndrome. The tissue picture is the same, but the drivers (and therefore prognosis and therapy) differ, which is the core weakness of end-organ nosology described in the first section.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <section class="sec" id="how-precise" data-toc="How precise is enough?">
+    <h2>How precise do we need to be?</h2>
+    <p>Given how complex each person’s genomic and environmental context is, the chapter asks how much precision effective precision medicine actually requires.</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Impossible</span><h4>Complete knowledge</h4><p>A full picture of a person’s comprehensive genome (<b>DNA, gene expression, mitochondrial function, proteome, metabolome, posttranslational modification of the proteome, metagenome</b>, among others) plus <b>quantitative environmental and social history</b> cannot be obtained. That does not make the problem intractable.</p></div>
+      <div class="card"><span class="tag">Rule</span><h4>Precision when actionable</h4><p>More precision is needed <b>when it is actionable</b>. Otherwise it leads to <b>excessive testing, anxiety</b> and the risks that come with them.</p></div>
+      <div class="card"><span class="tag">Why it is feasible</span><h4>Overdetermined networks</h4><p>The molecular networks governing phenotype are <b>overdetermined (redundant)</b>, and <b>primary drivers</b> are modified in a <b>weighted</b> way by other genomic features. Precision medicine can therefore work <b>without complete knowledge</b> of every genomic dimension.</p></div>
+    </div>
+    <aside class="callout pearl"><p class="callout-title">Pearl</p>
+      <p>Before ordering another “-omic” test, ask: <i>Will the result change what I do?</i> The chapter’s test for useful precision is whether it is actionable. The question comes back in the final sections (minimal data set; predictive enrichment).</p>
+    </aside>
+  </section>
+
+  <!-- ============ 5 ============ -->
+  <section class="sec" id="requirements" data-toc="Requirements">
+    <h2>Requirements for precision medicine</h2>
+    <p>Every precision medicine effort has four essential elements (Fig. 5-3):</p>
+    <div class="acronym">
+      <div><span class="letter">1</span><div class="body"><b>Phenotyping</b>Formal, deep description of the clinical picture.</div></div>
+      <div><span class="letter">2</span><div class="body"><b>Endophenotyping</b>Defining the characteristics of a disorder that are not readily observable.</div></div>
+      <div><span class="letter">3</span><div class="body"><b>Genomic profiling</b>DNA, expression, metabolome and other layers (next section).</div></div>
+      <div><span class="letter">4</span><div class="body"><b>Social determinants of health</b>Understanding the patient’s social and environmental context.</div></div>
+    </div>
+
+    <h3>Deep phenotyping and the endophenotype</h3>
+    <p>Clinicians know the subtle differences among patients with the same disease well; the critical step is to <b>formalize</b> those differences into more precise phenotypes.</p>
+    <ul>
+      <li><b>Deep phenotyping</b> requires a detailed history, including <b>family history</b> and <b>environmental exposures</b>; relevant (physiologic) <b>functional studies</b>; and <b>imaging</b>, including <b>molecular imaging</b> where appropriate.</li>
+      <li><b>Biochemical, immunologic and molecular tests of body fluids</b> add further detail.</li>
+      <li>These objective laboratory tests, together with functional studies, make up the <b>endophenotype (or endotype)</b>, which sharpens the overall discriminant power of the evaluation.</li>
+    </ul>
+
+    <h3>Orthogonal phenotyping</h3>
+    <aside class="callout def"><p class="callout-title">Definition</p>
+      <p><b>Orthogonal phenotyping</b>: assessing clinical, molecular, imaging or functional (endo)phenotypes that seem <b>unrelated to the clinical presentation</b>. It improves the separation of (sub)phenotypes because diseases can be <b>subtly (subclinically) manifest in organ systems other than</b> the one producing the main symptoms or signs.</p>
+    </aside>
+    <ul>
+      <li>Some diseases are known to be multisystem (e.g., <b>systemic lupus erythematosus</b>), and those systems are often assessed at diagnosis. For most other diseases this is not done.</li>
+      <li>As we learn how driver and modifier variants are expressed in different organs, it is clear that orthogonal (more accurately, <b>unbiased comprehensive</b>) phenotyping should become <b>the norm</b>.</li>
+    </ul>
+
+    <figure class="fig">
+      <img src="../assets/img/ch05/fig5-3.png" alt="Diagram of the universe of precision medicine. Six translucent vertical panels from left to right: genomic network (DNA helix icon), transcriptomic network (single-cell clusters plot), proteomic network (heat map), metabolomic network (small molecule structure), psychosocial network (city buildings), clinical phenotypes (people). Yellow bars across the lower part read single-cell analyses, post-translational modifications and epigenomic modifications. Below, a double-headed arrow links environmental exposures and microbiome interactions to the panels. A black arrow labelled Integration: Network of Networks runs through all panels, with a small network graphic, into a yellow panel listing improved understanding of (patho)biology, complex disease reclassification, disease prevention, network-targeted therapies, and precision medicine." width="1758" height="907" loading="lazy">
+      <figcaption><b>Figure 5-3</b> Universe of precision medicine. The totality of precision medicine incorporates multidimensional biologic networks, the integration of which leads to a network of networks whose components interact with each other and with environmental exposures to yield a distinctive phenotype or pathophenotype. <span class="src">(Reproduced with permission from LYH Lee, J Loscalzo: Network medicine in pathobiology. Am J Pathol 189:1311, 2019.)</span></figcaption>
+    </figure>
+
+    <div class="widget" id="w-universe">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Explore the universe of precision medicine</h4></div>
+      <div class="w-body">
+        <p class="w-note"><b>Teaching point:</b> each layer of Fig. 5-3 is a separate network. Tap a layer to see what the chapter says about it: what it measures, whether blood is enough or tissue is needed, and its caveats. Precision comes from <i>integrating</i> layers, not from any single one.</p>
+        <noscript><p>Enable JavaScript to explore the layers. The same content appears in the Requirements and Genomic profiling sections.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6 ============ -->
+  <section class="sec" id="profiling" data-toc="Genomic profiling">
+    <h2>Genomic profiling: layers, tissues and time</h2>
+    <p>Genomic profiling must be <b>coupled to detailed phenotyping</b>. Its levels keep maturing:</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Maturing</span><h4>DNA sequencing</h4><p><b>Exome</b> or <b>whole genome</b>. From <b>whole blood</b> it generally applies to any organ-based disease.</p></div>
+      <div class="card"><span class="tag">Maturing</span><h4>Gene expression</h4><p><b>mRNA</b> and <b>protein</b> expression. Often <b>tissue-specific</b>.</p></div>
+      <div class="card"><span class="tag">Maturing</span><h4>Metabolomics</h4><p>Often <b>tissue-specific</b>.</p></div>
+      <div class="card"><span class="tag">Gaining traction</span><h4>Epigenome</h4><p>Often tissue-specific; strongly shaped by environment and experience.</p></div>
+      <div class="card"><span class="tag">Gaining traction</span><h4>Posttranslationally modified proteome</h4><p>An additional element of comprehensive genomics.</p></div>
+      <div class="card"><span class="tag">Gaining traction</span><h4>Metagenome</h4><p>The <b>personal microbiome</b> of an individual (Chap. 497).</p></div>
+      <div class="card"><span class="tag">Emerging</span><h4>Immunophenotyping</h4><p>Uses the immune system as an <b>indicator</b> of disease or prior exposures, and as a <b>sensing system</b> for new diseases as they emerge.</p></div>
+    </div>
+    <aside class="callout pitfall"><p class="callout-title">Practical limits today</p>
+      <ul>
+        <li>Most of these genomic features are <b>not yet available</b> as clinical laboratory tests.</li>
+        <li>Those that are available are largely <b>confined to blood</b>.</li>
+        <li>Tissue from the organ of interest cannot always, or easily, be obtained. Correlating <b>whole-blood mRNA, protein or metabolite profiles</b> with those of the involved organ is therefore critical for precise prognosis and treatment choices.</li>
+      </ul>
+    </aside>
+
+    <h3>Blood biomarker signatures</h3>
+    <ul>
+      <li>The <b>systemic consequences</b> of an organ-specific disease can often be measured, e.g., <b>systemic inflammatory responses in atherosclerosis</b>, and may offer useful prognostic information or therapeutic strategies.</li>
+      <li>Such signatures are under active discovery and have improved diagnostic precision in many diseases.</li>
+      <li><b>But</b> in many diseases the correlation between plasma or blood markers and organ disease is <b>weak</b>. Each condition and each signature must be analysed before it is used in clinical decisions.</li>
+    </ul>
+
+    <h3>Coexpression of binding partners decides function</h3>
+    <aside class="callout key"><p class="callout-title">Key point</p>
+      <p>A key determinant of what a disease-driving variant actually does is <b>not just whether it is expressed</b> in the tissue of interest. More important is whether its <b>protein binding partners are coexpressed in that same tissue</b>, forming the specific (dys)functional <b>pathways</b> that govern phenotype (Fig. 5-4).</p>
+    </aside>
+
+    <figure class="fig">
+      <img src="../assets/img/ch05/fig5-4.png" alt="Two-panel network figure. Panel A shows three boxes. I, Human Interactome: a network where coloured nodes are disease genes (grey non-disease genes; yellow genes of disease A; red genes of disease B; pink genes of disease C). II, Expression Data: the same network with node size equal to expression level, with a significance threshold separating highest from lowest expression. III, Tissue-specific Interactome: only a small subgraph of significantly expressed genes remains, mostly the disease A cluster. Data: 13,460 proteins, 141,296 interactions, 70 diseases, 64 tissues. Panel B, Disease-Tissue Network: tissues such as thalamus, amygdala, whole brain, prefrontal cortex, liver, thyroid, heart, lung, CD34, CD4 T cells, cardiac myocytes and others sit inside a circle, linked by grey lines to diseases on the circumference such as Alzheimer's disease, multiple sclerosis, asthma, sarcoma, breast neoplasms, cardiomyopathies, Crohn disease and anemias. Nodes are coloured by classification (multiple, cardiovascular, digestive, endocrine, immune, integumentary, musculoskeletal, nervous, reproductive, respiratory); node size shows total genes expressed in a tissue; line shade shows association significance from z = 1.6 to z = 18.2." width="1799" height="2206" loading="lazy">
+      <figcaption><b>Figure 5-4</b> Tissue-specific gene expression and phenotype. <b>A.</b> The human protein-protein interactome is constructed, and a specific disease module is identified (I); gene expression within this module is ascertained (II); and the tissue specificity of gene expression is determined (III). This analysis leads to a reduction of the total number of disease module genes that govern phenotype in a specific organ, which is a reflection of the specific pathway (or pathways) that is (or are) expressed in their functional entirety in that tissue. <b>B.</b> A disease-tissue bipartite network is constructed wherein specific tissues are placed within the circle and linked to diseases shown on the circumference. Nodes are colored according to tissue classification, the sizes of nodes are proportional to the total number of genes expressed in them, and the widths (shades) of the lines or edges correspond to the significance of the associations with specific diseases. <span class="src">(From M Kitsak et al: Tissue specificity of human disease module. Sci Rep 6:35241, 2016, Figure 4.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p>
+        <p><b>Panel A, left to right</b>: (I) the whole interactome, with genes of diseases A (yellow), B (red) and C (pink) among non-disease (grey) genes; (II) node size now shows expression, and genes below a significance threshold are effectively “off”; (III) only the significantly expressed, connected subgraph is left. In this tissue that is mainly disease A’s module, so that is the disease whose phenotype the tissue can express. Dataset: <b>13,460 proteins, 141,296 interactions, 70 diseases, 64 tissues</b>.</p>
+        <p><b>Panel B</b>: tissue classes are multiple, cardiovascular, digestive, endocrine, immune, integumentary, musculoskeletal, nervous, reproductive and respiratory. Association significance ranges from <b>z = 1.6</b> (faint lines) to <b>z = 18.2</b> (dark lines).</p>
+      </aside>
+    </figure>
+
+    <h3>Other strategies and new data types</h3>
+    <div class="tabs">
+      <div class="tab" data-label="iPSC-derived cells">
+        <p><b>Idea (under investigation):</b> convert a patient’s <b>induced pluripotent stem cells</b> into the cell type of interest and study its gene expression or metabolome.</p>
+        <p><b>Caveat:</b> however rational this seems, expression patterns in these induced, differentiated cells are <b>not completely consonant</b> with their native counterparts. They often add <b>limited information</b> at potentially <b>great expense</b>.</p>
+      </div>
+      <div class="tab" data-label="Single-cell data">
+        <p>Single-cell gene expression data add even more complexity to understanding how disease phenotype arises. Such data are increasingly available for different cell and tissue types, including their <b>spatial distribution</b>.</p>
+        <p>Open questions under study: what this differential expression contributes to the final, integrated pathophenotype, and how <b>intercellular communication</b> (homologous and heterologous) within an organ influences, or is influenced by, differential expression.</p>
+      </div>
+      <div class="tab" data-label="Time trajectories">
+        <p>Phenotypic features of many chronic diseases are followed <b>longitudinally</b>, but genomic features are currently usually sampled at a <b>single time point</b>.</p>
+        <p><b>Time trajectories</b> are extremely informative: expression patterns and phenotypes change over time in different ways among patients who share the same overall phenotype.</p>
+        <p>The best timed-sampling strategy for a patient depends on <b>cost, feasible sampling frequency, predictive power</b> and <b>therapeutic choices</b>. As genomics costs keep falling this limitation may ease and clinical use may become a reality.</p>
+      </div>
+    </div>
+
+    <h3>Cancer: easier to sample, harder to interpret</h3>
+    <p>Cancer escapes most of these sampling limits. Tumours can be, and are, <b>biopsied frequently</b> to follow temporal change in the <b>somatically mutating oncogenome</b> and its effect on the limited number of well-defined <b>oncogenic driver pathways</b> (Chap. 76). Cancer brings its own problems:</p>
+    <ol>
+      <li><b>Mutation rate:</b> somatic mutations accumulate quickly over time, especially <b>with treatment</b>, and the function of many of them is unknown.</li>
+      <li><b>Cell-to-cell variability:</b> single-cell mRNA sequencing shows great variation between apparently similar cells, which makes functional interpretation difficult.</li>
+      <li><b>Stroma:</b> in solid tumours, stromal cells interact with malignant cells in many ways (e.g., <b>metabolically</b>), and their expression signatures are themselves changed by the tumour’s shifting mutational landscape.</li>
+    </ol>
+    <p>So although much more information can be gathered over time in most patients with cancer, interpreting these rich data sets remains <b>largely semi-empirical</b>.</p>
+
+    <div class="reveal" data-q="Whole-blood DNA sequencing is usually enough to find a germline driver of a cardiac disease. Why might whole-blood RNA or metabolite profiling not be?">
+      <p>DNA is the same in every cell, so blood stands in for any organ. Gene expression, metabolomics and epigenomics are often <b>tissue-specific</b>, and a variant’s effect depends on whether its <b>binding partners are coexpressed</b> in the affected tissue. Blood signatures must be shown to correlate with the organ, and for many diseases that correlation is weak.</p>
+    </div>
+  </section>
+
+  <!-- ============ 7 ============ -->
+  <section class="sec" id="networks" data-toc="Networks &amp; drug targets">
+    <h2>Networks, reticulotypes and drug targets</h2>
+    <p>Finding <b>specific therapeutic targets</b> is a major goal of precision medicine. It usually requires more than DNA sequencing:</p>
+    <ol class="steps">
+      <li><b>Show expression</b>Measure some level of gene expression, ideally in the <b>involved organ(s)</b>, to show that the variant protein is present there.</li>
+      <li><b>Show function</b>Ideally also show its <b>functional consequences</b>, which means establishing that its <b>binding-partner proteins</b>, and the functional pathways they form, are expressed.</li>
+      <li><b>Use the interactome</b>One of the most successful approaches is to build the <dfn data-tip="A comprehensive network map of the protein-protein interactions in a cell or organ of interest.">interactome</dfn>, the protein-protein interaction network of a cell or organ (Chap. 499).</li>
+      <li><b>Find disease modules</b>This template identifies the subnetworks that govern a disease phenotype, called <b>disease modules</b>.</li>
+      <li><b>Personalize</b>Add the patient’s own variants and differentially expressed proteins. The result is an individual <b>“reticulome”</b> or <b>reticulotype</b> (from the Latin for network), which links that person’s <b>genotype to phenotype</b> (Fig. 5-5).</li>
+      <li><b>Act</b>Use it to identify <b>potential drug targets rationally</b>, or to <b>repurpose existing drugs</b> by showing that a known drug target lies <b>close to the disease module</b> (Fig. 5-6).</li>
+    </ol>
+
+    <figure class="fig">
+      <img src="../assets/img/ch05/fig5-5.png" alt="Three parallel columns for Individual 1, 2 and 3, each a differently coloured figure. In each column: a stack of multi-omic layers (DNA, RNAs, proteins, metabolites, microbiome, clinical/exposures) labelled multi-omic molecular analysis; an arrow to a yellow-node network with a few coloured perturbed nodes, labelled interrogation of patient-specific molecular perturbations in individualized network contexts; an arrow labelled reticulotyping to a box reading Reticulotype, with curved arrows cycling between Genotype and Phenotype boxes; and finally an arrow to a pill bottle labelled individualized targeted therapeutics. The perturbed nodes sit in different places in each person's network." width="1529" height="1320" loading="lazy">
+      <figcaption><b>Figure 5-5</b> Reticulotype. Patient-specific genotype-phenotype relationships by multiomic network structures are depicted for three individuals. Each individual’s unique molecular perturbations (genetic variants, differentially expressed genes) are examined within the context of the subject’s unique integrative biologic network or reticulome derived from these multiomic analyses. These unique reticulotypes then serve as the basis for patient-specific, precision therapies. <span class="src">(Reproduced with permission from LY-H Lee, J Loscalzo: Network medicine in pathobiology. Am J Pathol 189:1311, 2019.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p>
+        <p>Read each column top to bottom: person → six-layer <b>multi-omic analysis</b> (DNA, RNAs, proteins, metabolites, microbiome, clinical/exposures) → their network with <b>perturbed nodes highlighted</b> → <b>reticulotype</b>, which mediates genotype ↔ phenotype → <b>individualized targeted therapeutics</b>. The perturbed nodes sit in different parts of each network, so each person gets a different drug.</p>
+      </aside>
+    </figure>
+
+    <figure class="fig">
+      <img src="../assets/img/ch05/fig5-6.png" alt="Two network diagrams. Left, titled Network-Based Drug Target ID: a disease module outlined by a black boundary containing red disease-gene nodes connected by red arrows, with one green node marked as the drug target, surrounded by yellow non-disease nodes. Right, titled Network-Based Drug Repurposing: The Proximity Hypothesis: a blue circle labelled disease module contains red disease genes S1, S2 and S3 (with dashed arrows from a DNA icon); outside the circle are blue triangle drug targets t1 and t2 (with dashed arrows from a drug icon); pink lines show the shortest path from each drug target to the closest disease gene." width="1244" height="601" loading="lazy">
+      <figcaption><b>Figure 5-6</b> Network-based precision drug repurposing. <span class="src">(Adapted from F Cheng et al: A genome-wide positioning systems network algorithm for in silico drug repurposing. Nat Commun 10:3476, 2019.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p>
+        <p><b>Left, network-based drug target ID:</b> a disease module is outlined (red disease-gene nodes joined by red arrows, surrounded by yellow non-disease nodes), and one node of the module is marked in green as the drug target.</p>
+        <p><b>Right, the proximity hypothesis:</b> disease genes S<sub>1</sub>–S<sub>3</sub> define the disease module (blue circle). An existing drug’s targets (t<sub>1</sub>, t<sub>2</sub>) lie outside it. The <b>shortest path</b> from each target to the <b>closest disease gene</b> (pink) measures proximity. A drug whose targets sit close to the module is a repurposing candidate.</p>
+      </aside>
+    </figure>
+
+    <div class="widget" id="w-net">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Disease module, tissue filter and drug proximity</h4></div>
+      <div class="w-body">
+        <p class="w-note"><b>Teaching point:</b> (1) a variant matters only where its partners are expressed, so filtering the interactome by tissue shrinks the disease module (Fig. 5-4); (2) an existing drug is a repurposing candidate when its target lies <i>close</i> to the disease module (Fig. 5-6). The network here is a toy for illustration and its distances are not real data.</p>
+        <noscript><p>Enable JavaScript to use the network explorer.</p></noscript>
+      </div>
+    </div>
+
+    <h3>Worked examples from the chapter</h3>
+    <aside class="callout case"><p class="callout-title">Repurposing: multicentric Castleman’s disease</p>
+      <p>A disorder of <b>unclear etiology</b>. Recognizing that the <b>PI3K/Akt/mTOR pathway is highly activated</b> led to trials of <b>sirolimus</b>, an existing drug approved for other purposes.</p>
+    </aside>
+    <aside class="callout evidence"><p class="callout-title">Pharmacogenomics: optimizing an existing drug</p>
+      <p>Precision medicine can also tailor <b>how a drug is used</b> by assessing the individual pharmacogenomics of its disposition and metabolism (Chap. 72):</p>
+      <ul>
+        <li>Variants in <b><i>TPMT</i></b> → adverse consequences for <b>azathioprine</b> metabolism.</li>
+        <li>Variants in <b><i>CYP2C19</i></b> → altered <b>clopidogrel</b> metabolism.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- ============ 8 ============ -->
+  <section class="sec" id="examples" data-toc="Examples">
+    <h2>Precision medicine in practice: pregenomic to postgenomic</h2>
+    <p>Precision medicine did not appear suddenly. It developed gradually as clinicians noticed differences among patients with the same disease. With modern genomics, those <b>phenotype differences can ideally be mapped to genotype differences</b>, so the chapter divides it into a <b>pregenomic</b> and a <b>postgenomic</b> era. Pregenomic precision medicine grew as the number of therapeutic classes for a disease expanded.</p>
+
+    <div class="tabs">
+      <div class="tab" data-label="Endocrine">
+        <h4>Type 1 diabetes: titrate to a metabolic endpoint</h4>
+        <p>Many endocrine disorders are treated to <b>restore metabolic normality</b>, precisely titrating a hormone to a metabolic endpoint. For type 1 diabetes mellitus that means titrating <b>insulin</b> to <b>glucose</b>. This is pregenomic precision medicine.</p>
+      </div>
+      <div class="tab" data-label="Heart failure">
+        <h4>Heart failure: tailor drug classes to phenotype</h4>
+        <p><b>Drug classes</b> commonly combined in most patients: <b>diuretics, digoxin, beta blockers, afterload-reducing agents, venodilators, renin-angiotensin-aldosterone inhibitors</b> and <b>brain natriuretic peptide (nesiritide)</b>.</p>
+        <ul>
+          <li>Agents are chosen on the evidence for their use, but <b>tailored to the dominant pathophysiologic phenotype</b>: <b>congestion, hypertension, impaired contractility</b>.</li>
+          <li>These treatments were developed in the <b>latter half of the last century</b> from empiric observation, reductionist experiments on pathways thought to be involved, and clinical response in prospective trials.</li>
+          <li>More refined phenotyping (<b>echocardiographic</b> assessment of ventricular function; <b>tissue Doppler</b> characterization of ventricular relaxation) split the syndrome into <b>HFrEF</b> and <b>HFpEF</b>. HFpEF <b>does not respond well</b> to most currently available drug classes.</li>
+          <li><b>Postgenomic:</b> increasingly refined methods to characterize pathophenotypes and genotypes are under investigation, to be matched to the ideal combination of therapeutic classes.</li>
+        </ul>
+      </div>
+      <div class="tab" data-label="PAH">
+        <h4>Pulmonary arterial hypertension: spans both eras</h4>
+        <ol class="timeline">
+          <li><span class="when">Before the 1990s</span>No effective therapy for this highly morbid and lethal condition.</li>
+          <li><span class="when">Molecular / biochemical era</span>Characterizing the vascular abnormalities of established disease led to agents that restore normal vascular function and improve morbidity and mortality: <b>calcium channel blockers</b>, <b>prostacyclin congeners</b>, <b>endothelin receptor antagonists</b>.</li>
+          <li><span class="when">Past two decades (genomic)</span>Distinct genotypes producing unique phenotypes are increasingly recognized (Chap. 294). Example: a primarily <b>fibrotic endophenotype</b> governed by the (oxidized) scaffold protein <b>NEDD-9</b>, which increases <b>collagen III</b> expression in an <b>aldosterone-dependent, TGF-β–independent</b> way.</li>
+          <li><span class="when">Future</span>Will evolve as therapies become more effective (e.g., for <b>perivascular fibrosis</b>) and treatment choices are better targeted to individual patients.</li>
+        </ol>
+      </div>
+      <div class="tab" data-label="Neurology">
+        <h4>Dementias and neuroimmunology: reclassification by mechanism</h4>
+        <p>Precision diagnostics have produced a <b>new classification of the dementias</b>, once thought to have a single cause with varied expression. They can now be grouped by the <b>genes and pathways</b> involved and the <b>site where aggregated proteins first form and then spread</b> in the nervous system.</p>
+        <div class="cards two">
+          <div class="card"><span class="tag">Chap. 443</span><h4>Frontotemporal dementia</h4><p>Its varied presentations (<b>progressive aphasia, behavioral disturbances, dementia with ALS</b>) can be linked to specific <b>genotypes</b> and <b>susceptible cell types</b>.</p></div>
+          <div class="card"><span class="tag">Chap. 449</span><h4>Prion diseases</h4><p>The clinical phenotype is determined by specific <b>germline mutations in the prion protein</b>.</p></div>
+          <div class="card"><span class="tag">Chap. 456</span><h4>Neuromyelitis optica</h4><p>Autoantibodies to <b>aquaporin-4 (AQP-4)</b> and <b>myelin oligodendrocyte glycoprotein (MOG)</b> made NMO, previously considered an MS-like disorder, a <b>separate entity needing different treatment</b>.</p></div>
+          <div class="card"><span class="tag">Chap. 459</span><h4>Myasthenia gravis</h4><p><b>Novel autoantibodies</b> allow stratification and a more finely tuned precision approach to therapy.</p></div>
+        </div>
+      </div>
+      <div class="tab" data-label="Cancer">
+        <h4>Cancer: the prime example</h4>
+        <div class="compare">
+          <div><h4>Pregenomic</h4><ul>
+            <li>Chemotherapy chosen by <b>tissue of origin</b> and <b>histology</b>.</li>
+            <li>Variable success despite efforts to characterize tumours’ molecular features and their semi-empiric responses to specific agents.</li>
+          </ul></div>
+          <div><h4>Postgenomic</h4><ul>
+            <li>Cancer genome sequencing showed a <b>limited number of oncogenic pathways (&lt;20)</b> in the great majority of malignancies, <b>regardless of organ</b>.</li>
+            <li>These signatures became templates for targeted therapy, with dramatic changes in response.</li>
+          </ul></div>
+        </div>
+        <table class="data">
+          <thead><tr><th>Targeted drug</th><th>Target</th><th>Cancer</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Imatinib (and congeners)</th><td>Bcr-Abl tyrosine kinase activity</td><td>Chronic myeloid leukemia</td></tr>
+            <tr><th scope="row">Erlotinib</th><td>EGFR (mutant)</td><td>Non-small cell lung cancer</td></tr>
+            <tr><th scope="row">Ibrutinib</th><td>Bruton tyrosine kinase</td><td>Chronic lymphocytic leukemia</td></tr>
+          </tbody>
+        </table>
+        <p class="w-note">The chapter adds “among many others”. This summary table is not a numbered table in the book.</p>
+        <h4>At least four challenges unique to cancer</h4>
+        <ol>
+          <li><b>Evolving mutational landscape:</b> the landscape keeps changing as the disease progresses, and therapy often (if not invariably) <b>selects for resistant clones</b>.</li>
+          <li><b>No single-agent cure:</b> the chance that any one agent, however precise, definitively cures a cancer is quite limited. Rational <b>polypharmacy</b> is needed that covers alternative pathways reaching the same oncogenic goals, which complicates drug development.</li>
+          <li><b>Genomic heterogeneity:</b> many malignancies are markedly heterogeneous, so targeting one pathway, even with several drugs, may fail in the long run because the genomic landscape keeps evolving heterogeneously within a tumour within a patient.</li>
+          <li><b>Patient variability:</b> patients differ in their ability to <b>withstand treatment</b> and to mount a complementary <b>immune response</b> to neoplastic cells.</li>
+        </ol>
+        <p>Despite these serious shortcomings, increasingly refined and precisely targeted therapies, alone and in combination (e.g., with <b>immune modulators</b>), remain very promising.</p>
+      </div>
+      <div class="tab" data-label="Infection">
+        <h4>Infectious diseases: the original precision model</h4>
+        <ul>
+          <li>The cancer approach mirrors older infectious disease practice: identify the <b>causative organism</b> and its <b>antimicrobial sensitivities</b>, then treat precisely.</li>
+          <li><b>Combination antimicrobial treatment</b> is an effective way to deal with <b>acquired resistance</b> (compare the cancer polypharmacy point).</li>
+          <li>This works without detailed knowledge of each person’s response to infection or treatment (apart from serious adverse effects), with good outcomes in most cases.</li>
+          <li>Yet individuals do respond differently to specific infections and treatments, possibly because of different <b>endophenotypes</b> (e.g., different <b>inflammatory responses</b>). Knowing these mechanistic differences more precisely may improve prognosis and therapy.</li>
+          <li>As in cancer, <b>immune modulation</b>, particularly for <b>immune exhaustion in chronic infections</b>, is a new frontier suited to the personalized analyses described above.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reveal" data-q="Why is HFpEF a good illustration of both the success and the limit of pregenomic precision medicine?">
+      <p>Success: better phenotyping (echocardiography, tissue Doppler of relaxation) correctly split heart failure into HFrEF and HFpEF. Limit: the split exposed a subgroup, HFpEF, that does not respond well to most existing drug classes, because those classes were developed by reductionist pathway work and trials in a lumped syndrome. Postgenomic work aims to match refined pheno- and genotypes to the right drug combinations.</p>
+    </div>
+  </section>
+
+  <!-- ============ 9 ============ -->
+  <section class="sec" id="future" data-toc="The future">
+    <h2>The future of precision medicine: three requirements</h2>
+    <ol class="steps">
+      <li><b>Deep personal phenotypic and genomic data, and the tools to analyse them</b>
+        <ul>
+          <li>These data sets are large and need enough <b>storage</b>, especially when <b>time trajectories</b> are collected, which should be the case for every person whenever feasible.</li>
+          <li>The analytical methods are still evolving and are themselves complex.</li>
+          <li>Genomics and biochemical testing have advanced a lot, but our ability to capture meaningful <b>immunologic endophenotypes</b> and <b>environmental exposures</b> lags behind.</li>
+          <li><b>Machine learning</b> and <b>artificial (auxiliary) intelligence</b> will be essential to find pathways that can be uniquely targeted and individualized genomic or phenotypic <b>signatures that strongly predict outcome</b>, with or without therapy.</li>
+          <li>Enough data on the <b>“normal”</b> population is also needed for proper comparison.</li>
+        </ul>
+      </li>
+      <li><b>Dimensionally richer phenotyping</b>
+        <ul>
+          <li>Collect data relevant to the presentation <b>and</b> <b>orthogonal</b> phenotypic data that may reveal disease trajectory or <b>preclinical disease markers</b>.</li>
+          <li><b>Personal device data, environmental exposure history, social network interactions</b> and <b>health system data</b> will increasingly help define phenotype.</li>
+          <li>The <b>medical informatics</b> community will have to work hard to <b>harmonize</b> data sets, <b>standardize</b> collection, and optimize/standardize analysis (Fig. 5-7).</li>
+        </ul>
+      </li>
+      <li><b>Define the minimal data set</b> (perhaps the greatest challenge)
+        <ul>
+          <li>Find the <b>smallest data set that predicts outcome and response to therapy</b>.</li>
+          <li>Gathering data is comparatively simple. The hard part is analysing it: removing <b>redundant information</b> in these <b>overdetermined</b> systems, <b>weighting</b> the determinants of an outcome, and using <b>phenomic/genomic signatures</b> that are easier to collect than comprehensive, unbiased data sets.</li>
+          <li>A major challenge, but not insurmountable. Rapidly evolving ML/AI will be essential for full success.</li>
+        </ul>
+      </li>
+    </ol>
+
+    <figure class="fig">
+      <img src="../assets/img/ch05/fig5-7.png" alt="Three-part diagram. A: a central bust of a person in a green circle surrounded by six data dimensions with icons: omic data (DNA helix and heat map), health system data (hospital building), study-participant-generated data (ECG trace), exposome/social determinants (factory and landscape), microbiome (microbes), and motivations and behaviours (runner, wine glass, person at desk). These feed into B: precision participant descriptor, leading to two busts linked by a double arrow labelled dynamic phenotype; and C: electronic health-care system of the future, leading to a person at a laptop showing a network, labelled data curation and user-friendly display." width="903" height="1168" loading="lazy">
+      <figcaption><b>Figure 5-7</b> Big data in precision medicine. <b>A.</b> Six dimensions by which individuals may be characterized in the precision medicine era are described. <b>B.</b> The precision participant descriptor integrates the data from these six dimensions and varies over time. <b>C.</b> The electronic medical record increasingly must evolve to provide curated precision data in a user-friendly way. <span class="src">(Reproduced with permission from E Antman, J Loscalzo: Precision medicine in cardiology. Nat Rev Cardiol 13:591, 2016.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">The six dimensions (panel A)</p>
+        <p>‘Omic’ data · health system data · study-participant-generated data · exposome/social determinants · microbiome · motivations and behaviours. Panel B’s <b>dynamic phenotype</b> (two busts with a double arrow) shows that the descriptor <b>changes over time</b>, which is why time trajectories matter.</p>
+      </aside>
+    </figure>
+  </section>
+
+  <!-- ============ 10 ============ -->
+  <section class="sec" id="enrichment" data-toc="Precise enough: enrichment">
+    <h2>How precise is precise enough? Lessons from trial design</h2>
+    <p>The chapter returns to its earlier question through clinical trial design (Fig. 5-8). The idea of precision medicine grew partly from the effort to <b>improve the therapeutic signal</b> in trials.</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Strategy</span><h4>Decreased heterogeneity</h4><p>Enrol a more uniform group. <b>Increases effect size</b> and makes the trial easier to run.</p></div>
+      <div class="card"><span class="tag">Strategy</span><h4>Prognostic enrichment</h4><p>Over-represent people at <b>high risk of the outcomes</b> being measured. Also increases effect size and eases trial conduct.</p></div>
+      <div class="card"><span class="tag">Strategy</span><h4>Predictive enrichment</h4><p>Use participant characteristics <b>plus</b> data from experiments run <b>before or during (adaptive design)</b> the trial to predict who will respond <b>more strongly</b> to the treatment.</p></div>
+    </div>
+    <div class="compare">
+      <div><h4>Decreasing heterogeneity / enrichment</h4><ul>
+        <li>Rest on analyses of <b>prior data sets</b> that define who is more likely than not to respond.</li>
+        <li>Make trials easier to run but <b>do not necessarily improve precision</b> in defining treatment response.</li>
+      </ul></div>
+      <div><h4>Predictive enrichment</h4><ul>
+        <li>Comes from a detailed, <b>big data–driven</b> analysis of individuals’ <b>phenotypic and genomic features</b> that predict response.</li>
+        <li>Patients <b>need not meet every feature exactly</b>. Features can be collated or <b>clustered</b> to define a reasonably sized cohort predicted to respond in a particular way, <b>within certain confidence bounds</b>.</li>
+      </ul></div>
+    </div>
+    <aside class="callout key"><p class="callout-title">The chapter’s answer</p>
+      <p>Strictly speaking, the boundaries of precision medicine are <b>imprecise</b>. They are, however, <b>sufficiently predictive to be practical</b> for both <b>clinical care</b> and <b>cost-effectiveness</b>.</p>
+    </aside>
+
+    <figure class="fig">
+      <img src="../assets/img/ch05/fig5-8.png" alt="Flow diagram of human figures. A large multicoloured crowd labelled Disease flows by arrow to a smaller multicoloured group labelled Sample, then to a box labelled Enrichment strategies, which branches into three groups: decreased heterogeneity (figures in similar orange shades only), prognostic enrichment (a mixed group plus extra orange figures), and predictive enrichment (a row of mixed figures with a magnifying glass highlighting one gold figure)." width="907" height="775" loading="lazy">
+      <figcaption><b>Figure 5-8</b> The basis for precision medicine. The idea of precision medicine came partly from clinical trial design. A sample cohort, ideally representative of the whole distribution, is enrolled from all patients with the disease. Enrichment strategies that reduce heterogeneity, or increase the share of people at high risk of the observed outcomes (prognostic enrichment), make the trial easier to run but do not necessarily improve precision in defining treatment response. Predictive enrichment uses both participant characteristics and data from experiments conducted before or during (adaptive design) the trial to better predict who is likely to respond more strongly to the treatment under study. <span class="src">(Reproduced with permission from E Antman, J Loscalzo: Precision medicine in cardiology. Nat Rev Cardiol 13:591, 2016.)</span></figcaption>
+    </figure>
+
+    <div class="widget" id="w-enrich">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Enrichment strategies, side by side</h4></div>
+      <div class="w-body">
+        <p class="w-note"><b>Teaching point:</b> the first two strategies change <i>who is enrolled</i> using prior data and risk. Predictive enrichment selects people by features that predict <i>response</i>. The dots are a schematic population, not trial data.</p>
+        <noscript><p>Enable JavaScript to compare the strategies.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11 ============ -->
+  <section class="sec" id="further-reading" data-toc="Further reading">
+    <h2>Further reading</h2>
+    <details class="more"><summary>References cited by the chapter <span class="hint">14 items</span></summary>
+      <div class="body"><ul class="refs">
+        <li>Antman EM, Loscalzo J: Precision medicine in cardiology. Nat Rev Cardiol 13:591, 2016.</li>
+        <li>Cheng F et al: A genome-wide positioning systems network algorithm for in silico drug repurposing. Nat Commun 10:3476, 2019.</li>
+        <li>Cheng F et al: Comprehensive characterization of protein-protein interactions perturbed by disease mutations. Nat Genet 53:342, 2021.</li>
+        <li>Greene JA, Loscalzo J: Putting the patient back together—Social medicine, network medicine, and the limits of reductionism. N Engl J Med 377:2493, 2017.</li>
+        <li>Gupta RM et al: Multiomic analysis and CRISPR perturbation screens identify endothelial cell programs and novel therapeutic targets for coronary artery disease. Arterioscler Thromb Vasc Biol 43:608, 2023.</li>
+        <li>Kitsak M et al: Tissue specificity of human disease module. Sci Rep 6:35241, 2016.</li>
+        <li>Lee LY, Loscalzo J: Network medicine in pathobiology. Am J Pathol 189:1311, 2019.</li>
+        <li>Leopold JA et al: The application of big data to cardiovascular disease: Paths to precision medicine. J Clin Invest 130:29, 2020.</li>
+        <li>Loscalzo J et al: Human disease classification in the postgenomic era: A complex systems approach to human pathobiology. Mol Syst Biol 3:124, 2007.</li>
+        <li>Loscalzo J et al: Molecular interaction networks and drug development: Novel approach to drug target identification and drug repurposing. FASEB J 37:e22660, 2023.</li>
+        <li>Maiorino E, Loscalzo J: Phenomics and robust multiomics data for cardiovascular disease subtyping. Arterioscler Thromb Vasc Biol 43:1111, 2023.</li>
+        <li>Maron BA et al: Individualized interactomes for network-based precision medicine in hypertrophic cardiomyopathy with implications for other clinical pathophenotypes. Nat Commun 12:873, 2021.</li>
+        <li>Menche J et al: Disease networks. Uncovering disease-disease relationships through the incomplete interactome. Science 347:1257601, 2015.</li>
+        <li>Samokhin AO et al: NEDD9 targets <i>COL3A1</i> to promote endothelial fibrosis and pulmonary arterial hypertension. Sci Transl Med 10:eaap7294, 2018.</li>
+      </ul></div>
+    </details>
+  </section>
+
+  <section class="review" id="review">
+    <div class="review-head"><h2>Review</h2></div>
+    <div class="review-grid">
+      <script type="application/json" class="flashcards" data-title="Flashcards · Chapter 5">
+      [
+        {"q": "Who institutionalized clinicopathologic nosology, in what work and year, and on how many autopsies?", "a": "Morgagni, <i>De Sedibus et Causis Morborum per Anatomen Indagatis</i> (1761): clinical features correlated with more than 600 autopsies at the University of Padua."},
+        {"q": "Why did classic nosology define diseases by end organ and late-stage presentation?", "a": "Correlating signs and symptoms with pathoanatomy required autopsy material, so diseases were described by the end organ where the main syndrome appeared and by late-stage findings."},
+        {"q": "Name two shortcomings of overly inclusive Oslerian diagnosis.", "a": "It fails to separate different etiologies with a common pathophenotype (e.g., the many causes of end-stage kidney disease or heart failure), and therapies may fail because subtle molecular complexities of specific disease drivers are not understood."},
+        {"q": "Why doesn’t knowing the sickle cell β-globin mutation predict the patient’s course?", "a": "Manifestations (stroke syndrome, painful crises, hemolytic crisis, acute chest syndrome) depend on each person’s genomic context (modifier genes) and exposures, not just the primary mutation."},
+        {"q": "What partly explains why the Human Genome Project did not reveal causes of most diseases?", "a": "Epigenetics, which is significantly modulated by environmental exposures and individual experiences (and few revelations beyond rare variants)."},
+        {"q": "Fig. 5-1: give the five eras of the arc of reductionism for tuberculosis.", "a": "18th c: sick person/phthisis → early 19th c: organ/tissue lesions, caseating granulomata → late 19th c: cells and microbes, <i>M. tuberculosis</i> identification → late 20th c: molecular lesions, interferon testing → 21st c: the challenge of reassembly."},
+        {"q": "By some estimates, what share of a disease population does not respond to the most “effective” drugs?", "a": "Upward of 60%."},
+        {"q": "Define endophenotype (endotype).", "a": "Characteristics of a disorder that are not readily observable. They are assessed by objective laboratory tests together with functional studies and refine the discriminant power of the evaluation."},
+        {"q": "Give the chapter’s example of an endophenotype-driven distinction.", "a": "Distinguishing among vasculitides using refined serologies or immunophenotyping."},
+        {"q": "What is “genomic context” and what else is it called?", "a": "The person-specific genomic background (sometimes called modifier genes) that determines how primary disease drivers manifest as pathophenotype."},
+        {"q": "Define convergent phenotypes and give the chapter’s two main examples.", "a": "Different diseases producing similar pathophenotypes: hypertrophied myocardium (HCM, infiltrative cardiomyopathies, critical aortic stenosis, long-standing untreated hypertension) and thrombotic microangiopathy (malignant hypertension, scleroderma renal crisis, TTP, eclampsia, antiphospholipid syndrome)."},
+        {"q": "Define divergent phenotypes and give examples.", "a": "The same disease producing very different pathophenotypes: cystic fibrosis, sickle cell disease, incomplete penetrance of many common genetic diseases; in Fig. 5-2, aortic stenosis (syncope, heart failure, angina) and antiphospholipid syndrome (VTE, thrombotic stroke, mesenteric thrombosis, coronary thrombosis, livedo reticularis)."},
+        {"q": "Fig. 5-2: which conditions can produce the hypertrophic cardiomyopathy picture?", "a": "Mutations in >11 sarcomeric proteins (>1400 variants), hypertensive heart disease, aortic stenosis, Fabry’s disease, Pompe’s disease."},
+        {"q": "What is the common cause of both convergent and divergent phenotypes?", "a": "Genomic context coupled with unique exposures over a person’s lifetime."},
+        {"q": "When is more precision needed, and what happens otherwise?", "a": "When it is actionable. Otherwise it leads to excessive testing, anxiety and accompanying risks."},
+        {"q": "Why can precision medicine work without complete knowledge of all genomic dimensions?", "a": "Molecular networks governing phenotype are overdetermined (redundant), and primary drivers are modified in a weighted way by other genomic features."},
+        {"q": "List the four essential elements of any precision medicine effort.", "a": "Phenotyping, endophenotyping, genomic profiling, and understanding social determinants of health."},
+        {"q": "What is orthogonal phenotyping and why is it useful?", "a": "Assessing clinical, molecular, imaging or functional (endo)phenotypes seemingly unrelated to the presentation. Diseases can be subclinically manifest in other organ systems; the chapter says unbiased comprehensive phenotyping should become the norm."},
+        {"q": "Which genomic layers are often tissue-specific, and which generally is not?", "a": "Gene expression, metabolomics and epigenomics are often tissue-specific; whole-blood DNA sequencing generally applies to any organ-based disease."},
+        {"q": "What is immunophenotyping, per the chapter?", "a": "An emerging area using the immune system as an indicator of disease or prior exposures and as a sensing system for the emergence of new diseases."},
+        {"q": "Beyond expression of a variant in a tissue, what key determinant governs its functional consequences?", "a": "Coexpression of its protein binding partners in the same tissue, forming the specific (dys)functional pathways that govern phenotype (Fig. 5-4)."},
+        {"q": "Fig. 5-4A data set size?", "a": "13,460 proteins; 141,296 interactions; 70 diseases; 64 tissues."},
+        {"q": "What is the limitation of iPSC-derived cells for expression studies?", "a": "Their expression patterns are not completely consonant with native cells, often giving limited additional information at potentially great expense."},
+        {"q": "Why is cancer easier to profile genomically, and what three issues complicate interpretation?", "a": "Tumours can be biopsied repeatedly. But somatic mutation frequency is great (especially with treatment) with many effects unknown; single-cell mRNA sequencing shows great variability between similar cells; stromal cells interact with malignant cells and their signatures change with the tumour. Interpretation remains largely semi-empirical."},
+        {"q": "Define the interactome and disease module.", "a": "Interactome: comprehensive network map of protein-protein interactions in a cell or organ. Disease module: the subnetwork that governs a disease phenotype."},
+        {"q": "What is a reticulotype (reticulome)?", "a": "A patient-specific integrative network, built by adding individual variants and differentially expressed proteins to the interactome, that links that person’s genotype to phenotype (Latin for network)."},
+        {"q": "State the proximity hypothesis for drug repurposing.", "a": "An existing drug is a repurposing candidate if its known target lies close (shortest path) to the disease module of interest (Fig. 5-6)."},
+        {"q": "Multicentric Castleman’s disease: what finding led to which repurposed drug?", "a": "Highly activated PI3K/Akt/mTOR pathway → trials of sirolimus."},
+        {"q": "Two pharmacogenomic examples in the chapter?", "a": "<i>TPMT</i> variants and azathioprine metabolism; <i>CYP2C19</i> variants and clopidogrel metabolism."},
+        {"q": "PAH: which therapies came from molecular/biochemical characterization, and what genomic endophenotype is described?", "a": "Calcium channel blockers, prostacyclin congeners, endothelin receptor antagonists. A fibrotic endophenotype governed by (oxidized) NEDD-9, with aldosterone-dependent, TGF-β–independent enhancement of collagen III expression."},
+        {"q": "Which autoantibodies separated neuromyelitis optica from MS-like disorders?", "a": "Aquaporin-4 (AQP-4) and myelin oligodendrocyte glycoprotein (MOG)."},
+        {"q": "How many oncogenic pathways account for most malignancies, and name three targeted-therapy examples.", "a": "Fewer than 20. Imatinib for Bcr-Abl in CML; erlotinib for EGFR-mutant NSCLC; ibrutinib for Bruton tyrosine kinase in CLL."},
+        {"q": "List the four challenges unique to precision cancer therapeutics.", "a": "(1) Evolving mutational landscape with selection of resistant clones; (2) single agents rarely cure → rational polypharmacy; (3) marked genomic heterogeneity within a tumour within a patient; (4) patient variability in tolerance and immune response."},
+        {"q": "What are the three requirements for the future of precision medicine?", "a": "(1) Deep phenotypic + genomic data with storage and ML/AI analysis (plus ‘normal’ comparison data); (2) dimensionally richer, orthogonal phenotyping with harmonized informatics; (3) determining the minimal data set that predicts outcome and response."},
+        {"q": "Fig. 5-7: the six dimensions for characterizing individuals?", "a": "‘Omic’ data, health system data, study-participant-generated data, exposome/social determinants, microbiome, motivations and behaviours."},
+        {"q": "How does predictive enrichment differ from decreasing heterogeneity and prognostic enrichment?", "a": "The latter two rely on prior data sets, improve effect size and trial conduct, but do not necessarily improve precision in defining response. Predictive enrichment uses big data–driven phenotypic/genomic features (and pre-trial or adaptive data) to cluster a cohort predicted to respond within confidence bounds."}
+      ]
+      </script>
+      <script type="application/json" class="quiz" data-title="Self-test · Chapter 5">
+      [
+        {"q": "Which statement best captures the chapter’s critique of classic (Oslerian) nosology?", "options": ["It relied too heavily on genomic data", "It defines disease by end organ and late-stage pathology, lumping different etiologies with a common pathophenotype", "It ignored autopsy findings in favour of symptoms", "It was abandoned soon after Morgagni’s 1761 work"], "answer": 1, "explain": "Autopsy-based correlation led to diseases being defined by end organ and late presentation; many different diseases (e.g., causes of ESKD or heart failure) share one pathophenotype. It held sway for over a century."},
+        {"q": "Knowing the globin β-chain mutation does not predict whether a sickle cell patient develops stroke or acute chest syndrome. The chapter’s main explanation is:", "options": ["Laboratory error in genotyping", "Each person’s distinctive genomic context (modifier genes) plus exposures", "Sickle cell disease is actually polygenic", "Differences in access to care"], "answer": 1, "explain": "Primary drivers are expressed differently according to each individual’s unique genomic context, which the chapter calls the ultimate basis of much of precision medicine."},
+        {"q": "Thrombotic microangiopathy arising in malignant hypertension, scleroderma renal crisis, TTP and eclampsia is an example of:", "options": ["Divergent phenotype", "Incomplete penetrance", "Convergent phenotype", "Orthogonal phenotype"], "answer": 2, "explain": "Different diseases producing a similar pathophenotype are convergent phenotypes."},
+        {"q": "Antiphospholipid syndrome presenting variously as VTE, thrombotic stroke, mesenteric thrombosis, coronary thrombosis or livedo reticularis illustrates:", "options": ["Divergent phenotype", "Convergent phenotype", "Prognostic enrichment", "Endophenotype"], "answer": 0, "explain": "One disease with several distinct presentations is a divergent phenotype (Fig. 5-2B)."},
+        {"q": "According to the chapter, more diagnostic precision is warranted when it is:", "options": ["Technically possible", "Covered by insurance", "Requested by the patient", "Actionable"], "answer": 3, "explain": "Precision that is not actionable leads to excessive testing, anxiety and accompanying risks."},
+        {"q": "Why can precision medicine be practised without complete knowledge of every genomic dimension?", "options": ["Because most diseases are monogenic", "Because phenotype-governing networks are overdetermined (redundant) and primary drivers are modified in a weighted way", "Because environmental factors are negligible", "Because whole-genome sequencing captures all layers"], "answer": 1, "explain": "Redundancy plus weighted modification of primary drivers means a subset of information suffices."},
+        {"q": "Assessing imaging or molecular features seemingly unrelated to a patient’s presenting complaint is called:", "options": ["Endophenotyping", "Reticulotyping", "Orthogonal phenotyping", "Immunophenotyping"], "answer": 2, "explain": "Orthogonal (better, unbiased comprehensive) phenotyping detects subclinical involvement of other organ systems; the chapter says it should become the norm."},
+        {"q": "Which genomic layer generally applies to any organ-based disease when measured in whole blood?", "options": ["DNA sequencing", "Metabolomics", "Gene expression", "Epigenomics"], "answer": 0, "explain": "Gene expression, metabolomics and epigenomics are often tissue-specific; DNA from blood generally applies across organs."},
+        {"q": "Per Fig. 5-4, a disease gene is most likely to drive phenotype in a tissue when:", "options": ["It is highly expressed in blood", "Its protein binding partners are coexpressed in that tissue, completing the pathway", "It is located on a sex chromosome", "It has the largest number of variants"], "answer": 1, "explain": "Filtering the interactome by tissue expression leaves the module genes whose pathways are expressed in their functional entirety in that tissue."},
+        {"q": "The ‘proximity hypothesis’ of network-based drug repurposing proposes that a drug is a candidate if:", "options": ["It was approved within the last decade", "Its target gene is mutated in the patient", "Its known target lies close to the disease module in the interactome", "It shares a chemical scaffold with the standard drug"], "answer": 2, "explain": "Fig. 5-6: shortest path from the drug’s targets (t1, t2) to the closest disease gene (S1–S3)."},
+        {"q": "In multicentric Castleman’s disease, recognition of which activated pathway led to trials of sirolimus?", "options": ["JAK-STAT", "PI3K/Akt/mTOR", "Bcr-Abl", "TGF-β"], "answer": 1, "explain": "Highly activated PI3K/Akt/mTOR → trials with sirolimus, an existing drug approved for other purposes."},
+        {"q": "Which pairing of gene variant and affected drug metabolism is cited in the chapter?", "options": ["CYP2C19 and azathioprine", "TPMT and clopidogrel", "TPMT and azathioprine", "EGFR and clopidogrel"], "answer": 2, "explain": "TPMT variants → azathioprine; CYP2C19 variants → clopidogrel."},
+        {"q": "Which statement about pulmonary arterial hypertension in the chapter is correct?", "options": ["Effective therapy existed well before the 1990s", "NEDD-9 drives a fibrotic endophenotype via aldosterone-dependent, TGF-β–independent collagen III expression", "Endothelin receptor antagonists were discovered by genome sequencing", "PAH is a single genotype with uniform phenotype"], "answer": 1, "explain": "Before the 1990s there was no effective therapy; CCBs, prostacyclin congeners and ERAs came from molecular/biochemical characterization; genomic work revealed distinct genotypes such as the NEDD-9 fibrotic endophenotype."},
+        {"q": "Which is NOT one of the four challenges the chapter lists as unique to precision cancer therapeutics?", "options": ["Selection of resistant clones as the mutational landscape evolves", "Limited chance of cure with any single agent", "Inability to biopsy tumours repeatedly", "Variability in patients’ tolerance and immune response"], "answer": 2, "explain": "Cancers can be (and are) biopsied frequently; that is why cancer escapes most genomic-profiling limitations. The four challenges are clonal evolution/resistance, need for polypharmacy, genomic heterogeneity, and patient variability."},
+        {"q": "Cancer genome sequencing showed that most malignancies are represented by:", "options": ["More than 200 organ-specific pathways", "A limited number (<20) of oncogenic pathways regardless of organ", "A single universal driver", "Pathways that are unique to each patient"], "answer": 1, "explain": "Fewer than 20 oncogenic pathways cover the great majority of malignancies, which provided the template for targeted therapies like imatinib, erlotinib and ibrutinib."},
+        {"q": "The chapter identifies which as perhaps the greatest challenge to making precision medicine the standard approach?", "options": ["Storing large data sets", "Determining the minimal data set required to predict outcome and response to therapy", "Gathering enough data", "Training enough geneticists"], "answer": 1, "explain": "Gathering data is comparatively simple; finding the minimal, non-redundant, weighted data set is the major challenge."},
+        {"q": "How does predictive enrichment differ from prognostic enrichment in trial design?", "options": ["It enrols only patients at highest risk of events", "It enrols a more homogeneous group", "It uses participant features and pre-trial or adaptive data to predict who will respond more strongly", "It excludes non-adherent patients"], "answer": 2, "explain": "Prognostic enrichment increases high-risk participants (easing trial conduct without necessarily improving precision in defining response); predictive enrichment targets likely responders."},
+        {"q": "In infectious diseases, the chapter cites which as a new frontier for precision approaches?", "options": ["Immune modulation for immune exhaustion in chronic infections", "Monotherapy to prevent resistance", "Abandoning sensitivity testing", "Prion protein sequencing"], "answer": 0, "explain": "Combination antimicrobials address resistance; immune modulation, particularly for immune exhaustion in chronic infections, is a new frontier."}
+      ]
+      </script>
+    </div>
+  </section>
+
+</main>
+</div>
+</body>
+</html>

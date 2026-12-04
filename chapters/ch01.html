@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 1 · The Practice of Medicine — Harrison’s 22e · Part 1</title>
+<meta name="description" content="Harrison’s 22e Chapter 1: the science and art of medicine, clinical skills, team-based care, decision-making, the patient–physician relationship, professionalism and the expanding frontiers of practice.">
+<meta name="theme-color" content="#f6f1e6">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('hpim22.p1.theme'));}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();</script>
+<script defer src="../assets/js/search-index.js"></script>
+<script defer src="../assets/js/site.js"></script>
+<script defer src="../assets/js/chapters/ch01.js"></script>
+<style>
+  /* ch01 widget styles — scoped, CSS variables only */
+  #w-scenarios .sc-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 0 0 12px; }
+  #w-scenarios .sc-count { font: 600 13.5px/1.3 var(--sans); color: var(--muted); }
+  #w-scenarios .sc-topic { display: inline-block; font: 700 11.5px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 6px 8px; border-radius: 6px; }
+  #w-scenarios .sc-stem { font-size: 16.5px; line-height: 1.55; margin: 0 0 14px; }
+  #w-scenarios .sc-opts { display: grid; gap: 10px; margin: 0 0 6px; }
+  #w-scenarios .sc-opt { text-align: left; width: 100%; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 500 15px/1.45 var(--sans); cursor: pointer; min-height: 44px; }
+  #w-scenarios .sc-opt:hover { border-color: var(--accent); }
+  #w-scenarios .sc-opt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  #w-scenarios .sc-opt.best { border-color: var(--green); background: var(--green-soft); }
+  #w-scenarios .sc-opt.wrong { border-color: var(--coral); background: var(--coral-soft); }
+  #w-scenarios .sc-opt[disabled] { cursor: default; }
+  #w-scenarios .sc-quote { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--accent); font-family: var(--serif); font-style: italic; color: var(--ink-soft); }
+  #w-scenarios .sc-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  #w-scenarios .sc-dots { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+  #w-scenarios .sc-dot { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink-soft); font: 600 12px/1 var(--sans); cursor: pointer; padding: 0; }
+  #w-scenarios .sc-dot[aria-current="true"] { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  #w-scenarios .sc-dot.ok { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  #w-scenarios .sc-dot.no { background: var(--coral-soft); border-color: var(--coral); color: var(--coral); }
+
+  #w-journey .jr-settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; margin: 0 0 14px; }
+  #w-journey .jr-btn { padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 600 14px/1.3 var(--sans); cursor: pointer; text-align: left; min-height: 48px; }
+  #w-journey .jr-btn:hover:not([disabled]) { border-color: var(--accent); }
+  #w-journey .jr-btn[disabled] { opacity: .45; cursor: default; }
+  #w-journey .jr-btn small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  #w-journey .jr-path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); min-height: 48px; }
+  #w-journey .jr-node { padding: 5px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); font: 600 13px/1.2 var(--sans); }
+  #w-journey .jr-arrow { color: var(--coral); font: 700 12px/1 var(--sans); }
+  #w-journey .jr-stats { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0 0 12px; }
+  #w-journey .jr-stat b { font: 700 1.6rem/1 var(--serif); color: var(--accent); margin-right: 6px; }
+  #w-journey .jr-stat.risk b { color: var(--coral); }
+  #w-journey .jr-info h5 { margin: 0 0 6px; font: 700 14.5px/1.3 var(--sans); }
+  #w-journey .jr-info p, #w-journey .jr-info li { font-size: 15px; line-height: 1.5; }
+  #w-journey .jr-tag { display: inline-block; font: 700 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--coral); margin-bottom: 6px; }
+
+  #w-omics .om-list { display: grid; gap: 12px; margin: 0 0 14px; }
+  #w-omics .om-item { padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); }
+  #w-omics .om-item.ok { border-color: var(--green); background: var(--green-soft); }
+  #w-omics .om-item.no { border-color: var(--coral); background: var(--coral-soft); }
+  #w-omics .om-def { margin: 0 0 8px; font-size: 15px; line-height: 1.5; }
+  #w-omics .om-ex { margin: 8px 0 0; font-size: 14px; color: var(--ink-soft); }
+  #w-omics .om-ex[hidden] { display: none; }
+  #w-omics select { width: 100%; }
+</style>
+</head>
+<body data-ch="1" data-root="..">
+<div class="layout">
+<main class="chapter" id="main">
+
+  <header class="chapter-hero" id="top" data-num="1">
+    <p class="eyebrow">Part 1 · Chapter 1</p>
+    <h1>The Practice of Medicine</h1>
+    <p class="authors">The Editors</p>
+    <div class="hero-meta">
+      <span class="chip">⏱ ~45 min</span>
+      <span class="chip">1 figure</span>
+      <span class="chip">0 tables</span>
+      <span class="chip">3 interactives</span>
+      <a class="chip" href="#review">Flashcards &amp; quiz ↓</a>
+    </div>
+    <p class="hero-lede">Seventy years of scientific advances have transformed how physicians define, diagnose, treat and prevent disease — yet a trusting relationship between physician and patient still lies at the heart of effective care. This opening chapter sets out what it means to practise medicine well: the science, the art, and the duties that come with both.</p>
+  </header>
+
+  <ul class="objectives" aria-label="What you will be able to do">
+    <li>Define the <b>science</b> and the <b>art</b> of medicine and explain why the chapter holds both to be equally necessary.</li>
+    <li>Describe how history-taking, the physical examination and diagnostic studies fit together, including what to do with an isolated abnormal result or an incidental imaging finding.</li>
+    <li>Explain how team-based care, hospitalists and intensivists, handoffs, home hospital, guidelines, precision medicine and EMRs have reshaped practice — and the physician’s responsibilities within each.</li>
+    <li>Apply the chapter’s principles of the patient–physician relationship to informed consent, grave prognoses and professionalism.</li>
+    <li>Summarize the expanding frontiers (omics, globalization, the Internet, accountability, new technologies) and what they ask of the physician as perpetual student, citizen and teacher.</li>
+  </ul>
+
+  <div class="tldr">
+    <h2>The big ideas</h2>
+    <ol>
+      <li><b>Two principles outlast every advance:</b> the ultimate goal of medicine is to prevent disease and, when it occurs, to diagnose it early and treat it effectively; and a trusting patient–physician relationship lies at the heart of effective care.</li>
+      <li><b>Science is necessary but not sufficient.</b> The <em>art of medicine</em> — medical knowledge, intuition, experience and judgment — is as necessary as a sound scientific base, including for the precision medicine of the future.</li>
+      <li><b>History first; tests complement, never replace.</b> An experienced clinician can usually build a differential from the history alone. Every test has limitations; before ordering, ask whether the result will alter management and benefit the patient.</li>
+      <li><b>Care is now a team sport across many transitions.</b> Each handoff threatens continuity; the primary physician coordinates, and colleagues should talk directly, not only through the record.</li>
+      <li><b>Evidence and guidelines inform judgment, they do not replace it.</b> Only a fraction of clinical decisions rest on rigorous trial evidence; guidelines should be used without being accepted blindly or followed so rigidly that they constrain care inappropriately.</li>
+      <li><b>Patients are not “cases.”</b> Patients do not fail treatments; treatments fail to benefit patients. Informed consent, transparency about prognosis and a shift from cure to care when illness is terminal all flow from this.</li>
+      <li><b>Professionalism has a charter:</b> primacy of patient welfare, patient autonomy and social justice — backed by personal integrity, respect and compassion.</li>
+      <li><b>The physician is a perpetual student, a citizen and a teacher</b> (<i>doctor</i> from <i>docere</i>, “to teach”).</li>
+    </ol>
+  </div>
+
+  <!-- ============================================================ 1 -->
+  <section class="sec" id="enduring-values" data-toc="Enduring values">
+    <h2>Enduring values of the medical profession</h2>
+
+    <blockquote class="quote">No greater opportunity, responsibility, or obligation can fall to the lot of a human being than to become a physician. In the care of the suffering, [the physician] needs technical skill, scientific knowledge, and human understanding. Tact, sympathy, and understanding are expected of the physician, for the patient is no mere collection of symptoms, signs, disordered functions, damaged organs, and disturbed emotions. [The patient] is human, fearful, and hopeful, seeking relief, help, and reassurance.<cite><i>Harrison’s Principles of Internal Medicine</i>, 1950</cite></blockquote>
+
+    <h3>What has changed since 1950</h3>
+    <p>The practice of medicine has changed in significant ways since the first edition of this book was published in <b>1950</b>. Four forces have produced an explosion of scientific information that has <b>fundamentally changed the way physicians define, diagnose, treat and attempt to prevent disease</b> — and this growth continues at an accelerated pace:</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Force 1</span><h4>Molecular genetics</h4><p>The advent of molecular genetics.</p></div>
+      <div class="card"><span class="tag">Force 2</span><h4>Imaging</h4><p>Sophisticated new imaging techniques.</p></div>
+      <div class="card"><span class="tag">Force 3</span><h4>Robotics</h4><p>Robotics.</p></div>
+      <div class="card"><span class="tag">Force 4</span><h4>Bioinformatics &amp; IT</h4><p>Advances in bioinformatics and information technology.</p></div>
+    </div>
+    <p>The widespread use of <b>electronic medical records and the Internet</b> has also altered how physicians and other health care providers access and exchange information as a routine part of medical education and practice (<a href="#fig-1-1">Fig. 1-1</a>).</p>
+
+    <h3>Two key principles</h3>
+    <p>As physicians strive to integrate an ever-expanding body of scientific knowledge into everyday practice, it is critically important to remember two principles:</p>
+    <div class="compare">
+      <div><h4>1 · The ultimate goal</h4><p>To <b>prevent disease</b> and, when it occurs, to <b>diagnose it early</b> and <b>provide effective treatment</b>.</p></div>
+      <div><h4>2 · The heart of care</h4><p>Despite <b>70 years</b> of scientific advances since the first edition, a <b>trusting relationship between physician and patient</b> still lies at the heart of effective patient care.</p></div>
+    </div>
+
+    <figure class="fig" id="fig-1-1">
+      <img src="../assets/img/ch01/fig1-1.jpg" alt="Oil painting The Doctor by Luke Fildes (1891). In a dim cottage interior, a bearded Victorian physician in a dark suit sits leaning forward, chin resting on his hand, intently watching a very ill child who lies asleep across two chairs pushed together and padded with cushions. A lamp and bottles stand on a table at the left. In the shadows behind the bed, a man stands watching." width="528" height="361" loading="lazy">
+      <figcaption><b>Figure 1-1</b> <b><i>The Doctor</i> by Luke Fildes depicts the caring relationship</b> between this Victorian physician and a very ill child. Painted in 1891, the painting reflects the death of the painter’s young son from typhoid fever and was intended to reflect the compassionate care provided by the physician even when his tools were not able to influence the course of disease. <span class="src">(Source: History and Art Collection/Alamy Stock Photo.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">Why this picture opens the book</p><p>The caption says the physician’s tools were not able to influence the course of disease — and yet he is fully present, watching over the child. The chapter returns to this idea repeatedly: when technology cannot cure, the physician can still provide care (see <a href="#grave-prognoses">grave prognoses and death</a>, where “the goal of medicine must shift from cure to care”).</p></aside>
+    </figure>
+
+    <h3>Dates the chapter anchors on</h3>
+    <ol class="timeline">
+      <li><span class="when">1849–1919</span>William Osler, whose words close the chapter.</li>
+      <li><span class="when">1891</span>Luke Fildes paints <i>The Doctor</i> (Fig. 1-1).</li>
+      <li><span class="when">21 October 1925</span>Francis W. Peabody’s lecture at Harvard Medical School: “the secret of the care of the patient is in caring for the patient.”</li>
+      <li><span class="when">1950</span>First edition of <i>Harrison’s Principles of Internal Medicine</i>.</li>
+      <li><span class="when">“More than a century” ago</span>The Flexner Report transforms medical education.</li>
+      <li><span class="when">Spring 2003</span>Announcement of the complete sequencing of the human genome officially ushers in the genomic era.</li>
+      <li><span class="when">2009</span>Complete genome sequencing of H1N1 influenza virus.</li>
+      <li><span class="when">Early 2020</span>Even faster sequencing of COVID-19, leading to swift development and dissemination of safe and effective vaccines.</li>
+    </ol>
+  </section>
+
+  <!-- ============================================================ 2 -->
+  <section class="sec" id="science-art" data-toc="Science and art">
+    <h2>The science and art of medicine</h2>
+    <p><b>Deductive reasoning and applied technology</b> form the foundation for the approach and solution to many clinical problems. But skill with the most sophisticated laboratory technology and the latest therapeutic modality <b>alone does not make a good physician</b>.</p>
+
+    <h3>The science: what it now offers</h3>
+    <ul>
+      <li><b>A window into the body and the cell.</b> Extraordinary advances in biochemistry, cell biology, immunology and genomics, coupled with newly developed imaging techniques, provide a window into the most remote recesses of the body and allow access to the innermost parts of the cell.</li>
+      <li><b>Genes and single cells.</b> Revelations about the nature of genes and single cells have opened a portal for understanding physiology and unraveling the causes of disease. Researchers are deciphering how genes are regulated, and physicians increasingly learn how <b>subtle changes in many different genes, acting in an integrative contextual way</b>, can affect the function of cells and organisms.</li>
+      <li><b>Stem cells.</b> A new appreciation of their role in the renewal and repair of normal tissues, in the development of cancer and other disorders, and in the treatment of certain diseases.</li>
+      <li><b>Entirely new research areas</b> — the human microbiome, epigenetics, and noncoding RNAs as regulatory features of the genome — have become important for understanding both health and disease.</li>
+      <li><b>Vaccinology transformed.</b> Advances in vaccine platform technology and the use of <b>cryo-electron microscopy</b> for the structure-based design of vaccine immunogens resulted in the unprecedented speed and success with which <b>COVID-19 vaccines</b> were developed.</li>
+      <li><b>Information technology</b> enables interrogation of medical records from millions of individuals, yielding new insights into the etiology, characteristics, prognosis and stratification of many diseases.</li>
+      <li><b>“Big data,” machine learning and AI.</b> Very large data sets from omic analyses and the electronic medical record have created growing interest in machine learning and artificial intelligence for unbiased analyses that enhance clinical predictive accuracy.</li>
+      <li><b>Toward precision medicine.</b> With continued refinement of unique omic signatures coupled with nuanced clinical pathophenotypes, the profession moves ever closer to practical precision medicine.</li>
+    </ul>
+    <aside class="callout pitfall"><p class="callout-title">Artificial intelligence: learn its limits</p><p>The field of AI is expanding rapidly — <b>perhaps more rapidly than our understanding of how to use it optimally</b>. In the coming years it will be essential to learn the value and limitations of AI methods and <b>not abdicate decision-making entirely to a computer algorithm</b>.</p></aside>
+    <aside class="callout def"><p class="callout-title">Science of medicine</p><p>The knowledge gleaned from the <b><i>science of medicine</i></b> continues to enhance physicians’ understanding of complex pathologic processes and to provide new approaches to disease prevention, diagnosis and treatment.</p></aside>
+
+    <h3>The art: the judgments only a clinician can make</h3>
+    <p>When a patient poses challenging clinical problems, an effective physician must be able to:</p>
+    <ol class="steps">
+      <li><b>Identify the crucial elements</b>in a complex history and physical examination.</li>
+      <li><b>Order the appropriate tests</b>— laboratory, imaging and diagnostic.</li>
+      <li><b>Extract the key results</b>from densely populated computer screens to determine whether to treat or to “watch.”</li>
+    </ol>
+    <p>As the number of tests increases, so does the likelihood that some <b>incidental finding</b>, completely unrelated to the clinical problem at hand, will be uncovered. Two essential judgments a skilled clinician must make <b>many times each day</b>:</p>
+    <ul>
+      <li>Is this clinical clue worth pursuing, or should it be dismissed as a <b>“red herring”</b>?</li>
+      <li>Does a proposed test, preventive measure or treatment entail <b>a greater risk than the disease itself</b>?</li>
+    </ul>
+    <aside class="callout def"><p class="callout-title">Art of medicine</p><p>The combination of <b>medical knowledge, intuition, experience and judgment</b> defines the <b><i>art of medicine</i></b>. It is as necessary to the practice of medicine — and to the precision medicine of the future — as a sound scientific base, and as important for contemporary practice as it has been in earlier eras.</p></aside>
+
+    <div class="reveal" data-q="A colleague argues that with omic signatures and AI, the ‘art’ of medicine will soon be obsolete. Using the chapter, what is the counter-argument?">
+      <p>The chapter says the art of medicine is “as necessary to the practice of medicine <b>and the precision medicine of the future</b>” as a sound scientific base. More tests mean more incidental findings; someone must still decide which clues are red herrings and whether a test or treatment carries more risk than the disease. And with AI specifically, physicians must learn its limitations and not abdicate decision-making entirely to an algorithm.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 3 -->
+  <section class="sec" id="clinical-skills" data-toc="Clinical skills">
+    <h2>Clinical skills</h2>
+    <p>History, examination and tests are layered: the history usually generates the differential; the examination and tests narrow it or reveal the unexpected. Each layer has its own discipline.</p>
+
+    <h3 id="history-taking">History-taking</h3>
+    <p>The recorded history should include <b>all the facts of medical significance in the life of the patient</b>, with <b>recent events given the most attention</b>.</p>
+    <div class="cards two">
+      <div class="card"><span class="tag">Narrative</span><h4>Let the patient tell the story</h4><p>At some early point, patients should be given the opportunity to tell their own story <b>without frequent interruption</b> and, when appropriate, receive expressions of interest, encouragement and empathy. Any event, however trivial or seemingly irrelevant, may provide the key to solving the problem.</p></div>
+      <div class="card"><span class="tag">Review of systems</span><h4>Be methodical</h4><p>A methodical review of systems elicits features of an underlying disease that might not be mentioned in the patient’s narrative.</p></div>
+      <div class="card"><span class="tag">Listening</span><h4>Read how symptoms are described</h4><p>An informative history is more than an orderly listing of symptoms. Inflections of voice, facial expression, gestures and attitude (“body language”) may offer clues to the patient’s perception of and reaction to the symptoms.</p></div>
+      <div class="card"><span class="tag">Corroboration</span><h4>Check the facts</h4><p>Patients vary considerably in medical sophistication and ability to recall facts, so the reported history should be <b>corroborated whenever possible</b>.</p></div>
+      <div class="card"><span class="tag">Social history</span><h4>Context and practicalities</h4><p>Gives insight into the types of diseases that should be considered and identifies practical considerations for subsequent management.</p></div>
+      <div class="card"><span class="tag">Family history</span><h4>More than rare genetics</h4><p>Identifies rare genetic disorders or common exposures, and often reveals risk factors for common disorders — <b>coronary heart disease, hypertension, autoimmunity, certain cancers and asthma</b>. A thorough family history may require input from <b>multiple relatives</b> for completeness and accuracy.</p></div>
+    </div>
+    <aside class="callout key"><p class="callout-title">The history usually makes the diagnosis</p><p>An experienced clinician can usually formulate a relevant <b>differential diagnosis from the history alone</b>, using the physical examination and diagnostic tests to narrow the list or reveal unexpected findings that lead to more focused inquiry.</p></aside>
+    <h4>The history is also where the relationship begins</h4>
+    <p>The very act of eliciting the history is an opportunity to establish or enhance a unique bond that can form the basis for a good patient–physician relationship. It helps the physician appreciate:</p>
+    <ul>
+      <li>the patient’s view of the illness;</li>
+      <li>the patient’s expectations of the physician and the health care system;</li>
+      <li>the financial and social implications of the illness for the patient.</li>
+    </ul>
+    <p>Patients who feel comfortable with the physician offer more complete information, so <b>putting the patient at ease</b> contributes substantially to an adequate history.</p>
+    <aside class="callout pitfall"><p class="callout-title">Don’t rush the encounter</p><p>Current settings may impose time constraints, but a hurried approach may lead patients to believe that what they are relating is not important to the physician — and as a result they may <b>withhold relevant information</b>.</p></aside>
+    <aside class="callout key"><p class="callout-title">Confidentiality</p><p>The confidentiality of the patient–physician relationship <b>cannot be overemphasized</b>.</p></aside>
+
+    <h3 id="physical-exam">Physical examination</h3>
+    <p><b>Purpose:</b> to identify physical signs of disease. These objective indications gain significance when they <b>confirm a functional or structural change already suggested by the history</b>. At times, however, physical signs may be the <b>only evidence of disease</b> and may not have been suggested by the history.</p>
+    <h4>How to examine</h4>
+    <ul>
+      <li><b>Methodical and thorough</b>, with consideration for the patient’s <b>comfort and modesty</b>.</li>
+      <li>Although the history often directs attention to the diseased organ or part, the examination of a <b>new patient must extend from head to toe</b> in an objective search for abnormalities or other diagnostic clues.</li>
+      <li><b>Record findings at the time they are elicited</b> — not hours later, when they are subject to the distortions of memory (the same applies to the history).</li>
+      <li><b>Repeat</b> the examination as frequently as the clinical situation warrants, because physical findings can change with time.</li>
+    </ul>
+    <h4>How the skill is learned</h4>
+    <ul>
+      <li>Under <b>direct observation of experienced clinicians</b>; even highly experienced clinicians benefit from ongoing <b>coaching and feedback</b>.</li>
+      <li><b>Simulation laboratories and standardized patients</b> play an increasingly important role in developing clinical skills.</li>
+      <li>Skill is acquired with experience, but it is not merely technique: detecting <b>a few scattered petechiae, a faint diastolic murmur or a small mass in the abdomen</b> needs keen eyes, ears and fingers <i>and</i> <b>a mind alert to those findings</b>.</li>
+    </ul>
+    <h4>Why still examine when tests are so sensitive?</h4>
+    <div class="compare">
+      <div><h4>The temptation</h4><ul>
+        <li>Many highly sensitive tests are available (particularly imaging), so it may be tempting to place less emphasis on the examination.</li>
+        <li>Some criticize physical diagnosis for perceived low specificity and sensitivity.</li>
+        <li>Many patients are seen by consultants only after a series of tests have been done and the results are known.</li>
+      </ul></div>
+      <div><h4>The chapter’s answer</h4><ul>
+        <li>Important clinical findings may have <b>escaped detection by diagnostic tests</b>.</li>
+        <li>A thorough, thoughtful examination may <b>render a laboratory finding unimportant</b> (e.g., certain echocardiographic regurgitant lesions).</li>
+        <li>A hands-on examination is an opportunity for <b>communication</b> and may have <b>reassuring effects</b> that foster the patient–physician relationship.</li>
+      </ul></div>
+    </div>
+
+    <h3 id="diagnostic-studies">Diagnostic studies</h3>
+    <p>Physicians rely increasingly on laboratory and imaging tests, but this <b>does not relieve the physician of the responsibility of carefully observing and examining the patient</b>.</p>
+    <aside class="callout pitfall"><p class="callout-title">The “aura of certainty”</p><p>By virtue of their apparent precision, tests often gain an aura of certainty <b>regardless of the fallibility</b> of (1) the tests themselves, (2) the instruments used, and (3) the individuals performing or interpreting them. It is essential to appreciate their limitations — and to weigh the <b>expense</b> of laboratory procedures against the <b>value of the information</b> they are likely to provide.</p></aside>
+
+    <h4>Test batteries</h4>
+    <p>Single laboratory tests are rarely ordered. Physicians generally request <b>“batteries”</b> of multiple tests, which often prove useful and can be performed with a <b>single specimen at relatively low cost</b>.</p>
+    <div class="cards two">
+      <div class="card"><span class="tag">Pattern clue</span><h4>Abnormal hepatic function</h4><p>May provide the clue to nonspecific symptoms such as generalized weakness and increased fatigability, suggesting a diagnosis of <b>chronic liver disease</b>.</p></div>
+      <div class="card"><span class="tag">Single-value clue</span><h4>Elevated serum calcium</h4><p>Sometimes a single abnormality points to a particular disease — here, <b>hyperparathyroidism</b>.</p></div>
+    </div>
+
+    <h4>Screening tests</h4>
+    <p>The thoughtful use of screening tests (e.g., measurement of <b>low-density lipoprotein cholesterol</b>) may allow early intervention to prevent disease (<a href="ch06.html">Chap. 6</a>). Screening tests are <b>most informative</b> when:</p>
+    <ul>
+      <li>they are directed toward <b>common diseases</b>, and</li>
+      <li>their results indicate <b>whether other potentially useful — but often costly — tests or interventions are needed</b>.</li>
+    </ul>
+    <div class="compare">
+      <div><h4>On the one hand…</h4><p>Biochemical measurements, together with simple determinations such as <b>routine serum chemistries, blood counts and urinalysis</b>, often provide a major clue to the presence of a pathologic process.</p></div>
+      <div><h4>On the other hand…</h4><p>The physician must learn to evaluate occasional screening-test abnormalities that <b>do not necessarily connote significant disease</b>. Because so many tests are done routinely, it is not unusual for one or two values to be slightly outside the normal range or to reflect physiologic variation.</p></div>
+    </div>
+    <p><b>The isolated abnormal result in a well person</b> — the chapter’s approach:</p>
+    <ol class="steps">
+      <li><b>Don’t launch an in-depth workup</b>An in-depth workup after an isolated laboratory abnormality in a person who is otherwise well is often wasteful and unproductive.</li>
+      <li><b>Repeat the test</b>Even if there is no reason to suspect an underlying illness, tests yielding abnormal results ordinarily are repeated to rule out laboratory error.</li>
+      <li><b>If confirmed, interpret in context</b>Consider its potential significance in the context of the patient’s condition and other test results.</li>
+    </ol>
+
+    <h4>Imaging</h4>
+    <p>Imaging studies keep improving, with greater sensitivity and specificity, and provide remarkably detailed anatomic information that can be pivotal in decision-making. <b>MRI, CT, ultrasonography, a variety of isotopic scans and positron emission tomography (PET)</b> have supplanted older, more invasive approaches and opened new diagnostic vistas.</p>
+    <div class="compare">
+      <div><h4>Why it is tempting to order a battery</h4><ul>
+        <li>Their capabilities and the rapidity with which they can lead to a diagnosis.</li>
+        <li>All physicians have had experiences in which imaging revealed findings that led to an unexpected diagnosis.</li>
+      </ul></div>
+      <div><h4>Why restraint matters</h4><ul>
+        <li>Patients must <b>endure</b> each of these tests.</li>
+        <li>The added <b>cost</b> of unnecessary testing is substantial.</li>
+        <li>Investigating an unexpected abnormal finding may lead to an <b>iatrogenic complication</b> or to the diagnosis of an <b>irrelevant or incidental problem</b>.</li>
+      </ul></div>
+    </div>
+    <aside class="callout key"><p class="callout-title">The question to ask before every test</p><p>A skilled physician uses these powerful tools judiciously, <b>always considering whether the results will alter management and benefit the patient</b>.</p></aside>
+
+    <div class="reveal" data-q="A cardiology consultant receives a referral with an echocardiogram already reporting a regurgitant lesion. Why should they still examine the patient carefully?">
+      <p>Because important clinical findings may have escaped detection by tests, and a thorough, thoughtful examination may <b>render a laboratory finding unimportant</b> — the chapter gives “certain echocardiographic regurgitant lesions” as its example. The hands-on examination also builds communication and reassurance.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 4 -->
+  <section class="sec" id="team-care" data-toc="Teams, settings and stress">
+    <h2>Management of patient care: teams, settings and the stress of illness</h2>
+
+    <h3 id="team-based-care">Team-based care</h3>
+    <p>Medical practice has long involved teams — physicians with nurses and, more recently, with <b>physician assistants and nurse practitioners</b>. Advances in medicine have increased our ability to manage very complex situations (e.g., <b>intensive care units [ICUs], bone marrow transplantation</b>) and have <b>shifted the burden of disease toward chronic illnesses</b>.</p>
+    <ul>
+      <li>A patient with multiple chronic diseases may be cared for by <b>several specialists as well as a primary care physician</b>.</li>
+      <li>In hospital, care may involve <b>multiple consultants</b> along with the primary admitting physician.</li>
+    </ul>
+    <aside class="callout key"><p class="callout-title">The record is necessary but not sufficient</p><p>Communication through the medical record is not enough, particularly with complex problems or difficult decisions about the optimal management plan. Physicians should optimally <b>meet face-to-face or by phone</b> to ensure clear communication and thoughtful planning.</p></aside>
+    <ul>
+      <li>Patients often receive or perceive <b>different messages</b> from various providers — attempts should be made to provide <b>consistency</b> among these messages.</li>
+      <li>Management plans and treatment options should be outlined <b>succinctly and clearly</b> for the patient.</li>
+    </ul>
+    <h4>Allied health professions</h4>
+    <p>A hospitalized patient may encounter <b>physical therapists, pharmacists, respiratory therapists, radiology technicians, social workers, dieticians and transport personnel</b> (among others) in addition to physicians and nurses. Each contributes to clinical care <i>and</i> to the patient’s experience of the health care system. In the outpatient setting, <b>disease screening and chronic disease management</b> are often carried out by nurses, physician assistants or other allied health professionals.</p>
+    <aside class="callout pearl"><p class="callout-title">Make the team legible</p><p>Team roles can be confusing for patients. Within reason, providers should <b>introduce themselves, explain their role, and wear nametags</b> or other identifying information.</p></aside>
+    <h4>Implications for culture and training</h4>
+    <ul>
+      <li>Team-based care has important implications for medical culture, student and resident training, and the organization of health care systems.</li>
+      <li>Despite diversity in training, skills and responsibilities, <b>common values</b> need to be espoused and reinforced; many medical schools now teach <b>interprofessional teamwork</b>.</li>
+      <li><b>Effective communication is inevitably the most challenging aspect</b> of team-based care. Electronic devices (medical records, apps, text messages) help, but it is vitally important to <b>balance efficiency with taking the time to speak directly with colleagues</b>.</li>
+    </ul>
+
+    <h3 id="inpatient-outpatient">The dichotomy of inpatient and outpatient internal medicine</h3>
+    <p>The hospital environment has undergone sweeping changes over the past few decades. Emergency departments and critical care units have evolved to manage critically ill patients, allowing them to <b>survive formerly fatal conditions</b>. In parallel, there is increasing pressure to <b>reduce length of stay</b> and manage complex disorders as <b>outpatients</b>.</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Driver</span><h4>Cost</h4><p>Efforts to reduce costs.</p></div>
+      <div class="card"><span class="tag">Driver</span><h4>New outpatient technology</h4><p>Imaging; percutaneous infusion catheters for long-term antibiotics or nutrition; minimally invasive surgical procedures.</p></div>
+      <div class="card"><span class="tag">Driver</span><h4>Evidence</h4><p>Outcomes often are improved by reducing inpatient hospitalization.</p></div>
+      <div class="card"><span class="tag">Tool</span><h4>Telehealth</h4><p>Telehealth and remote monitoring can enhance connectivity with patients and reduce clinic or hospital visits.</p></div>
+    </div>
+    <h4>Levels of care and the new specialists</h4>
+    <p>Beyond traditional medical beds, hospitals now encompass distinct levels of care: the <b>emergency department, procedure rooms, overnight observation units, critical care units and palliative care units</b>. This differentiation has led to <b>new specialties</b> (e.g., emergency medicine and end-of-life care) and to in-hospital care by hospitalists and intensivists.</p>
+    <div class="compare">
+      <div><h4>Hospitalists</h4><p>Most are <b>board-certified internists</b> who bear primary responsibility for hospitalized patients and whose work is <b>limited entirely to the hospital setting</b>. Because shorter stays mean most patients receive only acute care in hospital, and inpatient medicine is increasingly complex, an internist with specific training, skills and experience in the hospital environment is extremely beneficial.</p></div>
+      <div><h4>Intensivists</h4><p><b>Board-certified physicians further certified in critical care medicine</b>, who direct and provide care for very ill patients in critical care units.</p></div>
+    </div>
+    <h4>Handoffs: where continuity is lost</h4>
+    <p>An important challenge in internal medicine today is to ensure continuity of communication and information flow between the patient’s <b>primary care physician</b> and those in charge of <b>hospital care</b>. This is frequently complicated by patient <b>“handoffs”</b> — transitions:</p>
+    <ul>
+      <li>from the outpatient to the inpatient environment;</li>
+      <li>from the critical care unit to a general medicine floor;</li>
+      <li>from a medical to a surgical service and vice versa;</li>
+      <li>from the hospital to the recently developed <b>“home hospital”</b> setting (for select patients with adequate home support);</li>
+      <li>from the hospital or home hospital to the outpatient environment.</li>
+    </ul>
+
+    <div class="widget" id="w-journey">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Follow one patient through the system</h4></div>
+      <div class="w-body">
+        <p class="w-note"><b>Teaching point:</b> every move between settings is a handoff, and each one tests the continuity of communication the chapter asks for. Build a patient’s path by choosing where they go next; the panel shows what the chapter says about each setting and transition.</p>
+        <noscript><p>This interactive needs JavaScript. The transitions it models are listed directly above.</p></noscript>
+      </div>
+    </div>
+
+    <h4>The primary physician as coordinator</h4>
+    <p>The involvement of many providers across these transitions can <b>threaten the traditional one-to-one relationship</b> between patient and primary care physician. Patients can benefit greatly from effective collaboration — but it is <b>the duty of the patient’s principal or primary physician to coordinate these collaborations and provide cohesive guidance</b> through an illness. To do so, primary care physicians must:</p>
+    <ol class="steps">
+      <li><b>Know the team</b>Be familiar with the techniques, skills and objectives of the specialist physicians and allied health professionals who care for their patients in hospital.</li>
+      <li><b>Bring the patient the best of medicine</b>Ensure that patients benefit from scientific advances and specialists’ expertise, both in and out of hospital.</li>
+      <li><b>Explain the specialists’ role</b>Reassure patients that they are in the hands of physicians best trained to manage their current illness.</li>
+      <li><b>Stay involved</b>Assure patients and families that decisions are being made <i>in consultation with</i> these specialists.</li>
+    </ol>
+    <aside class="callout def"><p class="callout-title">Medical home</p><p>An evolving concept that incorporates <b>team-based primary care with subspecialty care</b> in a cohesive environment that ensures <b>smooth transitions of care</b>.</p></aside>
+
+    <h3 id="acute-stress">Mitigating the stress of acute illness</h3>
+    <p>Few people are prepared for a new diagnosis of <b>cancer</b> or anticipate a <b>myocardial infarction, stroke or major accident</b>. The care of a frightened or distraught patient is confounded by these understandable responses to life-threatening events.</p>
+    <aside class="callout key"><p class="callout-title">How to reduce the shock</p><p>Provide information in a <b>clear, calm, consistent and reassuring</b> manner. Often, information and reassurance <b>need to be repeated</b>.</p></aside>
+    <h4>The hospital through the patient’s eyes</h4>
+    <p>For the typical patient, emergency rooms, operating rooms, ICUs and general medical floors are an intimidating and often frightening environment. Hospitalized patients:</p>
+    <ul>
+      <li>are surrounded by air jets, buttons and glaring lights;</li>
+      <li>are invaded by tubes and wires;</li>
+      <li>are beset by numerous members of the health care team — hospitalists, specialists, nurses, nurses’ aides, physician assistants, social workers, technologists, physical therapists, medical students, house officers, attending and consulting physicians, and many others;</li>
+      <li>may be transported to special laboratories and imaging facilities with blinking lights, strange sounds and unfamiliar personnel;</li>
+      <li>may be left unattended at times;</li>
+      <li>may have to share a room with other patients who have their own health problems.</li>
+    </ul>
+    <aside class="callout pitfall"><p class="callout-title">Delirium risk</p><p>The additive effects of <b>an acute illness, an unfamiliar environment, multiple medications and sleep deprivation</b> can lead to confusion or delirium, <b>especially in older hospitalized patients</b>.</p></aside>
+    <p>Physicians who appreciate the hospital experience from the patient’s perspective, and who guide and comfort the patient through it, may make a stressful situation more tolerable and <b>enhance the chances of optimal recovery</b>.</p>
+    <aside class="callout note"><p class="callout-title">Home-hospital care</p><p>An attempt to improve the patient experience during <b>uncomplicated acute illness</b> by providing care in the familiar surroundings of home — mitigating the stress of conventional hospitalization and <b>shortening recovery times</b>.</p></aside>
+  </section>
+
+  <!-- ============================================================ 5 -->
+  <section class="sec" id="decisions" data-toc="Decisions, guidelines, outcomes">
+    <h2>Decision-making, guidelines, precision medicine and outcomes</h2>
+
+    <h3 id="decision-making">Medical decision-making</h3>
+    <p>A fundamental responsibility of the physician, occurring at <b>each stage</b> of the diagnostic and therapeutic process: ordering additional tests, requesting consultations, deciding on treatment and predicting prognosis. It requires an in-depth understanding of the <b>pathophysiology and natural history</b> of disease.</p>
+    <ul>
+      <li><b>The differential diagnosis</b> needs a broad knowledge base <i>and</i> the ability to assess the <b>relative probabilities</b> of various diseases for a given patient.</li>
+      <li><b>The scientific method</b> — hypothesis formulation and data collection — is essential to accepting or ruling out a diagnosis.</li>
+      <li><b>It is iterative:</b> as new information or test results arrive, the group of diseases being considered is contracted or expanded appropriately.</li>
+    </ul>
+    <div class="compare">
+      <div><h4>Evidence-based medicine</h4><ul>
+        <li>Whenever possible, decisions should be evidence-based — using rigorously designed clinical trials or objective comparisons of diagnostic tests.</li>
+        <li>An increasingly important part of routine practice; has led to many useful practice guidelines.</li>
+      </ul></div>
+      <div><h4>Anecdotal experience</h4><ul>
+        <li>Stands in sharp contrast to EBM and is <b>often biased</b>.</li>
+        <li>Unless attuned to larger, objective studies, even the most experienced physicians can be influenced unduly by <b>recent encounters with selected patients</b>.</li>
+      </ul></div>
+    </div>
+    <aside class="callout pitfall"><p class="callout-title">The limits of the evidence base</p><p>Only <b>a fraction</b> of the many decisions in clinical practice rest on rigorous clinical trial evidence; other guideline recommendations are therefore predicated on <b>expert consensus and weaker evidentiary support</b>.</p></aside>
+    <p>So, EBM notwithstanding, much decision-making still relies on <b>good clinical judgment</b> — an attribute difficult to quantify or even to assess qualitatively. Physicians use knowledge and experience to weigh known factors along with the <b>inevitable uncertainties</b>, then make a sound judgment; this synthesis matters most <b>when a relevant evidence base is not available</b>.</p>
+    <h4>Quantitative tools that help synthesize information (<a href="ch04.html">Chap. 4</a>)</h4>
+    <div class="cards">
+      <div class="card"><span class="tag">Tool</span><h4>Diagnostic tests</h4><p>Reduce uncertainty about an individual’s diagnosis or prognosis and help decide how best to manage the condition. The battery of tests <b>complements</b> the history and physical examination.</p></div>
+      <div class="card"><span class="tag">Tool</span><h4>Bayes’ theorem</h4><p>The probability of an event predicated on prior knowledge of conditions possibly related to the event.</p></div>
+      <div class="card"><span class="tag">Tool</span><h4>Multivariate statistical models</h4><p>Combine multiple pieces of information (discussed in Chap. 4).</p></div>
+    </div>
+    <aside class="callout def"><p class="callout-title">Test accuracy</p><p>The accuracy of a test is ascertained by its <dfn data-tip="True-positive rate">sensitivity</dfn> (true-positive rate) and <dfn data-tip="True-negative rate">specificity</dfn> (true-negative rate), as well as the <b>predictive value of a positive and a negative result</b>. See <a href="ch04.html">Chap. 4</a> for a fuller discussion of decision-making in clinical medicine.</p></aside>
+
+    <h3 id="practice-guidelines">Practice guidelines</h3>
+    <p>Many professional organizations and government agencies have developed formal clinical-practice guidelines to help physicians and other caregivers make diagnostic and therapeutic decisions that are <b>evidence-based, cost-effective and most appropriate</b> to a particular patient and clinical situation. As the evidence base grows, guidelines provide a useful framework for managing patients with particular diagnoses or symptoms.</p>
+    <div class="compare">
+      <div><h4>What guidelines protect</h4><ul>
+        <li><b>Patients</b> — particularly those with inadequate health care benefits — from receiving substandard care.</li>
+        <li><b>Conscientious caregivers</b> from inappropriate charges of malpractice.</li>
+        <li><b>Society</b> from the excessive costs of overuse of medical resources.</li>
+      </ul></div>
+      <div><h4>Caveats</h4><ul>
+        <li>They tend to <b>oversimplify</b> the complexities of medicine.</li>
+        <li>Groups with different perspectives may issue <b>divergent recommendations</b> — even on issues as basic as screening women by <b>mammography</b> or men with serum <b>prostate-specific antigen (PSA)</b> measurements.</li>
+        <li>As the term implies, guidelines do not — and cannot be expected to — account for the <b>uniqueness of each individual and their illness</b>.</li>
+      </ul></div>
+    </div>
+    <aside class="callout key"><p class="callout-title">The physician’s challenge</p><p>Integrate the useful recommendations offered by experts into practice <b>without accepting them blindly or being inappropriately constrained by them</b>.</p></aside>
+
+    <h3 id="precision-medicine">Precision medicine</h3>
+    <aside class="callout def"><p class="callout-title">Precision (personalized) medicine</p><p>The growing recognition that diseases once lumped together can be further <b>stratified</b> on genetic, biomarker, phenotypic and/or psychosocial characteristics that distinguish a given patient from others with similar clinical presentations. The goal: <b>target therapies more specifically</b> to improve outcomes for the individual and <b>minimize unnecessary side effects</b> for those less likely to respond.</p></aside>
+    <div class="compare">
+      <div><h4>Clinical practice guidelines</h4><p>Usually developed for <b>populations</b> of patients or a particular diagnosis (e.g., hypertension, thyroid nodule).</p></div>
+      <div><h4>Precision medicine — their evolution</h4><p>As the pathobiology, prognosis and treatment responses of <b>subgroups</b> within these diagnoses become better understood (through refined genomic analysis or enhanced deep phenotyping), guidelines incorporate progressively more refined recommendations for individuals within those subgroups.</p></div>
+    </div>
+    <ul>
+      <li>Best illustrated for <b>cancers</b> in which genetic testing predicts responses (or the lack thereof) to <b>targeted therapies</b> (Chap. 78).</li>
+      <li><b>Biomarkers</b>, including specific genetic alterations, increasingly define subsets of disease more precisely and identify therapies tailored to the cellular pathobiology; effective management often relies on detecting biomarker expression.</li>
+      <li>The validity of such tests is certified by the <b>U.S. Food and Drug Administration</b> based on clinical-trial data.</li>
+      <li>Similar applications are anticipated in <b>pharmacogenomics, immunologic disorders</b> and diseases in which biomarkers can predict treatment responses. See <a href="ch05.html">Chap. 5</a>.</li>
+    </ul>
+
+    <h3 id="outcomes">Evaluation of outcomes</h3>
+    <p>Clinicians generally judge an intervention by <b>objective, readily measurable parameters</b>. These may oversimplify, because patients often present with a major problem against <b>multiple complicating background illnesses</b>.</p>
+    <aside class="callout case"><p class="callout-title">The chapter’s example</p><p>A patient presents with <b>chest pain and cardiac ischemia</b>, but with a background of <b>chronic obstructive pulmonary disease and renal insufficiency</b>. For this reason, outcome measures such as <b>mortality, length of hospital stay or readmission rates</b> are typically <b>risk-adjusted</b>.</p></aside>
+    <aside class="callout key"><p class="callout-title">Why patients come</p><p>Patients usually seek medical attention for <b>subjective reasons</b>: to obtain relief from pain, to preserve or regain function, and to enjoy life. The practice of medicine requires consideration and integration of <b>both objective and subjective outcomes</b>.</p></aside>
+    <p>Components of a patient’s <b>health status or quality of life</b> can include:</p>
+    <div class="cards">
+      <div class="card"><h4>Bodily comfort</h4></div>
+      <div class="card"><h4>Capacity for physical activity</h4></div>
+      <div class="card"><h4>Personal and professional function</h4></div>
+      <div class="card"><h4>Sexual function</h4></div>
+      <div class="card"><h4>Cognitive function</h4></div>
+      <div class="card"><h4>Overall perception of health</h4></div>
+    </div>
+    <p>Each domain can be assessed through <b>structured interviews or specially designed questionnaires</b>, giving useful parameters for judging patients’ subjective views of their disabilities and responses to treatment, particularly in <b>chronic illness</b>.</p>
+    <h4>Patient experience data</h4>
+    <ul>
+      <li>Many health systems use survey and patient-feedback data to assess qualitative features such as <b>patient satisfaction, access to care, and communication</b> with nurses and physicians.</li>
+      <li>In the United States, <b>HCAHPS</b> (Hospital Consumer Assessment of Healthcare Providers and Systems) surveys are used by many systems and are <b>publicly reported</b>.</li>
+      <li><b>Social media</b> is also used to assess feedback in real time and to share patient experiences, potentially enriching information available for medical decisions.</li>
+    </ul>
+    <div class="reveal" data-q="Two hospitals report 30-day mortality after admission for chest pain with ischemia. Hospital A’s raw rate is higher. Why might comparing raw rates mislead, and what else should be measured?">
+      <p>Patients present with a major problem in the context of complicating background illnesses (the chapter’s example: COPD and renal insufficiency), so outcome measures like mortality, length of stay and readmissions are typically <b>risk-adjusted</b>. And objective measures alone miss why patients seek care — relief of pain, function, enjoying life — so <b>subjective outcomes</b> (quality-of-life domains, patient-experience surveys such as HCAHPS) belong in the picture too.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 6 -->
+  <section class="sec" id="safety-emr" data-toc="Errors and EMRs">
+    <h2>Errors in the delivery of health care and electronic medical records</h2>
+
+    <h3 id="errors">Errors in the delivery of health care</h3>
+    <p>A series of reports from the <b>Institute of Medicine</b> (now the <b>National Academy of Medicine [NAM]</b>) called for an ambitious agenda to reduce medical error rates and improve patient safety by designing and implementing <b>fundamental changes in health care systems</b> (<a href="ch07.html">Chap. 7</a>).</p>
+    <div class="compare">
+      <div><h4>The organization’s responsibility</h4><p>Hospitals and health care organizations must <b>develop systems to reduce risk and ensure patient safety</b>.</p></div>
+      <div><h4>The physician’s responsibility</h4><p>Whatever the situation, use powerful therapeutic measures <b>wisely</b>, with due regard for their beneficial actions, potential dangers and cost.</p></div>
+    </div>
+    <h4>Hazards and the system fixes the chapter names</h4>
+    <div class="cards two">
+      <div class="card"><span class="tag">Medication errors</span><h4>Ordering systems</h4><p>Reduced by ordering systems that rely on electronic processes or, when electronic options are not available, that <b>eliminate misreading of handwriting</b>, or that <b>highlight important drug interactions</b>.</p></div>
+      <div class="card"><span class="tag">Nosocomial infections</span><h4>Infection control</h4><p>Complications minimized by infection control systems, <b>enforcement of hand-washing protocols</b> and careful <b>oversight of antibiotic use</b>.</p></div>
+      <div class="card"><span class="tag">Central lines &amp; urinary catheters</span><h4>Standardized protocols</h4><p>Central-line infection rates and catheter-associated urinary tract infections have been <b>dramatically reduced</b> at many centers by careful adherence of trained personnel to standardized protocols for <b>introducing, maintaining and removing</b> central lines and urinary catheters.</p></div>
+      <div class="card"><span class="tag">Surgery</span><h4>Protocols and checklists</h4><p>Rates of <b>surgical infection and wrong-site surgery</b> can be reduced by standardized protocols and checklists.</p></div>
+      <div class="card"><span class="tag">Falls</span><h4>Sedation and assistance</h4><p>Minimized by <b>judicious use of sedatives</b> and appropriate assistance with <b>bed-to-chair and bed-to-bathroom</b> transitions.</p></div>
+      <div class="card"><span class="tag">Net effect</span><h4>Lives saved</h4><p>Taken together, these and other measures are <b>saving thousands of lives each year</b>.</p></div>
+    </div>
+
+    <h3 id="emr">Electronic medical records</h3>
+    <p>Computers and information technology now play central roles in medicine, including efforts to reduce errors. Laboratory data are accessed <b>almost universally</b> through computers. Many centers have <b>EMRs, computerized order entry and bar-coded tracking of medications</b>; some systems are interactive, sending reminders or warning of potential errors.</p>
+    <div class="compare">
+      <div><h4>What EMRs offer</h4><ul>
+        <li>Rapid access to information invaluable for quality and safety: relevant data, historical and clinical information, imaging studies, laboratory results and medication records.</li>
+        <li>Data to <b>monitor and reduce unnecessary variations in care</b>.</li>
+        <li><b>Real-time information</b> about processes of care and clinical outcomes.</li>
+        <li>Ready access to past medical history, imaging, laboratory data and consultant notes.</li>
+        <li>Ideally, records transfer easily across the health care system — but <b>technological limitations and concerns about privacy and cost</b> still limit broad-based use in many settings.</li>
+      </ul></div>
+      <div><h4>What EMRs cost</h4><ul>
+        <li>Can create <b>distance between physician and patient</b> if care is not taken to preserve face-to-face contact.</li>
+        <li>Require training and time for data entry; many providers spend significant time generating structured data and meeting <b>billing requirements</b>.</li>
+        <li>Pressure to take short cuts such as <b>“cutting and pasting”</b> earlier notes into the daily record, <b>increasing the risk of errors</b>.</li>
+        <li>Structure information in a way that <b>disrupts the traditional narrative flow</b> across time and among providers.</li>
+        <li>The effort, time and attention needed have led to <b>growing physician dissatisfaction</b>, lessening professional and personal well-being.</li>
+      </ul></div>
+    </div>
+    <p>The frustrating features must be weighed against the advantages. Clearly, this is an area of daily practice that <b>requires improvement</b> — both for safe, optimal care and for physician wellness.</p>
+    <aside class="callout key"><p class="callout-title">IT is a tool</p><p>Information technology is <b>merely a tool and can never replace the clinical decisions best made by the physician</b>. Clinical knowledge and an understanding of the patient’s needs, supplemented by quantitative tools, still represent the best approach to decision-making.</p></aside>
+  </section>
+
+  <!-- ============================================================ 7 -->
+  <section class="sec" id="relationship" data-toc="Patient–physician relationship">
+    <h2>The patient–physician relationship</h2>
+    <blockquote class="quote">The significance of the intimate personal relationship between physician and patient cannot be too strongly emphasized, for in an extraordinarily large number of cases both the diagnosis and treatment are directly dependent on it. One of the essential qualities of the clinician is interest in humanity, for the secret of the care of the patient is in caring for the patient.<cite>Francis W. Peabody, October 21, 1925, Lecture at Harvard Medical School</cite></blockquote>
+    <p>Physicians must never forget that patients are individuals with problems that all too often <b>transcend their physical complaints</b>. They are not “cases” or “admissions” or “diseases.” This matters particularly in an era of high technology.</p>
+    <aside class="callout key"><p class="callout-title">Reframe the language</p><p><b>Patients do not fail treatments; treatments fail to benefit patients.</b></p></aside>
+    <div class="compare">
+      <div><h4>Do</h4><ul>
+        <li>Instill confidence and offer reassurance (most patients are anxious and fearful).</li>
+        <li>Combine a professional attitude with <b>warmth and openness</b> — this alleviates anxiety and encourages patients to share all aspects of their history.</li>
+        <li>Show <b>empathy and compassion</b> — the essential features of a caring physician.</li>
+        <li>Consider the setting of the illness: the patient’s <b>familial, social and cultural</b> backgrounds.</li>
+      </ul></div>
+      <div><h4>Never come across as</h4><ul>
+        <li>arrogant</li>
+        <li>patronizing</li>
+        <li>impatient</li>
+        <li>hurried</li>
+      </ul></div>
+    </div>
+    <aside class="callout def"><p class="callout-title">The ideal relationship rests on three things</p><p>(1) <b>Thorough knowledge of the patient</b>, (2) <b>mutual trust</b>, and (3) <b>the ability to communicate</b>.</p></aside>
+
+    <h3 id="informed-consent">Informed consent</h3>
+    <p>Two fundamental principles of medical ethics — act in the <b>patient’s best interest</b> and respect the <b>patient’s autonomy</b> — are both reflected in informed consent. Patients sign consent forms for most diagnostic or therapeutic procedures, but many have limited medical knowledge and must rely on their physicians for advice.</p>
+    <ol class="steps">
+      <li><b>Communicate clearly</b>In a clear and understandable manner.</li>
+      <li><b>Discuss all alternatives</b>Fully discuss the alternatives for care, and explain the <b>risks, benefits and likely consequences of each</b>.</li>
+      <li><b>Ensure understanding</b>The physician is responsible for ensuring the patient <b>thoroughly understands</b> these risks and benefits; <b>encouraging questions</b> is an important part.</li>
+      <li><b>Repeat as needed</b>It may be necessary to go over certain issues more than once. <i>“This is the very definition of informed consent.”</i></li>
+    </ol>
+    <ul>
+      <li>Complete, clear explanation can greatly mitigate the <b>fear of the unknown</b> that commonly accompanies hospitalization.</li>
+      <li>Understanding is often enhanced by <b>repeatedly discussing the issues</b> in an unthreatening, supportive way and answering new questions as they arise; continuing efforts to educate the patient are essential.</li>
+      <li>Patients are frequently inhibited from understanding by <b>fear of an uncertain future</b> and of the illness’s impact on themselves and their families.</li>
+      <li>Clear communication also helps alleviate misunderstandings when <b>complications of intervention</b> occur.</li>
+    </ul>
+    <aside class="callout pitfall"><p class="callout-title">Conflict of interest</p><p>Special care should be taken to ensure that a physician seeking a patient’s informed consent has <b>no real or apparent conflict of interest</b>.</p></aside>
+
+    <h3 id="grave-prognoses">Approach to grave prognoses and death</h3>
+    <p>No circumstance is more distressing than the diagnosis of an incurable disease, particularly when <b>premature death is inevitable</b>. The chapter frames three questions:</p>
+    <ul>
+      <li>What should the patient and family be told?</li>
+      <li>What measures should be taken to maintain life?</li>
+      <li>What can be done to optimize quality of life?</li>
+    </ul>
+    <h4>Telling the patient</h4>
+    <aside class="callout key"><p class="callout-title">Transparency</p><p><b>Transparency of information, delivered in an appropriate manner,</b> is essential in the face of terminal illness.</p></aside>
+    <ul>
+      <li>Even patients who seem unaware of their circumstances, or whose families have protected them from diagnoses or prognoses, often have <b>keen insights</b> into their condition — and may have <b>misunderstandings</b> that cause additional anxiety.</li>
+      <li>The patient <b>must be given an opportunity to speak with the physician and ask questions</b>.</li>
+      <li>A wise physician uses this open communication to assess <b>what the patient wants to know and when</b>, and from the patient’s responses judges the most appropriate <b>time and pace</b> for sharing information.</li>
+      <li>Ultimately, the patient <b>must understand the expected course</b> of the disease so that appropriate plans and preparations can be made.</li>
+      <li>The patient should <b>participate in decision-making</b> with an understanding of the goal of treatment (<b>palliation</b>) and its likely effects.</li>
+      <li>The patient’s <b>religious beliefs</b> should be taken into consideration.</li>
+      <li>Some patients find it easier to share feelings about death with their <b>physician, nurses or clergy</b> than with family or friends.</li>
+    </ul>
+    <h4>Caring for the patient</h4>
+    <ul>
+      <li>Provide or arrange <b>emotional, physical and spiritual support</b>; be compassionate, unhurried and open.</li>
+      <li>In many instances there is much to be gained by the <b>laying on of hands</b>.</li>
+      <li><b>Pain controlled adequately, human dignity maintained, and isolation from family and close friends avoided.</b></li>
+    </ul>
+    <aside class="callout pitfall"><p class="callout-title">Why hospitals overlook this</p><p>The intrusion of life-sustaining equipment can detract from attention to the individual person and encourage concentration instead on the life-threatening disease — <b>against which the battle ultimately will be lost in any case</b>.</p></aside>
+    <aside class="callout key"><p class="callout-title">From cure to care</p><p>In the face of terminal illness, the goal of medicine must <b>shift from cure to care</b> in the broadest sense of the term. <b><i>Primum succurrere</i></b> — “first to help” — is a guiding principle.</p></aside>
+    <h4>Caring for the family and the team’s message</h4>
+    <ul>
+      <li>Be prepared to provide information to family members and deal with their <b>grief</b> and sometimes their feelings of <b>guilt or even anger</b>.</li>
+      <li>Assure the family that <b>everything reasonable is being done</b>.</li>
+      <li>A substantial challenge: the physician often <b>does not know exactly how to gauge the prognosis</b>, and team members may offer <b>different opinions</b>.</li>
+      <li>Good communication among providers ensures <b>consistent information</b> — especially important when the best path forward is uncertain.</li>
+      <li>Seek advice from <b>experts in palliative and terminal care</b> whenever appropriate so clinicians are not giving patients <b>unrealistic expectations</b>. For end-of-life care in full, see <a href="ch13.html">Chap. 13</a>.</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ 8 -->
+  <section class="sec" id="humanism" data-toc="Humanism and professionalism">
+    <h2>Maintaining humanism and professionalism</h2>
+    <p>Many trends in health care delivery tend to make care feel <b>impersonal</b>:</p>
+    <ol>
+      <li>vigorous efforts to reduce the escalating costs of health care;</li>
+      <li>the growing number of <b>managed-care programs</b>, intended to reduce costs but where the patient may have little choice in selecting a physician;</li>
+      <li>increasing reliance on technological advances and computerization;</li>
+      <li>the need for numerous physicians and other health professionals to be involved in the care of most seriously ill patients;</li>
+      <li>the growth of <b>telemedicine and virtual encounters</b> that place physical limitations on patient interactions.</li>
+    </ol>
+    <p>Against these changes, maintaining the humane aspects of care is a major challenge.</p>
+    <h3 id="charter">The Charter on Medical Professionalism</h3>
+    <p>Published by the <b>American Board of Internal Medicine</b>, working with the <b>American College of Physicians–American Society of Internal Medicine</b> and the <b>European Federation of Internal Medicine</b>. It underscores three main principles in physicians’ contract with society:</p>
+    <div class="acronym">
+      <div><span class="letter">1</span><div class="body"><b>Primacy of patient welfare</b></div></div>
+      <div><span class="letter">2</span><div class="body"><b>Patient autonomy</b></div></div>
+      <div><span class="letter">3</span><div class="body"><b>Social justice</b></div></div>
+    </div>
+    <p>Medical schools appropriately emphasize professionalism, but a physician’s <b>personal attributes — integrity, respect and compassion</b> — are also extremely important.</p>
+    <h3 id="humane-physician">Characteristics of a humane physician</h3>
+    <p>“Just a few” of them:</p>
+    <ul>
+      <li>availability to the patient;</li>
+      <li>expression of sincere concern;</li>
+      <li>willingness to take the time to explain all aspects of the illness;</li>
+      <li>a <b>nonjudgmental attitude</b> toward patients whose cultures, lifestyles, attitudes and values differ from the physician’s.</li>
+    </ul>
+    <aside class="callout pearl"><p class="callout-title">When a patient evokes strong feelings</p><p>Every physician will at times be challenged by patients who evoke <b>strongly negative or positive</b> emotional responses. Be alert to your own reactions and <b>consciously monitor and control your behavior</b> so that the patient’s best interest remains the principal motivation at all times. Many organizations use <b>implicit bias training</b> to help with these skills.</p></aside>
+    <h3 id="quality-of-life">Appreciating the patient’s “quality of life”</h3>
+    <p>Quality of life is a <b>subjective assessment of what each patient values most</b>. It requires detailed, sometimes intimate knowledge of the patient, usually obtainable only through <b>candid, unhurried and often repeated conversations</b>. Time pressures will always threaten these interactions but should not diminish the importance of understanding and seeking to fulfil the patient’s priorities.</p>
+    <aside class="callout pitfall"><p class="callout-title">Eyes on the patient</p><p>The encounter should be focused on the patient — <b>not on distractions such as EMR data displayed on the office or bedside computer</b>.</p></aside>
+
+    <div class="widget" id="w-scenarios">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>What would you do? Twelve situations from the chapter</h4></div>
+      <div class="w-body">
+        <p class="w-note"><b>Teaching point:</b> the chapter’s principles only matter when they change what you do on a busy day. Choose the response you would give; the feedback quotes the chapter’s own reasoning. Your answers are not stored.</p>
+        <noscript><p>This interactive needs JavaScript.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 9 -->
+  <section class="sec" id="frontiers" data-toc="Expanding frontiers">
+    <h2>Expanding frontiers: omics, globalization and the Internet</h2>
+
+    <h3 id="omics">The era of “omics”</h3>
+    <p>In the <b>spring of 2003</b>, announcement of the complete sequencing of the human genome officially ushered in the <b>genomic era</b>. Even before that, practice had been evolving from insights into the human genome and the genomes of many microbes.</p>
+    <ul>
+      <li><b>Clinical implications</b> are illustrated by complete genome sequencing of <b>H1N1 influenza virus in 2009</b> and even faster sequencing of <b>COVID-19 in early 2020</b>, leading to swift development and dissemination of safe and effective vaccines.</li>
+      <li><b>Gene expression profiles</b> now guide therapy and inform prognosis for a number of diseases.</li>
+      <li><b>Genotyping</b> offers a new means to assess the risk of certain diseases and variations in response to a number of drugs.</li>
+      <li>Yet the use of complex genomics in diagnosis, prevention and treatment is <b>still in its early stages</b>.</li>
+    </ul>
+    <aside class="callout key"><p class="callout-title">Why genes alone don’t explain phenotype</p><p>Phenotypes generally are determined not by genes alone but by the <b>complex interactions among genes and gene products</b> and by the <b>interplay of genetic and environmental factors</b>.</p></aside>
+
+    <h4>The other omics</h4>
+    <div class="tabs">
+      <div class="tab" data-label="Epigenetics">
+        <p><b>Epigenetics</b> is the study of alterations in chromatin and histone proteins and methylation of DNA sequences (often caused by environmental factors) that influence gene expression (Chap. 497).</p>
+        <ul>
+          <li>Every cell of the body has identical DNA sequences; the diverse phenotypes a person’s cells manifest are, in part, the result of epigenetic regulation of gene expression.</li>
+          <li>Epigenetic alterations are associated with a number of cancers and other diseases.</li>
+        </ul>
+      </div>
+      <div class="tab" data-label="Proteomics">
+        <p><b>Proteomics</b> is the study of the entire library of proteins made in a cell or organ and the complex relationship of these proteins to disease.</p>
+        <ul>
+          <li>This huge repertoire is generated through <b>alternate splicing of genes, posttranslational processing and posttranslational modifications</b> that often have unique functional consequences.</li>
+          <li>The presence or absence of particular proteins in the circulation or in cells is being explored for many diagnostic and disease-screening applications.</li>
+        </ul>
+      </div>
+      <div class="tab" data-label="Microbiomics">
+        <p><b>Microbiomics</b> is the study of the resident microbes in humans and other mammals, which together compose the <b>microbiome</b>.</p>
+        <div class="stats">
+          <div class="stat"><span class="n">~23,000</span><span class="l">genes in the human haploid genome</span></div>
+          <div class="stat"><span class="n">&gt;3–4 million</span><span class="l">genes in the microbes residing on and in the human body</span></div>
+        </div>
+        <ul>
+          <li>These resident microbes are likely to be of great significance for the health status of the host.</li>
+          <li>Microbes on mucosal and skin surfaces play a critical role in <b>maturation of the immune system, metabolic balance, brain function and disease susceptibility</b>.</li>
+          <li>Environmental factors, including the <b>use and overuse of antibiotics</b>, have been tied experimentally to substantial increases in <b>obesity, metabolic syndrome, atherosclerosis and immune-mediated diseases</b> in both adults and children.</li>
+        </ul>
+      </div>
+      <div class="tab" data-label="Metagenomics">
+        <p><b>Metagenomics</b>, of which microbiomics is a part, is the genomic study of environmental species that have the potential to influence human biology directly or indirectly.</p>
+        <p><b>Example:</b> the study of exposures to microorganisms in <b>farm environments</b> that may be responsible for the <b>lower incidence of asthma among children raised on farms</b>.</p>
+      </div>
+      <div class="tab" data-label="Metabolomics">
+        <p><b>Metabolomics</b> is the study of the range of metabolites in cells or organs and the ways they are altered in disease states.</p>
+        <ul>
+          <li>The <b>aging process</b> itself may leave telltale metabolic footprints that allow the prediction (and possibly the prevention) of organ dysfunction and disease.</li>
+          <li>Disease-associated patterns are likely to be found in lipids, carbohydrates, membranes, mitochondria and mitochondrial function, and other vital components of cells and tissues.</li>
+        </ul>
+      </div>
+      <div class="tab" data-label="Exposomics">
+        <p><b>Exposomics</b> is the study of the <b>exposome</b> — the environmental exposures such as <b>smoking, sunlight, diet, exercise, education and violence</b> that together have an enormous impact on health.</p>
+      </div>
+    </div>
+
+    <div class="widget" id="w-omics">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Name the omic</h4></div>
+      <div class="w-body">
+        <p class="w-note"><b>Teaching point:</b> the six fields are easy to blur. Match each definition from the chapter to its field, then check — each answer reveals the chapter’s example.</p>
+        <noscript><p>This interactive needs JavaScript. The definitions are in the tabs above.</p></noscript>
+      </div>
+    </div>
+
+    <h4>What all this means for medical thinking</h4>
+    <ul>
+      <li>All this new information <b>challenges the traditional reductionist approach</b> to medical thinking.</li>
+      <li>The variability of results among patients, plus the large number of variables that can be assessed, creates challenges in <b>identifying preclinical disease</b> and <b>defining disease states unequivocally</b>.</li>
+      <li>So the tools of <b>systems biology and network medicine</b> are being applied to the enormous body of information (“big data”) now obtainable for every patient, and may eventually provide new approaches to classifying, diagnosing, treating and preventing disease (Chap. 499).</li>
+    </ul>
+    <aside class="callout key"><p class="callout-title">The physician’s role</p><p>The pace may seem overwhelming, but physicians have an important role in ensuring these technologies and new sources of information are <b>applied judiciously</b> to patient care. Because omics evolve so rapidly, physicians and other professionals must engage in <b>continuous learning</b>. <b>Genetic testing requires wise counsel</b> based on understanding the value and limitations of the tests and the implications of their results for specific individuals (Chap. 480).</p></aside>
+
+    <h3 id="globalization">The globalization of medicine</h3>
+    <p>Physicians should be cognizant of diseases and health care services <b>beyond local boundaries</b>.</p>
+    <ul>
+      <li><b>Travel:</b> global travel has critical implications for disease spread; it is not uncommon for diseases endemic to certain regions to be seen elsewhere after a patient has traveled to and returned from those regions. The outbreak of <b>Zika virus infections in the Americas</b> is a cogent example.</li>
+      <li><b>Changing disease profiles worldwide</b> are driven by <b>wars, the migration of refugees, travel patterns and increasing climate extremes</b>.</li>
+      <li><b>Access to distant expertise:</b> patients have broader access to unique expertise or clinical trials at distant centers, even in other countries; the cost of travel may be offset by the quality of care there.</li>
+      <li><b>The Internet</b> has transformed the transfer of medical information throughout the world — accompanied by transfer of technological skills through <b>telemedicine and international consultation</b> (e.g., interpretation of radiologic images and pathologic specimens). See Chap. 485.</li>
+    </ul>
+
+    <h3 id="internet">Medicine on the Internet</h3>
+    <p>On the whole, the Internet has had a <b>positive effect</b> on practice: a wide range of information is available to physicians and patients almost instantaneously, at any time, from anywhere.</p>
+    <div class="compare">
+      <div><h4>For physicians</h4><ul>
+        <li>Delivery of current information, practice guidelines, state-of-the-art conferences, journal content, textbooks (including this text), and direct communication with other physicians and specialists.</li>
+        <li>Medical journals online provide rapid sources of new information.</li>
+        <li>Lessens the <b>information gap</b> that has hampered physicians and providers in <b>remote areas</b>.</li>
+      </ul></div>
+      <div><h4>For patients</h4><ul>
+        <li>Increasing numbers acquire information about their illnesses and therapies and join <b>Internet-based support groups</b>.</li>
+        <li>Patients often arrive with <b>sophisticated information</b> about their illnesses.</li>
+        <li>Physicians are challenged — in a positive way — to keep abreast while serving as an <b>information “editor”</b>, since the accuracy and validity of online information are not uniform.</li>
+      </ul></div>
+    </div>
+    <aside class="callout pitfall"><p class="callout-title">The critical caveat</p><p>Virtually anything can be published on the Internet, with easy <b>circumvention of the peer-review process</b> that is essential to academic publication. Both physicians and patients must be aware of this danger. We have recently seen the adverse consequences of <b>misinformation and disinformation</b> (often in service of some political agenda) on social media; it is difficult to calculate the harm done by widespread deceptions that prevented perhaps <b>millions of people</b> from accepting life-saving preventions like the <b>COVID-19 vaccine</b>.</p></aside>
+    <p>Notwithstanding this, appropriate use of the Internet is revolutionizing information access — a remarkable resource that was <b>not available to practitioners a generation ago</b>.</p>
+  </section>
+
+  <!-- ============================================================ 10 -->
+  <section class="sec" id="accountability" data-toc="Accountability and ethics">
+    <h2>Public expectations, accountability and the ethics of new technology</h2>
+
+    <h3 id="public-expectations">Public expectations and accountability</h3>
+    <p>The public’s knowledge and sophistication about health have grown rapidly over the past few decades, and expectations of the health care system and of physicians have risen accordingly.</p>
+    <div class="compare">
+      <div><h4>Science of medicine</h4><p>Physicians are expected to <b>master rapidly advancing fields</b>.</p></div>
+      <div><h4>Art of medicine</h4><p>…while considering their <b>patients’ unique needs</b>.</p></div>
+    </div>
+    <p>Physicians are therefore accountable not only for the <b>technical aspects</b> of care but also for patients’ <b>satisfaction with the delivery and costs</b> of care.</p>
+    <h4>Mechanisms of accountability</h4>
+    <div class="cards two">
+      <div class="card"><span class="tag">Standards</span><h4>Government standards</h4><p>In many parts of the world, physicians must account for how they practise by meeting standards prescribed by <b>federal and local governments</b>.</p></div>
+      <div class="card"><span class="tag">Utilization review</span><h4>Defend the admission</h4><p>Hospitalizations reimbursed by the government and other third parties are subject to utilization review; a physician must defend the cause for and duration of a hospitalization if it falls outside certain <b>“average” standards</b>.</p></div>
+      <div class="card"><span class="tag">Documentation</span><h4>Reimbursement</h4><p>Authorization for reimbursement increasingly depends on documentation of the nature and complexity of an illness, as reflected by recorded elements of the history and physical examination.</p></div>
+      <div class="card"><span class="tag">Pay-for-performance</span><h4>Link payment to quality</h4><p>A growing movement linking reimbursement to quality of care; its goal is to <b>improve standards of care and contain spiraling costs</b>.</p></div>
+      <div class="card"><span class="tag">Capitation</span><h4>Managed care</h4><p>In many parts of the United States, managed (capitated) care contracts with insurers have replaced traditional <b>fee-for-service</b> care — placing the onus of managing the cost of all care directly on providers and <b>increasing the emphasis on preventive strategies</b>.</p></div>
+      <div class="card"><span class="tag">Competence</span><h4>Proof of current competence</h4><p>Mandatory continuing education, patient record audits, maintenance of certification, and relicensing.</p></div>
+    </div>
+
+    <h3 id="ethics-technology">Medical ethics and new technologies</h3>
+    <p>The rapid pace of technological advance has implications far beyond the traditional goals of disease prevention, treatment and cure.</p>
+    <div class="compare">
+      <div><h4>The technologies</h4><ul>
+        <li>Cloning</li><li>Gene therapy</li><li>Gene editing</li><li>Human–computer interfaces</li><li>Nanotechnology</li><li>Use of targeted therapies</li>
+      </ul></div>
+      <div><h4>What they could do</h4><ul>
+        <li>Modify inherited predispositions to disease</li><li>Select desired characteristics in embryos</li><li>Augment “normal” human performance</li><li>Replace failing tissues</li><li>Substantially prolong life span</li>
+      </ul></div>
+    </div>
+    <ul>
+      <li>Given their unique training, physicians have a <b>responsibility to help shape the debate</b> on the appropriate uses of and limits on these technologies, and to consider carefully the ethical issues of implementation.</li>
+      <li>As medicine becomes more complex, <b>shared decision-making</b> is increasingly important — not only in <b>genetic counseling and end-of-life care</b> but also in diagnostic and treatment options.</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ 11 -->
+  <section class="sec" id="physician-roles" data-toc="Learner, citizen, teacher">
+    <h2>The physician as learner, citizen and teacher</h2>
+
+    <h3 id="learning-medicine">Learning medicine</h3>
+    <p>More than a century has passed since the <b>Flexner Report</b>, a seminal study that transformed medical education and emphasized the <b>scientific foundations of medicine</b> as well as the <b>acquisition of clinical skills</b>.</p>
+    <ul>
+      <li>In an era of burgeoning information, medical simulation and informatics, many schools are implementing curricula that emphasize <b>lifelong learning</b> and competencies in <b>teamwork, communication skills, system-based practice and professionalism</b>.</li>
+      <li>Changing tools need formal training in the use of <b>EMRs, large datasets, ultrasound, robotics and new imaging techniques</b>.</li>
+    </ul>
+    <ol class="steps">
+      <li><b>Competency</b>The foundation the curriculum is expected to provide.</li>
+      <li><b>Proficiency</b>Reached with experience and learning over time.</li>
+      <li><b>Mastery</b>The end of the progression.</li>
+    </ol>
+    <h4>Duty-hour limits and their by-product</h4>
+    <ul>
+      <li>As the information to be mastered keeps expanding, pressures within and outside medicine have led to <b>restrictions on the time a physician-in-training can spend</b> in hospital and clinics.</li>
+      <li>The benefits of continuity of care and observing a patient’s progress over time were thought to be <b>outstripped by the stresses of long hours and fatigue-related errors</b>, so the <b>Accreditation Council for Graduate Medical Education (ACGME)</b> introduced strict training parameters to reduce fatigue and enhance learning.</li>
+      <li>The impact is still being assessed, with continual efforts to optimize training and move toward <b>competency-based endpoints</b>.</li>
+      <li>An unavoidable by-product of fewer bedside hours is <b>more “handoffs”</b> of patient responsibility from one physician to another.</li>
+    </ul>
+    <aside class="callout key"><p class="callout-title">Handoffs between physicians</p><p>It is imperative that these transitions be handled with <b>care and thoroughness</b>, with <b>all relevant information exchanged and acknowledged</b>. These issues highlight the profession’s challenge in establishing a <b>reliable measure of physician effectiveness</b>.</p></aside>
+
+    <h3 id="perpetual-student">The physician as perpetual student</h3>
+    <p>Graduation is symbolic: physicians must embrace the role of a <b>“perpetual student.”</b> That realization is at once:</p>
+    <div class="compare">
+      <div><h4>Exhilarating</h4><p>…because physicians can apply constantly expanding knowledge to the treatment of their patients.</p></div>
+      <div><h4>Anxiety-provoking</h4><p>…because physicians realize they will <b>never know as much as they want or need to know</b>. Ideally, they translate this feeling into energy to keep improving and reach their potential.</p></div>
+    </div>
+    <p>It is the physician’s responsibility to pursue new knowledge continually — by <b>reading, attending conferences and courses, and consulting colleagues and the Internet</b>. This is difficult for a busy practitioner, but a commitment to continued learning is integral to being a physician and <b>must be given the highest priority</b>.</p>
+
+    <h3 id="citizen">The physician as citizen</h3>
+    <ul>
+      <li>Being a physician is a <b>privilege</b>; applying one’s skills for the benefit of others is a noble calling.</li>
+      <li>The physician–patient relationship is <b>inherently unbalanced in the distribution of power</b>. Physicians must always be aware of the potential impact of what they do and say, and strive to <b>strip away individual biases and preferences</b> to find what is best for their patients.</li>
+      <li>To the extent possible, physicians should act within their <b>communities</b> to promote health and alleviate suffering — beginning by <b>setting a healthy example</b> and continuing by delivering needed care <b>even when personal financial compensation may not be available</b>.</li>
+    </ul>
+
+    <h3 id="research-teaching">Research, teaching and the practice of medicine</h3>
+    <aside class="callout def"><p class="callout-title">Doctor</p><p>The word <i>doctor</i> is derived from the Latin <i>docere</i>, <b>“to teach.”</b></p></aside>
+    <ul>
+      <li>As teachers, physicians should share information and medical knowledge with <b>colleagues, students of medicine and related professions, and their patients</b>.</li>
+      <li>Practice depends on the sum total of medical knowledge, which rests on an unending chain of <b>scientific discovery, clinical observation, analysis and interpretation</b>.</li>
+      <li>Advances depend on new information through <b>research</b>; improved care requires the <b>transmission</b> of that information.</li>
+      <li>Physicians should <b>encourage patients to participate</b> in ethical and properly approved clinical investigations <b>if these studies do not impose undue hazard, discomfort or inconvenience</b>.</li>
+      <li>Physician-researchers must be alert to <b>conflicts of interest</b> between research goals and obligations to individual patients. <b>The best interests of the patient must always take priority.</b></li>
+    </ul>
+    <blockquote class="quote">To wrest from nature the secrets which have perplexed philosophers in all ages, to track to their sources the causes of disease, to correlate the vast stores of knowledge, that they may be quickly available for the prevention and cure of disease—these are our ambitions.<cite>William Osler, 1849–1919</cite></blockquote>
+  </section>
+
+  <section class="sec" id="further-reading" data-toc="Further reading">
+    <h2>Further reading</h2>
+    <details class="more"><summary>References cited by the chapter <span class="hint">10 items</span></summary>
+      <div class="body"><ul class="refs">
+        <li>Cheston CC et al: Social media use in medical education: A systematic review. Acad Med 88:893, 2013.</li>
+        <li>Cooke M et al: American medical education 100 years after the Flexner report. N Engl J Med 355:1339, 2006.</li>
+        <li>Excel JL et al: Vaccine development for emerging infectious diseases. Nat Med 27:591, 2021.</li>
+        <li>Institute of Medicine: <i>Dying in America: Improving Quality and Honoring Individual Preferences Near the End of Life.</i> Washington, DC, National Academies Press, 2015.</li>
+        <li>Institute of Medicine: <i>Improving Diagnosis in Health Care.</i> Washington, DC, National Academies of Sciences, Engineering, and Medicine, 2015.</li>
+        <li>Kohane IS: Injecting artificial intelligence into medicine. NEJM AI 1, 2023.</li>
+        <li>Levine DM et al: Hospital-level care at home for acutely ill adults: A qualitative evaluation of a randomized controlled trial. J Gen Intern Med 36:1965, 2021.</li>
+        <li>Romanella M et al: The 2022 report of the Lancet Countdown on health and climate change: Health at the mercy of fossil fuels. Lancet 400:1619, 2022.</li>
+        <li>Stern DT, Papadakis M: The developing physician—becoming a professional. N Engl J Med 355:1794, 2006.</li>
+        <li>West P et al: Intervention to promote physician well-being, job satisfaction, and professionalism. A randomized clinical trial. JAMA Intern Med 174:527, 2014.</li>
+      </ul></div>
+    </details>
+  </section>
+
+  <section class="review" id="review">
+    <div class="review-head"><h2>Review</h2></div>
+    <div class="review-grid">
+      <script type="application/json" class="flashcards" data-title="Flashcards · Chapter 1">
+      [
+        {"q": "What two key principles does the chapter say must be remembered amid the explosion of scientific knowledge?", "a": "(1) The ultimate goal of medicine is to prevent disease and, when it occurs, to diagnose it early and provide effective treatment. (2) A trusting relationship between physician and patient still lies at the heart of effective patient care."},
+        {"q": "Define the <b>art of medicine</b>.", "a": "The combination of medical knowledge, intuition, experience, and judgment — as necessary to practice (and to future precision medicine) as a sound scientific base."},
+        {"q": "Which two judgments does the chapter say a skilled clinician must make many times each day?", "a": "Whether a clinical clue is worth pursuing or is a “red herring,” and whether a proposed test, preventive measure, or treatment entails a greater risk than the disease itself."},
+        {"q": "What caution does the chapter give about artificial intelligence?", "a": "AI is expanding perhaps more rapidly than our understanding of how to use it optimally; physicians must learn its value and limitations and not abdicate decision-making entirely to a computer algorithm."},
+        {"q": "What advances made the unprecedented speed of COVID-19 vaccine development possible, per the chapter?", "a": "Advances in vaccine platform technology and the use of cryo-electron microscopy for the structure-based design of vaccine immunogens."},
+        {"q": "Which common disorders does the family history often reveal risk factors for?", "a": "Coronary heart disease, hypertension, autoimmunity, certain cancers, and asthma (as well as identifying rare genetic disorders or common exposures)."},
+        {"q": "Why should the reported medical history be corroborated whenever possible?", "a": "Because patients vary considerably in their medical sophistication and ability to recall facts."},
+        {"q": "What is the danger of a hurried history?", "a": "Patients may believe what they are relating is unimportant to the physician and, as a result, withhold relevant information."},
+        {"q": "When should physical examination findings be recorded, and why?", "a": "At the time they are elicited — not hours later, when they are subject to the distortions of memory."},
+        {"q": "Give the chapter’s three examples of subtle signs that need “a mind alert to those findings.”", "a": "A few scattered petechiae, a faint diastolic murmur, and a small mass in the abdomen."},
+        {"q": "Give the chapter’s example of a physical examination rendering a laboratory finding unimportant.", "a": "Certain echocardiographic regurgitant lesions."},
+        {"q": "Why do diagnostic tests acquire an “aura of certainty”?", "a": "Because of their apparent precision — regardless of the fallibility of the tests, the instruments, and the people performing or interpreting them."},
+        {"q": "What single abnormal laboratory value does the chapter use as pointing to a particular disease?", "a": "An elevated serum calcium level, pointing to hyperparathyroidism."},
+        {"q": "When are screening tests most informative?", "a": "When directed toward common diseases and when their results indicate whether other potentially useful—but often costly—tests or interventions are needed."},
+        {"q": "What should be done with an abnormal screening result in an otherwise well person?", "a": "Avoid an in-depth workup (often wasteful); repeat the test to rule out laboratory error; if confirmed, consider its significance in the context of the patient’s condition and other results."},
+        {"q": "What question should a skilled physician always ask before ordering imaging?", "a": "Whether the results will alter management and benefit the patient."},
+        {"q": "Define a <b>hospitalist</b>.", "a": "Most are board-certified internists who bear primary responsibility for hospitalized patients and whose work is limited entirely to the hospital setting."},
+        {"q": "Define an <b>intensivist</b>.", "a": "A board-certified physician further certified in critical care medicine who directs and provides care for very ill patients in critical care units."},
+        {"q": "List the patient handoffs (transitions) the chapter names.", "a": "Outpatient → inpatient; critical care unit → general medicine floor; medical ↔ surgical service; hospital → “home hospital” (select patients with adequate home support); hospital or home hospital → outpatient."},
+        {"q": "What is the “medical home”?", "a": "An evolving concept that incorporates team-based primary care with subspecialty care in a cohesive environment that ensures smooth transitions of care."},
+        {"q": "Which additive factors can cause confusion or delirium in hospitalized (especially older) patients?", "a": "Acute illness, an unfamiliar environment, multiple medications, and sleep deprivation."},
+        {"q": "How does the chapter define sensitivity and specificity?", "a": "Sensitivity = true-positive rate; specificity = true-negative rate. Test accuracy also includes the predictive value of a positive and a negative result."},
+        {"q": "Name three things clinical-practice guidelines can protect, and three caveats.", "a": "Protect: patients (esp. with inadequate benefits) from substandard care; conscientious caregivers from inappropriate malpractice charges; society from costs of overuse. Caveats: they oversimplify; groups may diverge (e.g., mammography, PSA screening); they cannot account for each individual’s uniqueness."},
+        {"q": "Define precision (personalized) medicine.", "a": "Stratifying diseases once lumped together by genetic, biomarker, phenotypic, and/or psychosocial characteristics, to target therapies more specifically, improve individual outcomes and minimize unnecessary side effects in those less likely to respond."},
+        {"q": "List the quality-of-life / health-status components named in the chapter.", "a": "Bodily comfort, capacity for physical activity, personal and professional function, sexual function, cognitive function, and overall perception of health."},
+        {"q": "What does HCAHPS stand for?", "a": "Hospital Consumer Assessment of Healthcare Providers and Systems — publicly reported U.S. patient-experience surveys."},
+        {"q": "How have central-line infections and CAUTIs been dramatically reduced at many centers?", "a": "By careful adherence of trained personnel to standardized protocols for introducing, maintaining, and removing central lines and urinary catheters."},
+        {"q": "Name four drawbacks of EMRs from the chapter.", "a": "Any four of: distance between physician and patient; training and data-entry time (structured data, billing); copy-paste shortcuts increasing errors; disruption of narrative flow; growing physician dissatisfaction and reduced well-being."},
+        {"q": "Complete: “Patients do not fail treatments; …”", "a": "“… treatments fail to benefit patients.”"},
+        {"q": "On what three things is the ideal patient–physician relationship based?", "a": "Thorough knowledge of the patient, mutual trust, and the ability to communicate."},
+        {"q": "Which two ethical principles are reflected in informed consent?", "a": "Acting in the patient’s best interest and respecting the patient’s autonomy."},
+        {"q": "What does <i>Primum succurrere</i> mean, and when does the chapter invoke it?", "a": "“First to help” — a guiding principle when the goal of medicine shifts from cure to care in terminal illness."},
+        {"q": "What are the three principles of the Charter on Medical Professionalism?", "a": "Primacy of patient welfare, patient autonomy, and social justice."},
+        {"q": "List the five trends that make medical care feel impersonal.", "a": "(1) Efforts to reduce escalating costs; (2) growth of managed care with little choice of physician; (3) reliance on technology and computerization; (4) many professionals involved in care of the seriously ill; (5) telemedicine and virtual encounters."},
+        {"q": "How many genes are in the human haploid genome versus the resident microbiota?", "a": "~23,000 human genes versus more than 3–4 million microbial genes."},
+        {"q": "What is the exposome?", "a": "The environmental exposures—such as smoking, sunlight, diet, exercise, education, and violence—that together have an enormous impact on health."},
+        {"q": "What did the ACGME introduce, why, and what is the unavoidable by-product?", "a": "Strict training (duty-hour) parameters to reduce fatigue and enhance learning, because the stresses of long hours and fatigue-related errors were thought to outstrip the benefits of continuity; the by-product is more handoffs between physicians."},
+        {"q": "What is the Latin root of “doctor”?", "a": "<i>Docere</i>, “to teach.”"}
+      ]
+      </script>
+      <script type="application/json" class="quiz" data-title="Self-test · Chapter 1">
+      [
+        {"q": "According to the chapter, which combination defines the <b>art of medicine</b>?", "options": ["Deductive reasoning and applied technology", "Medical knowledge, intuition, experience, and judgment", "Empathy, compassion, and transparency", "Evidence-based medicine and practice guidelines"], "answer": 1, "explain": "The art of medicine is “this combination of medical knowledge, intuition, experience, and judgment.” Deductive reasoning and applied technology are described as the foundation for solving many clinical problems — the science side."},
+        {"q": "A well 50-year-old’s routine chemistry panel shows one value slightly outside the normal range. What does the chapter recommend?", "options": ["Begin an in-depth workup to exclude occult disease", "Ignore it, as it almost certainly reflects physiologic variation", "Order whole-body imaging to look for a cause", "Repeat the test to rule out laboratory error and, if confirmed, interpret it in context"], "answer": 3, "explain": "An in-depth workup after an isolated abnormality in a well person “is often wasteful and unproductive,” yet abnormal results “ordinarily are repeated to rule out laboratory error.” If confirmed, consider its significance in the context of the patient’s condition and other test results."},
+        {"q": "Which statement about the physical examination is supported by the chapter?", "options": ["A thorough examination may render a laboratory finding unimportant, such as certain echocardiographic regurgitant lesions", "Consultants can omit it when diagnostic tests have already been performed", "It should be limited to the organ system suggested by the history", "Findings can be recorded at the end of the day to save time"], "answer": 0, "explain": "The chapter gives certain echocardiographic regurgitant lesions as its example. A new patient’s exam must extend head to toe, findings should be recorded when elicited, and prior testing “should not deter” a thorough examination."},
+        {"q": "Screening tests are described as most informative when they:", "options": ["Are ordered as broad imaging batteries", "Target rare diseases with high mortality", "Are directed toward common diseases and their results indicate whether other costly tests or interventions are needed", "Are performed without regard to cost"], "answer": 2, "explain": "The chapter: screening tests “are most informative when they are directed toward common diseases and when their results indicate whether other potentially useful—but often costly—tests or interventions are needed.”"},
+        {"q": "Which is <b>not</b> listed among the patient handoffs that complicate continuity of communication?", "options": ["Outpatient to inpatient environment", "Emergency department to radiology suite", "Critical care unit to general medicine floor", "Hospital to “home hospital” setting"], "answer": 1, "explain": "The chapter lists outpatient→inpatient, critical care unit→general medicine floor, medical↔surgical service, hospital→home hospital, and hospital/home hospital→outpatient. ED→radiology is not among them."},
+        {"q": "Most hospitalists are best described as:", "options": ["Board-certified internists whose work is limited entirely to the hospital and who bear primary responsibility for hospitalized patients", "Physicians further certified in critical care medicine", "Primary care physicians who admit their own patients", "Emergency physicians who staff observation units"], "answer": 0, "explain": "The chapter defines most hospitalists as board-certified internists with primary responsibility for hospitalized patients and work limited entirely to the hospital. Further certification in critical care describes intensivists."},
+        {"q": "When several consultants are involved in a hospitalized patient’s care, the chapter says:", "options": ["Communication through the medical record is sufficient", "Each consultant should independently explain their own plan to the patient", "The admitting physician should defer all decisions to specialists", "Physicians should optimally meet face-to-face or by phone, and messages to the patient should be consistent"], "answer": 3, "explain": "Communication through the record “is necessary but not sufficient.” Physicians should optimally meet face-to-face or by phone, and attempts should be made to provide consistency among messages to the patient."},
+        {"q": "Which statement best reflects the chapter’s view of evidence-based medicine?", "options": ["Nearly all clinical decisions are now based on rigorous trial evidence", "Only a fraction of decisions rest on rigorous trial evidence, so good clinical judgment remains essential", "Anecdotal experience of senior physicians is equivalent to trial evidence", "Guidelines based on expert consensus should be followed without modification"], "answer": 1, "explain": "“Only a fraction of the many decisions made in clinical practice are based on rigorous clinical trial evidence”; much decision-making “still relies on good clinical judgment.” Anecdotal experience is “often biased.”"},
+        {"q": "Which is listed as a <b>caveat</b> of clinical-practice guidelines?", "options": ["They protect caregivers from inappropriate malpractice charges", "They protect patients with inadequate health care benefits", "Groups with different perspectives may issue divergent recommendations, e.g., on mammography or PSA screening", "They reduce the excessive costs of overuse of medical resources"], "answer": 2, "explain": "The other three options are protections that guidelines offer. The caveats are oversimplification, divergent recommendations (mammography, PSA), and inability to account for each individual’s uniqueness."},
+        {"q": "Why are outcome measures such as mortality, length of stay, and readmission rates typically risk-adjusted?", "options": ["Because patients often present with a major problem against multiple complicating background illnesses", "Because HCAHPS requires it", "Because subjective outcomes cannot be measured", "Because outcomes are reported on social media"], "answer": 0, "explain": "The chapter’s example: chest pain and cardiac ischemia on a background of COPD and renal insufficiency. Objective measures can oversimplify, hence risk adjustment."},
+        {"q": "The family of a patient with an incurable cancer asks you not to tell him his diagnosis. Which approach matches the chapter?", "options": ["Comply, since families know the patient best", "Disclose the full prognosis immediately in a single conversation", "Defer all discussion to the palliative care team", "Give the patient the opportunity to speak and ask questions, and assess what he wants to know and when"], "answer": 3, "explain": "Transparency, delivered appropriately, is essential. Patients protected by family “often have keen insights” and may have anxiety-producing misunderstandings. The physician uses open communication to judge what the patient wants to know, when, and at what pace."},
+        {"q": "The three principles of the Charter on Medical Professionalism are:", "options": ["Beneficence, nonmaleficence, justice", "Primacy of patient welfare, patient autonomy, social justice", "Integrity, respect, compassion", "Competency, proficiency, mastery"], "answer": 1, "explain": "The ABIM / ACP–ASIM / European Federation of Internal Medicine charter underscores primacy of patient welfare, patient autonomy, and social justice. Integrity, respect and compassion are personal attributes the chapter also values."},
+        {"q": "Which field studies alterations in chromatin, histone proteins, and DNA methylation that influence gene expression?", "options": ["Proteomics", "Metabolomics", "Epigenetics", "Exposomics"], "answer": 2, "explain": "That is the chapter’s definition of epigenetics; it explains in part why cells with identical DNA show diverse phenotypes."},
+        {"q": "The chapter’s example for metagenomics is:", "options": ["Exposure to farm microorganisms possibly explaining lower asthma incidence in farm-raised children", "Antibiotic overuse linked to obesity", "Metabolic footprints of aging", "Zika virus spread in the Americas"], "answer": 0, "explain": "Metagenomics (of which microbiomics is a part) studies environmental species that may influence human biology; the farm-environment/asthma example is given for it. Antibiotic overuse is discussed under microbiomics; aging footprints under metabolomics."},
+        {"q": "What is the stated purpose of the ACGME’s strict training parameters, and their unavoidable by-product?", "options": ["To increase continuity of care; fewer handoffs", "To lengthen training; more procedures", "To reduce fatigue and enhance learning; more handoffs of patient responsibility", "To reduce costs; more outpatient care"], "answer": 2, "explain": "The parameters were introduced “to reduce fatigue and enhance learning.” An unavoidable by-product of fewer bedside hours is more handoffs, which must be handled with all relevant information exchanged and acknowledged."},
+        {"q": "Regarding a physician recruiting their own patient into a clinical study, the chapter says:", "options": ["Physicians should avoid mentioning research to their patients", "Physicians should encourage participation in ethical, properly approved studies that do not impose undue hazard, discomfort, or inconvenience — with the patient’s best interests always taking priority", "Research goals take priority when the study is approved", "Recruitment is acceptable only if the physician receives no compensation"], "answer": 1, "explain": "Encouraging participation in ethical, approved studies is part of physicians’ societal responsibilities, but physician-researchers “must be alert to potential conflicts of interest” and “the best interests of the patient must always take priority.”"}
+      ]
+      </script>
+    </div>
+  </section>
+
+</main>
+</div>
+</body>
+</html>

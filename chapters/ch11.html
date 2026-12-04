@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 11 · Racial and Ethnic Disparities in Health Care — Harrison’s 22e · Part 1</title>
+<meta name="description" content="The size of racial and ethnic disparities in health and health care in the United States, their root causes (racism, social determinants, health system, provider and patient factors) and the recommended responses.">
+<meta name="theme-color" content="#f6f1e6">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('hpim22.p1.theme'));}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();</script>
+<script defer src="../assets/js/search-index.js"></script>
+<script defer src="../assets/js/site.js"></script>
+<script defer src="../assets/js/chapters/ch11.js"></script>
+<style>
+  /* ---- ch11 widget styles (scoped to widget ids; CSS variables only) ---- */
+  #w-le .le-pick, #w-quality .q-ctrl, #w-trust .t-ctrl { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin-bottom: 12px; }
+  #w-le label, #w-egfr label.lab { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; }
+  #w-le .w-select { width: 100%; }
+  #w-le .hbar.is-a .fill { background: var(--blue); }
+  #w-le .hbar.is-b .fill { background: var(--coral); }
+  #w-le .hbar.is-a .lab, #w-le .hbar.is-b .lab { font-weight: 700; color: var(--ink); }
+  #w-le .hbar.dim { opacity: .45; }
+  #w-le .le-gap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+
+  #w-quality .q-rows { display: grid; gap: 10px; margin: 6px 0 12px; }
+  #w-quality .q-row { display: grid; grid-template-columns: minmax(92px, 24%) 1fr; gap: 10px; align-items: center; width: 100%; padding: 4px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+  #w-quality .q-row:hover, #w-quality .q-row[aria-pressed="true"] { border-color: var(--accent); background: var(--surface-2); }
+  #w-quality .q-lab { font-size: 13.5px; line-height: 1.25; color: var(--ink-soft); }
+  #w-quality .q-track { display: flex; height: 30px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line-strong); }
+  #w-quality .q-seg { display: flex; align-items: center; justify-content: center; min-width: 0; font: 700 12px/1 var(--mono); color: var(--ink); overflow: hidden; white-space: nowrap; }
+  #w-quality .s0 { background: var(--blue-soft); box-shadow: inset 0 -4px 0 var(--blue); }
+  #w-quality .s1 { background: var(--surface-2); }
+  #w-quality .s2 { background: var(--gold-soft); box-shadow: inset 0 -4px 0 var(--gold); }
+  #w-quality .q-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-soft); margin-bottom: 8px; }
+  #w-quality .q-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; border: 1px solid var(--line-strong); }
+
+  #w-egfr .eg-row { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  #w-egfr .eg-scale { position: relative; height: 54px; margin: 14px 0 6px; border-radius: 8px; background: var(--surface-3); }
+  #w-egfr .eg-band { position: absolute; top: 0; bottom: 0; background: var(--accent-soft); border-left: 2px dashed var(--accent); border-right: 2px dashed var(--accent); }
+  #w-egfr .eg-mark { position: absolute; top: -4px; bottom: -4px; width: 4px; margin-left: -2px; border-radius: 2px; }
+  #w-egfr .eg-mark.m0 { background: var(--blue); }
+  #w-egfr .eg-mark.m1 { background: var(--coral); }
+  #w-egfr .eg-mark.cut { background: var(--ink); width: 2px; margin-left: -1px; }
+  #w-egfr .eg-key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-soft); }
+  #w-egfr .eg-key i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+
+  #w-sdoh .sd-grid { display: grid; grid-template-columns: minmax(78px, 1.05fr) repeat(4, minmax(0, 1fr)); gap: 4px; font-size: 12.5px; }
+  #w-sdoh .sd-h { padding: 6px 4px; text-align: center; font-weight: 700; border-radius: 6px; background: var(--plum-soft); color: var(--ink); line-height: 1.2; }
+  #w-sdoh .sd-rh { padding: 6px; font-weight: 700; border-radius: 6px; background: var(--plum-soft); line-height: 1.2; display: flex; align-items: center; }
+  #w-sdoh .sd-out { padding: 6px 4px; text-align: center; border-radius: 6px; background: var(--blue-soft); font-weight: 600; line-height: 1.2; }
+  #w-sdoh .sd-cell { min-height: 54px; padding: 6px 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); font: inherit; font-size: 12px; line-height: 1.25; cursor: pointer; text-align: center; }
+  #w-sdoh .sd-cell:hover, #w-sdoh .sd-cell:focus-visible { border-color: var(--accent); }
+  #w-sdoh .sd-cell[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  #w-sdoh .sd-cell.ok { background: var(--green-soft); border-color: var(--green); }
+  #w-sdoh .sd-cell.no { background: var(--coral-soft); border-color: var(--coral); }
+  #w-sdoh .sd-cell .n { display: none; font: 700 14px/1 var(--mono); }
+  #w-sdoh .corner { font-size: 11px; color: var(--muted); display: flex; align-items: end; justify-content: center; text-align: center; }
+  @media (max-width: 620px) {
+    #w-sdoh .sd-cell .t { display: none; }
+    #w-sdoh .sd-cell .n { display: inline; }
+    #w-sdoh .sd-grid { font-size: 11px; }
+  }
+  #w-sdoh .s { display: none; }
+  @media (max-width: 480px) { #w-sdoh .f { display: none; } #w-sdoh .s { display: inline; white-space: nowrap; font-size: 10px; } #w-sdoh .sd-h, #w-sdoh .sd-out { padding: 6px 1px; overflow: hidden; } #w-sdoh .sd-rh { font-size: 10.5px; padding: 4px; } }
+  #w-sdoh .sd-prompt { font: 600 1.05rem/1.35 var(--serif); }
+
+  #w-trust .t-chart { display: grid; gap: 14px; }
+  #w-trust .t-group h5 { margin: 0 0 6px; font-size: 14px; }
+  #w-trust .hbar .fill.c0 { background: var(--coral); }
+  #w-trust .hbar .fill.c1 { background: var(--plum); }
+  #w-trust .hbar .fill.c2 { background: var(--blue); }
+
+  #w-mapper .mp-cols { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
+  #w-mapper .mp-group { margin: 0 0 10px; }
+  #w-mapper .mp-group h5 { margin: 0 0 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  #w-mapper .w-choices { margin-bottom: 6px; }
+  #w-mapper .w-choices button { text-align: left; }
+  #w-mapper .mp-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+  #w-mapper .mp-list li { padding: 10px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-size: 14.5px; line-height: 1.45; }
+  #w-mapper .lvl { display: inline-block; font: 700 10.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 4px 6px; border-radius: 5px; margin-right: 6px; vertical-align: 1px; }
+  #w-mapper .lvl.system { background: var(--blue-soft); color: var(--blue); }
+  #w-mapper .lvl.provider { background: var(--plum-soft); color: var(--plum); }
+  #w-mapper .lvl.patient { background: var(--green-soft); color: var(--green); }
+  #w-mapper .lvl.general { background: var(--gold-soft); color: var(--gold); }
+  #w-mapper .lvl.practice { background: var(--coral-soft); color: var(--coral); }
+  #w-mapper .lvl.text { background: var(--surface-3); color: var(--ink-soft); }
+  #w-mapper .mp-opts { display: grid; gap: 8px; margin: 10px 0; }
+  #w-mapper .mp-opts button { text-align: left; }
+  #w-mapper .mp-opts button.correct { background: var(--green-soft); border-color: var(--green); }
+  #w-mapper .mp-opts button.wrong { background: var(--coral-soft); border-color: var(--coral); }
+  #w-mapper .mp-score { font: 700 14px/1 var(--mono); color: var(--accent); }
+</style>
+</head>
+<body data-ch="11" data-root="..">
+<div class="layout">
+<main class="chapter" id="main">
+
+  <header class="chapter-hero" id="top" data-num="11">
+    <p class="eyebrow">Part 1 · Chapter 11</p>
+    <h1>Racial and Ethnic Disparities in Health Care</h1>
+    <p class="authors">Lenny López, Joseph R. Betancourt</p>
+    <div class="hero-meta">
+      <span class="chip">⏱ ~40 min</span>
+      <span class="chip">10 figures</span>
+      <span class="chip">5 rebuilt charts</span>
+      <span class="chip">6 interactives</span>
+      <a class="chip" href="#review">Flashcards &amp; quiz ↓</a>
+    </div>
+    <p class="hero-lede">Racial and ethnic minorities in the United States can receive less care and lower-quality care than whites even when stage, comorbidity and insurance are accounted for. This chapter shows how large these gaps are, traces them to their root causes in racism, social determinants, health systems, clinicians and patient trust, and sets out what systems and individual clinicians can do about them.</p>
+  </header>
+
+  <ul class="objectives" aria-label="What you will be able to do">
+    <li>Distinguish <b>disparities in health</b> from <b>disparities in health care</b>, and quote the key data on life expectancy, COVID-19 losses and quality of care.</li>
+    <li>Explain how racism acts on health: the <b>weathering effect</b>, <b>structural racism</b>, race-based clinical algorithms (CKD-EPI eGFR) and biased machine-learning models.</li>
+    <li>Use the <b>NIMHD social determinants framework</b> and the CDC <b>Social Vulnerability Index</b> to analyse disparities beyond the individual level.</li>
+    <li>Describe the health-system, provider-level (communication, clinical uncertainty, stereotyping) and patient-level (mistrust) root causes identified by <i>Unequal Treatment</i>.</li>
+    <li>Match each root cause to the system, provider, patient and general interventions recommended, and to the four things an individual clinician can do.</li>
+  </ul>
+
+  <div class="tldr">
+    <h2>The big ideas</h2>
+    <ol>
+      <li><b>Disparities are large, measurable and persistent.</b> In 2020, life expectancy at birth ranged from 85.9 years (non-Hispanic Asian females) to 63.8 years (non-Hispanic American Indian or Alaska Native males). For baseline disparities in quality measures, &gt;90% showed no improvement since 2000.</li>
+      <li><b>Health care disparities persist after adjustment.</b> Minorities may receive less and lower-quality care even when stage, comorbidities and insurance are controlled; this is what “racial and ethnic disparities in health care” means.</li>
+      <li><b>Race is a social category without biologic foundation, but racism has biologic effects</b>: chronic psychosocial stress drives the <i>weathering effect</i>; structural racism works through policies even without individually prejudiced actors.</li>
+      <li><b>Race in algorithms can create disparities</b>: the CKD-EPI black race factor raises eGFR by 15.9%; cost-trained risk models under-score sicker black patients.</li>
+      <li><b>Social determinants act at every level</b> (individual → societal) and in every domain (biological → health care system). Mortality rises in a graded way with the number of unfavorable SDoH.</li>
+      <li><b>Clinicians contribute without being prejudiced</b>, through clinical uncertainty and subconscious stereotyping, which is activated most under stress, multitasking and time pressure.</li>
+      <li><b>Mistrust is rooted in history</b> (e.g., the Tuskegee study, 1932–1972) and shapes the use of care, adherence and research participation.</li>
+      <li><b>Solutions exist at every level</b>: collect stratified data, expand coverage, use guidelines, provide interpreters, diversify the workforce, teach cross-cultural care, and, at the bedside, be aware, practise culturally competent care, avoid stereotyping and build trust.</li>
+    </ol>
+  </div>
+
+  <!-- ================================================================ 1 -->
+  <section class="sec" id="intro" data-toc="Why it matters">
+    <h2>Why disparities matter</h2>
+    <p>Over its history the United States has seen <b>dramatic improvements in overall health and life expectancy</b>, largely through public health, health promotion, disease prevention and chronic care management. Preventing, detecting and treating disease early has reduced morbidity and mortality.</p>
+    <p>But <b>racial and ethnic minorities</b> (blacks, Hispanics/Latinos, Native Americans/Alaskan Natives, Asian/Pacific Islanders) have <b>benefited less</b> from these advances than whites and have suffered poorer outcomes from many major diseases, including <b>cardiovascular disease, cancer and diabetes</b>.</p>
+
+    <div class="stats">
+      <div class="stat"><span class="n">$421–451 bn</span><span class="l">estimated economic burden of racial and ethnic health inequities in 2018</span></div>
+      <div class="stat"><span class="n">$940–978 bn</span><span class="l">burden of inequities for adults without a 4-year college degree (2018)</span></div>
+    </div>
+
+    <p>Health outcomes depend on several interacting factors: <b>structural racism</b>, <dfn data-tip="Social determinants of health: the social, economic and environmental conditions that shape health; abbreviated SDOH in this chapter.">social determinants of health (SDOH)</dfn>, <b>access to care</b> and <b>health care quality</b>.</p>
+
+    <aside class="callout def"><p class="callout-title">Definition: racial and ethnic disparities in health care</p>
+      <p>Research shows that minorities may receive <b>less care and lower-quality care than whites</b>, <b>even when confounders</b> such as stage of presentation, comorbidities and health insurance <b>are controlled</b>. These differences in <i>quality</i> are called <b>racial and ethnic disparities in health care</b>.</p>
+    </aside>
+
+    <p>These disparities matter more now because of the <b>transformation of the U.S. health care system and value-based purchasing</b>. When financial incentives and disincentives are tied to quality goals, focusing on those who receive lower-quality care becomes more important than ever.</p>
+    <p>The chapter has three aims: an <b>overview</b> of disparities in health and health care, identification of their <b>root causes</b>, and <b>key recommendations</b> at both the clinical and health system levels.</p>
+
+    <div class="reveal" data-q="Why does the chapter insist that disparities in <i>care</i> are seen “even when stage, comorbidities and insurance are controlled”?">
+      <p>Because otherwise the gap could be explained away by sicker patients, later presentation or lack of coverage. Showing that differences in care persist after these confounders are accounted for points to the quality of care itself, which is the target of the system and clinician interventions later in the chapter.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 2 -->
+  <section class="sec" id="health" data-toc="Disparities in health">
+    <h2>Nature and extent: disparities in health</h2>
+    <p><b>Life expectancy at birth</b> is an important measure of the health of a nation’s population. U.S. life expectancy has been rising since 1900, but differences by <b>race/ethnicity, education and socioeconomic status</b> have persisted.</p>
+
+    <h3>The black–white gap in life expectancy</h3>
+    <ul>
+      <li>At <b>every level of education and income</b>, African Americans have lower life expectancy at age 25 than whites and Hispanics/Latinos.</li>
+      <li><b>Blacks with a college degree or more</b> have lower life expectancy than <b>whites and Hispanics who graduated from high school</b>.</li>
+      <li>Blacks have had lower life expectancy than whites <b>for as long as data have been collected</b>.</li>
+      <li>From <b>1975 to 2003</b>, the largest black–white difference was substantial: <b>6.3 years for males</b> and <b>4.5 years for females</b>.</li>
+      <li>Between <b>1999 and 2013</b>, the gap decreased by <b>2.3 years</b>, from <b>5.9 to 3.6 years</b> (4.4 years for males and 3.0 years for women).</li>
+    </ul>
+
+    <h3>Midlife mortality and the 2020 picture</h3>
+    <p>During <b>1999–2017</b>, mortality fell in all racial/ethnic groups <b>except non-Hispanic American Indian and Alaskan Native adults</b>, who had <b>steady increases in midlife mortality through 2017</b>. High midlife mortality among non-Hispanic American Indian and Alaskan Native and non-Hispanic black adults exceeded that of other groups. The pattern persisted through <b>2020</b>, when <b>male non-Hispanic American Indian or Alaskan Native and black males had the lowest life expectancies at birth</b> (Fig. 11-1).</p>
+
+    <figure class="fig">
+      <img src="../assets/img/ch11/fig11-1.png" alt="Horizontal bar chart of life expectancy at birth in the United States in 2020 by Hispanic origin, race and sex, on an axis of age in years from 0 to 100. From longest to shortest: non-Hispanic Asian female 85.9; Hispanic female 81.3; non-Hispanic Asian male 81.1; non-Hispanic White female 80.1; non-Hispanic Black female 75.4; non-Hispanic White male 74.8; Hispanic male 74.6; non-Hispanic American Indian or Alaska Native female 70.7; non-Hispanic Black male 67.8; non-Hispanic American Indian or Alaska Native male 63.8." width="1547" height="844" loading="lazy">
+      <figcaption><b>Figure 11-1</b> Life expectancy at birth, by Hispanic origin and race and sex: United States, 2020. <span class="src">(From E Arias, JQ Xu: United States life tables, 2020. National Vital Statistics Reports; vol 71 no 1. Hyattsville, MD: National Center for Health Statistics. 2022. Retrieved from https://www.cdc.gov/nchs/data/nvsr/nvsr71/nvsr71-01.pdf.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p><p>Within each sex, the order is the same: Asian &gt; Hispanic &gt; White &gt; Black &gt; American Indian/Alaska Native for females, and Asian &gt; White ≈ Hispanic &gt; Black &gt; American Indian/Alaska Native for males. The spread from the top bar to the bottom bar is 22.1 years. Use the explorer below to compare any two groups.</p></aside>
+    </figure>
+
+    <div class="widget" id="w-le">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Life-expectancy gap explorer (Fig. 11-1 rebuilt)</h4></div>
+      <div class="w-body">
+        <p class="w-note">Teaching point: the size of a gap depends on which groups you compare. Pick any two groups from the 2020 data in Fig. 11-1 to see the difference in life expectancy at birth.</p>
+        <noscript><p>Interactive chart requires JavaScript; the values are listed in the figure description above.</p></noscript>
+      </div>
+    </div>
+
+    <h3>Why the gap exists: disease burden</h3>
+    <p>The life expectancy gap is augmented by <b>worse health and higher disease burden</b>. <b>Cardiovascular-related diseases remain the leading cause</b> of black–white differences in life expectancy. Taken together, <b>all cardiovascular causes and diabetes account for 35% of the gap for males and 52% for females</b>.</p>
+
+    <h3>COVID-19</h3>
+    <p>During the COVID-19 pandemic the U.S. population had the <b>largest 2-year decline in life expectancy in roughly a century</b>. The decline <b>disproportionately affected people of color</b> and widened longstanding racial disparities. Decline in life expectancy, <b>2019 to 2021</b>:</p>
+    <div class="hbars" aria-label="Decline in life expectancy 2019 to 2021, years">
+      <div class="hbar"><span class="lab">American Indian and Alaskan Native people</span><span class="track"><span class="fill" style="--v:94.3%"></span><span class="val">6.6 y</span></span></div>
+      <div class="hbar"><span class="lab">Hispanic people</span><span class="track"><span class="fill" style="--v:60%"></span><span class="val">4.2 y</span></span></div>
+      <div class="hbar"><span class="lab">Black people</span><span class="track"><span class="fill" style="--v:57.1%"></span><span class="val">4 y</span></span></div>
+      <div class="hbar"><span class="lab">Overall U.S.</span><span class="track"><span class="fill" style="--v:38.6%"></span><span class="val">2.7 y</span></span></div>
+      <div class="hbar"><span class="lab">White people</span><span class="track"><span class="fill" style="--v:34.3%"></span><span class="val">2.4 y</span></span></div>
+      <div class="hbar"><span class="lab">Asian people</span><span class="track"><span class="fill" style="--v:30%"></span><span class="val">2.1 y</span></span></div>
+    </div>
+    <p class="w-note">Bars drawn on a 0–7-year scale from the figures given in the text.</p>
+
+    <h3>Place matters</h3>
+    <p>Data from <b>2010 to 2015</b> show <b>large geographic variation in life expectancy at the census tract level</b> (Fig. 11-2).</p>
+
+    <figure class="fig">
+      <img src="../assets/img/ch11/fig11-2.jpg" alt="Map of the United States, including Alaska and Hawaii, with each census tract shaded by quintile of life expectancy at birth for 2010 to 2015: dark red 56.9 to 75.1 years, light red 75.2 to 77.5, very pale blue 77.6 to 79.5, bright blue 79.6 to 81.6 and dark blue 81.7 to 97.5; areas without data are gray. The lowest quintiles (reds) cluster densely across the South and Southeast, particularly the lower Mississippi valley and Appalachia, and in parts of the Southwest and Alaska; the highest quintiles (blues) predominate in much of the West, upper Midwest and Northeast." width="1251" height="912" loading="lazy">
+      <figcaption><b>Figure 11-2</b> Life expectancy at birth for U.S. census tracts, 2010–2015. Legend: Life Expectancy at birth (Quintiles): 56.9–75.1; 75.2–77.5; 77.6–79.5; 79.6–81.6; 81.7–97.5. Geographic areas with no data available are filled in gray. <span class="src">(From A New View of Life Expectancy, Surveillance and Data - Blogs and Stories, Centers for Disease Control and Prevention. Retrieved from https://www.cdc.gov/surveillance/blogs-stories/life-expectancy.html.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p><p>Each small area is a census tract, coloured by its quintile of life expectancy. The quintile ranges themselves show the spread: from as low as 56.9 years to as high as 97.5 years. Neighbouring tracts can fall into very different quintiles, which is why the chapter says “place matters for health.”</p></aside>
+    </figure>
+
+    <p>What explains <b>county-level variation in life expectancy</b>? Three groups of factors were examined:</p>
+    <div class="cards">
+      <div class="card"><span class="tag">60%</span><h4>Socioeconomic and race/ethnicity factors</h4><p>Explained 60% of county-level variation.</p></div>
+      <div class="card"><span class="tag">74%</span><h4>Behavioral and metabolic risk factors</h4><p>Prevalence of obesity, leisure-time physical inactivity, cigarette smoking, hypertension, diabetes. Explained 74%.</p></div>
+      <div class="card"><span class="tag">27%</span><h4>Health care factors</h4><p>Percentage of the population younger than 65 years who are insured, primary care access and quality, number of physicians per capita. Explained 27%.</p></div>
+    </div>
+    <p><b>Combined</b>, these factors explained <b>74%</b> of the variation. <b>Most of the association</b> between socioeconomic/race-ethnicity factors and life expectancy was <b>mediated through behavioral and metabolic risk factors</b>.</p>
+
+    <div class="reveal" data-q="The three groups of factors explain 60%, 74% and 27% individually, but only 74% together. How can that be?">
+      <p>The factors overlap. The chapter states that most of the association between socioeconomic/race-ethnicity factors and life expectancy is <b>mediated through behavioral and metabolic risk factors</b>, so once those risk factors are in the model, adding socioeconomic and health care factors explains little extra variance. The percentages are not additive.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 3 -->
+  <section class="sec" id="care" data-toc="Disparities in care quality">
+    <h2>Nature and extent: disparities in the quality of care</h2>
+    <p>Beyond disparities in <i>health</i>, there are racial and ethnic disparities in the <b><i>quality of care</i> for persons who have access</b> to the health care system. Seminal studies over several decades have consistently documented them.</p>
+
+    <h3>Documented examples</h3>
+    <div class="cards two">
+      <div class="card"><span class="tag">Hospital care</span><h4>Pneumonia and congestive heart failure</h4><p>Blacks received less optimal care than whites when hospitalized for these conditions.</p></div>
+      <div class="card"><span class="tag">Transplant</span><h4>End-stage renal disease</h4><p>Blacks with ESRD are referred less often to the transplant list than their white counterparts (Fig. 11-3).</p></div>
+      <div class="card"><span class="tag">Cardiology</span><h4>Cardiac procedures</h4><p>Blacks are referred less often than whites for cardiac catheterization and bypass grafting.</p></div>
+      <div class="card"><span class="tag">Analgesia</span><h4>Pain control</h4><p>Blacks and Hispanics/Latinos received less pain medication than whites for long-bone fractures and cancer.</p></div>
+      <div class="card"><span class="tag">Oncology</span><h4>Lung cancer surgery</h4><p>Blacks received less curative surgery than whites for non-small-cell lung cancer.</p></div>
+      <div class="card"><span class="tag">Site of care</span><h4>Where minorities receive care</h4><p>Disparities in the quality of care at the sites where minorities tend to receive care are an important additional contributor to overall disparities.</p></div>
+    </div>
+    <aside class="callout key"><p class="callout-title">Key point</p><p>Many of these disparities have occurred <b>even when insurance status, income, age, comorbid conditions and symptom expression are taken into account</b>.</p></aside>
+
+    <figure class="fig">
+      <img src="../assets/img/ch11/fig11-3.png" alt="Line chart titled Race/Ethnicity (all listings) showing the number of end-stage renal disease patients added to the kidney transplant waitlist each year from 2010 to 2020, on a y-axis from 0 to 15,000. White patients are the top line at roughly 10,500 to 12,000 per year, peaking in 2019 and falling in 2020. Black patients are next at roughly 7,000 to 8,000 per year, also peaking in 2019 and falling in 2020. Hispanic patients run at roughly 4,500 to 5,700. Asian patients run at about 1,300 to 1,600. Native American and Native Hawaiian/Pacific Islander lines lie close to zero, a few hundred per year. No numeric labels are printed on the lines." width="1547" height="749" loading="lazy">
+      <figcaption><b>Figure 11-3</b> Number of end-stage renal disease patients added to the waitlist for a kidney transplant, 2010–2020. NH/PI, Native Hawaiian/Pacific Islander. <span class="src">(From US Renal Data System. 2022 USRDS Annual Data Report: Epidemiology of Kidney Disease in the United States. National Institutes of Health, National Institute of Diabetes and Digestive and Kidney Diseases, Bethesda, MD, 2022. https://usrds-adr.niddk.nih.gov/2022/end-stage-renal-disease/7-transplantation. Accessed October 25, 2023.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p><p>The figure gives absolute <i>numbers</i> added to the waitlist each year, by race/ethnicity. It does not show rates per patient with ESRD, so it should be read alongside the text’s statement that blacks with ESRD are referred to the transplant list less often than whites. The figure prints no values, so it is not rebuilt as a chart here.</p></aside>
+    </figure>
+
+    <h3>The National Healthcare Quality and Disparities Report</h3>
+    <p>The <b>2022 National Healthcare Quality and Disparities Report</b>, released by the <b>Agency for Healthcare Research and Quality (AHRQ)</b>, tracks <b>more than 400</b> health care process, outcome and access measures across many diseases and settings. It is especially important because <b>most studies of disparities have not been repeated longitudinally with the same methodology</b> to document trends over time.</p>
+    <ul>
+      <li>Some disparities were <b>getting smaller from 2000 through 2016–2018</b>, but disparities <b>persisted and some even worsened</b>, especially for <b>poor and uninsured</b> populations.</li>
+      <li>For <b>about 45% of quality measures</b>, <b>blacks (85 of 190 measures)</b> and <b>American Indians and Alaska Natives (47 of 110 measures)</b> received worse care than whites.</li>
+      <li>For <b>more than one-third</b> of quality measures, <b>Hispanics (73 of 190 measures)</b>, Asians and Native Hawaiians/Pacific Islanders received worse care than whites, but <b>Asians also received better care for about 28%</b> of measures (Fig. 11-4).</li>
+      <li>For quality measures that showed disparities <b>at baseline, &gt;90% showed no improvement since 2000</b> (Fig. 11-5).</li>
+    </ul>
+
+    <div class="fig-row">
+      <figure class="fig">
+        <img src="../assets/img/ch11/fig11-4.png" alt="Stacked 100% bar chart of the number of quality measures for which each group received better, same or worse care than white people. AI/AN (n=110): better 13, same 50, worse 47. Asian (n=172): better 48, same 76, worse 48. Black (n=190): better 19, same 86, worse 85. NHPI (n=73): better 13, same 33, worse 27. Hispanic (n=190): better 33, same 84, worse 73." width="1187" height="587" loading="lazy">
+        <figcaption><b>Figure 11-4</b> Number and percentage of quality measures for which members of selected groups experienced better, same, or worse quality of care compared with white people for the most recent data year, 2017, 2018, 2019, or 2020. AI/AN, American Indian or Alaska Native; NHPI, Native Hawaiian/Pacific Islander <span class="src">(From 2022 National Healthcare Quality and Disparities Report. Rockville, MD: Agency for Healthcare Research and Quality; October 2022. AHRQ Publication No. 22(23)-0030. https://www.ahrq.gov/sites/default/files/wysiwyg/research/findings/nhqrdr/2022qdr-appendix-combined.pdf. Accessed October 25, 2023.)</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="../assets/img/ch11/fig11-5.png" alt="Stacked 100% bar chart of quality measures that showed a disparity at baseline, by whether the disparity was improving, not changing or worsening over 2000 to 2020. AI/AN (n=38): improving 3, not changing 35. Asian (n=43): improving 1, not changing 42. Black (n=72): improving 5, not changing 62, worsening 5. NHPI (n=18): improving 1, not changing 17. Hispanic (n=58): improving 5, not changing 53. Only the Black group has a worsening segment." width="1174" height="609" loading="lazy">
+        <figcaption><b>Figure 11-5</b> Number and percentage of quality measures with disparity at baseline for which disparities related to race and ethnicity were improving, not changing, or worsening over time, 2000–2020. AI/AN, American Indian or Alaska Native; NHPI, Native Hawaiian/Pacific Islander. <span class="src">(From 2022 National Healthcare Quality and Disparities Report. Rockville, MD: Agency for Healthcare Research and Quality; October 2022. AHRQ Publication No. 22(23)-0030. https://www.ahrq.gov/sites/default/files/wysiwyg/research/findings/nhqrdr/2022qdr-appendix-combined.pdf. Accessed October 25, 2023.)</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="widget" id="w-quality">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Quality-measure explorer (Figs. 11-4 and 11-5 rebuilt)</h4></div>
+      <div class="w-body">
+        <p class="w-note">Teaching point: switch between the two AHRQ views. Fig. 11-4 asks whether care is <i>currently</i> better, the same or worse than for whites; Fig. 11-5 asks whether baseline disparities are <i>changing over time</i>. Select a group to see its counts and computed percentages.</p>
+        <noscript><p>Interactive chart requires JavaScript; the counts are listed in the figure descriptions above.</p></noscript>
+      </div>
+    </div>
+
+    <div class="reveal" data-q="From Fig. 11-5, what fraction of the 72 measures with a baseline black–white disparity were <i>not</i> improving?">
+      <p>62 not changing + 5 worsening = <b>67 of 72 (93%)</b>. Only 5 (7%) were improving. This is the “&gt;90% showed no improvement” point; every group in Fig. 11-5 is above 90% not improving.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 4 -->
+  <section class="sec" id="racism" data-toc="Race, racism &amp; health">
+    <h2>Root causes: race, racism and health</h2>
+    <p><b>Race and racism are core elements of any explanatory model</b> of racial and ethnic disparities in health and health care. The nation’s history of <b>slavery, segregation, separate but “equal” health care, and medical experimentation</b>, among many other ways racism has manifested in the United States, has played a key role in the existence and persistence of these disparities.</p>
+
+    <aside class="callout key"><p class="callout-title">Race versus racism</p>
+      <p>It is now well accepted that <b>race is a social category without biologic foundation</b> and a product of historical racism. Nevertheless, <b>racism has a biologic impact</b> as a form of psychosocial stress.</p>
+    </aside>
+
+    <h3>How racism “gets under the skin”: the weathering effect</h3>
+    <ol class="steps">
+      <li><b>Psychosocial stress</b>Racism acts as a chronic psychosocial stressor.</li>
+      <li><b>Psychophysiologic reactivity</b>Hyperstimulation of the <b>sympathetic-adrenal-medullary system</b> and the <b>hypothalamic-pituitary-adrenal axis</b>.</li>
+      <li><b>Vascular and neurohormonal injury</b>Vascular inflammation, endothelial dysfunction and neurohormonal dysregulation, leading to <b>accelerated cardiovascular disease</b>.</li>
+      <li><b>Behavioral pathway</b>Adaptations or coping responses to stress (increased smoking, decreased exercise and sleep, poorer adherence to medical regimens) add a second pathway to disease risk.</li>
+      <li><b>Weathering</b>The resulting accelerated disease risk, aging and premature death is termed the <i>weathering effect</i>.</li>
+    </ol>
+
+    <h3>Structural racism</h3>
+    <p>Most empiric research focuses on <b>interpersonal</b> racial/ethnic discrimination, but <b>structural racism</b> (sometimes called <b>institutional racism</b>) provides a more holistic framework.</p>
+    <aside class="callout def"><p class="callout-title">Definition: structural racism</p>
+      <p>The <b>totality of ways that a society fosters, sustains and reinforces discrimination</b> through sociopolitical, legal, economic and health structures that determine <b>differential access to risks, opportunities and resources</b> that drive health and health care disparities.</p>
+    </aside>
+    <ul>
+      <li>It explains how racism’s structure and ideology can <b>persist in governmental and institutional policies in the absence of individual actors who are explicitly racially prejudiced</b>.</li>
+      <li><b>Example:</b> the history of <b>residential segregation</b> has had lasting, generational negative effects on equal access for racial/ethnic minorities to <b>employment, banking, earnings, high-quality education and health care</b>.</li>
+      <li><b>Implication:</b> policies that do not address root structural causes <b>will not address health and health care inequities</b>.</li>
+    </ul>
+
+    <div class="compare">
+      <div><h4>Interpersonal discrimination</h4><ul><li>Focus of most empiric research</li><li>Located in individual encounters and actors</li></ul></div>
+      <div><h4>Structural (institutional) racism</h4><ul><li>A more holistic framework</li><li>Works through sociopolitical, legal, economic and health structures</li><li>Can persist without any explicitly prejudiced individual</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 5 -->
+  <section class="sec" id="algorithms" data-toc="Race in algorithms &amp; AI">
+    <h2>Root causes: race in clinical algorithms and AI</h2>
+    <p>Race has long been used in <b>clinical and risk assessment algorithms</b>, with the promise of individualizing clinical decisions. The evidence is now clear that <b>race is not a reliable proxy for genetic difference</b> and that <b>race adjustment can create inadvertent disparities</b> in health care.</p>
+
+    <h3>Example: the CKD-EPI eGFR equation</h3>
+    <ul>
+      <li><b>Context:</b> blacks have <b>higher rates of end-stage kidney disease and death due to kidney failure</b> than the overall population.</li>
+      <li>The <b>Chronic Kidney Disease Epidemiology Collaboration (CKD-EPI)</b> equation is the most widely used cohort-derived equation to estimate glomerular filtration rate (GFR).</li>
+      <li><b>Limitation 1 (precision):</b> it produces <b>80–90% of estimated GFR (eGFR) values within ±30%</b> of a patient’s measured GFR.</li>
+      <li><b>Limitation 2 (race factor):</b> it uses a black race-related factor that <b>increases eGFR by 15.9%</b> for any given serum creatinine, compared with a nonblack patient of the same age, sex and serum creatinine.</li>
+      <li><b>Consequence:</b> the higher eGFR is likely to <b>disadvantage blacks for early referral to a nephrologist, early treatment of advanced chronic kidney disease, and kidney transplantation</b>.</li>
+      <li><b>Ambiguity:</b> it is unclear how to apply the race factor when race is <b>unknown and/or ambiguous</b>, as in people who are <b>multiracial</b>.</li>
+      <li><b>Solution:</b> <b>cystatin C–based eGFR</b> estimation has been shown to be <b>more accurate than the CKD-EPI equation</b> and <b>does not require race</b>.</li>
+    </ul>
+
+    <div class="widget" id="w-egfr">
+      <div class="w-head"><span class="w-badge">Worked example</span><h4>What a 15.9% race factor does to one patient’s eGFR</h4></div>
+      <div class="w-body">
+        <p class="w-note">Teaching point: the same serum creatinine yields an eGFR 15.9% higher if the patient is labelled black. Choose an eGFR as calculated without the race factor and a decision cut-off of your own (the chapter gives no specific cut-off; this is a hypothetical) to see how the label alone can move a patient across a line used for referral or treatment.</p>
+        <noscript><p>Requires JavaScript. Example: an eGFR of 25 without the factor becomes 25 × 1.159 = 29.0 with it.</p></noscript>
+      </div>
+    </div>
+
+    <h3>Artificial intelligence and big data</h3>
+    <p>Applying <b>AI analytics</b> to large amounts of clinical electronic data (big data) holds promise for understanding health care <b>costs, utilization, resource allocation and population health monitoring</b>. Machine learning models identify statistical patterns in <b>historically collected data</b>, but those data naturally contain the <b>patterning of preexisting disparities</b> created by socially and historically structured inequities. Such biased patterning can lead to <b>incorrect predictions, withholding of resources and worse outcomes</b> for vulnerable populations.</p>
+
+    <aside class="callout evidence"><p class="callout-title">Evidence: a commercial risk-prediction algorithm</p>
+      <ol>
+        <li>A commercial, national, proprietary prediction algorithm affecting <b>millions of patients</b> used <b>historical cost data</b> to predict clinical risk and allocate additional clinical services to high-cost patients.</li>
+        <li>Black patients historically have <b>less access to health care</b>, so <b>less money is spent</b> on their care than on white patients’ care.</li>
+        <li>So blacks, who <b>tended to be sicker</b> than white patients, received <b>lower clinical risk scores</b> and were <b>less likely to receive additional clinical services</b>.</li>
+        <li>The allocation bias was <b>remedied by using direct measures of illness and illness severity</b>.</li>
+      </ol>
+    </aside>
+    <aside class="callout pitfall"><p class="callout-title">Pitfall</p><p>Machine learning algorithms are <b>not inherently free of bias</b> and should be <b>assessed for accuracy and fairness</b>.</p></aside>
+
+    <div class="reveal" data-q="In the risk-algorithm case, the model never used race as an input. How did it still produce racial bias?">
+      <p>It used <b>cost as a proxy for clinical need</b>. Because black patients had historically less access to care, less was spent on them at the same level of illness, so the cost label carried the imprint of past inequity. Training on that label reproduced the disparity. Replacing cost with <b>direct measures of illness and severity</b> fixed the allocation bias.</p>
+    </div>
+
+    <p>In summary, racism <b>has contributed, does and will continue to contribute</b> to racial and ethnic disparities in health and health care in many ways.</p>
+  </section>
+
+  <!-- ================================================================ 6 -->
+  <section class="sec" id="sdoh" data-toc="Social determinants">
+    <h2>Social determinants of health</h2>
+    <p>Minority Americans have <b>poorer outcomes than whites from preventable and treatable conditions</b> such as <b>cardiovascular disease, diabetes, asthma, cancer and HIV/AIDS</b>. Multiple factors contribute.</p>
+
+    <h3>From <i>Unequal Treatment</i> to multilevel models</h3>
+    <ul>
+      <li>The landmark <b>National Academy of Medicine</b> (formerly the <b>Institute of Medicine [IOM]</b>) report <i>Unequal Treatment: Confronting Racial and Ethnic Disparities in Health Care</i>, published in <b>2002</b>, summarized the evidence and provided an important framework for conceptualizing and defining racial/ethnic disparities.</li>
+      <li>Since then, a growing evidence base shows how <b>racism and the SDOH, often working in synergy</b>, create and sustain disparities.</li>
+      <li><b>Biopsychosocial model:</b> combines the social and physical characteristics of the environment with individual physical and psychological attributes. These in turn influence <b>health behaviors and stress-related physiologic pathways</b> that directly affect health.</li>
+      <li><b>NIMHD SDOH model</b> (National Institute on Minority Health and Health Disparities) builds on prior models and adds <b>time across the life course</b>, recognizing the long-lasting health effects of socioeconomic exposures (Fig. 11-6).</li>
+    </ul>
+
+    <h3>The NIMHD research framework</h3>
+    <p>The framework is a <b>matrix</b>: <b>domains of influence</b> (biological, behavioral, physical and built environment, sociocultural environment, health care system) on the y-axis, and <b>levels of influence</b> (individual, interpersonal, community, societal) on the x-axis. <b>Cells are not mutually exclusive</b>, and the example factors in each cell are <b>illustrative, not comprehensive</b>. The framework emphasizes the <b>complex, multidomain causes</b> of disparities and so highlights the <b>limitation of research and policy focused on the individual level</b>.</p>
+
+    <figure class="fig">
+      <img src="../assets/img/ch11/fig11-6.png" alt="The NIMHD research framework as a grid. Columns are levels of influence: Individual, Interpersonal, Community, Societal. Rows are domains of influence over the lifecourse. Biological: biological vulnerability and mechanisms; caregiver–child interaction and family microbiome; community illness exposure and herd immunity; sanitation, immunization and pathogen exposure. Behavioral: health behaviors and coping strategies; family functioning and school/work functioning; community functioning; policies and laws. Physical/built environment: personal environment; household environment and school/work environment; community environment and community resources; societal structure. Sociocultural environment: sociodemographics, limited English, cultural identity and response to discrimination; social networks, family/peer norms and interpersonal discrimination; community norms and local structural discrimination; social norms and societal structural discrimination. Health care system: insurance coverage, health literacy and treatment preferences; patient–clinician relationship and medical decision-making; availability of services and safety net services; quality of care and health care policies. Bottom row, health outcomes: individual health; family/organizational health; community health; population health." width="1571" height="872" loading="lazy">
+      <figcaption><b>Figure 11-6</b> National Institute on Minority Health and Health Disparities social determinants research framework. *Health disparity populations: race/ethnicity, low socioeconomic status, rural, sexual and gender minority. Other fundamental characteristics: sex and gender, disability, geographic region. <span class="src">(From National Institute on Minority Health and Health Disparities. NIMHD Research Framework. 2017. Retrieved from https://www.nimhd.nih.gov/about/overview/research-framework.html.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p><p>Read across a row to see one domain acting at widening levels, from the person to society. Read down a column to see every domain at one level. The bottom row links each level to its outcome: individual, family/organizational, community and population health. Discrimination appears at three levels in the sociocultural row (interpersonal, local structural, societal structural).</p></aside>
+    </figure>
+
+    <div class="widget" id="w-sdoh">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>SDoH framework explorer (Fig. 11-6)</h4></div>
+      <div class="w-body">
+        <p class="w-note">Teaching point: a disparity rarely has a single cause in a single cell. Explore the 20 cells by domain and level, then test yourself by placing each example factor in its cell.</p>
+        <noscript><p>Interactive grid requires JavaScript; all cell contents are listed in the figure description above.</p></noscript>
+      </div>
+    </div>
+
+    <h3>The CDC Social Vulnerability Index (SVI)</h3>
+    <p>The CDC <b>SVI</b> is one of the <b>most comprehensive indicators of SDOH</b> for every U.S. county and census tract (Fig. 11-7). Its <b>15 social factors</b> are grouped into <b>four themes</b>:</p>
+    <div class="cards two">
+      <div class="card"><span class="tag">Theme 1</span><h4>Socioeconomic status</h4><p>Below poverty; unemployed; income level; no high school diploma.</p></div>
+      <div class="card"><span class="tag">Theme 2</span><h4>Household composition and disability</h4><p>Aged 65 years or older; aged 17 years or younger; individuals &gt;5 years with a disability; single-parent households.</p></div>
+      <div class="card"><span class="tag">Theme 3</span><h4>Minority status and language</h4><p>Minority; individual speaks English “less than well.”</p></div>
+      <div class="card"><span class="tag">Theme 4</span><h4>Housing type and transportation</h4><p>Multiunit structure; mobile home; crowding; group quarters; no vehicle.</p></div>
+    </div>
+    <p>Recent studies using national databases show a <b>strong geographic concentration of negative factors</b> by counties and regions:</p>
+    <ul>
+      <li>States in the <b>highest tertile of social vulnerability</b> had predominantly <b>black and Hispanic adults</b>, lower education, lower income, and higher rates of unemployment and substance use.</li>
+      <li>These individuals also had higher rates of <b>hypertension, diabetes, hyperlipidemia, chronic kidney disease, smoking and atherosclerotic cardiovascular disease</b> than those in counties in the <b>first tertile</b> of SVI.</li>
+      <li>There is a <b>graded increase in mortality</b> from cancer, cardiovascular disease, and comorbid cancer and cardiovascular disease in counties with the <b>worst SVI</b>.</li>
+    </ul>
+
+    <figure class="fig">
+      <img src="../assets/img/ch11/fig11-7.png" alt="Kaplan-Meier curves of cumulative all-cause mortality (percent, 0 to 100) against age from 20 to 75 years for U.S. adults grouped by number of unfavorable social determinants of health, from none to six or more. The curves separate after about age 40 and climb in order of the number of unfavorable SDoH: the curve for six or more reaches just over 50% by age 75, while the curve for none stays lowest at about 13%. Log-rank p less than 0.0001. An inset bar chart shows hazard ratios with 95% confidence intervals on a logarithmic axis from 1.0 to 16.0 for 1, 2, 3, 4, 5 and 6 or more unfavorable SDoH compared with none; the bars rise stepwise from about 2 for one SDoH to about 8 for six or more. A number-at-risk table is shown beneath the curves." width="1339" height="991" loading="lazy">
+      <figcaption><b>Figure 11-7</b> Premature all-cause mortality and hazard ratios (HRs) in U.S. adults aged 20–74 years according to the number of unfavorable social determinants of health (SDoHs). Kaplan-Meier curves show cumulative mortality by age and number of unfavorable SDoHs. Bar chart shows HRs of premature all-cause mortality associated with number of unfavorable SDoHs, adjusted for age, gender, and race and ethnicity; error bars are 95% confidence intervals. <span class="src">(Reproduced with permission from JD Bundy et al: Social determinants of health and premature death among adults in the USA from 1999 to 2018: A national cohort study. Lancet Public Health 8:e422, 2023.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p><p>The text cites this figure in its SVI paragraph; the figure itself, from a national cohort, shows the <b>dose–response</b> idea behind the “graded increase in mortality.” Each additional unfavorable SDoH shifts the mortality curve upward, and the adjusted hazard ratios (inset, log scale, reference = 0 unfavorable SDoH) climb stepwise. The inset prints no numeric HR values, so they are not reproduced here. The “number at risk” rows are reproduced below.</p></aside>
+    </figure>
+
+    <details class="more"><summary>Fig. 11-7 · number at risk by age <span class="hint">reproduced from the figure</span></summary>
+      <div class="body">
+        <div class="table-block" id="table-fig11-7-risk">
+          <p class="table-cap"><span class="t-label">Fig. 11-7</span><span class="t-title">Number at risk</span></p>
+          <table class="data">
+            <thead><tr><th scope="col">Number of unfavorable SDoH</th><th scope="col">Age 20</th><th scope="col">30</th><th scope="col">40</th><th scope="col">50</th><th scope="col">60</th><th scope="col">70</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">No unfavorable SDoH</th><td>106</td><td>503</td><td>1405</td><td>1810</td><td>1862</td><td>1386</td></tr>
+              <tr><th scope="row">One unfavorable SDoH</th><td>158</td><td>826</td><td>1488</td><td>1560</td><td>1387</td><td>1333</td></tr>
+              <tr><th scope="row">Two unfavorable SDoH</th><td>183</td><td>1055</td><td>1422</td><td>1263</td><td>1056</td><td>1128</td></tr>
+              <tr><th scope="row">Three unfavorable SDoH</th><td>319</td><td>1337</td><td>1360</td><td>1123</td><td>898</td><td>937</td></tr>
+              <tr><th scope="row">Four unfavorable SDoH</th><td>353</td><td>1369</td><td>1312</td><td>1125</td><td>939</td><td>859</td></tr>
+              <tr><th scope="row">Five unfavorable SDoH</th><td>312</td><td>1189</td><td>1173</td><td>981</td><td>838</td><td>681</td></tr>
+              <tr><th scope="row">Six or more unfavorable SDoH</th><td>336</td><td>1164</td><td>1146</td><td>959</td><td>803</td><td>616</td></tr>
+            </tbody>
+          </table>
+          <p class="table-note">Log-rank p&lt;0.0001.</p>
+        </div>
+      </div>
+    </details>
+
+    <p>Beyond race and racism, <i>Unequal Treatment</i> identified a set of <b>root causes at three levels</b>: <b>health system</b>, <b>provider-level</b> and <b>patient-level</b> factors. The next three sections take them in turn.</p>
+  </section>
+
+  <!-- ================================================================ 7 -->
+  <section class="sec" id="system" data-toc="Health-system factors">
+    <h2>Root causes: health-system factors</h2>
+
+    <h3>Health system complexity</h3>
+    <p>Even for people who are <b>insured, educated and highly health literate</b>, navigating the U.S. health care system can be complicated and confusing. Some people are at higher risk of <b>substandard care because they find the system hard to navigate</b>:</p>
+    <div class="compare">
+      <div><h4>Who is at risk</h4><ul>
+        <li>People from cultures <b>unfamiliar with the Western model</b> of health care delivery</li>
+        <li>People with <b>limited English proficiency</b></li>
+        <li>People with <b>low health literacy</b></li>
+        <li>People who are <b>mistrustful</b> of the health care system</li>
+      </ul></div>
+      <div><h4>What they may struggle with</h4><ul>
+        <li>Knowing how and where to go for a <b>referral to a specialist</b></li>
+        <li>How to <b>prepare for a procedure</b> such as a colonoscopy</li>
+        <li>How to <b>follow up an abnormal test result</b> such as a mammogram</li>
+      </ul></div>
+    </div>
+    <p>Because people of color in the United States tend to be <b>overrepresented</b> among these groups, the inherent complexity of the system is seen as a <b>root cause</b> of racial/ethnic disparities in care.</p>
+
+    <h3>Other health system factors</h3>
+    <ul>
+      <li><b>Where and from whom care is received:</b> disparities come not only from differences in care <i>within</i> hospitals but also from where and from whom minorities receive care. Certain providers, regions or hospitals are lower-performing on some aspects of quality.</li>
+      <li><b>Evidence:</b> one study showed that <b>25% of hospitals cared for 90% of black Medicare patients</b>, and these hospitals tended to have <b>lower performance scores</b> on certain quality measures.</li>
+      <li><b>Not set up to measure:</b> health systems are generally <b>not well prepared to measure, report and intervene</b> on disparities. <b>Few</b> hospitals or plans <b>stratify quality data by race/ethnicity or language</b>, and even fewer use such data to develop disparity-targeted interventions.</li>
+      <li><b>Interpreters:</b> despite regulations requiring professional interpreters, many organizations and providers <b>fail to routinely provide this service</b> for patients with limited English proficiency.</li>
+      <li><b>No monitoring:</b> despite the link between limited English proficiency and quality and safety, <b>few providers or institutions monitor performance</b> for these patients.</li>
+    </ul>
+
+    <div class="reveal" data-q="A hospital’s overall quality scores look good. Why might that still hide a disparity, according to this section?">
+      <p>Because few hospitals <b>stratify their quality data by race/ethnicity or language</b>. An overall average can conceal worse performance for particular groups, and without stratified data the gap is never measured, reported or targeted.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 8 -->
+  <section class="sec" id="provider" data-toc="Provider-level factors">
+    <h2>Root causes: provider-level factors</h2>
+
+    <h3>Provider–patient communication</h3>
+    <p>Sociocultural factors, race, ethnicity and limited English proficiency all affect health and clinical care. Clinicians often care for diverse populations with varied perspectives, values, beliefs and behaviors about health and well-being. Patients differ in:</p>
+    <ul>
+      <li>Recognition of symptoms</li>
+      <li>Thresholds for seeking care</li>
+      <li>Comprehension of management strategies</li>
+      <li>Expectations of care, including preferences for or against diagnostic and therapeutic procedures</li>
+      <li>Adherence to preventive measures and medications</li>
+    </ul>
+    <p>Sociocultural differences between patient and provider also influence <b>communication and clinical decision-making</b>. Evidence clearly links <b>provider–patient communication</b> to <b>improved patient satisfaction, regimen adherence and better health outcomes</b> (Fig. 11-8).</p>
+
+    <figure class="fig">
+      <img src="../assets/img/ch11/fig11-8.png" alt="Diagram titled How do we link communication to outcomes? A vertical chain of arrows runs from Communication to Patient satisfaction to Adherence to Health outcomes. Two large curved arrows also run from Communication directly down both sides to Adherence." width="526" height="373" loading="lazy">
+      <figcaption><b>Figure 11-8</b> The link between effective communication and patient satisfaction, adherence, and health outcomes. <span class="src">(From the Institute of Medicine. 2003. Unequal Treatment: Confronting Racial and Ethnic Disparities in Health Care. https://doi.org/10.17226/12875. Adapted and reproduced with permission from the National Academy of Sciences, Courtesy of the National Academies Press, Washington, D.C.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p><p>Communication affects adherence both directly (side arrows) and through patient satisfaction (central chain), and adherence in turn drives health outcomes.</p></aside>
+    </figure>
+
+    <aside class="callout key"><p class="callout-title">Key point</p><p>When sociocultural differences between patient and provider are <b>not appreciated, explored, understood or communicated effectively</b>, the result may be patient dissatisfaction, poor adherence, poorer outcomes and racial/ethnic disparities in care.</p></aside>
+
+    <aside class="callout evidence"><p class="callout-title">Evidence: Commonwealth Fund survey (Fig. 11-9)</p>
+      <p>A survey of <b>6722 Americans ≥18 years</b> who had a medical visit in the past 2 years (whites, African Americans, Hispanics/Latinos and Asian Americans) asked whether they had <b>trouble understanding their doctors</b>, whether they felt the <b>doctors did not listen</b>, and whether they had <b>medical questions they were afraid to ask</b>.</p>
+    </aside>
+    <div class="hbars" aria-label="Percent of adults with one or more communication problems">
+      <div class="hbar"><span class="lab">Total</span><span class="track"><span class="fill" style="--v:47.5%"></span><span class="val">19%</span></span></div>
+      <div class="hbar"><span class="lab">White</span><span class="track"><span class="fill" style="--v:40%"></span><span class="val">16%</span></span></div>
+      <div class="hbar"><span class="lab">African American</span><span class="track"><span class="fill" style="--v:57.5%"></span><span class="val">23%</span></span></div>
+      <div class="hbar"><span class="lab">Hispanic</span><span class="track"><span class="fill" style="--v:82.5%"></span><span class="val">33%</span></span></div>
+      <div class="hbar"><span class="lab">Asian American</span><span class="track"><span class="fill" style="--v:67.5%"></span><span class="val">27%</span></span></div>
+    </div>
+    <p class="w-note">Fig. 11-9 rebuilt: percentage with one or more communication problems, drawn on the figure’s 0–40% scale.</p>
+
+    <figure class="fig">
+      <img src="../assets/img/ch11/fig11-9.png" alt="Bar chart titled Percent of adults with one or more communication problems, y-axis 0 to 40. Total 19%; White 16%; African American 23%; Hispanic 33%; Asian American 27%. Footnotes: Base: adults with health care visit in past two years. Problems include understanding doctor, feeling doctor listened, had questions but did not ask." width="710" height="661" loading="lazy">
+      <figcaption><b>Figure 11-9</b> Communication difficulties with physicians, by race/ethnicity. The reference population consisted of 6722 Americans ≥18 years of age who had made a medical visit in the previous 2 years and were asked whether they had had trouble understanding their doctors, whether they felt that the doctors had not listened, and whether they had had medical questions they were afraid to ask. Base: Adults with health care visit in past two years. *Problems include understanding doctor, feeling doctor listened, had questions but did not ask. <span class="src">(Reproduced with permission from the Commonwealth Fund Health Care Quality Survey, 2001.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p><p>The total was 19%. Hispanics/Latinos (33%) were about twice as likely as whites (16%) to report at least one problem, Asian Americans 27%, African Americans 23%.</p></aside>
+    </figure>
+
+    <h3>Language barriers</h3>
+    <p>With even a <b>minimal language barrier</b>, communication without an interpreter is a major challenge. For patients with limited English proficiency, these barriers lead to:</p>
+    <ul>
+      <li>Frequent <b>misunderstanding of diagnosis, treatment and follow-up plans</b></li>
+      <li><b>Inappropriate use of medications</b></li>
+      <li><b>Lack of informed consent</b> for surgical procedures</li>
+      <li><b>High rates of adverse events</b> with more serious clinical consequences</li>
+      <li>A <b>lower-quality health care experience</b> than patients who speak fluent English</li>
+    </ul>
+    <p>Physicians with access to <b>trained interpreters</b> report <b>significantly higher quality of patient–physician communication</b> than physicians who use other methods. Discordant-language communication problems <b>disproportionately affect minorities</b> and likely contribute to disparities.</p>
+
+    <h3>Clinical decision-making</h3>
+    <p>Theory and research suggest that variation in clinical decision-making contributes to disparities. <b>Two factors are central: clinical uncertainty and stereotyping.</b></p>
+
+    <div class="tabs">
+      <div class="tab" data-label="1 · Clinical uncertainty">
+        <p>A doctor’s decisions are <b>nested in clinical uncertainty</b>. Doctors infer severity from what they understand about illness and from the information the patient gives them.</p>
+        <ul>
+          <li>If a patient’s symptoms are hard to understand and their <b>“signals”</b> (the clues and indications physicians rely on to decide) are hard to read, the doctor may decide differently from how they would for another patient with <b>exactly the same clinical condition</b>.</li>
+          <li>Symptom expression may differ among cultural and racial groups, and doctors, <b>the overwhelming majority of whom are white</b>, may understand symptoms best when expressed by patients of their own racial/ethnic group.</li>
+          <li>So white patients may be treated differently from minority patients.</li>
+        </ul>
+        <aside class="callout key"><p class="callout-title">Key point</p><p>Differences in clinical decisions can arise through this mechanism <b>even when the doctor has the same regard for each patient</b>, that is, is not prejudiced.</p></aside>
+      </div>
+      <div class="tab" data-label="2 · Stereotyping">
+        <p>Social cognitive theory shows how natural tendencies to stereotype may influence decisions.</p>
+        <aside class="callout def"><p class="callout-title">Definition: stereotyping</p><p>The way people use <b>social categories</b> (e.g., race, gender, age) in <b>acquiring, processing and recalling information</b> about others.</p></aside>
+        <ul>
+          <li>Faced with enormous information loads and many decisions, people <b>subconsciously simplify</b> and lessen cognitive effort by using “categories” or “stereotypes” that bundle information into groups that can be processed more quickly.</li>
+          <li>Although functional, stereotyping can be <b>systematically biased</b>: people are automatically classified by race, gender and age.</li>
+          <li>Many people may <b>not be aware of their attitudes</b>, may not consciously endorse specific stereotypes and, paradoxically, may consider themselves <b>egalitarian and not prejudiced</b>.</li>
+        </ul>
+      </div>
+      <div class="tab" data-label="Where stereotypes come from">
+        <ul>
+          <li><b>Society and media:</b> if the media and social/professional contacts present minorities as less educated, more violent and nonadherent, these impressions may generate stereotypes that unnaturally and unjustly affect clinical decisions. Racism, classism, gender bias and ageism experienced in society (consciously or unconsciously) may create stereotypes that affect how doctors manage patients from these groups.</li>
+          <li><b>Training and practice location:</b> many students and residents train (and minorities are cared for) in academic health centers or public hospitals in socioeconomically disadvantaged areas. Doctors may begin to equate certain races and ethnicities with specific beliefs and behaviors (e.g., “these patients” engage in risky behaviors, “those patients” tend to be noncompliant) that are more associated with the <b>social environment (e.g., poverty)</b> than with a patient’s racial/ethnic background or cultural traditions.</li>
+          <li><b>“Conditioning”:</b> if certain patient groups frequently do not choose aggressive diagnostic or therapeutic interventions, doctors may come to believe “these patients” do not like invasive procedures, and <b>may stop offering them as options</b>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <aside class="callout evidence"><p class="callout-title">Evidence on provider bias</p>
+      <ul>
+        <li>A wide range of studies has documented the potential for provider biases to contribute to disparities.</li>
+        <li>One study measured physicians’ <b>unconscious (implicit) biases</b> and showed that they were related to differences in decisions to provide <b>thrombolysis</b> for a hypothetical black or white patient with <b>myocardial infarction</b>.</li>
+        <li>Another study tested physicians’ unconscious racial/ethnic biases and found that patients perceived <b>more biased physicians as less patient-centered</b> in their communication.</li>
+        <li>In a survey of <b>close to 16,000 physicians, 42%</b> admitted that bias, including by race and ethnicity, affected their clinical decision-making. <b>Emergency medicine physicians topped the list by discipline at 62%</b>.</li>
+      </ul>
+    </aside>
+
+    <h3>Stereotyping versus prejudice versus discrimination</h3>
+    <div class="flip-grid">
+      <div class="flip"><div class="front">Stereotyping</div><div class="back"><b>Subconscious</b>, and done by all individuals. If left unquestioned, these assumptions may lead to lower-quality care through differences in decision-making or in communication and patient-centeredness.</div></div>
+      <div class="flip"><div class="front">Prejudice</div><div class="back">A <b>conscious prejudgment</b> of individuals that <i>may</i> lead to disparate treatment.</div></div>
+      <div class="flip"><div class="front">Discrimination</div><div class="back"><b>Conscious and intentional</b> disparate treatment.</div></div>
+    </div>
+    <aside class="callout pearl"><p class="callout-title">Why the clinical encounter is high-risk</p><p>Stereotypes tend to be <b>activated most when a person is stressed, multitasking and under time pressure</b>, which are the hallmarks of the clinical encounter. This fits the finding that emergency physicians, who work under stress, time pressure, risk and multitasking, reported bias most often (62%).</p></aside>
+
+    <div class="reveal" data-q="A resident says: “I treat every patient the same. I’m not prejudiced, so bias can’t affect my decisions.” What does the chapter say in reply?">
+      <p>Two mechanisms work <b>without prejudice</b>: (1) <b>clinical uncertainty</b>, where signals that are harder to read lead to different decisions even when the doctor has equal regard for each patient; and (2) <b>subconscious stereotyping</b>, which everyone does and which people who consider themselves egalitarian may not be aware of. Such stereotypes are most active under the stress and time pressure of clinical work.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 9 -->
+  <section class="sec" id="patient" data-toc="Patient-level factors: trust">
+    <h2>Root causes: patient-level factors and trust</h2>
+    <p><b>Lack of trust</b> has become a major concern for many institutions. For example, the IOM report <i>To Err Is Human: Building a Safer Health System</i> documented alarming rates of medical errors that made patients feel vulnerable and less trustful. Greater media and academic attention to quality problems (and to disparities themselves) has clearly <b>diminished trust in doctors and nurses</b>.</p>
+
+    <h3>Why trust matters</h3>
+    <p>Trust is a <b>crucial element of the therapeutic alliance</b>. It facilitates open communication and is <b>directly correlated with adherence</b> to recommendations and with <b>patient satisfaction</b>.</p>
+    <div class="cards">
+      <div class="card"><h4>Mistrust leads to</h4><ul><li>Lower satisfaction with care</li><li>Changes in the use of services</li><li>Inconsistent care</li><li>“Doctor-shopping”</li><li>Self-medication</li><li>Increased demand for referrals and diagnostic tests</li></ul></div>
+      <div class="card"><h4>Roots of mistrust</h4><ul><li>Historic discrimination, segregation and medical experimentation, so blacks may be especially mistrustful of providers</li><li>The <b>Tuskegee syphilis study</b> (U.S. Public Health Service, <b>1932 to 1972</b>) left a legacy of mistrust that persists today</li><li>Native Americans/Alaskan Natives, Hispanics/Latinos and Asian Americans also harbor significant mistrust</li></ul></div>
+    </div>
+
+    <aside class="callout evidence"><p class="callout-title">Evidence: Kaiser Family Foundation national survey (n = 3884)</p>
+      <ul>
+        <li><b>Past:</b> 36% of Hispanics and 35% of blacks, compared with 15% of whites, felt they had been treated unfairly in the health care system because of their race/ethnicity.</li>
+        <li><b>Future:</b> 65% of blacks and 58% of Hispanics, compared with 22% of whites, were afraid of being treated unfairly in the future because of their race/ethnicity (Fig. 11-10).</li>
+      </ul>
+    </aside>
+
+    <figure class="fig">
+      <img src="../assets/img/ch11/fig11-10.png" alt="Grouped horizontal bar chart of the percentage reporting unfair treatment based on race or ethnicity, x-axis 0 to 80 percent. Past unfair treatment: Whites 15, Blacks 35, Latinos 36. Future unfair treatment: Whites 22, Blacks 65, Latinos 58." width="698" height="496" loading="lazy">
+      <figcaption><b>Figure 11-10</b> Patient perspectives regarding unfair treatment (Tx) based on race/ethnicity. The reference population consisted of 3884 individuals surveyed about how fairly they had been treated in the health care system in the past and how fairly they felt they would be treated in the future on the basis of their race/ethnicity. <span class="src">(From Race, Ethnicity &amp; Medical Care: A Survey of Public Perceptions and Experiences. Kaiser Family Foundation, 2005.)</span></figcaption>
+    </figure>
+
+    <div class="widget" id="w-trust">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Past experience versus future fear (Fig. 11-10 rebuilt)</h4></div>
+      <div class="w-body">
+        <p class="w-note">Teaching point: expected unfair treatment is higher than reported past unfair treatment in every group, and the gap between groups widens. Switch views and compare each group with whites.</p>
+        <noscript><p>Interactive chart requires JavaScript; the values are listed in the figure description above.</p></noscript>
+      </div>
+    </div>
+
+    <aside class="callout pitfall"><p class="callout-title">A self-reinforcing loop</p><p>Mistrust may make patients wary of <b>accepting or following recommendations, undergoing invasive procedures or participating in clinical research</b>. These choices may in turn lead to <b>misunderstanding and the perpetuation of stereotypes</b> among health professionals, which links back to the “conditioning” phenomenon in the previous section.</p></aside>
+  </section>
+
+  <!-- ================================================================ 10 -->
+  <section class="sec" id="recommendations" data-toc="Key recommendations">
+    <h2>Key recommendations to address disparities</h2>
+    <p><i>Unequal Treatment</i> organizes its recommendations for the root causes into four groups: <b>health system interventions</b>, <b>provider interventions</b>, <b>patient interventions</b> and <b>general recommendations</b>.</p>
+
+    <div class="tabs">
+      <div class="tab" data-label="Health system">
+        <h4>1. Collect, report and track data on access and use by race/ethnicity</h4>
+        <ul>
+          <li><i>Unequal Treatment</i> found that systems to track and monitor disparities are <b>lacking</b>, and that <b>less is known about groups other than African Americans</b> (Hispanics, Asian Americans, Pacific Islanders, Native Americans and Alaskan Natives).</li>
+          <li>Only in the <b>mid-1980s</b> did the Medicare database begin collecting data on groups outside “white,” “black” and “other.”</li>
+          <li>Federal, private and state data collection is <b>scattered and unsystematic</b>, and many systems and hospitals still do not collect race, ethnicity or primary language.</li>
+        </ul>
+        <div class="hbars" aria-label="2015 hospital survey: data collected versus used to benchmark gaps">
+          <div class="hbar"><span class="lab">Collect race</span><span class="track"><span class="fill" style="--v:98%"></span><span class="val">98%</span></span></div>
+          <div class="hbar"><span class="lab">Use race data to benchmark gaps</span><span class="track"><span class="fill" style="--v:45%"></span><span class="val">45%</span></span></div>
+          <div class="hbar"><span class="lab">Collect ethnicity</span><span class="track"><span class="fill" style="--v:95%"></span><span class="val">95%</span></span></div>
+          <div class="hbar"><span class="lab">Use ethnicity data to benchmark gaps</span><span class="track"><span class="fill" style="--v:40%"></span><span class="val">40%</span></span></div>
+          <div class="hbar"><span class="lab">Collect primary language</span><span class="track"><span class="fill" style="--v:94%"></span><span class="val">94%</span></span></div>
+          <div class="hbar"><span class="lab">Use language data to benchmark gaps</span><span class="track"><span class="fill" style="--v:38%"></span><span class="val">38%</span></span></div>
+        </div>
+        <p class="w-note">Survey of 1083 U.S. hospitals by the Institute for Diversity in Health Management and the Health Research and Educational Trust, 2015.</p>
+        <ul>
+          <li><b>Health plans:</b> an America’s Health Insurance Plans Foundation survey (2008 and 2010) found that the share of enrollees in plans collecting race/ethnicity data of some type rose from <b>75 to 79%</b>; however, the share of enrollees whose race/ethnicity and language are actually recorded is <b>much lower</b>.</li>
+        </ul>
+
+        <h4>2. Collect, report and track SDOH data</h4>
+        <ul>
+          <li>In <b>2014</b>, the IOM Committee on Recommended Social and Behavioral Domains and Measures for Electronic Health Records recommended routine EHR collection of a <b>parsimonious panel of clinically significant SDOH measures</b>, obtainable by self-report before or during the encounter, which together provide a <b>“psychosocial vital sign.”</b></li>
+          <li>The questionnaire has <b>25 items</b> covering: race and ethnicity, education, financial resource strain, stress, depression, physical activity, tobacco use, alcohol use, social connection or isolation, intimate partner violence, residential address, and geocoded census tract median income.</li>
+          <li>Collection takes <b>about 5 minutes</b>, and both patients and providers saw it as appropriate and important.</li>
+        </ul>
+        <p>Because data access and monitoring are essential to eliminating disparities, the chapter highlights <b>three national, public, regularly updated data sources</b>:</p>
+        <div class="cards">
+          <div class="card"><span class="tag">Since 2003</span><h4>National Healthcare Quality and Disparities Report (AHRQ)</h4><p>Yearly; trends in access, affordable care, care coordination, healthy living, patient safety and quality of acute and chronic disease care, by race/ethnicity, income and other SDOH. (https://www.ahrq.gov/research/findings/nhqrdr/index.html)</p></div>
+          <div class="card"><span class="tag">Since 2011</span><h4>CDC SVI (GRASP)</h4><p>Created and maintained by the Geospatial Research, Analysis, and Services Program. Maps 15 social factors for all U.S. Census tracts in four SDOH categories (socioeconomic status, housing composition and disability, minority status and language, housing and transportation); updated every 2 years. (https://www.atsdr.cdc.gov/placeandhealth/svi/index.html)</p></div>
+          <div class="card"><span class="tag">Since 2018</span><h4>HOPE Initiative</h4><p>Health Opportunity and Equity Initiative: benchmarks and tracks 27 indicators by race, ethnicity and socioeconomic status, covering social and economic factors, community and safety, physical environment, access to health care and health outcomes. (https://www.nationalcollaborative.org/our-programs/hope-initiative-project/)</p></div>
+        </div>
+
+        <h4>3. Increase insurance coverage and access</h4>
+        <ul>
+          <li>Lack of access to high-quality care is an important driver of disparities.</li>
+          <li>The <b>Affordable Care Act (ACA)</b>, signed into law in <b>2010</b>, cut the uninsured population from <b>16.3% in 2010 (~49.9 million)</b> to <b>8.8% in 2016 (~28.1 million)</b> to <b>7.7% in early 2023</b>: the <b>largest expansion of health insurance since Medicare and Medicaid were created in 1965</b>.</li>
+          <li>Before the ACA, non-Hispanic blacks were <b>70%</b> more likely, and Hispanics <b>nearly three times</b> more likely, to be uninsured than non-Hispanic whites.</li>
+          <li><b>Medicaid expansion</b> accounted for an estimated <b>60% of the ACA’s effect</b>, through expanded eligibility and enrollment of previously eligible but unenrolled people. This matters because more racial/ethnic minorities obtain insurance through Medicaid.</li>
+          <li>Increased coverage translated into greater improvement for blacks and Hispanics in <b>access to care, having a usual source of care, and health outcomes</b>.</li>
+          <li><b>Risk:</b> in <b>2023</b>, as Medicaid returned to normal eligibility rules after the end of the COVID-19 public health emergency, many Americans were likely to lose Medicaid coverage, risking a return to high uninsurance rates among poor people and racial/ethnic minorities.</li>
+        </ul>
+
+        <h4>4. Encourage evidence-based guidelines and quality improvement</h4>
+        <ul>
+          <li><i>Unequal Treatment</i> highlights the <b>subjectivity of clinical decision-making</b>: despite well-delineated guidelines, clinicians may offer (consciously or unconsciously) different diagnostic and therapeutic options by race or ethnicity.</li>
+          <li>So <b>widespread adoption and implementation of evidence-based guidelines</b> is a key recommendation.</li>
+          <li>Guidelines now exist for <b>diabetes, HIV/AIDS, cardiovascular diseases, cancer screening and management, and asthma</b>, all areas with significant disparities.</li>
+          <li>Quality-improvement efforts should pay particular attention to implementing guidelines <b>for all patients, regardless of race and ethnicity</b>.</li>
+        </ul>
+
+        <h4>5. Support language interpretation services</h4>
+        <p>A lack of efficient and effective interpreter services can lead to <b>patient dissatisfaction, poor comprehension and adherence</b>, and so to <b>ineffective, lower-quality care</b> for patients with limited English proficiency. Supporting interpretation improves doctors’ ability to communicate effectively with these patients.</p>
+
+        <h4>6. Increase underrepresented minorities in the health care workforce</h4>
+        <div class="table-block" id="table-workforce">
+          <p class="table-cap"><span class="t-label">Data from text</span><span class="t-title">Workforce composition cited in the chapter</span></p>
+          <table class="data">
+            <thead><tr><th scope="col">Group</th><th scope="col">Active physicians, 2021 (AAMC)</th><th scope="col">Full-time faculty (U.S. national data)</th><th scope="col">Medical school matriculants, 2018</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">White</th><td>63.9%</td><td>63.9%</td><td>—</td></tr>
+              <tr><th scope="row">Hispanic / Latino</th><td>6.9%</td><td>5.5%*</td><td>6.2%</td></tr>
+              <tr><th scope="row">Black or African American</th><td>5.7%</td><td>3.6%</td><td>7.1%</td></tr>
+              <tr><th scope="row">Native American or Alaskan Native</th><td>0.3%</td><td>—</td><td>0.2%</td></tr>
+              <tr><th scope="row">Native Hawaiian or Other Pacific Islander</th><td>—</td><td>—</td><td>0.1%</td></tr>
+            </tbody>
+          </table>
+          <p class="table-note">*Hispanic, Latino, or of Spanish origin (alone or in combination with another race/ethnicity). — = not given in the chapter. Table assembled for study from figures in the text; it is not a table in the book.</p>
+        </div>
+        <ul>
+          <li>Minority faculty are more likely to be <b>at or below assistant professor</b>; whites make up the highest proportion of full professors. Hispanic and black faculty were <b>promoted at lower rates</b> than white colleagues.</li>
+          <li>Minorities are <b>~30% of the U.S. population</b> (projected to almost double by 2050) but remain <b>underrepresented in medical schools</b>; matriculant percentages have <b>decreased or remained nearly the same since 2007</b>.</li>
+          <li>A diverse workforce for an increasingly diverse population will be difficult to build without <b>dramatic changes in the composition of medical student bodies</b>.</li>
+          <li><b>Pathway programs</b> and the nearly universal adoption of <dfn data-tip="A process by which schools consider each applicant individually to determine how they might contribute to the learning environment and the workforce, instead of relying just on test scores and grades.">holistic admissions</dfn> have produced <b>modest results</b>.</li>
+          <li>Needed: <b>institutional change</b> in medical schools, creating nurturing, inclusive, equity-focused environments that <b>dismantle the structural racism</b> behind the opportunity gap faced by many minority students.</li>
+        </ul>
+      </div>
+
+      <div class="tab" data-label="Provider">
+        <h4>1. Integrate cross-cultural education into the training of all health professionals</h4>
+        <ul>
+          <li><b>Goal:</b> improve providers’ ability to <b>understand, communicate with and care for</b> patients from diverse backgrounds.</li>
+          <li><b>Focus:</b> awareness of sociocultural influences on health beliefs and behaviors, and skills to understand and manage these factors in the encounter.</li>
+          <li><b>Content:</b> curricula on health care disparities, use of interpreters, and effective communication and negotiation across cultures.</li>
+          <li><b>Where:</b> medical schools, residency programs, nursing schools and other health professions programs, and as continuing education.</li>
+          <li><b>Gap:</b> in a national survey of senior residents by <b>Weissman and colleagues</b>, up to <b>28%</b> felt unprepared to deal with cross-cultural issues, including patients whose religious beliefs may affect treatment, who use complementary medicine, whose health beliefs are at odds with Western medicine, who mistrust the health care system, and new immigrants.</li>
+          <li>At one medical school, <b>70% of fourth-year students</b> felt inadequately prepared to care for patients with limited English proficiency.</li>
+          <li>Such education will contribute to better communication and better quality of care <b>for all patients</b>.</li>
+        </ul>
+        <h4>2. Teach the impact of race, ethnicity and culture on clinical decision-making</h4>
+        <p><i>Unequal Treatment</i> and more recent studies found that <b>stereotyping by providers can lead to disparate treatment</b>. The <b>Liaison Committee on Medical Education</b>, which accredits medical schools, issued a directive that medical education should include instruction on how a patient’s race, ethnicity and culture might <b>unconsciously</b> affect communication and clinical decision-making.</p>
+      </div>
+
+      <div class="tab" data-label="Patient">
+        <ul>
+          <li>Difficulty <b>navigating the system and obtaining access</b> can hinder all populations, particularly minorities.</li>
+          <li><b>Lack of empowerment or involvement</b> in the encounter by minorities can be a barrier to care.</li>
+          <li>Patients need to be <b>educated on how to navigate the system</b> and how best to access care.</li>
+          <li>Interventions should be used to <b>increase patients’ participation in treatment decisions</b>.</li>
+        </ul>
+      </div>
+
+      <div class="tab" data-label="General">
+        <h4>1. Increase awareness of disparities</h4>
+        <p>According to a Kaiser Family Foundation report, awareness efforts have done <b>little for the general public</b> but have been <b>fairly successful among physicians</b>.</p>
+        <div class="compare">
+          <div><h4>General public</h4><ul>
+            <li>2006: nearly <b>6 in 10</b> believed blacks received the same quality of care as whites; <b>5 in 10</b> believed the same for Latinos.</li>
+            <li>Similar to a <b>1999</b> survey.</li>
+            <li>Despite this, most believed all Americans deserve quality care regardless of background.</li>
+          </ul></div>
+          <div><h4>Physicians</h4><ul>
+            <li>2002: the majority (<b>69%</b>) said the system “rarely or never” treated people unfairly by race/ethnicity.</li>
+            <li>2005: <b>less than one-quarter (24%)</b> disagreed that “minority patients generally receive lower-quality care than white patients.”</li>
+            <li>More recently, a <b>WebMD</b> survey: <b>42% of 16,000 physicians</b> admitted their own personal biases affect their clinical decision-making, including on race and ethnicity.</li>
+          </ul></div>
+        </div>
+        <p>Raising awareness of disparities <b>and their root causes</b>, among professionals and the public, is an important <b>first step</b>. The ultimate goals are to <b>generate discourse and mobilize action</b> at multiple levels: health policymakers, health systems and the community.</p>
+        <h4>2. Conduct further research on sources of disparities and promising interventions</h4>
+        <ol>
+          <li><b>Beyond black–white:</b> most of the literature focuses on black-versus-white differences; much less is known about other minority groups. Better collection of racial and ethnic data should help. Where systems are not yet in place, data may be collected <b>prospectively in clinical or health services research</b>.</li>
+          <li><b>From describing to solving:</b> most work has defined <i>where</i> disparities exist; less has identified the contributing factors or <b>tested interventions</b>. Research that identifies promising practices and solutions is clearly needed.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="widget" id="w-mapper">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Root causes → solutions mapper</h4></div>
+      <div class="w-body">
+        <p class="w-note">Teaching point: every root cause in the chapter has a matching response. Pick a cause to see the chapter’s remedies and the level they act at, or switch to “Test me” to match causes to interventions yourself.</p>
+        <noscript><p>Requires JavaScript.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 11 -->
+  <section class="sec" id="practice" data-toc="Clinical practice">
+    <h2>Implications for clinical practice</h2>
+    <p>Individual clinicians can do <b>four things in the clinical encounter</b> to address racial and ethnic disparities.</p>
+
+    <div class="acronym">
+      <div><span class="letter">1</span><div class="body"><b>Be aware that disparities exist</b>Greater awareness among professionals is an important first step. Only with awareness can clinicians be attuned to their own behavior in practice, monitor it, and ensure that all patients receive the highest quality of care regardless of race, ethnicity or culture.</div></div>
+      <div><span class="letter">2</span><div class="body"><b>Practise culturally competent care</b>Move from group “dos and don’ts” to patient-centered skills (details below).</div></div>
+      <div><span class="letter">3</span><div class="body"><b>Avoid stereotyping</b>Use systemic and individual strategies to counteract the normal tendency to stereotype.</div></div>
+      <div><span class="letter">4</span><div class="body"><b>Work to build trust</b>Four steps, ending in shared, participatory decision-making.</div></div>
+    </div>
+
+    <h3>Practise culturally competent care</h3>
+    <div class="compare">
+      <div><h4>Older approach: group “dos and don’ts”</h4><ul>
+        <li>Teaching clinicians the attitudes, values, beliefs and behaviors of certain cultural groups, such as key practice “dos and don’ts” for “the Hispanic patient” or “the Asian patient.”</li>
+        <li>Can help in certain situations: learning about a <b>particular local community</b>, with the goal of following the principles of <b>community-oriented primary care</b>.</li>
+        <li>But when <b>broadly and uncritically applied</b>, it can lead to <b>stereotyping and oversimplification of culture</b>, without respect for its complexity.</li>
+      </ul></div>
+      <div><h4>Current approach: skills built on patient-centered care</h4><ul>
+        <li><b>Patient-centeredness</b> = compassion, empathy and responsiveness to the needs, values and expressed preferences of the individual patient.</li>
+        <li>Cultural competence expands this repertoire with skills especially useful in cross-cultural interactions, and in fact <b>vital in all encounters</b>.</li>
+        <li>The physician learns with <b>the individual patient as teacher</b> and adjusts practice style to the patient’s specific needs.</li>
+      </ul></div>
+    </div>
+    <p>The cultural competence repertoire includes:</p>
+    <ul>
+      <li>Effectively using <b>interpreter services</b></li>
+      <li>Eliciting the <b>patient’s understanding of their condition</b></li>
+      <li>Assessing <b>decision-making preferences and the role of family</b></li>
+      <li>Determining the patient’s views on <b>biomedicine versus complementary and alternative medicine</b></li>
+      <li>Recognizing <b>sexual and gender issues</b></li>
+      <li><b>Building trust</b></li>
+    </ul>
+    <p>It is important to understand <i>all</i> patients’ health beliefs, but it may be particularly crucial for patients from a <b>different culture</b> or with a <b>different health care experience</b>.</p>
+
+    <h3>Avoid stereotyping</h3>
+    <ul>
+      <li><b>Diverse teams with equal power:</b> when racially, ethnically, culturally and socially diverse teams, with <b>each member given equal power</b>, work toward a <b>common goal</b>, camaraderie develops and prevents stereotypes based on race/ethnicity, gender, culture or class. So clinicians should seek experience working with and learning from a diverse set of colleagues.</li>
+      <li><b>Self-monitoring:</b> simply being aware of social cognitive factors lets providers actively check on their own behavior.</li>
+      <li><b>Same offer, same way:</b> constantly reevaluate to make sure you are <b>offering the same things, in the same ways, to all patients</b>.</li>
+      <li>Understanding one’s own <b>susceptibility to stereotyping</b>, and how disparities may result, is essential for equitable, high-quality care.</li>
+    </ul>
+
+    <h3>Work to build trust</h3>
+    <p>Mistrust affects many parts of the encounter, from <b>decreased satisfaction to delayed care</b>. The historic legacy of discrimination can never be erased, but trust can be built:</p>
+    <ol class="steps">
+      <li><b>Be aware</b>Know that mistrust exists and is more prevalent among minority populations, given the history of discrimination in the United States and other countries.</li>
+      <li><b>Reassure</b>Tell patients that they come first, that everything possible will be done to get them the best care available, and that their caregivers will serve as their advocates.</li>
+      <li><b>Communicate with integrity</b>Use interpersonal skills and communication techniques that show honesty, openness, compassion and respect, which are essential tools for dismantling mistrust.</li>
+      <li><b>Share decisions</b>Patients say trust is built through shared, participatory decision-making and a concerted effort by the provider to understand the patient’s background.</li>
+    </ol>
+    <aside class="callout key"><p class="callout-title">Key point</p><p>When the doctor–patient relationship is reframed as one of <b>solidarity</b>, the patient’s sense of vulnerability can be transformed into trust. Eliminating disparities requires trust-building interventions and a stronger relationship.</p></aside>
+
+    <div class="callout case">
+      <p class="callout-title">Practice scenario (teaching scaffold)</p>
+      <p>Over a year you notice that you have stopped mentioning coronary angiography to a certain group of patients because “they usually say no.”</p>
+      <div class="reveal" data-q="Which mechanism from the chapter is this, and which two clinical-practice steps address it most directly?">
+        <p>This is the <b>“conditioning” phenomenon</b>: repeated experience with a group that often declines aggressive intervention leads the doctor to assume “these patients” do not like invasive procedures, and so <b>not to offer them</b>. The remedies are <b>avoid stereotyping</b> (constantly reevaluate to ensure you offer the same things, in the same ways, to all patients) and <b>culturally competent care</b> (with the individual patient as teacher, elicit their understanding, decision-making preferences and the role of family). Mistrust may lie behind declining, so <b>building trust</b> also applies.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 12 -->
+  <section class="sec" id="conclusion">
+    <h2>Conclusion</h2>
+    <ul>
+      <li>Racial and ethnic disparities in health care gained national prominence with the IOM report <i>Unequal Treatment</i> and with later articles that confirmed their persistence and explored their root causes.</li>
+      <li>Another influential IOM report, <i>Crossing the Quality Chasm</i>, made <b>equity</b> a central principle of quality: <b>no variations in quality of care due to personal characteristics, including race and ethnicity</b>.</li>
+      <li>Health care reform and transformation, with a greater focus on <b>value (high-quality care and cost control)</b>, will sharpen attention on populations who receive low-quality, costly care. Addressing disparities will become a major focus, with many obvious opportunities for intervention.</li>
+    </ul>
+    <blockquote class="quote">Greater attention to addressing the root causes of disparities will improve the care provided to all patients, not just those who belong to racial and ethnic minorities.<cite>López &amp; Betancourt, Harrison’s 22e, Ch. 11</cite></blockquote>
+  </section>
+
+  <section class="sec" id="further-reading" data-toc="Further reading">
+    <h2>Further reading</h2>
+    <details class="more"><summary>References cited by the chapter <span class="hint">8 items</span></summary>
+      <div class="body"><ul class="refs">
+        <li>Buchmueller TC et al: The ACA’s impact on racial and ethnic disparities in health insurance coverage and access to care. Health Aff (Millwood) 39:395, 2020.</li>
+        <li>Dwyer-Lindgren L et al: Inequalities in life expectancy among US counties, 1980 to 2014: Temporal trends and key drivers. JAMA Intern Med 177:1003, 2017.</li>
+        <li>Kreuter MW et al: Addressing social needs in health care settings: Evidence, challenges and opportunities for public health. Annu Rev Public Health 42:11, 2021.</li>
+        <li>Krieger N: Measures of racism, sexism, heterosexism, and gender binarism for health equity research: From structural injustice to embodied harm: An ecosocial analysis. Annu Rev Public Health 41:37, 2020.</li>
+        <li>LaVeist TA et al: The economic burden of racial, ethnic, and educational health inequities in the US. JAMA 329:1682, 2023.</li>
+        <li>Medscape: Medscape Lifestyle Report 2016: Bias and burnout. http://www.medscape.com/features/slideshow/lifestyle/2016/public/overview.</li>
+        <li>Vyas DA et al: Hidden in plain sight: Reconsidering the use of race correction in clinical algorithms. N Engl J Med 383:874, 2020.</li>
+        <li>Williams DR et al: Racism and health: Evidence and needed research. Annu Rev Public Health 40:105, 2019.</li>
+      </ul></div>
+    </details>
+  </section>
+
+  <section class="review" id="review">
+    <div class="review-head"><h2>Review</h2></div>
+    <div class="review-grid">
+      <script type="application/json" class="flashcards" data-title="Flashcards · Chapter 11">
+      [
+        {"q": "What are “racial and ethnic disparities in health care”?", "a": "Differences in the <b>quality</b> of care: minorities may receive less and lower-quality care than whites <b>even when confounders</b> such as stage of presentation, comorbidities and health insurance are controlled."},
+        {"q": "Estimated economic burden of racial and ethnic health inequities in 2018?", "a": "<b>$421–451 billion</b>, and <b>$940–978 billion</b> for adults without a 4-year college degree."},
+        {"q": "Highest and lowest U.S. life expectancy at birth in 2020 (Fig. 11-1)?", "a": "Highest: non-Hispanic Asian female, <b>85.9</b> years. Lowest: non-Hispanic American Indian or Alaska Native male, <b>63.8</b> years (non-Hispanic Black male 67.8)."},
+        {"q": "Largest black–white life-expectancy difference, 1975–2003?", "a": "<b>6.3 years for males</b> and <b>4.5 years for females</b>."},
+        {"q": "How did the black–white life-expectancy gap change from 1999 to 2013?", "a": "It fell by <b>2.3 years</b>, from <b>5.9 to 3.6 years</b> (4.4 years for males, 3.0 for women)."},
+        {"q": "What share of the black–white life-expectancy gap do cardiovascular causes plus diabetes explain?", "a": "<b>35%</b> for males and <b>52%</b> for females. Cardiovascular-related diseases are the leading cause of the gap."},
+        {"q": "Life-expectancy decline 2019–2021 by group?", "a": "Overall 2.7 y; American Indian/Alaskan Native <b>6.6</b>; Hispanic <b>4.2</b>; black <b>4</b>; white 2.4; Asian 2.1."},
+        {"q": "County-level variation in life expectancy: share explained by each factor group?", "a": "Socioeconomic and race/ethnicity <b>60%</b>; behavioral and metabolic risk <b>74%</b>; health care <b>27%</b>; combined <b>74%</b>. Most of the socioeconomic effect was mediated through behavioral and metabolic risk factors."},
+        {"q": "Name five documented examples of disparities in care.", "a": "Pneumonia and CHF care in hospital; referral of black ESRD patients to the transplant list; cardiac catheterization and bypass referral; analgesia for long-bone fractures and cancer; curative surgery for non-small-cell lung cancer."},
+        {"q": "2022 NHQDR: for what share of measures did blacks and AI/ANs receive worse care than whites?", "a": "About <b>45%</b>: blacks 85 of 190 measures; American Indians and Alaska Natives 47 of 110."},
+        {"q": "Of quality measures with a disparity at baseline, how many improved since 2000?", "a": "<b>&gt;90% showed no improvement</b> (Fig. 11-5)."},
+        {"q": "Define the weathering effect.", "a": "Accelerated disease risk, aging and premature death from chronic psychosocial stress (including racism), via sympathetic-adrenal-medullary and HPA hyperstimulation (vascular inflammation, endothelial dysfunction, neurohormonal dysregulation) and stress-related behaviors."},
+        {"q": "Define structural racism.", "a": "The totality of ways a society fosters, sustains and reinforces discrimination through sociopolitical, legal, economic and health structures that determine differential access to risks, opportunities and resources. It can persist without explicitly prejudiced individuals. Example: residential segregation."},
+        {"q": "By how much does the CKD-EPI black race factor change eGFR?", "a": "It <b>increases eGFR by 15.9%</b> for a given serum creatinine compared with a nonblack patient of the same age and sex. This disadvantages blacks for early nephrology referral, early treatment of advanced CKD and transplantation."},
+        {"q": "What alternative to race-adjusted CKD-EPI does the chapter recommend?", "a": "<b>Cystatin C–based eGFR</b>: more accurate than CKD-EPI and does not require race."},
+        {"q": "How precise is the CKD-EPI equation?", "a": "80–90% of eGFR values fall within <b>±30%</b> of measured GFR."},
+        {"q": "How did a commercial risk algorithm become racially biased, and how was it fixed?", "a": "It used historical <b>cost</b> to predict risk. Less was spent on black patients because of less access, so sicker black patients got lower risk scores. It was remedied by using <b>direct measures of illness and severity</b>."},
+        {"q": "What are the two axes of the NIMHD framework?", "a": "Domains of influence (y-axis): biological, behavioral, physical/built environment, sociocultural environment, health care system. Levels of influence (x-axis): individual, interpersonal, community, societal. It also adds the life course."},
+        {"q": "Four themes of the CDC Social Vulnerability Index (15 factors)?", "a": "(1) Socioeconomic status; (2) household composition and disability; (3) minority status and language; (4) housing type and transportation."},
+        {"q": "What share of hospitals cared for 90% of black Medicare patients?", "a": "<b>25%</b>, and these hospitals tended to score lower on certain quality measures."},
+        {"q": "Who is at higher risk because of health system complexity?", "a": "People from cultures unfamiliar with the Western model of care, people with limited English proficiency, people with low health literacy, and people mistrustful of the system."},
+        {"q": "Commonwealth Fund survey: percentage with ≥1 communication problem, by group?", "a": "Total 19%; white 16%; African American 23%; Hispanic 33%; Asian American 27% (n = 6722)."},
+        {"q": "What are the two central mechanisms by which clinical decision-making creates disparities?", "a": "<b>Clinical uncertainty</b> (signals that are harder to read, even without prejudice) and <b>stereotyping</b> (subconscious use of social categories)."},
+        {"q": "Stereotyping vs prejudice vs discrimination?", "a": "Stereotyping: subconscious, done by everyone. Prejudice: conscious prejudgment that may lead to disparate treatment. Discrimination: conscious, intentional disparate treatment."},
+        {"q": "When are stereotypes most likely to be activated?", "a": "When a person is <b>stressed, multitasking and under time pressure</b>, the hallmarks of the clinical encounter."},
+        {"q": "Physician survey on bias (~16,000 physicians)?", "a": "<b>42%</b> admitted bias affected their clinical decisions; emergency medicine was highest at <b>62%</b>."},
+        {"q": "Kaiser survey (n = 3884): past and future unfair treatment by race/ethnicity?", "a": "Past: Hispanics 36%, blacks 35%, whites 15%. Fear of future: blacks 65%, Hispanics 58%, whites 22%."},
+        {"q": "Consequences of patient mistrust?", "a": "Lower satisfaction, altered use of services, inconsistent care, “doctor-shopping,” self-medication, more demand for referrals and tests, wariness about recommendations, invasive procedures and research, and the perpetuation of stereotypes."},
+        {"q": "2015 hospital survey: collecting versus using race/ethnicity/language data?", "a": "Collected: race 98%, ethnicity 95%, language 94% (of 1083 hospitals). Used to benchmark gaps: 45%, 40%, 38%."},
+        {"q": "What does the IOM 2014 SDOH panel include, and how long does it take?", "a": "25 items: race/ethnicity, education, financial strain, stress, depression, physical activity, tobacco, alcohol, social connection/isolation, intimate partner violence, residential address, geocoded census tract median income. About <b>5 minutes</b>; a “psychosocial vital sign.”"},
+        {"q": "ACA effect on the uninsured rate?", "a": "16.3% in 2010 (~49.9 million) → 8.8% in 2016 (~28.1 million) → 7.7% in early 2023. Medicaid expansion accounted for ~60% of the effect."},
+        {"q": "Active U.S. physicians by race/ethnicity, 2021 (AAMC)?", "a": "White 63.9%, Hispanic 6.9%, black 5.7%, Native American/Alaskan Native 0.3%."},
+        {"q": "The four things an individual clinician can do?", "a": "(1) Be aware that disparities exist; (2) practise culturally competent care; (3) avoid stereotyping; (4) work to build trust."},
+        {"q": "What equity principle did <i>Crossing the Quality Chasm</i> set out?", "a": "Equity as a central principle of quality: <b>no variations in quality of care due to personal characteristics</b>, including race and ethnicity."}
+      ]
+      </script>
+      <script type="application/json" class="quiz" data-title="Self-test · Chapter 11">
+      [
+        {"q": "Which statement best defines “racial and ethnic disparities in health care” as used in this chapter?", "options": ["Differences in quality of care that persist even when stage of presentation, comorbidities and insurance are controlled", "Any difference in disease incidence between racial groups", "Differences in life expectancy explained by income", "Differences in care explained entirely by lack of insurance"], "answer": 0, "explain": "The chapter defines health care disparities as differences in <b>quality</b> of care that occur even when confounders such as stage, comorbidities and insurance are controlled. Differences in disease or life expectancy are disparities in <i>health</i>."},
+        {"q": "In 2020, which group had the lowest life expectancy at birth (Fig. 11-1)?", "options": ["Non-Hispanic Black male", "Hispanic male", "Non-Hispanic American Indian or Alaska Native male", "Non-Hispanic White male"], "answer": 2, "explain": "Non-Hispanic American Indian or Alaska Native males had 63.8 years, followed by non-Hispanic Black males at 67.8 years."},
+        {"q": "When behavioral and metabolic, socioeconomic/race-ethnicity and health care factors were combined, how much county-level variation in life expectancy did they explain?", "options": ["27%", "74%", "60%", "161%"], "answer": 1, "explain": "Individually they explained 60%, 74% and 27%, but combined only <b>74%</b>, because most of the socioeconomic effect was mediated through behavioral and metabolic risk factors. The percentages are not additive."},
+        {"q": "According to the 2022 NHQDR, for quality measures that showed a racial/ethnic disparity at baseline, what proportion showed no improvement since 2000?", "options": ["About 28%", "About 45%", "About one-third", "More than 90%"], "answer": 3, "explain": "Fig. 11-5 shows that &gt;90% of measures with a baseline disparity were not improving (e.g., for blacks, 62 not changing + 5 worsening of 72)."},
+        {"q": "The CKD-EPI equation’s black race factor raises eGFR by how much, and what does the chapter recommend instead?", "options": ["10%; use measured creatinine clearance", "30%; omit eGFR entirely", "15.9%; cystatin C–based eGFR", "15.9%; apply the factor to all multiracial patients"], "answer": 2, "explain": "The race factor increases eGFR by 15.9% for the same creatinine, which may delay referral, treatment and transplantation. Cystatin C–based eGFR is more accurate and needs no race. The chapter notes that applying the factor to multiracial patients is unclear, not that it should be done."},
+        {"q": "A commercial algorithm allocated extra services to “high-risk” patients and under-served sicker black patients. What was the source of the bias?", "options": ["Race was explicitly entered as a negative weight", "Historical cost was used as the proxy for clinical risk", "Black patients refused additional services", "The algorithm used cystatin C"], "answer": 1, "explain": "Because black patients had less access, less was spent on their care, so cost understated their need. Using <b>direct measures of illness and severity</b> remedied the bias."},
+        {"q": "The “weathering effect” refers to:", "options": ["Accelerated disease risk, aging and premature death from chronic psychosocial stress such as racism", "Seasonal variation in disease incidence among minority groups", "Erosion of trust after a medical error", "Loss of insurance when Medicaid eligibility rules change"], "answer": 0, "explain": "Racism acts as psychosocial stress, causing SAM and HPA hyperstimulation, vascular inflammation, endothelial dysfunction and neurohormonal dysregulation, plus stress-related behaviors. The result, accelerated disease, aging and early death, is termed weathering."},
+        {"q": "Which best describes structural racism?", "options": ["Overt prejudice expressed by individual clinicians", "A genetic predisposition linked to race", "Discrimination maintained through sociopolitical, legal, economic and health structures, even without explicitly prejudiced individuals", "Patients’ mistrust of the health care system"], "answer": 2, "explain": "Structural (institutional) racism is the totality of ways society fosters and reinforces discrimination through its structures. It can persist in policies without prejudiced individual actors, as with residential segregation."},
+        {"q": "In the NIMHD framework, “Patient–Clinician Relationship” sits in which cell?", "options": ["Sociocultural environment × Individual", "Behavioral × Community", "Health care system × Societal", "Health care system × Interpersonal"], "answer": 3, "explain": "The Health care system row at the Interpersonal level contains Patient–Clinician Relationship and Medical Decision-Making."},
+        {"q": "In the Commonwealth Fund survey of 6722 adults, which group most often reported one or more communication problems with physicians?", "options": ["Asian Americans", "Hispanics/Latinos", "African Americans", "Whites"], "answer": 1, "explain": "Hispanics/Latinos 33%, Asian Americans 27%, African Americans 23%, whites 16% (total 19%)."},
+        {"q": "A physician has equal regard for all patients but finds one patient’s symptom description hard to interpret and so decides differently than for another patient with the same condition. Which mechanism is this?", "options": ["Discrimination", "Prejudice", "Clinical uncertainty", "Structural racism"], "answer": 2, "explain": "Clinical uncertainty: when “signals” are harder to read, decisions can differ <b>even when the doctor is not prejudiced</b>."},
+        {"q": "Which statement about stereotyping is correct?", "options": ["Stereotypes are most activated under stress, multitasking and time pressure", "Only consciously prejudiced people stereotype", "Stereotyping is the same as discrimination", "People who think they are egalitarian do not stereotype"], "answer": 0, "explain": "All people stereotype subconsciously, often while considering themselves egalitarian. Stereotypes are activated most under stress, multitasking and time pressure, the hallmarks of clinical work. Discrimination is conscious and intentional."},
+        {"q": "In a survey of close to 16,000 physicians, which discipline most often admitted that bias affected clinical decisions?", "options": ["Internal medicine (42%)", "Surgery (45%)", "Pediatrics (28%)", "Emergency medicine (62%)"], "answer": 3, "explain": "Overall 42% admitted bias; emergency medicine physicians, who work with stress, time pressure, risk and multitasking, topped the list at 62%."},
+        {"q": "In the Kaiser Family Foundation survey, what percentage of blacks feared being treated unfairly in the future because of race/ethnicity?", "options": ["35%", "65%", "22%", "58%"], "answer": 1, "explain": "65% of blacks and 58% of Hispanics, compared with 22% of whites, feared future unfair treatment; 35%, 36% and 15% reported past unfair treatment."},
+        {"q": "A 2015 survey of 1083 U.S. hospitals found that 98% collected data on race. What proportion used race data to benchmark gaps in care?", "options": ["94%", "75%", "45%", "38%"], "answer": 2, "explain": "Only 45% used race data (40% ethnicity, 38% language) to benchmark gaps. Collecting data is not the same as using it."},
+        {"q": "Which statement about the ACA is supported by the chapter?", "options": ["Medicaid expansion accounted for an estimated 60% of its effect on coverage", "It reduced the uninsured rate to 2% by 2016", "It had no effect on access for blacks and Hispanics", "It was the first U.S. public insurance program"], "answer": 0, "explain": "The uninsured rate fell from 16.3% (2010) to 8.8% (2016) to 7.7% (early 2023); Medicaid expansion accounted for ~60% of the effect; and access improved more for blacks and Hispanics. It was the largest expansion since Medicare and Medicaid in 1965."},
+        {"q": "Why does the chapter caution against teaching cultural “dos and don’ts” for groups such as “the Hispanic patient”?", "options": ["Such information is always inaccurate", "When broadly and uncritically applied, it can lead to stereotyping and oversimplification of culture", "Accreditation bodies prohibit it", "Patients prefer not to discuss culture"], "answer": 1, "explain": "Learning about a local community can help (community-oriented primary care), but applied broadly and uncritically it promotes stereotyping. Cultural competence has evolved toward patient-centered skills, with the individual patient as teacher."},
+        {"q": "Which is NOT one of the chapter’s steps for building trust?", "options": ["Be aware that mistrust exists and is more prevalent among minority populations", "Reassure patients they come first and that caregivers will be their advocates", "Use shared, participatory decision-making and try to understand the patient’s background", "Limit discussion of options to avoid overwhelming mistrustful patients"], "answer": 3, "explain": "The four steps are awareness, reassurance and advocacy, honest, open, compassionate and respectful communication, and shared decision-making with an effort to understand the patient’s background. Limiting options runs against “offering the same things, in the same ways, to all patients.”"}
+      ]
+      </script>
+    </div>
+  </section>
+
+</main>
+</div>
+</body>
+</html>

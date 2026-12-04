@@ -1,0 +1,21 @@
+# Build output (assembled by the Pages workflow)
+_site/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local tooling
+.claude/
+__pycache__/
+*.pyc
+node_modules/
+*.log
+.env

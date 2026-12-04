@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 8 · The Value of the Physical Examination in Modern Medicine — Harrison’s 22e · Part 1</title>
+<meta name="description" content="Why the bedside examination still matters: diagnostic standard, likelihood ratios and posttest probability, stop rules, clues to unsuspected disease, errors of omission, and the exam as ritual.">
+<meta name="theme-color" content="#f6f1e6">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('hpim22.p1.theme'));}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();</script>
+<script defer src="../assets/js/search-index.js"></script>
+<script defer src="../assets/js/site.js"></script>
+<script defer src="../assets/js/chapters/ch08.js"></script>
+<style>
+  /* ---- Chapter 8 scoped styles (widgets + kappa chart) ---- */
+  .kappa-chart { margin: 1.2em 0 1.6em; max-width: var(--wide-w); }
+  .kappa-chart .kc-scale { position: relative; height: 34px; margin-left: var(--kc-lab, 42%); border-bottom: 1px solid var(--line-strong); }
+  .kappa-chart .kc-band { position: absolute; top: 0; bottom: 0; font: 600 11px/1.15 var(--sans); color: var(--muted); text-align: center; padding-top: 3px; border-left: 1px dashed var(--line-strong); }
+  .kappa-chart .kc-band.fair { left: 20%; width: 20%; background: var(--coral-soft); }
+  .kappa-chart .kc-band.mod { left: 40%; width: 20%; background: var(--gold-soft); }
+  .kappa-chart .kc-band.sub { left: 60%; width: 20%; background: var(--green-soft); border-right: 1px dashed var(--line-strong); }
+  .kappa-chart .kc-row { display: grid; grid-template-columns: var(--kc-lab, 42%) 1fr; gap: 10px; align-items: center; font-size: 14px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .kappa-chart .kc-row .lab { color: var(--ink-soft); line-height: 1.3; }
+  .kappa-chart .kc-row .lab small { display: block; color: var(--muted); font-size: 12px; }
+  .kappa-chart .kc-track { position: relative; height: 22px; background: linear-gradient(to right, transparent 20%, var(--coral-soft) 20%, var(--coral-soft) 40%, var(--gold-soft) 40%, var(--gold-soft) 60%, var(--green-soft) 60%, var(--green-soft) 80%, transparent 80%); border-radius: 4px; }
+  .kappa-chart .kc-bar { position: absolute; top: 5px; height: 12px; border-radius: 6px; background: var(--blue); min-width: 10px; }
+  .kappa-chart .kc-row.bed .kc-bar { background: var(--accent); }
+  .kappa-chart .kc-val { position: absolute; top: 3px; font: 700 12px/1 var(--mono); color: var(--ink); white-space: nowrap; padding: 2px 4px; background: var(--surface); border-radius: 4px; }
+  .kappa-chart .kc-axis { display: flex; justify-content: space-between; margin-left: calc(var(--kc-lab, 42%) + 10px); font: 600 11px/1 var(--mono); color: var(--muted); padding-top: 4px; }
+  .kappa-chart .kc-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .kappa-chart .kc-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 4px; margin-right: 6px; vertical-align: middle; }
+  @media (max-width: 560px) { .kappa-chart { --kc-lab: 38%; } .kappa-chart .kc-row { font-size: 12.5px; } }
+
+  #w-bayes .bx-find, #w-ruler .rl-item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  #w-bayes .bx-find:last-child, #w-ruler .rl-item:last-child { border-bottom: 0; }
+  #w-bayes .bx-find .nm, #w-ruler .rl-item .nm { font-weight: 600; font-size: 15px; }
+  #w-bayes .bx-find .w-choices, #w-ruler .rl-item .w-choices { margin: 0; }
+  #w-bayes .bx-find .w-choices button, #w-ruler .rl-item .w-choices button { min-height: 36px; font-size: 13.5px; padding: 6px 11px; }
+  #w-bayes .bx-steps { font: 14px/1.55 var(--mono); color: var(--ink-soft); margin: 8px 0 0; padding: 0; list-style: none; }
+  #w-bayes .bx-steps li { margin: 2px 0; }
+  #w-bayes .bx-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+  #w-bayes .bx-tags li { font-size: 13px; padding: 4px 9px; border-radius: 99px; border: 1px solid var(--line-strong); background: var(--surface); }
+  #w-bayes .bx-tags li.up { border-color: var(--green); background: var(--green-soft); }
+  #w-bayes .bx-tags li.down { border-color: var(--blue); background: var(--blue-soft); }
+  #w-bayes .bx-tags li.flat { color: var(--muted); }
+  #w-bayes .bx-presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+  #w-bayes .bx-presets .btn { font-size: 13.5px; }
+  #w-bayes .bx-pair { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: baseline; }
+  #w-bayes .bx-pair small { display: block; font-size: 12.5px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  #w-bayes .bx-thumb { font: 700 1.35rem/1.1 var(--serif); color: var(--ink-soft); }
+  #w-ruler .rl-item .rl-mark { font-weight: 700; margin-left: 6px; }
+  #w-ruler .rl-item.ok .rl-mark { color: var(--green); }
+  #w-ruler .rl-item.no .rl-mark { color: var(--coral); }
+  #w-ruler .rl-item .why { font-size: 13.5px; color: var(--muted); }
+  #w-ruler .rl-legend { columns: 2 220px; font-size: 13.5px; margin: 8px 0 0; padding-left: 1.4em; }
+  #w-ruler .rl-legend li { margin: 2px 0; break-inside: avoid; }
+  #w-stop .st-scn { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--line); margin: 0 0 10px; }
+  #w-stop .st-scn b { display: block; margin-bottom: 4px; }
+  #w-stop .st-progress { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  #w-stop .st-part { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+  #w-stop .st-part h5 { margin: 0 0 8px; font: 650 1rem/1.3 var(--sans); }
+  #w-stop fieldset { border: 0; padding: 0; margin: 0 0 10px; }
+  #w-stop legend { font-size: 14.5px; font-weight: 600; margin-bottom: 4px; padding: 0; }
+  #w-glance .gl-clue { font: 600 1.15rem/1.4 var(--serif); margin: 6px 0 12px; }
+  #w-glance .gl-cat { display: inline-block; font: 700 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; padding: 5px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+  #w-glance .gl-opts { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); margin: 0 0 6px; }
+  #w-glance .gl-opts button { min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); text-align: left; font-size: 14.5px; cursor: pointer; }
+  #w-glance .gl-opts button:hover:not(:disabled) { border-color: var(--accent); }
+  #w-glance .gl-opts button.right { border-color: var(--green); background: var(--green-soft); }
+  #w-glance .gl-opts button.wrong { border-color: var(--coral); background: var(--coral-soft); }
+  #w-glance .gl-foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; }
+  #w-glance .gl-score { font: 700 14px/1 var(--mono); color: var(--accent); }
+  .w-svg .zone { fill: var(--accent-soft); }
+  .w-svg .axis { stroke: var(--ink-soft); stroke-width: 1.5; fill: none; }
+  .w-svg .tick { stroke: var(--ink-soft); stroke-width: 1; }
+  .w-svg .pre { fill: var(--muted); }
+  .w-svg .post { fill: var(--accent); }
+  .w-svg .arrow { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+  .w-svg .track { fill: var(--surface-3); }
+  .w-svg .mk-up { fill: var(--green); }
+  .w-svg .mk-down { fill: var(--blue); }
+  .w-svg .mk-flat { fill: var(--line-strong); }
+  .w-svg text.mk-n { fill: #fff; font-weight: 700; }
+  [data-theme="dark"] .w-svg text.mk-n { fill: var(--brand-ink); }
+</style>
+</head>
+<body data-ch="8" data-root="..">
+<div class="layout">
+<main class="chapter" id="main">
+
+  <header class="chapter-hero" id="top" data-num="8">
+    <p class="eyebrow">Part 1 · Chapter 8</p>
+    <h1>The Value of the Physical Examination in Modern Medicine</h1>
+    <p class="authors">Abraham Verghese, Steven McGee</p>
+    <div class="hero-meta">
+      <span class="chip">⏱ ~40 min</span>
+      <span class="chip">1 figure</span>
+      <span class="chip">5 tables</span>
+      <span class="chip">4 interactives</span>
+      <a class="chip" href="#review">Flashcards &amp; quiz ↓</a>
+    </div>
+    <p class="hero-lede">In an era of AI, imaging and merged health systems, the bedside examination is still the gold standard for many diseases, a quantifiable diagnostic test in its own right, and the ritual by which patients judge whether they have been cared for. This chapter shows you how to use it with the precision of likelihood ratios.</p>
+  </header>
+
+  <ul class="objectives" aria-label="What you will be able to do">
+    <li>State the five reasons the physical examination remains relevant, and name conditions for which the exam <em>is</em> the diagnostic standard.</li>
+    <li>Interpret interobserver agreement (κ) and compare the reliability of bedside signs with that of imaging and pathology.</li>
+    <li>Convert a pretest probability into a posttest probability using likelihood ratios — exactly, and with McGee’s bedside rule of thumb.</li>
+    <li>Pick out the few findings worth eliciting (LR ≥3 or ≤0.3) and apply the “stop rules” of Table 8-4.</li>
+    <li>Recognize clues to unrelated disorders (Table 8-5) and the typical errors that follow an omitted or cursory examination.</li>
+    <li>Explain the examination as a ritual and its placebo and nocebo effects.</li>
+  </ul>
+
+  <div class="tldr">
+    <h2>The big ideas</h2>
+    <ol>
+      <li>Patients judge the quality of their care by the encounter; “my doctor never touched me” is a common complaint.</li>
+      <li>For many disorders (much of dermatology and ophthalmology, ALS, Parkinson’s disease, pericarditis, seronegative RA), the bedside findings <em>are</em> the gold standard.</li>
+      <li>Imaging and biopsies are human interpretations too — their κ values are often no better than those of bedside signs.</li>
+      <li><b>Likelihood ratios</b> turn signs into diagnostic weights: LRs of 2, 5, 10 add about 15, 30, 45% to probability; 0.5, 0.2, 0.1 subtract about 15, 30, 45%.</li>
+      <li>Use only findings with LR ≥3 or ≤0.3; ignore those between 0.3 and 3.0. Validated “stop rules” let you end a workup safely.</li>
+      <li>A wide clinical gaze catches treatable disease unrelated to the complaint; a cursory exam causes delays, needless radiation and contrast, surgery, even death.</li>
+      <li>The exam is a ritual — threshold, commitment, transformation — that builds trust and can act as a placebo (or, done badly, a nocebo).</li>
+    </ol>
+  </div>
+
+  <!-- ================================================================ 1 -->
+  <section class="sec" id="why" data-toc="Why it still matters">
+    <h2>Why examine in the age of AI?</h2>
+    <p><b>The point:</b> technology and health systems are changing fast, but the illness experience is not. The patient still wants a caring, attentive physician — and judges care by that interaction.</p>
+    <div class="cards two">
+      <div class="card"><span class="tag">What is changing</span><h4>Medicine around the patient</h4>
+        <ul>
+          <li>Unprecedented progress in understanding the <b>biology of disease</b> and in developing new therapies.</li>
+          <li><b>Artificial intelligence (AI)</b>, able to train on and interpret large medical data sets, is transforming many aspects of clinical medicine.</li>
+          <li>Rising health care costs in the United States and many other nations have led to the <b>merging of health care systems</b> and the <b>decline of individual physician practices</b>.</li>
+        </ul>
+      </div>
+      <div class="card"><span class="tag">What is not</span><h4>The patient’s experience</h4>
+        <ul>
+          <li>The profoundly personal and often isolating nature of illness is <b>largely unchanged since antiquity</b>.</li>
+          <li>Ill people want to feel they are in the hands of a <b>caring and attentive physician</b>, and they judge the quality of their care by that interaction.</li>
+          <li>Dissatisfaction is commonly voiced as <b>“my doctor never touched me”</b> or <b>“never laid a hand on me.”</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 2 -->
+  <section class="sec" id="history" data-toc="History of the exam">
+    <h2>Historical evolution of the physical examination</h2>
+    <p><b>The point:</b> physical diagnosis grew from percussion (1761) through a series of bedside instruments; for a century, diseases were <em>defined</em> by bedside findings — until technology led to a decline in skills from the 1970s.</p>
+
+    <h3>Before anatomy: a thin record</h3>
+    <ul>
+      <li>Ancient medical texts contain <b>few good descriptions of physical findings</b>: longstanding proscriptions against dissecting the dead meant physicians poorly understood normal anatomy and physiology for centuries.</li>
+      <li><b>Hippocrates (460–370 BCE)</b> was an exception — he described <b>clubbing</b> in the setting of <b>empyema</b>, and the <b>“succussion splash”</b> (heard without a stethoscope) in a patient with <b>hydropneumothorax</b>.</li>
+      <li>Things only began to change in <b>1543</b>, with Vesalius’s <i>De Humani Corporis Fabrica Libri Septem</i> (<i>On the fabric of the human body in seven books</i>).</li>
+    </ul>
+
+    <h3>The dawn of physical diagnosis: percussion</h3>
+    <p>In <b>1761</b> the Viennese physician <b>Leopold Auenbrugger</b> published <i>Inventum Novum ex Percussione Thoracis Humani Interni Pectoris Morbos Detegendi</i> (<i>A new discovery that enables the physician from the percussion of the human thorax to detect the diseases hidden within the chest</i>).</p>
+    <ul>
+      <li><b>Inspiration:</b> his father, an innkeeper, tapped the sides of wine casks and listened for where the sound changed — revealing the position of the fluid meniscus and how much wine remained.</li>
+      <li><b>Application:</b> by tapping on patients’ chests he could detect <b>cardiomegaly</b> and <b>fluid in the pleural space</b>, and he confirmed his findings in a few autopsies.</li>
+      <li><b>Why revolutionary:</b> it was the <b>first means of “looking” into the living body</b> — “the ultrasound of its day.”</li>
+      <li>His text was so complete that little has been added to percussion since, except two signs:</li>
+    </ul>
+    <div class="cards two">
+      <div class="card"><span class="tag">Percussion sign</span><h4>Skodaic resonance</h4><p>An <b>arc of hyperresonance above a pleural effusion</b>.</p></div>
+      <div class="card"><span class="tag">Percussion sign</span><h4>Kronig’s isthmus</h4><p>A narrow band of resonance in the <b>supraclavicular area</b> connecting the resonance of the front and back of the chest; it is <b>narrowed on one side</b> in apical lobe diseases such as <b>tuberculosis</b>.</p></div>
+    </div>
+
+    <h3>New bedside instruments</h3>
+    <ol class="timeline">
+      <li><span class="when">1761</span>Percussion — Auenbrugger.</li>
+      <li><span class="when">1816</span><b>Stethoscope</b> — Laënnec.</li>
+      <li><span class="when">1850</span><b>Ophthalmoscope</b> — Helmholtz.</li>
+      <li><span class="when">1868</span><b>Clinical thermometer</b> — Wunderlich.</li>
+      <li><span class="when">1875</span><b>Reflex hammer</b>, to elicit the muscle stretch reflexes described by Erb and Westphal.</li>
+      <li><span class="when">1896</span><b>Blood pressure cuff</b> — Riva-Rocci.</li>
+      <li><span class="when">Today</span>Tuning forks, oximeters, electronic stethoscopes, Dopplers (for pulse detection and for ankle brachial index) and other ultrasound devices; now <b>point-of-care and even pocket ultrasound</b>. Adding new instruments has always been part of the evolution of physical diagnosis.</li>
+    </ol>
+    <div class="compare">
+      <div><h4>Paris, 1800s</h4><p>The place to learn clinical skills, under <b>Corvisart, Laënnec, Dupuytren, Bichat, and Pierre Louis</b>.</p></div>
+      <div><h4>The “German School”, by the 1850s</h4><p>Epitomized by <b>Johannes Müller</b>, with its emphasis on <b>experimental medicine and laboratory skills</b>.</p></div>
+    </div>
+    <p>For many North American physicians — including <b>William Osler (1849–1919)</b>, who shaped medical education in America — a sojourn in Europe was obligatory.</p>
+
+    <h3>An illustration of clinical examination excellence</h3>
+    <p>In the late nineteenth and early twentieth centuries almost all diseases were <b>defined by their bedside findings</b>, because clinical imaging had not yet developed. Physicians therefore prioritized careful <b>inspection, palpation, percussion, and auscultation</b>.</p>
+    <p><b>Professor Joseph Bell (1837–1911)</b> of the University of Edinburgh was legendary for his inferential skills. His student <b>Arthur Conan Doyle</b> — future physician and writer — based <b>Sherlock Holmes</b> on him. This anecdote in the <i>Lancet</i>, by another of Bell’s students, shows Bell’s skill in <b>inspection</b> before he even begins palpation, percussion and auscultation.</p>
+    <aside class="callout case"><p class="callout-title">Joe Bell and the woman from Burntisland</p>
+      <p>A woman with a small child was shown in. Bell said good morning; she replied. Bell then asked, in her own dialect:</p>
+      <ul>
+        <li>“What sort of a crossing di’ ye have fra’ Burntisland?” — “It was guid.”</li>
+        <li>“And had ye a guid walk up Inverleith Row?” — “Yes.”</li>
+        <li>“And what did ye do with th’ other wain (child)?” — “I left him with my sister in Leith.”</li>
+        <li>“And would ye still be working at the linoleum factory?” — “Yes I am.”</li>
+      </ul>
+      <p>Tap each clue below to see how he knew.</p>
+    </aside>
+    <div class="flip-grid">
+      <div class="flip"><div class="front">Clue 1 · Her “good morning”</div><div class="back">A <b>Fife accent</b> — and the nearest town in Fife is <b>Burntisland</b>, hence the crossing.</div></div>
+      <div class="flip"><div class="front">Clue 2 · Her shoes</div><div class="back"><b>Red clay on the edges of the soles</b>; the only such clay within 20 miles of Edinburgh is in the <b>Botanical Gardens</b>. Inverleith Row borders the gardens and is her nearest way from Leith.</div></div>
+      <div class="flip"><div class="front">Clue 3 · The coat over her arm</div><div class="back">Too big for the child with her — so she <b>set out from home with two children</b>.</div></div>
+      <div class="flip"><div class="front">Clue 4 · Her right hand</div><div class="back">A <b>dermatitis on the fingers of the right hand</b> peculiar to workers in the <b>linoleum factory at Burntisland</b>.</div></div>
+    </div>
+
+    <h3>The decline</h3>
+    <aside class="callout pitfall"><p class="callout-title">Why bedside skills eroded</p>
+      <p>With the ascendance of diagnostic technology and laboratory testing, bedside skills <b>declined — a trend that began in the 1970s and has accelerated</b>. “<b>Assessment drives learning</b>” is an axiom of education: multiple-choice exams, without clinical assessment by <b>direct observation</b> of trainees examining patients with known physical findings, diminish the trainee’s incentive to develop these skills.</p>
+    </aside>
+    <div class="reveal" data-q="Auenbrugger’s percussion was called “the ultrasound of its day.” What did the two techniques have in common?">
+      <p>Both were ways of “<b>looking</b>” into the living body without opening it. Percussion was the first such means; the chapter treats today’s point-of-care and pocket ultrasound as the latest in a long line of instruments added to physical diagnosis.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 3 -->
+  <section class="sec" id="five-reasons" data-toc="Five reasons">
+    <h2>Five reasons the physical examination remains very relevant</h2>
+    <p><b>The point:</b> the bedside exam is a diagnostic standard, a probability-shifting test, a screen for unrelated disease, a safeguard against error, and a ritual. The rest of the chapter takes each in turn, with most attention on reason 2.</p>
+    <ol class="steps">
+      <li><b>It is the gold standard for many disorders</b>For a host of disorders no laboratory or imaging study makes the diagnosis, so the bedside findings <em>are</em> the gold standard — <b>Parkinson’s disease</b> is an example. <a href="#gold-standard">→ Table 8-1</a></li>
+      <li><b>It shifts probability</b>Focused <b>evidence-based maneuvers</b> let the physician assign a greater or smaller probability to a disease than before the exam, and so <b>direct and complement</b> imaging and laboratory testing. <a href="#bayes">→ LRs</a></li>
+      <li><b>It finds unsuspected disease</b>It frequently uncovers clues to disease states that are <b>asymptomatic or unrelated</b> to the presenting complaint but <b>potentially treatable</b>. <a href="#clues">→ Table 8-5</a></li>
+      <li><b>Missing findings causes errors</b>Missed critical findings delay diagnosis and treatment; subject the patient to <b>unnecessary contrast, radiation, or even surgery</b>; and at times lead to significant <b>morbidity and death</b>. Such errors are embarrassing and can lead to <b>malpractice claims</b>. <a href="#errors">→ Errors</a></li>
+      <li><b>It is a ritual</b>Through an anthropologic lens the exam has all the classic markers of a ritual. Performed well, it elicits the patient’s <b>confidence and trust</b>, while symbolically <b>validating and localizing</b> their disease or symptom on the canvas of their body and in an organ — not on an image or biopsy report. <a href="#ritual">→ Ritual</a></li>
+    </ol>
+    <aside class="callout key"><p class="callout-title">Practical advantages, too</p>
+      <ul>
+        <li><b>Safe</b>, <b>immediately accessible</b>, <b>no added cost</b>, and no technology beyond the instruments carried by the clinician or available in the room.</li>
+        <li><b>Pedagogic value:</b> a chance to teach proper examination technique <em>and</em> clinical reasoning.</li>
+        <li>It lets the clinician <b>model empathy</b>, consideration for the patient’s comfort, and a connection that <b>builds trust and reduces anxiety</b>.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- ================================================================ 4 -->
+  <section class="sec" id="gold-standard" data-toc="Exam as diagnostic standard">
+    <h2>When the physical examination is the sole means of diagnosis</h2>
+    <p><b>The point:</b> for numerous disorders the examination findings <em>are</em> the gold standard — the <em>only</em> means of making the diagnosis.</p>
+    <ul>
+      <li>This is true for <b>many diseases of the skin and of the eye</b> — a reason internists should be well versed in examining both organs and familiar with their common disorders.</li>
+      <li><b>Amyotrophic lateral sclerosis</b> is diagnosed principally by the clinical examination: there are <b>no diagnostic blood tests or imaging findings</b>.</li>
+    </ul>
+
+    <div class="table-block" id="table-8-1">
+      <p class="table-cap"><span class="t-label">Table 8-1</span><span class="t-title">Selected Examples of Conditions in Which the Physical Exam Is the Diagnostic Standard or the Primary Method of Diagnosis</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">Disease conditions</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><b>Dermatology</b> (selected list)<br><span style="font-weight:400">Cellulitis, psoriasis, rosacea, acne vulgaris, eczema, urticaria, pityriasis rosea, cutaneous lichen planus, erythema multiforme, hereditary hemorrhagic telangiectasia, rubella, measles, herpes zoster, erythema nodosum</span></th>
+            <td><ul>
+              <li>Many dermatologic conditions are diagnosed by observation, even if confirmatory tests may exist</li>
+              <li>Skin biopsy not needed for the selected examples unless there is diagnostic uncertainty</li>
+            </ul></td></tr>
+          <tr><th scope="row"><b>Neurology</b><br><span style="font-weight:400">Amyotrophic lateral sclerosis, Parkinson’s disease (tremor, bradykinesia, rigidity; absence of atypical features), Bell’s palsy</span></th>
+            <td><ul>
+              <li>Only the neurologic exam can determine the functional deficit, if any, of an abnormality on computed tomography scan or magnetic resonance imaging</li>
+              <li>Peripheral neuropathy is common; diagnosis is by symptoms and signs (decreased sensation, decreased or absent reflexes, and motor weakness); electromyography and nerve conduction studies are painful and must be ordered for specific reasons</li>
+              <li>Sensory testing for pain and temperature (carried by small unmyelinated fibers) may be more sensitive than conventional nerve conduction tests, which test larger myelinated nerves fibers</li>
+              <li>Patterns of sensory loss help localization: glove and stocking (peripheral neuropathy); radicular (root); Brown-Sequard type (spinal cord); “crossed” signs (cranial nerve deficits on one side and motor deficit on the other with brainstem lesions)</li>
+            </ul></td></tr>
+          <tr><th scope="row"><b>Rheumatology</b><br><span style="font-weight:400">Rheumatoid arthritis, lupus erythematosus, scleroderma, relapsing polychondritis, patterns suggesting vasculitis (acute mononeuritis, palpable purpura)</span></th>
+            <td><ul>
+              <li>The clinical exam is essential for diagnosis and follow-up</li>
+              <li>In rheumatoid arthritis or lupus, serology alone does not make the diagnosis. A positive rheumatoid factor <em>without</em> multiple joint involvement, constitutional symptoms, rheumatoid nodules, morning stiffness, palpable synovitis, etc., is likely falsely positive. Seronegative rheumatoid arthritis is a clinical diagnosis</li>
+            </ul></td></tr>
+          <tr><th scope="row"><b>Cardiology</b><br><span style="font-weight:400">Pericarditis</span></th>
+            <td><ul>
+              <li>Diagnosis depends on combinations of characteristic chest pain, pericardial friction rub, and characteristic electrocardiogram; 34–50% have normal echocardiograms</li>
+            </ul></td></tr>
+          <tr><th scope="row"><b>Ophthalmology</b><br><span style="font-weight:400">Diabetic retinopathy, conjunctivitis, suspicion of keratitis, iritis, scleritis, acute angle glaucoma, retinal infarction</span></th>
+            <td><ul>
+              <li>“Red eye”: the internist must recognize symptoms and signs that require immediate ophthalmology referral, including peri-limbic erythema (ciliary flush), photophobia, acute progressive pain, vision loss, foreign body sensation, anisocoria, fluid in the anterior chamber (hypopyon)</li>
+              <li>With conjunctivitis, the redness is most intense on the palpebral and peripheral bulbar conjunctiva</li>
+              <li>Bacterial versus viral versus allergic causes of conjunctivitis: bacterial discharge is purulent, sticky; eyes are stuck shut and crusted. Viral and allergic conjunctivitis can have mucoid, watery discharge. History of hay fever, itching, and previous episodes suggests allergic</li>
+            </ul></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="compare">
+      <div><h4>Red eye: refer immediately if…</h4><ul>
+        <li>Peri-limbic erythema (ciliary flush)</li><li>Photophobia</li><li>Acute progressive pain</li><li>Vision loss</li><li>Foreign body sensation</li><li>Anisocoria</li><li>Fluid in the anterior chamber (hypopyon)</li>
+      </ul></div>
+      <div><h4>Conjunctivitis: which cause?</h4><ul>
+        <li>Redness most intense on the <b>palpebral and peripheral bulbar conjunctiva</b>.</li>
+        <li><b>Bacterial:</b> purulent, sticky discharge; eyes stuck shut and crusted.</li>
+        <li><b>Viral or allergic:</b> mucoid, watery discharge.</li>
+        <li><b>Allergic</b> suggested by a history of hay fever, itching and previous episodes.</li>
+      </ul></div>
+    </div>
+
+    <div class="reveal" data-q="A patient has a positive rheumatoid factor but no joint involvement, no constitutional symptoms, no nodules, no morning stiffness and no palpable synovitis. Rheumatoid arthritis?">
+      <p>Probably not. In rheumatoid arthritis or lupus, <b>serology alone does not make the diagnosis</b>; a positive RF without those clinical features is <b>likely falsely positive</b>. The reverse also holds: <b>seronegative rheumatoid arthritis is a clinical diagnosis</b>.</p>
+    </div>
+    <div class="reveal" data-q="A patient with typical chest pain and a pericardial friction rub has a normal echocardiogram. Does that exclude pericarditis?">
+      <p>No. Pericarditis is diagnosed from the combination of <b>characteristic chest pain, pericardial friction rub, and a characteristic ECG</b>; <b>34–50% have normal echocardiograms</b>.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 5 -->
+  <section class="sec" id="ebm" data-toc="Evidence-based exam">
+    <h2>Evidence-based physical examination</h2>
+    <p><b>The point:</b> the clinical examination is evidence, not a soft supplement to the “objective” lab and image. It complements imaging and laboratory testing and improves diagnosis.</p>
+    <aside class="callout pitfall"><p class="callout-title">A common trainee assumption</p>
+      <p>That evidence-based medicine (EBM) is properly about <b>“external” data</b> — laboratory tests and diagnostic images — because they seem more “objective.”</p>
+    </aside>
+    <p>The late clinical epidemiologist <b>Alvan Feinstein</b> — often thought of as one of the fathers of EBM, whose book <i>Clinical Judgment</i> remains a seminal work — insisted that the <em>clinical</em> evidence base is of great importance:</p>
+    <blockquote class="quote">Clinicians can bring science to clinical judgment by better exercise of the very human capacities that appear to impair it, and by giving increased attention not to laboratory substances and inanimate technology, but to sick people and the human methods of evaluating sick people.<cite>Alvan Feinstein</cite></blockquote>
+    <p>Physicians should <b>take pride in the careful collection</b> of the objective data found on clinical examination. Those data include not just the physical findings but the physician’s unique understanding of the patient’s <b>history, background, social situation, work environment, aspirations, beliefs, family structure, and local trends in disease</b>.</p>
+
+    <h3>Beyond the student’s first physical diagnosis textbook</h3>
+    <ul>
+      <li>Students learn examination skills in <b>preclinical courses</b> using one of several excellent physical diagnosis textbooks — but few revisit them later for the <b>rationale</b> of each test or the correct <b>technique</b>.</li>
+      <li>A likely reason: on entering the hospital, workflow revolves around the <b>virtual patient in the computer</b> — ordering and retrieving tests, and data entry — with less emphasis on examining the <b>embodied patient</b>.</li>
+      <li>Introductory texts remain an important foundation. The internal medicine trainee should progress to advanced texts embodying Feinstein’s “bringing science to clinical judgment”:
+        <ul>
+          <li><i>Evidence-Based Physical Diagnosis</i> by <b>Steven McGee</b></li>
+          <li>The <i>JAMA Rational Clinical Exam</i> series, begun in <b>1998</b> by <b>David Simel and Drummond Rennie</b></li>
+        </ul></li>
+    </ul>
+    <div class="cards two">
+      <div class="card"><span class="tag">False belief 1</span><h4>“Signs are unreliable because clinicians disagree.”</h4><p>Every human observation — bedside or CT — carries interobserver disagreement. See the κ values below.</p></div>
+      <div class="card"><span class="tag">False belief 2</span><h4>“Chest radiograph, CT and biopsy reports are gold standards; physical findings are inaccurate.”</h4><p>Those reports are also interpretations, with κ values that are often only fair to moderate.</p></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 6 -->
+  <section class="sec" id="reliability" data-toc="Reliability (κ)">
+    <h2>Reliability: interobserver agreement and κ</h2>
+    <p><b>The point:</b> imaging and pathology readings disagree as much as bedside signs do. When the method is agreed upon and performed correctly, many physical signs show good agreement.</p>
+    <aside class="callout def"><p class="callout-title">Kappa (κ)</p>
+      <p><dfn data-tip="Agreement between two observers examining the same thing.">Interobserver agreement</dfn> is captured by the test statistic <b>kappa (κ)</b>, a <b>normalized measure of the increase in observed agreement over what would be expected by chance</b>.</p>
+      <ul>
+        <li><b>0</b> = agreement by chance · <b>1</b> = perfect agreement</li>
+        <li><b>0.2–0.4</b> fair · <b>0.4–0.6</b> moderate · <b>0.6–0.8</b> substantial</li>
+      </ul>
+    </aside>
+
+    <h3>Technology versus bedside: the κ values in the chapter</h3>
+    <div class="kappa-chart" role="img" aria-label="Kappa values: chest radiograph infiltrate 0.38 to 0.58; interstitial edema 0.83; coronary lesions on angiogram 0.33; valvular regurgitation severity on echo 0.32 to 0.55; cholestasis on liver biopsy 0.4; cirrhosis on liver biopsy 0.59; neck veins normal or elevated 0.08 to 0.71; clock-drawing test 0.73; positive abdominojugular test 0.92.">
+      <div class="kc-scale" aria-hidden="true"><span class="kc-band fair">fair</span><span class="kc-band mod">moderate</span><span class="kc-band sub">substantial</span></div>
+      <div class="kc-row"><span class="lab">Infiltrate on chest radiograph<small>fair to moderate</small></span><span class="kc-track"><span class="kc-bar" style="left:38%;width:20%"></span><span class="kc-val" style="left:59%">0.38–0.58</span></span></div>
+      <div class="kc-row"><span class="lab">Interstitial edema on chest radiograph<small>better</small></span><span class="kc-track"><span class="kc-bar" style="left:82%;width:2%"></span><span class="kc-val" style="left:63%">0.83</span></span></div>
+      <div class="kc-row"><span class="lab">Coronary artery lesions on angiogram<small>only fair</small></span><span class="kc-track"><span class="kc-bar" style="left:32%;width:2%"></span><span class="kc-val" style="left:36%">0.33</span></span></div>
+      <div class="kc-row"><span class="lab">Severity of valvular regurgitation on echo<small>slightly better</small></span><span class="kc-track"><span class="kc-bar" style="left:32%;width:23%"></span><span class="kc-val" style="left:56%">0.32–0.55</span></span></div>
+      <div class="kc-row"><span class="lab">Cholestasis on liver biopsy<small>fair</small></span><span class="kc-track"><span class="kc-bar" style="left:39%;width:2%"></span><span class="kc-val" style="left:43%">0.4</span></span></div>
+      <div class="kc-row"><span class="lab">Cirrhosis on liver biopsy<small>moderate</small></span><span class="kc-track"><span class="kc-bar" style="left:58%;width:2%"></span><span class="kc-val" style="left:62%">0.59</span></span></div>
+      <div class="kc-row bed"><span class="lab">Neck veins normal or elevated<small>wide range</small></span><span class="kc-track"><span class="kc-bar" style="left:8%;width:63%"></span><span class="kc-val" style="left:72%">0.08–0.71</span></span></div>
+      <div class="kc-row bed"><span class="lab">Clock-drawing test (Wolf-Klein) for dementia</span><span class="kc-track"><span class="kc-bar" style="left:72%;width:2%"></span><span class="kc-val" style="left:52%">0.73</span></span></div>
+      <div class="kc-row bed"><span class="lab">Positive abdominojugular test<small>almost perfect</small></span><span class="kc-track"><span class="kc-bar" style="left:91%;width:2%"></span><span class="kc-val" style="left:71%">0.92</span></span></div>
+      <div class="kc-axis" aria-hidden="true"><span>0</span><span>0.2</span><span>0.4</span><span>0.6</span><span>0.8</span><span>1</span></div>
+      <div class="kc-legend"><span><i style="background:var(--blue)"></i>Imaging / pathology reading</span><span><i style="background:var(--accent)"></i>Bedside sign</span></div>
+    </div>
+
+    <ul>
+      <li>Some signs have <b>notoriously low agreement and should be abandoned</b>: <b>percussing for liver span</b> and <b>auscultatory percussion</b>.</li>
+      <li>A <b>wide range of κ</b> for one maneuver (e.g., neck veins, 0.08–0.71) often reflects studies of varying rigor, different levels of training and experience, the <b>transient nature</b> of a sign, and other factors.</li>
+      <li>When the method of examination is <b>agreed upon</b> and the technique <b>performed correctly</b>, agreement for many signs is good — e.g., <b>clock-drawing (Wolf-Klein) κ 0.73</b>; <b>positive abdominojugular test κ 0.92</b>, almost perfect.</li>
+    </ul>
+    <div class="reveal" data-q="Which is more reproducible between observers: reading an infiltrate on a chest radiograph, or eliciting a positive abdominojugular test?">
+      <p>The <b>abdominojugular test (κ 0.92)</b> — far better than recognizing an infiltrate on a chest radiograph (κ 0.38–0.58, only fair to moderate). The radiograph is not automatically the more “objective” test.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 7 -->
+  <section class="sec" id="bayes" data-toc="Pretest, LR, posttest">
+    <h2>Diagnostic accuracy: pretest probability, likelihood ratio, posttest probability</h2>
+    <p><b>The point:</b> start from a pretest probability for the clinical setting, weight each finding by its likelihood ratio, and arrive at a posttest probability — at the bedside, in your head.</p>
+
+    <h3>Iterative hypothesis testing</h3>
+    <p>From the history, the experienced clinician forms <b>hypotheses</b>; the physical examination then supplies data by which they are <b>accepted, rejected, or joined by new ones</b> (<b>iterative hypothesis testing</b>). In a patient with cough and fever the clinician might suspect pneumonia: with those symptoms, the <dfn data-tip="The probability of the disease before the finding is known, set by the clinical setting.">pretest probability</dfn> of pneumonia is <b>between 15 and 35%</b>. It helps to have handy — or memorize — pretest probabilities for common diagnoses in particular clinical settings (Table 8-2).</p>
+
+    <div class="table-block" id="table-8-2">
+      <p class="table-cap"><span class="t-label">Table 8-2</span><span class="t-title">Pretest Probability of Selected Conditions<sup>a</sup></span></p>
+      <table class="data">
+        <thead>
+          <tr><th scope="col" rowspan="2">Clinical setting</th><th scope="col" rowspan="2">Diagnosis</th><th scope="colgroup" colspan="2">Pretest probability (%)</th></tr>
+          <tr><th scope="col">Median</th><th scope="col">Range</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Hospitalized with fever</th><td>Bacteremia</td><td>18</td><td>7–37</td></tr>
+          <tr><th scope="row">Cough and fever</th><td>Pneumonia</td><td>22</td><td>15–35</td></tr>
+          <tr><th scope="row">Pleuritic chest pain, dyspnea, or hemoptysis</th><td>Pulmonary embolism</td><td>25</td><td>9–43</td></tr>
+          <tr><th scope="row">Murmur of aortic regurgitation</th><td>Moderate-to-severe aortic regurgitation</td><td>42</td><td>24–56</td></tr>
+          <tr><th scope="row">Chronic liver disease</th><td>Hepatopulmonary syndrome</td><td>25</td><td>14–37</td></tr>
+          <tr><th scope="row">Abdominal distension</th><td>Ascites</td><td>29</td><td>24–33</td></tr>
+          <tr><th scope="row">Ankle injury</th><td>Ankle fracture</td><td>12</td><td>10–14</td></tr>
+          <tr><th scope="row">Lymphadenopathy persisting several weeks</th><td>Serious disease (mostly cancer)</td><td>26</td><td>14–41</td></tr>
+          <tr><th scope="row">Diabetic foot ulcer</th><td>Osteomyelitis</td><td>65</td><td>52–68</td></tr>
+          <tr><th scope="row">Acute calf pain or swelling</th><td>Deep venous thrombosis</td><td>25</td><td>6–43</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note"><sup>a</sup>These pretest probabilities derive from published studies of physical findings. Clinicians can further refine them by considering their own clinical experience. For example, the pretest probability of hepatopulmonary syndrome (range, 14–37%) is probably closer to 14% in primary care patients with liver disease and closer to 37% in hepatology patients.<br><i>Source:</i> Adapted from SR McGee: <i>Evidence-Based Physical Diagnosis</i>, 5th ed. Philadelphia, Elsevier, 2022.</p>
+    </div>
+
+    <h3>From sensitivity and specificity to the likelihood ratio</h3>
+    <p>In a patient with <b>cirrhosis</b>, the pretest probability of <b>hepatopulmonary syndrome (HPS)</b> — which considerably alters prognosis — is <b>14–37%</b>. <b>Clubbing</b> has a <b>high specificity of 64–96%</b> for HPS but a <b>variable sensitivity of 12–91%</b>. Of more use than either is the likelihood ratio, which lets the clinician rapidly estimate <dfn data-tip="The probability of the disease after the finding is taken into account.">posttest probability</dfn>.</p>
+    <aside class="callout def"><p class="callout-title">Likelihood ratio (LR)</p>
+      <p>The probability of a finding in patients <em>with</em> the disease (the <b>sensitivity</b>) divided by the probability of the same finding in patients with <b>mimicking conditions</b> but <em>without</em> the disease (the <b>false-positive probability</b> = 1 − specificity).</p>
+      <p style="font-family:var(--mono);text-align:center">LR = sensitivity ÷ (1 − specificity)</p>
+      <ul>
+        <li>LRs are <b>diagnostic weights</b>.</li>
+        <li><b>LR &gt;1</b> increases probability from pretest to posttest; the greater the LR, the larger the increase.</li>
+        <li><b>LR &lt;1</b> decreases probability; the closer to zero, the larger the decrease.</li>
+      </ul>
+    </aside>
+
+    <h3>McGee’s bedside rule of thumb</h3>
+    <div class="table-block" id="table-rule-of-thumb">
+      <p class="table-cap"><span class="t-label">Summary</span><span class="t-title">LR → approximate change in probability (from the chapter text)</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">LR</th><th scope="col">Change in probability</th><th scope="col">LR</th><th scope="col">Change in probability</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>+15%</td><td>0.5</td><td>−15%</td></tr>
+          <tr><td>5</td><td>+30%</td><td>0.2</td><td>−30%</td></tr>
+          <tr><td>10</td><td>+45%</td><td>0.1</td><td>−45%</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note">These estimates are accurate to within <b>5–10%</b> of the actual calculated posttest probability and serve well for bedside decisions. Memory aid: <b>2-5-10</b> and its reciprocals <b>0.5-0.2-0.1</b>, each step worth about <b>15%</b>.</p>
+    </div>
+
+    <h3>Worked example: clubbing and cyanosis in cirrhosis</h3>
+    <ol class="steps">
+      <li><b>Pretest</b>The clinician estimates the pretest probability of HPS at about <b>30%</b>.</li>
+      <li><b>Add clubbing (LR 4.3)</b>An LR of 4.3 raises probability by about <b>25–30%</b>; added to the pretest probability, the posttest probability of HPS is about <b>55–60%</b>.</li>
+      <li><b>Add cyanosis (LR 4.4)</b>Findings can be combined <b>if they have different pathogenesis (i.e., are independent)</b>. Cyanosis adds another <b>25–30%</b>, so the posttest probability of HPS — combining both findings with the pretest probability — is about <b>80–90%</b>.</li>
+    </ol>
+    <details class="more"><summary>Check the rule of thumb with exact arithmetic <span class="hint">odds form of Bayes</span></summary>
+      <div class="body">
+        <p>This is the same calculation done exactly (teaching scaffold — the chapter itself uses the rule of thumb). Convert probability to odds, multiply by each LR, convert back:</p>
+        <ul>
+          <li>Pretest 30% → odds 0.30 ÷ 0.70 = <b>0.43</b></li>
+          <li>× 4.3 (clubbing) = 1.84 → probability 1.84 ÷ 2.84 ≈ <b>65%</b> (rule of thumb: 55–60%)</li>
+          <li>× 4.4 (cyanosis) = 8.1 → probability 8.1 ÷ 9.1 ≈ <b>89%</b> (rule of thumb: 80–90%)</li>
+        </ul>
+        <p>The rule of thumb lands within the 5–10% the chapter promises.</p>
+      </div>
+    </details>
+
+    <div class="widget" id="w-bayes">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Bedside Bayes: from pretest to posttest probability</h4></div>
+      <div class="w-body"><noscript><p>This calculator needs JavaScript. Use Tables 8-2 and 8-3 with the rule of thumb above.</p></noscript></div>
+    </div>
+
+    <h3>Which findings to use: Table 8-3</h3>
+    <p>LRs let you compare all traditional findings for a diagnosis and pick out the <b>few that accurately change probability</b> — improving <b>accuracy, efficiency, and confidence</b>. Table 8-3 gives selected findings for four conditions.</p>
+    <div class="table-block" id="table-8-3">
+      <p class="table-cap"><span class="t-label">Table 8-3</span><span class="t-title">Physical Signs and Their Likelihood Ratios</span></p>
+      <table class="data">
+        <thead>
+          <tr><th scope="col" rowspan="2">Diagnosis and finding</th><th scope="colgroup" colspan="2">Likelihood ratio if finding is:</th></tr>
+          <tr><th scope="col">Present</th><th scope="col">Absent</th></tr>
+        </thead>
+        <tbody>
+          <tr class="group"><td colspan="3">Diagnosing ascites in patients with abdominal distension</td></tr>
+          <tr><th scope="row">Edema</th><td>3.8</td><td>0.2</td></tr>
+          <tr><th scope="row">Flank dullness</th><td>NS</td><td>0.3</td></tr>
+          <tr><th scope="row">Fluid wave</th><td>5.0</td><td>0.5</td></tr>
+          <tr><th scope="row">Shifting dullness</th><td>2.3</td><td>0.4</td></tr>
+          <tr class="group"><td colspan="3">Diagnosing hepatopulmonary syndrome in patients with chronic liver disease</td></tr>
+          <tr><th scope="row">Clubbing</th><td>4.3</td><td>0.6</td></tr>
+          <tr><th scope="row">Cyanosis</th><td>4.4</td><td>0.7</td></tr>
+          <tr><th scope="row">Ascites</th><td>NS</td><td>NS</td></tr>
+          <tr><th scope="row">Jaundice</th><td>NS</td><td>NS</td></tr>
+          <tr class="group"><td colspan="3">Diagnosing pneumonia in patients with cough and fever</td></tr>
+          <tr><th scope="row">Percussion dullness</th><td>3.6</td><td>NS</td></tr>
+          <tr><th scope="row">Egophony</th><td>4.1</td><td>NS</td></tr>
+          <tr><th scope="row">Crackles</th><td>2.8</td><td>0.8</td></tr>
+          <tr><th scope="row">Bronchial breath sounds</th><td>3.3</td><td>0.9</td></tr>
+          <tr class="group"><td colspan="3">Diagnosing elevated left heart filling pressures in patients with chest pain and dyspnea</td></tr>
+          <tr><th scope="row">Heart rate &gt;100 beats/min</th><td>5.5</td><td>NS</td></tr>
+          <tr><th scope="row">Crackles</th><td>NS</td><td>NS</td></tr>
+          <tr><th scope="row">Displaced apical impulse</th><td>5.8</td><td>NS</td></tr>
+          <tr><th scope="row">Positive abdominojugular test</th><td>8.0</td><td>0.3</td></tr>
+          <tr><th scope="row">S3 gallop</th><td>3.9</td><td>0.8</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note"><i>Abbreviation:</i> NS, not significant (i.e., the likelihood ratio of the finding is statistically no different from the value of 1.0 and therefore useless to the clinician when considering this diagnosis).<br><i>Source:</i> Adapted from SR McGee: <i>Evidence-Based Physical Diagnosis</i>, 5th ed. Philadelphia, Elsevier, 2022.</p>
+    </div>
+
+    <aside class="callout key"><p class="callout-title">The 3.0 / 0.3 filter</p>
+      <ul>
+        <li><b>Use</b> findings with <b>LR ≥3.0</b> (they increase probability) and findings with <b>LR ≤0.3</b>, close to zero (they decrease probability).</li>
+        <li><b>Disregard</b> findings with LRs close to 1 (<b>0.3–3.0</b>): they change probability minimally or not at all.</li>
+      </ul>
+      <p><b>Ascites in abdominal distension:</b> only the <b>presence of a fluid wave (LR 5)</b> and <b>edema (LR 3.8)</b> raise probability enough; only the <b>absence of edema (LR 0.2)</b> and the <b>absence of flank dullness</b> — the same as presence of <b>flank tympany</b> (LR 0.3) — lower it. These are the only findings the clinician applies at the bedside.</p>
+    </aside>
+    <p>LRs for many conditions are easy to look up in the two sources named earlier (McGee’s <i>Evidence-Based Physical Diagnosis</i> and the <i>JAMA Rational Clinical Exam</i> series).</p>
+    <div class="reveal" data-q="Using Table 8-3: in a patient with cough and fever, crackles are present. How much should that move you toward pneumonia?">
+      <p>Very little. Crackles have an <b>LR of 2.8</b> for pneumonia — inside the 0.3–3.0 band that the chapter says to disregard. <b>Egophony (4.1)</b>, <b>percussion dullness (3.6)</b> and <b>bronchial breath sounds (3.3)</b> are the findings that raise probability meaningfully; and no absent finding in the table lowers it below 0.3.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 8 -->
+  <section class="sec" id="ruler" data-toc="LRs at a glance (Fig 8-1)">
+    <h2>Reading LRs at a glance: McGee’s ruler</h2>
+    <p><b>The point:</b> plot each finding on a logarithmic LR ruler, and the handful that matter stand out at once — on the far right (LR ≥3) or the far left (LR ≤0.3).</p>
+    <p>In <i>Evidence-Based Physical Diagnosis</i>, McGee created an original, easily remembered graphic of physical signs for a host of conditions (Fig. 8-1).</p>
+    <figure class="fig">
+      <img src="../assets/img/ch08/fig8-1.png" alt="Horizontal likelihood-ratio ruler titled 'Elevated left heart filling pressure'. The ruler is marked at LRs 0.1, 0.2, 0.5, 1, 2, 5 and 10; the shaded left end (LR 0.3 or less) and right end (LR 3 or more) are where useful findings fall. Above the ruler, arrows show probability decreasing to the left (−15%, −30%, −45%) and increasing to the right (+15%, +30%, +45%). Findings pointing to the left, decreasing probability: normal Valsalva response, pulse increment of 10% or more during Valsalva, and negative abdominojugular test. Findings pointing to the right, increasing probability, from highest LR down: positive abdominojugular test, abnormal Valsalva response, displaced apical impulse, heart rate over 100 per minute at rest, S3 gallop, elevated jugular venous pressure, and bendopnea test." width="1092" height="637" loading="lazy">
+      <figcaption><b>Figure 8-1</b> <b>With just a glance, the clinician can immediately identify those few findings that significantly increase probability of heart failure</b> (<i>right</i> side of ruler, likelihood ratio [LR] = 3 or more) and those that significantly decrease it (<i>left</i> side of ruler, LR = 0.3 or less). For example, the figure shows that the <i>presence</i> of S<sub>3</sub> gallop (LR = 3.9) and <i>presence</i> of displaced apical impulse (LR = 5.8) significantly increase probability of heart failure. On the other hand, the <i>absence</i> of either finding does not appear on the ruler because these LRs lie between 0.3 and 3.0 (Table 8-3) and therefore are diagnostically unhelpful. <span class="src">(Reproduced with permission from SR McGee: <i>Evidence-Based Physical Diagnosis</i>, 4th ed. Philadelphia, Elsevier; 2022.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p>
+        <ul>
+          <li>The ruler is <b>logarithmic</b>: 1 sits in the middle; 2, 5, 10 to the right mirror 0.5, 0.2, 0.1 to the left.</li>
+          <li>The percentages above it are the <b>rule of thumb</b>: each step (2→5→10, or 0.5→0.2→0.1) moves probability by about 15%.</li>
+          <li>Only findings landing in the <b>shaded ends</b> appear; everything that would fall in the unshaded middle (0.3–3.0) is left off because it is diagnostically unhelpful.</li>
+          <li><b>To rule in</b> elevated left heart filling pressure: positive abdominojugular test, abnormal Valsalva response, displaced apical impulse, heart rate &gt;100/min at rest, S<sub>3</sub> gallop, elevated jugular venous pressure, bendopnea test. <b>To rule out:</b> <i>normal</i> Valsalva response, pulse increment ≥10% during Valsalva, <i>negative</i> abdominojugular test.</li>
+        </ul>
+      </aside>
+    </figure>
+
+    <div class="widget" id="w-ruler">
+      <div class="w-head"><span class="w-badge">Practice</span><h4>Build the ruler: which findings would you use?</h4></div>
+      <div class="w-body"><noscript><p>This exercise needs JavaScript.</p></noscript></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 9 -->
+  <section class="sec" id="stop-rules" data-toc="Stop rules (Table 8-4)">
+    <h2>Physical signs as decision points: “stop rules”</h2>
+    <p><b>The point:</b> some bedside maneuvers and rules separate serious conditions from benign ones so well that the workup can <b>safely end if all the conditions of the rule are met</b>.</p>
+    <aside class="callout pearl"><p class="callout-title">Example: the HINTS battery</p>
+      <p><b>HINTS</b> = <b>H</b>ead <b>I</b>mpulse, <b>N</b>ystagmus, <b>T</b>est of <b>S</b>kew (Skew Deviation Test), for the patient with dizziness. In <b>emergency room patients with acute sustained vertigo, nausea, and vomiting</b>, the combination of:</p>
+      <ol>
+        <li>a <b>positive</b> head impulse test,</li>
+        <li><b>absence</b> of direction-changing nystagmus, and</li>
+        <li><b>absence</b> of skew deviation</li>
+      </ol>
+      <p>markedly decreases the probability of <b>posterior circulation stroke (LR = 0.02)</b>.</p>
+    </aside>
+
+    <div class="table-block" id="table-8-4">
+      <p class="table-cap"><span class="t-label">Table 8-4</span><span class="t-title">Bedside Rules That Decrease Probability of Serious Conditions (“Stop Rules”)</span></p>
+      <table class="data wide-cols">
+        <thead><tr><th scope="col">Condition</th><th scope="col">Diagnosis</th><th scope="col">Bedside rule<sup>a</sup></th><th scope="col">Likelihood ratio if bedside rule satisfied</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Ankle injury</th><td>Ankle fracture</td><td>Negative Ottawa ankle rule</td><td>0.1</td></tr>
+          <tr><th scope="row">Acute calf pain and swelling</th><td>Deep venous thrombosis</td><td>Original Wells score 0 or less<sup>b</sup></td><td>0.2</td></tr>
+          <tr><th scope="row">Acute sustained vertigo, nausea, and vomiting</th><td>Posterior circulation stroke</td><td>HINTS peripheral</td><td>0.02</td></tr>
+          <tr><th scope="row">Acute abdominal pain</th><td>Acute appendicitis</td><td>Alvarado score 4 or less</td><td>0.1</td></tr>
+          <tr><th scope="row">Acute cough and fever</th><td>Pneumonia</td><td>Heckerling score 0 or 1</td><td>0.3</td></tr>
+          <tr><th scope="row">Diabetic foot ulcer</th><td>Osteomyelitis</td><td>Negative probe-to-bone test</td><td>0.2</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note"><sup>a</sup>Definition of rules: for “Ottawa ankle rule,” “Original Wells rule,” and “Alvarado score,” see reference (McGee); for “HINTS peripheral” see text; for “Heckerling score,” the clinician scores 1 point for each of the following findings if present: temperature &gt;37.8°C, heart rate &gt;100 beats/min, crackles, diminished breath sounds, and <i>absence</i> of asthma; for “probe-to-bone” test, the clinician gently probes the foot ulcer with a blunt metal probe and identifies a rock-hard, gritty base without intervening soft tissue (positive test) or fails to observe this (negative test). <sup>b</sup>Clinicians combine a Wells score ≤0 with negative quantitative D-dimer before stopping workup.<br><i>Source:</i> Adapted from SR McGee: <i>Evidence-Based Physical Diagnosis</i>, 5th ed. Philadelphia, Elsevier, 2022.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card"><span class="tag">Heckerling score</span><h4>1 point each, if present</h4><ul><li>Temperature &gt;37.8°C</li><li>Heart rate &gt;100 beats/min</li><li>Crackles</li><li>Diminished breath sounds</li><li><i>Absence</i> of asthma</li></ul><p>Score <b>0 or 1</b> → LR <b>0.3</b> for pneumonia.</p></div>
+      <div class="card"><span class="tag">Probe-to-bone</span><h4>Diabetic foot ulcer</h4><p>Gently probe the ulcer with a <b>blunt metal probe</b>. A <b>rock-hard, gritty base without intervening soft tissue</b> = positive; failing to observe this = negative (LR <b>0.2</b> for osteomyelitis).</p></div>
+      <div class="card"><span class="tag">Wells caveat</span><h4>Do not stop on Wells alone</h4><p>Clinicians combine an original Wells score <b>≤0</b> with a <b>negative quantitative D-dimer</b> before stopping the DVT workup.</p></div>
+    </div>
+    <p class="w-note">The criteria for the Ottawa ankle rule, the original Wells rule and the Alvarado score are not given in the chapter, which refers the reader to McGee.</p>
+
+    <div class="widget" id="w-stop">
+      <div class="w-head"><span class="w-badge">Practice</span><h4>Stop-rule workout</h4></div>
+      <div class="w-body"><noscript><p>This exercise needs JavaScript. Use Table 8-4 above.</p></noscript></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 10 -->
+  <section class="sec" id="clues" data-toc="Clues to unrelated disease">
+    <h2>Finding clues to unsuspected and asymptomatic disorders</h2>
+    <p><b>The point:</b> the attentive physician notices consequential disease the patient may not know about — an opportunity to intervene earlier. Too narrow an exam, focused only on the presenting symptom, is a disservice to the patient.</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Neck</span><h4>Diffuse thyroid enlargement</h4><p>In <b>goiter</b> or <b>Graves’ disease</b>.</p></div>
+      <div class="card"><span class="tag">Sign</span><h4>Xanthelasma</h4><p><b>Hypercholesterolemia</b>.</p></div>
+      <div class="card"><span class="tag">Skin</span><h4>Acanthosis nigricans</h4><p><b>Insulin resistance</b>.</p></div>
+    </div>
+    <p>Such clues abound — as an observant physician in busy public places such as <b>airports</b> cannot help but notice. Gait is a common example.</p>
+
+    <h3>Three gaits you can read from across a room</h3>
+    <div class="tabs">
+      <div class="tab" data-label="Coxalgic">
+        <p><b>What you see:</b> the trunk leans <b>dramatically</b> to the side — the “<b>lateral lurch</b>” — when bearing weight on a <b>painful hip</b>.</p>
+      </div>
+      <div class="tab" data-label="Trendelenburg">
+        <p><b>What you see:</b> a <b>less dramatic</b> lateral lean over the hip, accompanied by a <b>drop in the contralateral pelvis</b>. The opposing sways of shoulder and pelvis give the impression of a <b>hinge between sacrum and lumbar spine</b>.</p>
+        <p><b>Meaning:</b> weakness of the hip abductor, the <b>gluteus medius</b>.</p>
+        <p><b>Causes:</b> once commonly seen after <b>polio</b> or other neuromuscular diseases, or with <b>congenital hip dislocation</b>; more recently after damage to the gluteus medius or the <b>superior gluteal nerve</b> after <b>hip arthroplasty by the lateral approach</b>.</p>
+      </div>
+      <div class="tab" data-label="Circumduction">
+        <p><b>What you see:</b> the foot swings in a <b>small semicircle</b> with each step instead of moving directly forward, with <b>reduced arm swing on the same side</b>.</p>
+        <p><b>Meaning:</b> suggests <b>past hemiplegia</b>.</p>
+      </div>
+    </div>
+    <p>Table 8-5 lists other observations that are meaningful to the clinical eye. Developing this <b>clinical gaze</b> requires <b>conscious practice and alertness</b>; detecting such findings is satisfying because it may allow intervention earlier in the course of a disease.</p>
+
+    <div class="table-block" id="table-8-5">
+      <p class="table-cap"><span class="t-label">Table 8-5</span><span class="t-title">Important Clues to Disorders That May Not Be Related to the Patient’s Presenting Symptoms</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">Type of observation, with selected examples</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><b>Faces and expression</b><br><span style="font-weight:400">Acromegaly, Parkinson’s disease, Cushing’s syndrome, myxedema, hyperthyroidism, myasthenia gravis, Hippocratic facies, amiodarone facies, myotonic dystrophy, multiple endocrine neoplasia 2b (MEN2b), Down’s syndrome, congenital syphilis, facial lipodystrophy with antiretroviral therapy in HIV, scleroderma</span></th>
+            <td><ul>
+              <li>Blue pigmentation around malar region with amiodarone</li>
+              <li>Myotonic dystrophy: “hatchet face” from temporal and facial muscle wasting, baldness in males, cataracts.</li>
+              <li>MEN2b: mucosal neuromas on lips, tongue, marfanoid habitus</li>
+            </ul></td></tr>
+          <tr><th scope="row"><b>Gait</b><br><span style="font-weight:400">Coxalgic gait, Trendelenburg gait, high-stepping gait, Parkinson’s gait, hemiplegic gait, diplegic gait or spastic gait, ataxic gait, sensory ataxic gait</span></th>
+            <td><ul>
+              <li>Parkinson’s features are short, shuffling steps, forward flexion, appearance of hurrying up (“festination”), hesitancy in turning, absent arm swing, tremor</li>
+              <li>Peripheral neuropathy or posterior column disease cause sensory ataxia with broad-based “stamping” gait—striking foot down hard; worse at night when visual cues are diminished</li>
+              <li>Both hemiplegic and diplegic or “spastic” gait have hypertonia in upper limb flexors and lower limb extensors and adductors, with ankles extended and toes pointed in, circumduction with each step, “scissor gait” with diplegia (cerebral palsy)</li>
+            </ul></td></tr>
+          <tr><th scope="row"><b>Hands</b><br><span style="font-weight:400">(Selected examples in the right column.)<br>There are many eponymous <i>nail changes</i> (Beau’s line, Terry’s nails, Mee’s line, Muehrcke’s lines, half-and-half nails, etc.); they are frequently seen but not diagnostically helpful as they are associated with multiple conditions, including renal failure, liver failure, past or current severe illness, and hypoproteinemia. Koilonychia is associated with iron deficiency anemia but not exclusively. Pitting is seen in psoriasis and many other conditions.</span></th>
+            <td><ul>
+              <li><i>Cardiac conditions:</i> splinter hemorrhages, Osler’s nodes, Janeway lesions in endocarditis; “fingerization of the thumb” in Holt-Oram syndrome (with atrial septal defect); Marfan syndrome with arachnodactyly, thumb and wrist sign; Ehlers-Danlos syndrome with joint hypermobility, lax thin skin</li>
+              <li><i>Liver dysfunction:</i> palmar erythema, spider angioma, white nails, asterixis</li>
+              <li><i>Endocrine:</i> moist, warm, tremulous extremities, onycholysis in hyperthyroidism</li>
+              <li><i>Neurologic:</i> myotonic grip with myotonic dystrophy; wrist drop of radial palsy; claw hand of ulnar nerve palsy</li>
+              <li><i>Rheumatology:</i> nail fold and capillary changes in vasculitis; Heberden’s and Bouchard’s nodes in osteoarthritis; swan neck deformity, subluxation and ulnar deviation of fingers in rheumatoid arthritis and other chronic inflammatory arthritis; telescoping hand in destructive psoriatic or rheumatoid arthritis</li>
+              <li><i>Pulmonary:</i> nicotine staining; clubbing; cyanosis</li>
+              <li><i>Congenital/developmental changes:</i> Single transverse palmar crease in Down’s syndrome</li>
+            </ul></td></tr>
+          <tr><th scope="row"><b>Odors</b></th>
+            <td><ul>
+              <li>Odor of tobacco on clothing</li>
+              <li>Grapelike odor of <i>Pseudomonas</i> wound infection</li>
+              <li>Fetid breath of anerobic lung abscess</li>
+              <li>Uriniferous odor in renal failure</li>
+              <li>Ammoniacal mousy odor in hepatic failure</li>
+              <li>Acetone-like fruity odor in diabetic ketoacidosis</li>
+              <li>Fish odor in trimethylaminuria</li>
+              <li>Bitter almond scent with cyanide poisoning</li>
+              <li>Alcohol metabolites with intoxication or alcohol-induced delirium</li>
+            </ul></td></tr>
+          <tr><th scope="row"><b>Clothing</b></th>
+            <td><ul>
+              <li>Inappropriate clothing for the ambient weather in hypothyroidism and hyperthyroidism</li>
+              <li>Neglect of clothing or color mismatch in dementia or delirium</li>
+              <li>Untied shoelaces in edema, toe of shoe cut out in chronic gout</li>
+            </ul></td></tr>
+          <tr><th scope="row"><b>Stature</b></th>
+            <td><ul>
+              <li>Short stature (growth hormone deficiency, Turner’s syndrome)</li>
+              <li>Tall stature in Marfan syndrome and those with a Marfanoid habitus. In one study, the phenotypic features that favor Marfan syndrome are pectus carinatum, reduced elbow extension, high-arched or “gothic” palate, arm span–to–height ratio (ASHR) &gt;1.05, hindfoot deformity, downslanting palpebral fissures, the thumb sign, lens subluxation, myopia, dental crowding, joint laxity, and micrognation</li>
+            </ul></td></tr>
+        </tbody>
+      </table>
+      <p class="table-note"><i>Source:</i> Adapted from multiple sources including SL Berk, A Verghese: General Appearance, in <i>Clinical Methods: The History, Physical, and Laboratory Examinations</i>, 3rd ed. Walker HK et al (eds). Boston, Butterworths, 1990.</p>
+    </div>
+    <aside class="callout pitfall"><p class="callout-title">Nail eponyms: common, rarely diagnostic</p>
+      <p>Beau’s line, Terry’s nails, Mee’s line, Muehrcke’s lines and half-and-half nails are frequently seen but <b>not diagnostically helpful</b>: they accompany renal failure, liver failure, past or current severe illness, and hypoproteinemia. <b>Koilonychia</b> suggests iron deficiency anemia, but not exclusively; <b>pitting</b> occurs in psoriasis and many other conditions.</p>
+    </aside>
+
+    <div class="widget" id="w-glance">
+      <div class="w-head"><span class="w-badge">Drill</span><h4>What does the glance tell you?</h4></div>
+      <div class="w-body"><noscript><p>This drill needs JavaScript. Use Table 8-5 above.</p></noscript></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 11 -->
+  <section class="sec" id="errors" data-toc="Errors from oversights">
+    <h2>Medical error from oversights in the physical examination</h2>
+    <p><b>The point:</b> failing to examine, or examining incompletely, leads to <b>diagnostic delay, inappropriate or delayed treatment, unnecessary radiation, surgical misadventure, or even death</b>.</p>
+
+    <h3>Examples from the chapter</h3>
+    <aside class="callout case"><p class="callout-title">The febrile patient still in their clothes</p>
+      <p><b>Petechiae or ecchymosis</b> are missed because clothing is not completely removed, delaying consideration of — and empiric treatment for — suspected <b>Rocky Mountain spotted fever</b> or <b>meningococcemia</b>.</p>
+    </aside>
+    <aside class="callout case"><p class="callout-title">Wrist and ankle pain</p>
+      <p>The primary care physician refers the patient to rheumatology or orthopedics; serologic tests for lupus, vasculitis and other conditions are ordered — until someone notes <b>clubbing</b> (and even <b>Horner’s syndrome</b>), suggesting <b>pulmonary hypertrophic osteoarthropathy</b> caused by a <b>malignancy in the lung</b>.</p>
+    </aside>
+    <aside class="callout case"><p class="callout-title">Chest pain in the catheterization lab</p>
+      <p>Contrast is injected before anyone notices a rash like <b>“dew drops on rose petals”</b> over a <b>dermatome on the left chest</b> — <b>herpes zoster</b>.</p>
+    </aside>
+    <aside class="callout evidence"><p class="callout-title">“Cellulitis” that isn’t</p>
+      <p>When patients with “cellulitis” are first routed through a <b>dermatology clinic</b>, <b>about a third</b> have an alternative diagnosis such as <b>eczema or lymphedema</b> — avoiding hospitalization and antibiotics.</p>
+    </aside>
+
+    <h3>Radiologists reporting what should have been obvious</h3>
+    <p>It is unfortunately <b>commonplace</b> for the radiologist to notify the physician, the day after admission, that the admission plain films of the abdomen show that the patient labeled <b>“gastroenteritis”</b> has:</p>
+    <ul>
+      <li><b>strangulated bowel in a hernial orifice</b>, or</li>
+      <li><b>gas in the scrotal tissue (Fournier’s gangrene)</b>.</li>
+    </ul>
+    <p>These are <b>surgical emergencies that should be diagnosed by physical examination</b>. Radiologists also often report <b>breast masses</b> on CT of the chest, <b>gynecomastia in a male</b>, or <b>thyroid masses</b> — all of which should have been <b>palpable</b>. Such errors are consequential to the patient and an embarrassment to the clinician.</p>
+
+    <h3>When the examination corrects the image</h3>
+    <p>Conversely (and less frequently), a careful exam can cast doubt on a radiologic interpretation. Every patient with <b>acute atraumatic third cranial nerve palsy</b> should have <b>urgent neuroimaging</b> — but the <b>“rule of the pupil”</b> still applies:</p>
+    <div class="compare">
+      <div><h4>Dilated pupil</h4><p>Suggests a <b>compressive</b> etiology, such as an <b>aneurysm</b>.</p></div>
+      <div><h4>Normal pupil</h4><p>Suggests an <b>ischemic</b> cause.</p></div>
+    </div>
+    <p>One study described two patients whose pupils challenged the radiology report:</p>
+    <div class="cards two">
+      <div class="card"><span class="tag">Patient 1 · pupil spared</span><h4>Meningioma on the image</h4><p>Imaging showed a <b>cavernous meningioma</b>, suggested as the cause — yet the pupil was spared. The clinicians elected to <b>follow</b> the patient, who made a <b>full recovery</b>, suggesting <b>ischemia</b> was the cause.</p></div>
+      <div class="card"><span class="tag">Patient 2 · pupil dilated</span><h4>Normal CT angiogram</h4><p>The pupil was abnormal but the <b>CT angiogram was normal</b>. Noting the discrepancy, the clinicians discussed the dilated pupil with the radiologist; on restudying the image, a <b>posterior communicating aneurysm</b> was found.</p></div>
+    </div>
+
+    <h3>The cause of oversights</h3>
+    <p>This kind of error usually <b>goes unnoted</b> and is <b>difficult to study</b>. In one paper based on physician-reported anecdotes of oversights (their own or others’), the cause was that the exam was <b>cursory or had not been done — although the chart suggested a complete exam</b>.</p>
+    <ul>
+      <li>The <b>electronic medical record</b> — templates, dropdown boxes, cut-and-paste — makes it easy to <b>suggest (and bill for)</b> a complete examination.</li>
+      <li>Errors of <b>omission and commission</b> are magnified by:
+        <ul>
+          <li><b>rapid patient turnover</b>;</li>
+          <li>frequent <b>“handoffs”</b> — emergency room → night team → morning admitting team — with <b>overreliance on the initial diagnosis</b>;</li>
+          <li><b>insufficient continuity of care</b> for any one physician to be fully invested in the patient.</li>
+        </ul></li>
+    </ul>
+    <aside class="callout key"><p class="callout-title">The antidote</p>
+      <p>Pride in the profession and a desire to avoid egregious, harmful mistakes should give clinicians a <b>healthy skepticism for diagnostic labels</b> attached to new patients handed over for continuing care.</p>
+    </aside>
+    <div class="reveal" data-q="You take over a patient admitted overnight as “gastroenteritis.” What does this chapter suggest you do first?">
+      <p>Examine the patient yourself, completely, with healthy skepticism for the inherited label. The chapter’s examples of missed diagnoses behind “gastroenteritis” are <b>strangulated bowel in a hernial orifice</b> and <b>Fournier’s gangrene</b> — surgical emergencies that should be found on examination, not reported by the radiologist the next day.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 12 -->
+  <section class="sec" id="ritual" data-toc="The exam as ritual">
+    <h2>The physical examination as a ritual meaningful to patient and physician</h2>
+    <p><b>The point:</b> what is routine for the physician is far from routine for the patient. Seen by an ethnographer, the encounter has all the trappings of a ritual — and done well, it builds trust and can heal; done badly, it can harm.</p>
+
+    <h3>What the ethnographer sees</h3>
+    <ul>
+      <li>One stranger presents themselves to another and reveals personal, sensitive information they may not admit to their <b>spouse or spiritual advisor</b>.</li>
+      <li>The setting is a room with <b>unique furnishings</b> found in neither person’s home.</li>
+      <li>One participant may wear a <b>white shamanistic garment with specialized tools in the pockets</b>; the other is asked to don a <b>cloth or paper gown</b>.</li>
+      <li>One then <b>disrobes</b> and allows the other to touch and manipulate limbs and body; peer into eyes, ears and throat; probe hernial orifices; and at times examine the genitalia and rectum.</li>
+    </ul>
+    <p>Such actions are far from the norm in society and <b>could even be construed as assault</b>. The great privilege of being a physician is that the examination is <b>part of the contractual agreement to provide care</b> — and so it carries <b>great fiduciary responsibility</b>.</p>
+
+    <h3>Characteristics of rituals</h3>
+    <p>All rituals — weddings, baptisms, funerals, inaugurations, graduations — share three features:</p>
+    <div class="acronym">
+      <div><span class="letter">1</span><div class="body"><b>Crossing a threshold</b>The exam can signal the patient’s transition from <b>self-sufficiency to seeking help</b>, or from <b>illness to wellness</b>.</div></div>
+      <div><span class="letter">2</span><div class="body"><b>A commitment</b>It signals the placement of <b>trust in the physician</b>.</div></div>
+      <div><span class="letter">3</span><div class="body"><b>A transformation</b>The willingness to <b>disrobe and allow touch</b> — markers of vulnerability — shows the patient accepts that this ritual is important for the <b>transfer of knowledge</b>.</div></div>
+    </div>
+
+    <h3>Patients are expert judges of ritual</h3>
+    <ul>
+      <li>Patients of different ethnicities, cultural backgrounds and beliefs about illness still <b>recognize and appreciate ritual</b>, even when the physician fails to see it.</li>
+      <li>They judge other professionals well, too — <b>automobile mechanics, hairdressers, cooks</b> — and can tell whether work is done well and with pride.</li>
+    </ul>
+    <aside class="callout evidence"><p class="callout-title">Crowdsourced assessment</p>
+      <p>When lay subjects rated videos of surgeons operating, their assessments showed <b>moderate to strong correlation</b> with those of experienced surgeons rating the same videos.</p>
+    </aside>
+    <aside class="callout pitfall"><p class="callout-title">The perfunctory exam</p>
+      <p>Patients feel let down when the exam is perfunctory — only a <b>prodding of the belly</b> and the <b>stethoscope placed on the clothing</b> instead of on the skin.</p>
+    </aside>
+    <blockquote class="quote">Remember, however, that every patient upon whom you wait will examine you critically and form an estimate of you by the way in which you conduct yourself at the bedside. Skill and nicety in manipulation, whether in the simple act of feeling the pulse or in the performance of any minor operation, will do more towards establishing confidence in you than a string of Diplomas, or the reputation of extensive hospital experience.<cite>William Osler</cite></blockquote>
+    <div class="compare">
+      <div><h4>The well-executed exam</h4><ul>
+        <li>Preserves the patient’s <b>sense of identity</b>; affirms their <b>humanity and personhood</b>.</li>
+        <li>Validates symptoms by <b>localizing them on their soma</b> — on and in their body.</li>
+      </ul></div>
+      <div><h4>Imaging and laboratory tests</h4><ul>
+        <li>Locate the illness on a <b>distant radiologic report or lab test</b>.</li>
+        <li><b>Strip away the markers of individuality and personhood</b>: patients who see their own imaging see little they recognize as self.</li>
+      </ul></div>
+    </div>
+
+    <h3>Passing on the skills</h3>
+    <p>Skilled rituals are learned by <b>lengthy apprenticeship</b>. The gradual erosion of <b>bedside rounds</b> — replaced by conference-room rounds discussing the patient’s data on the computer — is <b>detrimental to trainees</b>. Bedside skills can only be passed on by <b>role models</b> who:</p>
+    <ol class="steps">
+      <li><b>Demonstrate</b>repeatedly;</li>
+      <li><b>Observe</b>the trainees’ technique; and</li>
+      <li><b>Give feedback</b>appropriately — keeping this useful and essential skill alive.</li>
+    </ol>
+
+    <h3>Placebo, nocebo, and the physical examination</h3>
+    <p>Research on the placebo effect shows a placebo can be something other than an inert tablet. There can be a <b>“placebo without a placebo”</b>: the <b>context</b>, the <b>ritual and its manner of execution</b>, the <b>setting</b>, and the examiner’s <b>tone of voice</b> induce <b>measurable change in neurotransmitter levels</b> and can produce a <b>psychobiological effect</b>. Trainees must appreciate their role in bringing this about.</p>
+    <div class="compare">
+      <div><h4>Placebo</h4><p>Done well — when patient expectations of the examination ritual are <b>fulfilled</b> — the exam has a <b>positive, salutary effect</b>.</p></div>
+      <div><h4>Nocebo</h4><p>Done poorly, the exam can be <b>dehumanizing</b>; a <b>clumsy and indifferent</b> exam can have a nocebo (<b>unpleasant or harmful</b>) effect that impairs subsequent interactions.</p></div>
+    </div>
+    <div class="reveal" data-q="Name the three features shared by all rituals, and what each means for the physical examination.">
+      <p><b>Crossing a threshold</b> (from self-sufficiency to seeking help, or illness to wellness); <b>a commitment</b> (placing trust in the physician); <b>a transformation</b> (disrobing and allowing touch, markers of vulnerability, accepting the ritual as important for the transfer of knowledge).</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 13 -->
+  <section class="sec" id="conclusion">
+    <h2>Conclusion</h2>
+    <ol class="steps">
+      <li><b>Diagnosis and ongoing assessment</b>The physical examination remains a critical element in both.</li>
+      <li><b>History → exam → tests</b>The history generates hypotheses; useful evidence-based maneuvers confirm them; that allows judicious ordering of further diagnostic tests.</li>
+      <li><b>Art and science</b>The ritual epitomizes the art and science of medicine and is itself an important means of satisfying the patient’s need to feel cared for in a uniquely human and personal way.</li>
+      <li><b>A lifetime skill</b>Physicians who cultivate skill in “<b>reading the body</b>” will find practice more rewarding, will excite those apprenticing with them, and will pass this aspect of medicine on to another generation.</li>
+    </ol>
+    <p class="w-note">Acknowledgment: the authors thank George Verghese, PhD, for his close reading and invaluable input.</p>
+  </section>
+
+  <section class="sec" id="further-reading" data-toc="Further reading">
+    <h2>Further reading</h2>
+    <details class="more"><summary>References cited by the chapter <span class="hint">9 items</span></summary>
+      <div class="body"><ul class="refs">
+        <li>Elder A et al: How valuable is physical examination of the cardiovascular system? BMJ 354:i3309, 2016.</li>
+        <li>Elder A et al: The road back to the bedside. JAMA 323:1672, 2020.</li>
+        <li>Maitra A, Verghese A: Diagnosis and the illness experience: Ways of knowing. JAMA 326:1907, 2021.</li>
+        <li>McGee S: Evidence-Based Physical Diagnosis, 5th ed. Philadelphia, Elsevier, 2022.</li>
+        <li>Osler W: Valedictory address to the graduates in Medicine and Surgery, McGill University. Can Med Sur J 3:433-42, 1874-75. https://www.canadiana.ca/view/oocihm.8_05177_34/4</li>
+        <li>Simel DL, Rennie D (eds): The Rational Clinical Examination: Evidence-Based Clinical Diagnosis. New York, McGraw-Hill Education, 2009. Ongoing updates at https://jamaevidence.mhmedical.com/content.aspx?bookid=845&amp;sectionid=61356244.</li>
+        <li>Verghese A et al: The bedside evaluation: Ritual and reason. Ann Intern Med 155:550, 2011.</li>
+        <li>Verghese A et al: Inadequacies of physical examination as a cause of medical errors and adverse events: A collection of vignettes. Am J Med 128:1322, 2015.</li>
+        <li>Zaman J et al: The value of physical examination: A new conceptual framework. South Med J 109:754, 2016.</li>
+      </ul></div>
+    </details>
+  </section>
+
+  <section class="review" id="review">
+    <div class="review-head"><h2>Review</h2></div>
+    <div class="review-grid">
+      <script type="application/json" class="flashcards" data-title="Flashcards · Chapter 8">
+      [
+        {"q": "What complaint does the chapter say patients commonly voice about an inadequate encounter?", "a": "“My doctor never touched me” or “never laid a hand on me.”"},
+        {"q": "Which two physical findings did Hippocrates describe?", "a": "Clubbing in the setting of empyema, and the “succussion splash” (heard without a stethoscope) in hydropneumothorax."},
+        {"q": "Who introduced percussion, when, and what inspired it?", "a": "Leopold Auenbrugger, Vienna, 1761 — inspired by his innkeeper father tapping wine casks to find the fluid level. He detected cardiomegaly and pleural fluid and confirmed findings at autopsy."},
+        {"q": "Skodaic resonance vs Kronig’s isthmus?", "a": "Skodaic resonance: an arc of hyperresonance above a pleural effusion. Kronig’s isthmus: a supraclavicular band of resonance joining front and back of the chest, narrowed on one side in apical lobe disease such as tuberculosis."},
+        {"q": "Match instrument to inventor and year: stethoscope, ophthalmoscope, clinical thermometer, BP cuff.", "a": "Stethoscope — Laënnec 1816; ophthalmoscope — Helmholtz 1850; clinical thermometer — Wunderlich 1868; blood pressure cuff — Riva-Rocci 1896. (Reflex hammer, for reflexes described by Erb and Westphal — 1875.)"},
+        {"q": "Who was Joseph Bell?", "a": "Edinburgh professor (1837–1911) legendary for inferential skill; Arthur Conan Doyle, his student, based Sherlock Holmes on him."},
+        {"q": "Why did bedside skills decline, according to the chapter?", "a": "The ascendance of diagnostic technology and lab testing (from the 1970s, accelerating), and because “assessment drives learning”: multiple-choice exams without direct observation of trainees examining patients reduce the incentive to learn."},
+        {"q": "List the five reasons the physical examination remains relevant.", "a": "1) It is the gold standard for many disorders; 2) evidence-based maneuvers shift disease probability and direct testing; 3) it uncovers clues to unrelated or asymptomatic treatable disease; 4) missing findings causes errors; 5) it is a ritual that builds trust and localizes illness on the body."},
+        {"q": "Name a neurologic disease diagnosed principally by examination, with no diagnostic blood or imaging test.", "a": "Amyotrophic lateral sclerosis (also Parkinson’s disease and Bell’s palsy are in Table 8-1)."},
+        {"q": "What proportion of patients with pericarditis have a normal echocardiogram?", "a": "34–50%. Diagnosis rests on characteristic chest pain, pericardial friction rub, and characteristic ECG."},
+        {"q": "Red-eye features that require immediate ophthalmology referral?", "a": "Peri-limbic erythema (ciliary flush), photophobia, acute progressive pain, vision loss, foreign body sensation, anisocoria, fluid in the anterior chamber (hypopyon)."},
+        {"q": "Why might sensory testing for pain and temperature beat nerve conduction studies?", "a": "Pain and temperature are carried by small unmyelinated fibers; conventional nerve conduction tests examine larger myelinated fibers."},
+        {"q": "What is κ (kappa), and what values mean fair, moderate and substantial agreement?", "a": "A normalized measure of the increase in observed agreement over chance (0 = chance, 1 = perfect). 0.2–0.4 fair, 0.4–0.6 moderate, 0.6–0.8 substantial."},
+        {"q": "κ for infiltrate on chest radiograph vs positive abdominojugular test?", "a": "Infiltrate 0.38–0.58 (fair to moderate); abdominojugular test 0.92 (almost perfect)."},
+        {"q": "Which two physical examination techniques should be abandoned for low interobserver agreement?", "a": "Percussing for liver span and auscultatory percussion."},
+        {"q": "Define the likelihood ratio.", "a": "Probability of the finding in patients with disease (sensitivity) ÷ probability of the same finding in patients with mimicking conditions but without disease (false-positive rate = 1 − specificity)."},
+        {"q": "McGee’s rule of thumb for LRs?", "a": "LRs of 2, 5, 10 increase probability by about 15, 30, 45%; LRs of 0.5, 0.2, 0.1 decrease it by about 15, 30, 45%. Accurate to within 5–10% of the calculated posttest probability."},
+        {"q": "Pretest probability of hepatopulmonary syndrome in chronic liver disease, and how setting changes it?", "a": "Median 25%, range 14–37%; probably closer to 14% in primary care patients with liver disease and closer to 37% in hepatology patients."},
+        {"q": "Clubbing for HPS: specificity, sensitivity, LR?", "a": "Specificity 64–96%, sensitivity 12–91%, LR 4.3 (absent 0.6)."},
+        {"q": "Cirrhosis patient, pretest HPS 30%, clubbing and cyanosis present. Posttest?", "a": "Clubbing (LR 4.3) adds ~25–30% → ~55–60%; cyanosis (LR 4.4) adds another ~25–30% → ~80–90%. Combine only if findings are independent (different pathogenesis)."},
+        {"q": "Which LR values does the clinician use at the bedside, and which does he ignore?", "a": "Use LR ≥3.0 (raise probability) and ≤0.3 (lower it); disregard 0.3–3.0, which change probability minimally or not at all."},
+        {"q": "For ascites in abdominal distension, which four findings matter?", "a": "Present fluid wave (LR 5) and edema (3.8) raise probability; absent edema (0.2) and absent flank dullness, i.e., flank tympany (0.3), lower it."},
+        {"q": "Best findings for elevated left heart filling pressures in Table 8-3?", "a": "Positive abdominojugular test 8.0 (absent 0.3), displaced apical impulse 5.8, heart rate >100/min 5.5, S3 gallop 3.9. Crackles are NS."},
+        {"q": "What does NS mean in Table 8-3?", "a": "Not significant: the LR is statistically no different from 1.0 and so useless for that diagnosis."},
+        {"q": "What is a “stop rule”?", "a": "A bedside rule that decreases the probability of a serious condition enough that the workup can safely end if all its conditions are met (Table 8-4)."},
+        {"q": "What makes “HINTS peripheral,” and what is its LR for posterior circulation stroke?", "a": "Positive head impulse test + no direction-changing nystagmus + no skew deviation, in ER patients with acute sustained vertigo, nausea and vomiting; LR 0.02."},
+        {"q": "Components of the Heckerling score, and the stop-rule threshold?", "a": "1 point each: temperature >37.8°C, heart rate >100/min, crackles, diminished breath sounds, absence of asthma. Score 0 or 1 → LR 0.3 for pneumonia."},
+        {"q": "Stop-rule LRs: negative Ottawa ankle rule; Alvarado ≤4; negative probe-to-bone; Wells ≤0.", "a": "Ottawa 0.1 (ankle fracture); Alvarado 0.1 (appendicitis); probe-to-bone 0.2 (osteomyelitis in diabetic foot ulcer); Wells 0.2 (DVT) — combined with a negative quantitative D-dimer before stopping."},
+        {"q": "Trendelenburg gait: what you see and what it means.", "a": "A less dramatic lean over the hip with a drop of the contralateral pelvis (a ‘hinge’ between sacrum and lumbar spine); gluteus medius (hip abductor) weakness — after polio, congenital hip dislocation, or lateral-approach hip arthroplasty injuring gluteus medius or the superior gluteal nerve."},
+        {"q": "What does the “rule of the pupil” say in third nerve palsy?", "a": "A dilated pupil suggests compression (e.g., aneurysm); a normal pupil suggests ischemia. All acute atraumatic third nerve palsies still need urgent neuroimaging."},
+        {"q": "What proportion of “cellulitis” referrals to dermatology have another diagnosis?", "a": "About a third — e.g., eczema or lymphedema — avoiding hospitalization and antibiotics."},
+        {"q": "What three features characterize all rituals?", "a": "Crossing a threshold, a commitment, and some type of transformation."},
+        {"q": "What is a “placebo without a placebo”?", "a": "Context, ritual and its execution, setting and the examiner’s tone of voice induce measurable neurotransmitter changes and a psychobiological effect. A clumsy, indifferent exam can have a nocebo effect."}
+      ]
+      </script>
+      <script type="application/json" class="quiz" data-title="Self-test · Chapter 8">
+      [
+        {"q": "Which disorder does the chapter use as its example of a disease for which bedside findings <em>are</em> the gold standard?", "options": ["Pulmonary embolism", "Parkinson’s disease", "Bacteremia", "Hepatopulmonary syndrome"], "answer": 1, "explain": "Reason 1 of the five: for a host of disorders no lab or imaging test makes the diagnosis — Parkinson’s disease is the example given (ALS too)."},
+        {"q": "A κ of 0.33 for classifying coronary artery lesions on angiograms represents what level of agreement?", "options": ["Almost perfect", "Substantial", "Moderate", "Fair"], "answer": 3, "explain": "0.2–0.4 is fair agreement. The chapter uses this to show that technology-based readings are not automatically more reliable than bedside signs."},
+        {"q": "Which bedside sign does the chapter cite as having almost perfect interobserver agreement?", "options": ["Positive abdominojugular test (κ 0.92)", "Neck veins normal vs elevated (κ 0.08–0.71)", "Percussion of liver span", "Clock-drawing test (κ 0.73)"], "answer": 0, "explain": "Abdominojugular test κ 0.92 is called almost perfect. Clock drawing (0.73) is substantial; neck-vein assessment ranges widely; liver-span percussion should be abandoned."},
+        {"q": "A likelihood ratio is calculated as:", "options": ["Specificity ÷ (1 − sensitivity)", "Sensitivity × specificity", "Sensitivity ÷ (1 − specificity)", "(1 − sensitivity) ÷ specificity"], "answer": 2, "explain": "Probability of the finding in disease (sensitivity) divided by its probability in mimicking conditions without disease (false-positive rate, 1 − specificity)."},
+        {"q": "By McGee’s rule of thumb, a finding with LR 0.2 changes probability by about:", "options": ["−15%", "−30%", "−45%", "−5%"], "answer": 1, "explain": "LRs of 0.5, 0.2 and 0.1 reduce probability by about 15, 30 and 45%, respectively."},
+        {"q": "A patient with cirrhosis (pretest HPS ≈30%) has clubbing (LR 4.3). The chapter’s estimated posttest probability is about:", "options": ["35–40%", "80–90%", "95%", "55–60%"], "answer": 3, "explain": "LR 4.3 adds about 25–30% to the 30% pretest probability → 55–60%. Adding cyanosis (LR 4.4) would take it to about 80–90%."},
+        {"q": "When may two physical findings be combined to update probability?", "options": ["When they have different pathogenesis (are independent)", "Only when both have LRs above 10", "Whenever both are present", "Only if they were elicited by different examiners"], "answer": 0, "explain": "The chapter allows combining findings if they have different pathogenesis, i.e., are independent — as with clubbing and cyanosis in HPS."},
+        {"q": "For ascites in a patient with abdominal distension, which finding should the clinician <em>disregard</em> at the bedside?", "options": ["Presence of fluid wave", "Absence of edema", "Presence of shifting dullness", "Absence of flank dullness"], "answer": 2, "explain": "Shifting dullness has LR 2.3 present / 0.4 absent — within 0.3–3.0. Only fluid wave (5), edema (3.8), absent edema (0.2) and absent flank dullness (0.3) are used."},
+        {"q": "Why do the absent S3 gallop and absent displaced apical impulse not appear on McGee’s ruler (Fig. 8-1)?", "options": ["They were never studied", "Their LRs lie between 0.3 and 3.0 and are diagnostically unhelpful", "They increase rather than decrease probability", "Their κ values are too low"], "answer": 1, "explain": "The caption: absence of either finding does not appear because those LRs lie between 0.3 and 3.0 (Table 8-3) and so are unhelpful."},
+        {"q": "In a patient with cough and fever, which finding raises the probability of pneumonia the most, according to Table 8-3?", "options": ["Crackles", "Bronchial breath sounds", "Percussion dullness", "Egophony"], "answer": 3, "explain": "Egophony LR 4.1 > percussion dullness 3.6 > bronchial breath sounds 3.3 > crackles 2.8 (the last below the 3.0 threshold)."},
+        {"q": "Which combination defines “HINTS peripheral” in acute sustained vertigo?", "options": ["Negative head impulse test, direction-changing nystagmus, skew deviation", "Positive head impulse test, no direction-changing nystagmus, no skew deviation", "Positive head impulse test, direction-changing nystagmus, no skew deviation", "Negative head impulse test, no nystagmus, no skew deviation"], "answer": 1, "explain": "Positive head impulse, absence of direction-changing nystagmus and absence of skew deviation together lower the probability of posterior circulation stroke (LR 0.02)."},
+        {"q": "A patient with cough and fever has temperature 38.2°C, heart rate 92/min, no crackles, normal breath sounds and known asthma. Heckerling score and implication?", "options": ["1 — stop rule satisfied (LR 0.3)", "2 — stop rule not satisfied", "0 — LR 0.1", "3 — pneumonia confirmed"], "answer": 0, "explain": "Only temperature >37.8°C scores (asthma is present, so ‘absence of asthma’ scores 0). A score of 0 or 1 satisfies the rule, LR 0.3 for pneumonia."},
+        {"q": "Before stopping a DVT workup on an original Wells score ≤0, clinicians should also have:", "options": ["A positive probe-to-bone test", "A negative quantitative D-dimer", "A HINTS peripheral examination", "An Alvarado score ≤4"], "answer": 1, "explain": "Table 8-4, footnote b: combine a Wells score ≤0 with a negative quantitative D-dimer before stopping workup."},
+        {"q": "Which odor–condition pairing appears in Table 8-5?", "options": ["Ammoniacal mousy odor — renal failure", "Grapelike odor — diabetic ketoacidosis", "Bitter almond scent — cyanide poisoning", "Fish odor — hepatic failure"], "answer": 2, "explain": "Bitter almond — cyanide. Ammoniacal mousy is hepatic failure; uriniferous is renal failure; grapelike is Pseudomonas wound infection; fruity acetone is DKA; fish odor is trimethylaminuria."},
+        {"q": "A patient with wrist and ankle pain has extensive rheumatologic serology before someone notes clubbing and Horner’s syndrome. The chapter’s diagnosis?", "options": ["Lupus with vasculitis", "Pulmonary hypertrophic osteoarthropathy from lung malignancy", "Seronegative rheumatoid arthritis", "Herpes zoster"], "answer": 1, "explain": "Clubbing (and Horner’s) pointed to pulmonary hypertrophic osteoarthropathy caused by a malignancy in the lung — a diagnosis delayed by an incomplete exam."},
+        {"q": "According to the chapter, what typically lies behind oversights in physician-reported anecdotes?", "options": ["Low κ of physical signs", "Excessive imaging", "Lack of physical diagnosis textbooks", "A cursory or omitted exam, though the chart suggested a complete one"], "answer": 3, "explain": "The exam was cursory or not done although the chart suggested a complete exam — made easy by EMR templates, dropdowns and cut-and-paste."},
+        {"q": "Which is NOT one of the three characteristics shared by all rituals?", "options": ["Crossing of a threshold", "A commitment", "Payment of a fee", "Some type of transformation"], "answer": 2, "explain": "All rituals are characterized by the crossing of a threshold, a commitment, and some type of transformation."}
+      ]
+      </script>
+    </div>
+  </section>
+
+</main>
+</div>
+</body>
+</html>

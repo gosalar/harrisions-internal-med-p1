@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 7 · The Safety and Quality of Health Care — Harrison’s 22e · Part 1</title>
+<meta name="description" content="Errors, systems and the Swiss cheese model; how often care harms patients and what prevents it; Donabedian’s structure–process–outcome, PDCA, the Chronic Care Model, public reporting and pay-for-performance.">
+<meta name="theme-color" content="#f6f1e6">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('hpim22.p1.theme'));}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();</script>
+<script defer src="../assets/js/search-index.js"></script>
+<script defer src="../assets/js/site.js"></script>
+<script defer src="../assets/js/chapters/ch07.js"></script>
+<style>
+  /* Swiss cheese simulator */
+  #w-swiss .sc-slice { fill: var(--gold-soft); stroke: var(--gold); stroke-width: 2; }
+  #w-swiss .sc-hole { stroke-width: 2; }
+  #w-swiss .sc-hole.active { fill: var(--surface); stroke: var(--coral); }
+  #w-swiss .sc-hole.latent { fill: var(--surface); stroke: var(--plum); stroke-dasharray: 5 3; }
+  #w-swiss .sc-hole.fixed { display: none; }
+  #w-swiss .sc-ray { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+  #w-swiss .sc-ray.hit { stroke: var(--coral); }
+  #w-swiss .sc-stop { fill: var(--green); }
+  #w-swiss .sc-lab { font-size: 17px; font-weight: 600; }
+  #w-swiss .sc-small { font-size: 14px; fill: var(--muted); }
+  #w-swiss .sc-loss { fill: var(--coral); font-weight: 700; font-size: 16px; }
+  #w-swiss .sc-layers { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin: 12px 0; }
+  #w-swiss .sc-layer { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--surface-2); }
+  #w-swiss .sc-layer h5 { margin: 0 0 4px; font: 600 14px/1.3 var(--sans); }
+  #w-swiss .sc-layer .kind { font-size: 12.5px; color: var(--muted); display: block; margin-bottom: 4px; }
+  #w-swiss .sc-layer .kind.a { color: var(--coral); }
+  #w-swiss .sc-layer .kind.l { color: var(--plum); }
+  #w-swiss .sc-layer input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; }
+  #w-swiss .sc-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  #w-swiss .sc-tally { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px; margin-top: 10px; }
+  /* Sorter */
+  #w-sort .so-item { font: 500 1.08rem/1.45 var(--serif); margin: 6px 0 14px; padding: 14px 16px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); min-height: 4.5em; }
+  #w-sort .so-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+  #w-sort .so-answers button { min-width: 7.5em; }
+  /* PDCA */
+  #w-pdca .pd-seg { cursor: pointer; stroke: var(--surface); stroke-width: 3; }
+  #w-pdca .pd-seg.p { fill: var(--blue-soft); }
+  #w-pdca .pd-seg.d { fill: var(--plum-soft); }
+  #w-pdca .pd-seg.c { fill: var(--green-soft); }
+  #w-pdca .pd-seg.a { fill: var(--gold-soft); }
+  #w-pdca .pd-seg.on { fill: var(--accent); }
+  #w-pdca g[role="button"]:focus { outline: none; }
+  #w-pdca g[role="button"]:focus-visible .pd-seg { stroke: var(--ink); }
+  #w-pdca .pd-txt { font: 700 17px var(--sans); fill: var(--ink); pointer-events: none; }
+  #w-pdca .pd-txt.on { fill: var(--surface); }
+  #w-pdca .pd-mid { font: 600 13px var(--sans); fill: var(--muted); }
+  #w-pdca .pd-panel h5 { margin: 0 0 6px; font: 700 1.05rem/1.3 var(--sans); color: var(--accent); }
+  #w-pdca .pd-panel p { margin: 0 0 8px; }
+  /* CCM explorer */
+  #w-ccm .cc-node { cursor: pointer; }
+  #w-ccm .cc-node rect, #w-ccm .cc-node ellipse { fill: var(--surface-2); stroke: var(--line-strong); stroke-width: 2; }
+  #w-ccm .cc-node.on rect, #w-ccm .cc-node.on ellipse { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; }
+  #w-ccm .cc-node:focus { outline: none; }
+  #w-ccm .cc-node:focus-visible rect, #w-ccm .cc-node:focus-visible ellipse { stroke: var(--ink); }
+  #w-ccm .cc-node text { font: 600 12.5px var(--sans); fill: var(--ink); pointer-events: none; }
+  #w-ccm .cc-arrow { stroke: var(--muted); stroke-width: 2; fill: none; }
+  #w-ccm .cc-head { fill: var(--muted); }
+  #w-ccm .cc-panel h5 { margin: 0 0 6px; font: 700 1.02rem/1.3 var(--sans); color: var(--accent); }
+</style>
+</head>
+<body data-ch="7" data-root="..">
+<div class="layout">
+<main class="chapter" id="main">
+
+  <header class="chapter-hero" id="top" data-num="7">
+    <p class="eyebrow">Part 1 · Chapter 7</p>
+    <h1>The Safety and Quality of Health Care</h1>
+    <p class="authors">David W. Bates</p>
+    <div class="hero-meta">
+      <span class="chip">⏱ ~30 min</span>
+      <span class="chip">3 figures</span>
+      <span class="chip">No tables</span>
+      <span class="chip">4 interactives</span>
+      <a class="chip" href="#review">Flashcards &amp; quiz ↓</a>
+    </div>
+    <p class="hero-lede">Nearly one hospitalised patient in four is now harmed by medical care, and U.S. patients have received only about half of the care they should. This chapter explains why good clinicians still make errors, how systems either catch or amplify them, and which tools actually move safety and quality.</p>
+  </header>
+
+  <ul class="objectives" aria-label="What you will be able to do">
+    <li>Distinguish slips from mistakes, and explain why systems theory locates most accidents in system defects rather than careless individuals (Reason’s Swiss cheese model).</li>
+    <li>Name the five ubiquitous factors that make errors more likely and the countermeasure the chapter suggests for each.</li>
+    <li>Quote the key numbers on how often care causes harm (Harvard Medical Practice Study, ADEs in and out of hospital, the post-discharge period) and why measured rates keep rising.</li>
+    <li>Explain how checklists, CPOE with decision support, bar coding, smart pumps, readback and standard abbreviations prevent harm, and why safety is so hard to measure.</li>
+    <li>Classify a quality measure as structure, process or outcome; describe PDCA, bundles, SCAMPs and the Chronic Care Model; weigh the levers for changing clinician behaviour.</li>
+    <li>Evaluate public reporting and pay-for-performance: what they have achieved, how large the incentives are, and their perverse consequences.</li>
+  </ul>
+
+  <div class="tldr">
+    <h2>The big ideas</h2>
+    <ol>
+      <li><b>Everyone errs.</b> Slips (automatic behaviour going astray) and mistakes (wrong conscious decisions in unfamiliar situations) are normal human events and need different defences.</li>
+      <li><b>Accidents are system events.</b> Most harm happens when several small failures, including hidden latent conditions, happen to line up; so design systems that make errors less likely <em>and</em> catch those that still occur.</li>
+      <li><b>Harm is common.</b> The Harvard study found adverse events in 3.7% of admissions (58% preventable); newer, better-searched records suggest harm approaches <b>1 in 4 admissions</b>. ADEs are the leading category.</li>
+      <li><b>Systematic tools work:</b> checklists (bloodstream infection, VAP), CPOE with decision support (serious medication errors down 55%), bar coding, smart pumps, readback, standard abbreviations.</li>
+      <li><b>Safety is hard to measure:</b> voluntary reporting catches only ~1 in 20 ADEs, so hospitals mostly do not know their true harm rates.</li>
+      <li><b>Quality = structure, process, outcome</b> (Donabedian). Raising everyone’s performance through system change beats punishing a few poor performers.</li>
+      <li><b>Quality is mediocre:</b> U.S. patients got 55% of recommended care (RAND), essentially a coin flip. Chronic disease care needs team-based, patient-engaging, multi-strategy models.</li>
+      <li><b>Measurement and money are shifting:</b> public reporting changes provider behaviour more than patient choice; Medicare is moving to EHR-based eCQMs; pay-for-performance is growing but has perverse risks.</li>
+    </ol>
+  </div>
+
+  <!-- ============================================================ -->
+  <section class="sec" id="intro" data-toc="Safety vs quality">
+    <h2>Safety and quality: two related dimensions</h2>
+    <p><b>Safety</b> and <b>quality</b> are two of the central dimensions of health care. Both have become easier to measure, and the measurements show that performance on each could be much better.</p>
+    <div class="cards two">
+      <div class="card"><span class="tag">Why it matters now</span><h4>Accountability and payment</h4>
+        <p>The public is demanding measurement and accountability, with good reason, and <b>payment will increasingly depend on performance</b> in these two areas. Physicians therefore need to understand both domains, how to improve them, and what current measurement can and cannot tell us.</p></div>
+      <div class="card"><span class="tag">How they relate</span><h4>Overlapping, not identical</h4>
+        <p>In a seminal series of reports, the <b>Institute of Medicine</b> framed <b>safety as the first part of quality</b>: before anything else, the system must guarantee safe care, though quality is also pivotal.</p></div>
+    </div>
+    <aside class="callout key"><p class="callout-title">Where the benefit lies</p>
+      <p>The author expects <b>more net clinical benefit from improving quality than from improving safety</b>, although both matter and safety is in many ways more tangible to the public. The chapter takes safety first, then quality.</p></aside>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="sec" id="errors-systems" data-toc="Errors &amp; systems">
+    <h2>Why errors happen: safety theory and systems theory</h2>
+    <p><b>Safety theory starts from a blunt premise: individuals make errors all the time.</b> The question is not whether clinicians will err, but what kind of error it is and whether the system catches it.</p>
+
+    <h3>Slips and mistakes</h3>
+    <div class="compare">
+      <div>
+        <h4>Slip</h4>
+        <ul>
+          <li>A lapse in <b>low-level, semiautomatic behaviour</b>, the autopilot everyone uses for many everyday activities.</li>
+          <li>Everyday example: you mean to stop for a quart of milk on the drive home from the hospital, then find yourself turning into your driveway with no memory of the journey.</li>
+          <li>Clinical example: you intend to write an order but forget it because another action had to be completed first.</li>
+          <li><b>Frequent</b> during care delivery.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Mistake</h4>
+        <ul>
+          <li>A <b>higher-level</b> error.</li>
+          <li>Occurs in <b>new or nonstereotypic situations</b> where conscious decisions are being made.</li>
+          <li>Clinical example: dosing a medication the physician is not familiar with.</li>
+        </ul>
+      </div>
+    </div>
+    <aside class="callout pearl"><p class="callout-title">Why the distinction matters</p>
+      <p>The strategies used to prevent slips and mistakes are <b>often different</b>, so you need to know which kind of error you are dealing with before choosing a defence.</p></aside>
+
+    <div class="reveal" data-q="A resident is paged halfway through entering an order set and never returns to finish it. Slip or mistake, and why?">
+      <p><b>A slip.</b> The resident knew what to do; the error was a lapse during a routine, interrupted task, not a wrong conscious decision in an unfamiliar situation. The chapter notes that forgetting to complete an action after an interruption (for example, a page) is common.</p>
+    </div>
+
+    <h3>Systems theory and the Swiss cheese model</h3>
+    <p><b>Systems theory</b> holds that most accidents result from a <b>series of small failures</b> that happen to line up in one particular instance and let an accident through (Fig. 7-1). It also assumes that most people working in an industry like health care are trying to do the right thing, that is, to deliver safe care. It follows that <b>most accidents come from defects in systems</b>, not from bad people.</p>
+    <aside class="callout key"><p class="callout-title">The design goal</p>
+      <p>Systems should be designed to do two things: <b>(1) make errors less likely</b> and <b>(2) identify the errors that inevitably still occur</b>.</p></aside>
+
+    <figure class="fig">
+      <img src="../assets/img/ch07/fig7-1.png" alt="Reason's Swiss cheese diagram: four wedge-shaped slices of cheese stand in a row, labelled as successive layers of defenses, barriers and safeguards. An arrow labelled Hazards enters at the upper right and passes straight through a hole in every slice, emerging at the lower left as Losses. Labels note that some holes are due to active failures and other holes are due to latent conditions (resident pathogens)." width="795" height="489" loading="lazy">
+      <figcaption><b>Figure 7-1</b> “Swiss cheese” diagram. Reason argues that most accidents occur when a series of “latent failures” are present in a system and happen to line up in a given instance, resulting in an accident. Examples of latent failures in the case of a fall might be that the unit is unusually busy and the floor happens to be wet. <span class="src">(Adapted from J Reason: BMJ 320:768, 2000.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p>
+        <p>Each slice is a <b>layer of defence</b> (a barrier or safeguard). Every layer has holes. Some holes are <b>active failures</b>, made at the sharp end by the person giving care. Others are <b>latent conditions</b> (“resident pathogens”) built into the system, which can sit unnoticed for a long time. A hazard becomes a loss only when holes in <em>every</em> layer happen to line up. In the chapter’s fall example, the latent conditions are a unit that is unusually busy and a floor that happens to be wet.</p></aside>
+    </figure>
+
+    <div class="widget" id="w-swiss">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Line up the holes: a Swiss cheese simulator</h4></div>
+      <div class="w-body">
+        <p class="w-note"><b>Teaching point (Fig. 7-1):</b> an accident needs a hole in every defensive layer to line up at once. Move the holes with the sliders, then run many “days”. Active-failure holes move about at random each day. Latent-condition holes (the chapter’s fall example: busy unit, wet floor) stay where they are until someone fixes the system. Watch how much latent conditions raise the accident rate, and how removing them protects patients even though people keep making errors.</p>
+        <noscript><p>This simulator needs JavaScript. In short: a hazard reaches the patient only when holes in all layers align, and fixing latent conditions in the system lowers the odds more than exhorting individuals.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="sec" id="error-factors" data-toc="What raises error risk">
+    <h2>Factors that make errors more likely</h2>
+    <p>Five factors that are <b>everywhere in health care</b> raise the likelihood of error: <b>fatigue, stress, interruptions, complexity and transitions</b>. Each has a countermeasure.</p>
+
+    <div class="cards">
+      <div class="card"><span class="tag">1 · Fatigue</span><h4>Long hours and extended shifts</h4>
+        <p>Its effects are clear in other industries. Truck drivers’ accident rate rises dramatically above a certain number of hours a week, especially with prolonged shifts. In health care the effect was controversial until recently.</p>
+        <p>The ICU house-officer study (below) and the 80-h workweek both belong here.</p></div>
+      <div class="card"><span class="tag">2 · Stress &amp; workload</span><h4>High-pressure moments</h4>
+        <p>High stress and heavy workloads increase error rates, so errors are more likely in very high-pressure situations such as <b>cardiac arrests</b>.</p>
+        <p><b>Helps:</b> using <b>protocols</b> in these settings, and simply <b>recognising that the situation is stressful</b>.</p></div>
+      <div class="card"><span class="tag">3 · Interruptions</span><h4>The half-finished task</h4>
+        <p>Interruptions are frequent in care delivery. It is common to forget to finish an action when interrupted partway through, for example by a page.</p>
+        <p><b>Helps:</b> <b>minimising interruptions</b> and tools that help <b>define how urgent an interruption is</b>.</p></div>
+      <div class="card"><span class="tag">4 · Complexity</span><h4>Streams of data</h4>
+        <p>Clinicians face streams of data such as laboratory tests and vital signs. Many add little, but some are important: they demand action or point to a specific diagnosis.</p>
+        <p><b>Helps:</b> tools that <b>highlight specific abnormalities or combinations of abnormalities</b>.</p></div>
+      <div class="card"><span class="tag">5 · Transitions</span><h4>Hand-offs between people and places</h4>
+        <p>Transitions between providers and between settings are common, more so since the 80-h workweek, and they are generally <b>points of vulnerability</b>.</p>
+        <p><b>Helps:</b> tools that <b>give structure to the exchange of information</b>, for example when care is transferred between providers.</p></div>
+    </div>
+
+    <aside class="callout evidence"><p class="callout-title">Evidence · Fatigue in the ICU</p>
+      <p>House officers in an intensive care unit were about <b>one-third more likely to make errors on a 24-h shift</b> than on a schedule that let them sleep <b>8 h the previous night</b>.</p></aside>
+    <aside class="callout pitfall"><p class="callout-title">Pitfall · Capping weekly hours is not enough</p>
+      <p>The <b>80-h workweek</b> (introduced by the body the chapter names as the American College of Graduate Medical Education) was a step forward. It does <b>not</b> address the most important cause of fatigue-related errors, which is <b>extended-duty shifts</b>. A shorter week also creates more hand-offs, and transitions are themselves points of vulnerability.</p></aside>
+
+    <div class="reveal" data-q="Your unit wants to cut errors during cardiac arrests. Which two simple measures does the chapter suggest?">
+      <p>Use <b>protocols</b> in these high-pressure settings, and make sure the team <b>recognises that the situation is stressful</b>. Stress and heavy workloads raise error rates, and arrests are a classic high-pressure situation.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="sec" id="frequency" data-toc="How often harm occurs">
+    <h2>How often does health care harm patients?</h2>
+    <p>Most large studies of adverse events are <b>inpatient</b> studies. There are some data for <b>nursing homes</b> and much less for the <b>outpatient</b> setting.</p>
+
+    <h3>The Harvard Medical Practice Study</h3>
+    <aside class="callout def"><p class="callout-title">Definition · Adverse event</p>
+      <p>An <b>injury caused by medical management rather than by the patient’s underlying disease</b>. In the Harvard study, an event also had to cause <b>death or disability at discharge</b>, or prolong the hospital stay by <b>at least 2 days</b>.</p></aside>
+    <p>This was one of the largest studies of the question, carried out with hospitalised patients in <b>New York</b>.</p>
+    <div class="stats">
+      <div class="stat"><span class="n">3.7%</span><span class="l">adverse event rate among hospitalised patients</span></div>
+      <div class="stat"><span class="n">58%</span><span class="l">of those adverse events judged preventable</span></div>
+      <div class="stat"><span class="n">~½</span><span class="l">of adverse events associated with a surgical procedure</span></div>
+    </div>
+    <p>New York is not representative of the whole United States, but the study was later <b>replicated in Colorado and Utah</b> with essentially similar rates.</p>
+
+    <div class="w-grid">
+      <div>
+        <h4>All adverse events: leading types</h4>
+        <div class="hbars">
+          <div class="hbar"><span class="lab">Adverse drug events (ADEs)</span><span class="track"><span class="fill" style="--v:19%"></span><span class="val">19%</span></span></div>
+          <div class="hbar"><span class="lab">Wound infections</span><span class="track"><span class="fill" style="--v:14%"></span><span class="val">14%</span></span></div>
+          <div class="hbar"><span class="lab">Technical complications</span><span class="track"><span class="fill" style="--v:13%"></span><span class="val">13%</span></span></div>
+        </div>
+      </div>
+      <div>
+        <h4>Nonoperative adverse events</h4>
+        <div class="hbars">
+          <div class="hbar"><span class="lab">ADEs</span><span class="track"><span class="fill" style="--v:37%"></span><span class="val">37%</span></span></div>
+          <div class="hbar"><span class="lab">Diagnostic mishaps</span><span class="track"><span class="fill" style="--v:15%"></span><span class="val">15%</span></span></div>
+          <div class="hbar"><span class="lab">Therapeutic mishaps</span><span class="track"><span class="fill" style="--v:14%"></span><span class="val">14%</span></span></div>
+          <div class="hbar"><span class="lab">Procedure-related mishaps</span><span class="track"><span class="fill" style="--v:13%"></span><span class="val">13%</span></span></div>
+          <div class="hbar"><span class="lab">Falls</span><span class="track"><span class="fill" style="--v:5%"></span><span class="val">5%</span></span></div>
+        </div>
+      </div>
+    </div>
+    <p class="w-note">Bars show the percentages reported in the Harvard Medical Practice Study. The bars only show the leading categories, so they do not add up to 100%.</p>
+
+    <h3>Today: harm in nearly one admission in four</h3>
+    <p>Several recent studies suggest that <b>harm related to medical care now approaches one in four admissions</b>. The rates look higher than in the Harvard study for three reasons:</p>
+    <ol class="steps">
+      <li><b>Better detection</b>Events are now found with <b>“triggers”</b>, such as an unexpected transfer to the intensive care unit.</li>
+      <li><b>Searchable records</b>Records are now electronic and easier to search.</li>
+      <li><b>Growing complexity</b>Care keeps getting more complex.</li>
+    </ol>
+    <aside class="callout pitfall"><p class="callout-title">Still concerning</p>
+      <p>Rates remain this high even though some kinds of harm, such as <b>hospital-acquired infections</b>, appear to have decreased.</p></aside>
+
+    <h3>Adverse drug events (ADEs)</h3>
+    <p><b>ADEs have been studied more than any other error category.</b> Studies that focus on ADEs find them <b>much more common</b> than the Harvard study suggested, although most of these studies use more inclusive criteria.</p>
+    <ul>
+      <li><b>How research finds them:</b> chart review, and the <b>computerized ADE monitor</b>, a tool that searches the database for signals suggesting an ADE may have occurred.</li>
+      <li><b>Multiple methods find more.</b> Studies that combine approaches find more ADEs than any single approach. This implies that the true rate is higher than any single method would show.</li>
+    </ul>
+
+    <div class="cards">
+      <div class="card"><span class="tag">Inpatient</span><h4>6–10% of admissions</h4><p>About <b>6–10%</b> of patients admitted to U.S. hospitals experience an ADE.</p></div>
+      <div class="card"><span class="tag">Outpatient</span><h4>21 per 100 patients per year</h4><p>When patients were telephoned and asked whether they had had a problem with one of their medications, the rate was <b>21 ADEs per 100 patients per year</b>. Severity was lower than in hospital, but about <b>one-third were preventable</b>.</p></div>
+      <div class="card"><span class="tag">After discharge</span><h4>19% adverse event rate</h4><p>The period just after discharge looks <b>very risky</b>. In patients from a medical service, <b>19%</b> had an adverse event. About <b>one-third were preventable</b> and another <b>one-third ameliorable</b> (they could have been made less severe). <b>ADEs</b> were the single leading error category.</p></div>
+    </div>
+
+    <div class="reveal" data-q="Why might a hospital that adds an automated trigger tool to its EHR see its reported harm rate go UP?">
+      <p>Because detection improves. The chapter explains that recent harm rates (approaching 1 in 4 admissions) are higher partly because of better case-finding with triggers and searchable electronic records, not only because care has got worse. Studies that combine detection methods find more ADEs than any single approach.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="sec" id="prevention" data-toc="Preventing harm">
+    <h2>Preventing adverse events</h2>
+    <p>Most prevention work has targeted <b>specific types of inpatient events</b>, with <b>nosocomial infections</b> and <b>ADEs</b> getting the most attention.</p>
+    <div class="compare">
+      <div><h4>Nosocomial infections</h4><ul><li>Rates have been <b>reduced greatly in intensive care</b>, especially with <b>checklists</b>.</li></ul></div>
+      <div><h4>ADEs</h4><ul><li>Several strategies reduce the <b>medication error</b> rate.</li><li>It has been harder to show that they reduce the <b>ADE rate</b> overall. No study with enough power to show a clinically meaningful ADE reduction has been published.</li></ul></div>
+    </div>
+
+    <h3>Checklists</h3>
+    <p>Checklists make sure that specific actions are carried out. They have had a <b>major impact</b> on two of the most serious ICU complications: <b>catheter-associated bloodstream infection</b> and <b>ventilator-associated pneumonia</b>.</p>
+    <aside class="callout key"><p class="callout-title">Why checklists work</p>
+      <p>The concept rests on the premise that <b>several specific actions</b> each reduce how often the complication happens. When <b>all of the actions are taken for every patient</b>, the complication becomes extremely rare. These practices have been disseminated across wide areas of the state of <b>Michigan</b>.</p></aside>
+
+    <h3>Computerized physician order entry (CPOE) with decision support</h3>
+    <p>CPOE linked with clinical decision support <b>reduces serious medication errors</b>, defined as errors that <b>harm someone or have the potential to</b>.</p>
+    <div class="stats">
+      <div class="stat"><span class="n">−55%</span><span class="l">serious medication errors with CPOE, even with limited decision support (one study)</span></div>
+      <div class="stat"><span class="n">⅓ → ~⅔</span><span class="l">of patients with renal insufficiency getting the appropriate dose, without vs with decision support</span></div>
+      <div class="stat"><span class="n">½ day</span><span class="l">earlier discharge for patients with renal insufficiency when decision support was used</span></div>
+      <div class="stat"><span class="n">&gt;95%</span><span class="l">of U.S. hospitals had implemented CPOE as of 2019, although decision support is often still limited</span></div>
+    </div>
+    <div class="acronym">
+      <div><span class="letter">1</span><div class="body"><b>Default dose</b>Suggests a default dose.</div></div>
+      <div><span class="letter">2</span><div class="body"><b>Complete orders</b>Makes sure every order includes dose, route and frequency.</div></div>
+      <div><span class="letter">3</span><div class="body"><b>Checks</b>Screens orders for allergies, drug–drug interactions and drug–laboratory issues.</div></div>
+      <div><span class="letter">4</span><div class="body"><b>Tailored dosing (decision support)</b>Suggests the right dose for the patient, adjusted to renal function and age.</div></div>
+    </div>
+
+    <h3>Bar coding, eMAR and smart pumps</h3>
+    <div class="cards two">
+      <div class="card"><span class="tag">Administration</span><h4>Bar coding + electronic medication administration record</h4>
+        <p>Bar coding linked to an <b>electronic medication administration record</b> helps make sure the <b>right patient gets the right medication at the right time</b>. The electronic record also makes it much easier to see which medications a patient has actually received. Studies of the effect on medication safety are under way, and early results are <b>promising</b>.</p></div>
+      <div class="card"><span class="tag">Infusion</span><h4>“Smart pumps”</h4>
+        <p>The pump is set for the medication being given and its dose, and it <b>warns the professional if too high a dose is about to be given</b>.</p></div>
+    </div>
+
+    <h3>The national safety picture</h3>
+    <p>Organisations including the <b>National Quality Forum</b> and <b>The Joint Commission</b> have made recommendations for improving safety. The National Quality Forum has told U.S. hospitals which practices will most improve the safety of care, and <b>all hospitals are expected to implement them</b>. Many of these practices come up often in routine care:</p>
+    <div class="cards two">
+      <div class="card"><span class="tag">Verbal orders</span><h4>Readback</h4><p>Record every verbal order and <b>immediately read it back to the physician</b> to confirm that what was heard is accurate.</p></div>
+      <div class="card"><span class="tag">Documentation</span><h4>Standard abbreviations and dose designations</h4><p>Use standard abbreviations and dose designations consistently. Some are especially error-prone; for example, <b>“7U” may be read as “70.”</b></p></div>
+    </div>
+
+    <div class="reveal" data-q="A trial shows CPOE cut medication errors sharply but could not show fewer ADEs. Does that mean CPOE does not help patients?">
+      <p>Not necessarily. The chapter notes that several strategies reduce the <b>medication error</b> rate, but showing a reduction in <b>ADEs</b> overall is harder, and no study with enough power to show a clinically meaningful ADE reduction has been published. Absence of proof here largely reflects study power. Meanwhile, CPOE does reduce <em>serious</em> medication errors, which by definition harm or could harm patients.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="sec" id="measuring-safety" data-toc="Measuring safety">
+    <h2>Measuring safety, and the verdict on safety</h2>
+    <p><b>Measuring safety is difficult and expensive</b>, because adverse events are (fortunately) rare.</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Most hospitals</span><h4>Spontaneous reporting</h4><p>Most hospitals rely on spontaneous reports. Sensitivity is <b>very low: only ~1 in 20 ADEs is reported</b>.</p></div>
+      <div class="card"><span class="tag">Research</span><h4>Electronic record signals</h4><p>A promising research approach searches the electronic record for signals that an adverse event has occurred. It is not yet widely used but will probably become routine.</p></div>
+      <div class="card"><span class="tag">Administrative</span><h4>Claims data</h4><p>Claims data have been used to estimate adverse event rates. This works <b>much better for surgical care than for medical care</b> and needs further validation.</p></div>
+    </div>
+    <aside class="callout pitfall"><p class="callout-title">The net result</p>
+      <p>Apart from a few event types, such as <b>falls</b> and <b>nosocomial infections</b>, hospitals have <b>little idea of the true frequency</b> of safety problems.</p></aside>
+    <aside class="callout pearl"><p class="callout-title">Your responsibility</p>
+      <p>Every provider is responsible for <b>reporting safety problems as they are identified</b>. All hospitals have spontaneous reporting systems, and events reported as they happen become lessons for later improvement.</p></aside>
+
+    <h3>Conclusions about safety</h3>
+    <ul>
+      <li>Safety can be improved substantially. <b>Nearly one inpatient in four suffers harm today.</b></li>
+      <li>The more closely an area is studied, the more problems are found.</li>
+      <li>Much more is known about the epidemiology of safety in hospitals than in outpatient settings.</li>
+      <li>Many effective inpatient strategies exist and are increasingly applied. Some effective outpatient strategies also exist.</li>
+      <li><b>Transitions</b> appear to be especially risky.</li>
+      <li>Solutions often mean the <b>consistent use of systematic techniques</b> such as checklists, and often use <b>information technology</b>. They will also include <b>human factors techniques, team training and a culture of safety</b>.</li>
+    </ul>
+    <div class="reveal" data-q="Your hospital’s incident reports show 12 ADEs last month. Using the chapter’s figure for reporting sensitivity, roughly how many ADEs might really have occurred?">
+      <p>If only about <b>1 in 20</b> ADEs is reported, 12 reports would correspond to something like <b>12 × 20 ≈ 240</b> ADEs. This is a rough back-of-envelope estimate. It shows why spontaneous reporting cannot tell a hospital its true harm rate.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="sec" id="quality-theory" data-toc="Quality theory">
+    <h2>Quality theory: structure, process, outcome</h2>
+    <p>Assessing quality has remained somewhat elusive, although the tools keep getting better. Choosing care and measuring its quality are both parts of a complex process.</p>
+
+    <h3>Donabedian’s three types of measure</h3>
+    <div class="acronym">
+      <div><span class="letter">S</span><div class="body"><b>Structure</b>Whether a particular characteristic is present in a setting. Examples: does the hospital have a <b>catheterization laboratory</b>; does the clinic use an <b>electronic health record (EHR)</b>?</div></div>
+      <div><span class="letter">P</span><div class="body"><b>Process</b>How care is delivered. Examples: was a <b>Pap smear</b> done at the recommended interval; was <b>aspirin</b> given to a patient with suspected myocardial infarction?</div></div>
+      <div><span class="letter">O</span><div class="body"><b>Outcome</b>What happens to the patient. Example: the <b>mortality rate in myocardial infarction</b>.</div></div>
+    </div>
+    <aside class="callout case"><p class="callout-title">Case · Good structure and process, bad outcome</p>
+      <p>A patient with suspected myocardial infarction arrives at a hospital with a catheterization laboratory (good structure). The patient receives the recommended care, including aspirin (good process), and still dies of the infarction (bad outcome). <b>Good structure and process do not always produce a good outcome.</b></p></aside>
+
+    <div class="widget" id="w-sort">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Sort it: slip or mistake? Structure, process or outcome?</h4></div>
+      <div class="w-body">
+        <p class="w-note"><b>Teaching point:</b> two of the chapter’s core classifications. Slips and mistakes need different prevention strategies. Donabedian’s categories tell you what a quality metric actually measures. Choose a round, classify each item, and read the feedback.</p>
+        <noscript><p>Slip = lapse in semiautomatic behaviour (e.g., forgetting an order after an interruption); mistake = wrong conscious decision in an unfamiliar situation (e.g., dosing an unfamiliar drug). Structure = what a setting has (cath lab, EHR); process = how care is delivered (Pap smear at interval, aspirin in suspected MI); outcome = what happens (MI mortality, HbA1c level).</p></noscript>
+      </div>
+    </div>
+
+    <h3>Raise everyone, don’t punish a few</h3>
+    <p>Quality theory holds that overall quality improves more, in aggregate, when <b>the performance of all providers is raised</b> than when a few poor performers are identified and punished. So <b>systems changes</b> are especially likely to help, because they affect large numbers of providers at once.</p>
+
+    <h3>Continuous quality improvement and PDCA</h3>
+    <p><b>Continuous quality improvement</b>: organisations should evaluate the care they deliver <b>continuously</b> and keep making <b>small changes</b> to improve their individual processes. Embraced over time, this approach can be very powerful.</p>
+    <p>Of the tools developed to improve process performance, one of the most important is the <b>Plan-Do-Check-Act (PDCA) cycle</b> (Fig. 7-2). It supports <b>“rapid cycle” improvement</b> of a process, for example the time between a diagnosis of pneumonia and the patient receiving antibiotics. Statistical tools such as <b>control charts</b> are often used with it to show whether progress is being made. Most medical care involves one or many processes, so this tool is especially important.</p>
+
+    <figure class="fig">
+      <img src="../assets/img/ch07/fig7-2.png" alt="Plan-Do-Check-Act cycle drawn as a circle of four curved arrows running clockwise. Plan (top right): identify potential improvement strategies. Do (bottom right): try out strategies. Check (bottom left): measure effectiveness of strategies. Act (top left): adopt or abandon strategies based on results. Act leads back to Plan." width="795" height="508" loading="lazy">
+      <figcaption><b>Figure 7-2</b> Plan-Do-Check-Act cycle. This approach can be used to improve a specific process rapidly. First, planning is undertaken, and several potential improvement strategies are identified. Next, these strategies are evaluated in small “tests of change.” “Checking” entails measuring whether the strategies have appeared to make a difference, and “acting” refers to acting on the results.</figcaption>
+    </figure>
+
+    <div class="widget" id="w-pdca">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Turn the PDCA wheel</h4></div>
+      <div class="w-body">
+        <p class="w-note"><b>Teaching point (Fig. 7-2):</b> PDCA is a loop. Each turn tests small changes, measures them, and keeps or drops them. Tap a segment or use “Next step”. The worked example applies the cycle to the chapter’s own case: shortening the time from a pneumonia diagnosis to antibiotics. The example steps are illustrative and not from the chapter.</p>
+        <noscript><p>Plan: identify potential improvement strategies. Do: try them out in small tests of change. Check: measure whether they made a difference (control charts help). Act: adopt or abandon them based on the results, then begin again.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="sec" id="state-of-quality" data-toc="State of quality">
+    <h2>What drives quality, and how good is it?</h2>
+
+    <h3>Factors that lower quality</h3>
+    <div class="cards">
+      <div class="card"><span class="tag">Provider</span><h4>Stress</h4><p>Stress can lead providers to <b>omit important steps</b>.</p></div>
+      <div class="card"><span class="tag">Workload</span><h4>High production pressure</h4><p>Like stress, heavy production pressure can lead to <b>important steps being omitted</b>.</p></div>
+      <div class="card"><span class="tag">Workload</span><h4>Low production pressure</h4><p>Too little pressure can also worsen quality. Providers may be <b>bored</b> or have <b>little experience with a specific problem</b>.</p></div>
+      <div class="card"><span class="tag">System</span><h4>Poor systems</h4><p>Poor systems can have a <b>tremendous impact</b>. Even extremely dedicated providers usually cannot perform at a high level inside a poor system.</p></div>
+    </div>
+
+    <h3>The current state of quality</h3>
+    <aside class="callout evidence"><p class="callout-title">Evidence · RAND Corporation (published 2006)</p>
+      <p>To date, the most complete picture of the quality of care delivered in the United States. Across a wide range of quality parameters, U.S. patients received <b>only 55% of recommended care</b>, with little variation by type of care. The authors concluded that the chance of getting high-quality care was <b>little better than winning a coin flip</b>.</p></aside>
+    <div class="hbars">
+      <div class="hbar"><span class="lab">Overall</span><span class="track"><span class="fill" style="--v:55%"></span><span class="val">55%</span></span></div>
+      <div class="hbar"><span class="lab">Preventive care</span><span class="track"><span class="fill" style="--v:54%"></span><span class="val">54%</span></span></div>
+      <div class="hbar"><span class="lab">Acute care</span><span class="track"><span class="fill" style="--v:54%"></span><span class="val">54%</span></span></div>
+      <div class="hbar"><span class="lab">Care of chronic conditions</span><span class="track"><span class="fill" style="--v:56%"></span><span class="val">56%</span></span></div>
+    </div>
+    <p class="w-note">Share of recommended care received, RAND study. The 50% mark is the coin flip.</p>
+
+    <div class="cards two">
+      <div class="card"><span class="tag">Geography</span><h4>Dartmouth Atlas of Health Care</h4><p>Utilisation varies widely between regions, but at the regional level there is <b>no positive correlation between utilisation and quality</b>.</p></div>
+      <div class="card"><span class="tag">Volume</span><h4>Volume–outcome relationship</h4><p>A range of data show that providers with <b>larger volumes for specific conditions</b>, especially <b>surgical</b> conditions, <b>have better outcomes</b>.</p></div>
+    </div>
+
+    <div class="reveal" data-q="A region spends far more per patient than its neighbour. Based on the Dartmouth Atlas, should you expect it to deliver better quality?">
+      <p>No. Despite large variations in utilisation, the Dartmouth work found <b>no positive correlation</b> between utilisation and quality at the regional level. Volume does matter in a different sense: providers who treat more cases of a specific condition (especially surgical ones) have better outcomes.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="sec" id="improving-quality" data-toc="Improving quality">
+    <h2>Strategies for improving quality and performance</h2>
+
+    <h3>Levers on individual clinicians</h3>
+    <p>Five strategies work at the level of the individual clinician. Their track records differ:</p>
+    <div class="table-block" id="levers">
+      <p class="table-cap"><span class="t-label">Summary</span><span class="t-title">Individual-level levers and what the chapter says about each (not a book table)</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">Lever</th><th scope="col">What the chapter says</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Rationing</th><td>Effective in some specific areas, such as getting physicians to prescribe within a <b>formulary</b>, but generally <b>resisted</b>.</td></tr>
+          <tr><th scope="row">Education</th><td>Effective in the <b>short run</b> and necessary for changing opinions, but its effect <b>decays fairly rapidly</b>.</td></tr>
+          <tr><th scope="row">Feedback</th><td>Can be given at group or individual level. Most effective when <b>individualised</b> and given <b>soon after the original events</b>.</td></tr>
+          <tr><th scope="row">Incentives</th><td>Can be effective. Many believe they will be a key to improving quality, especially if <b>pay-for-performance with sufficient incentives</b> is broadly implemented.</td></tr>
+          <tr><th scope="row">Penalties</th><td>Produce <b>provider resentment</b> and are <b>rarely used</b> in health care.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Changing the systems of care</h3>
+    <div class="cards">
+      <div class="card"><span class="tag">Point of care</span><h4>Reminders</h4><p>Reminders of which specific actions are needed at a visit for a specific patient. Shown to improve performance in certain situations, such as <b>delivering preventive services</b>.</p></div>
+      <div class="card"><span class="tag">High fidelity</span><h4>“Bundles”</h4><p>Groups of quality measures implemented together with a high degree of fidelity. Many hospitals use a <b>five-measure ICU bundle for ventilator-associated pneumonia</b> (e.g., keeping the <b>head of the bed elevated</b>) and have improved performance substantially.</p></div>
+      <div class="card"><span class="tag">Clinician-built</span><h4>SCAMPs</h4><p><b>Standardized Clinical Assessment and Management Plans</b>: care guidelines developed by clinicians, who identify the key steps in workflow and decisions in order to improve process outcomes.</p></div>
+    </div>
+
+    <h3>Chronic disease and the Chronic Care Model</h3>
+    <p>Perhaps the <b>most pressing need</b> is better quality of care for <b>chronic diseases</b>. The <b>Chronic Care Model</b>, developed by <b>Wagner and colleagues</b> (Fig. 7-3), makes two claims:</p>
+    <ol class="steps">
+      <li><b>A combination of strategies is necessary</b>Self-management support, changes in delivery system design, decision support and information systems.</li>
+      <li><b>A team delivers them</b>The strategies must be delivered by a <b>practice team of several providers</b>, not just a physician.</li>
+    </ol>
+
+    <figure class="fig">
+      <img src="../assets/img/ch07/fig7-3.png" alt="The Chronic Care Model. At the top, two domains: Community (resources and policies), containing self-management support; and Health System (organization of health care), containing delivery system design, decision support and clinical information systems. Two large green arrows sweep down from these domains to converge on a central arrow. Between an oval labelled Informed, activated patient on the left and an oval labelled Prepared, proactive practice team on the right, double-headed arrows are labelled Productive interactions. The central arrow points down to an oval labelled Improved Outcomes." width="765" height="661" loading="lazy">
+      <figcaption><b>Figure 7-3</b> The Chronic Care Model, which focuses on improving care for chronic diseases, suggests that (1) delivery of high-quality care requires a range of strategies that must closely involve and engage the patient and (2) team care is essential. <span class="src">(From EH Wagner et al: Eff Clin Pract 1:2, 1998.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p>
+        <p>Read it top to bottom. The <b>community</b> (resources and policies) and the <b>health system</b> (how care is organised) supply four kinds of support. These produce <b>productive interactions</b> between an <b>informed, activated patient</b> and a <b>prepared, proactive practice team</b>, and those interactions lead to <b>improved outcomes</b>. The patient is an active participant, not a passive recipient.</p></aside>
+    </figure>
+
+    <div class="widget" id="w-ccm">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Explore the Chronic Care Model</h4></div>
+      <div class="w-body">
+        <p class="w-note"><b>Teaching point (Fig. 7-3):</b> no single element is enough. Tap each box to see where it sits in the model and what the chapter links it to. Then check the evidence panel to see which strategies best improved an <em>outcome</em> (HbA1c).</p>
+        <noscript><p>Community (resources and policies): self-management support. Health system (organization of health care): delivery system design, decision support, clinical information systems. Informed, activated patient + prepared, proactive practice team → productive interactions → improved outcomes.</p></noscript>
+      </div>
+    </div>
+
+    <aside class="callout evidence"><p class="callout-title">Evidence · Diabetes meta-analysis (HbA1c)</p>
+      <p>Evidence on how well different strategies <b>lower hemoglobin A1c (HbA1c)</b> in outpatient diabetes care supports the Chronic Care Model’s premise. Notably, the endpoint was the <b>HbA1c level itself, an outcome</b>. Outcome measures have generally been much harder to improve than process measures (such as whether HbA1c was <em>measured</em>).</p>
+      <ul>
+        <li>A <b>variety</b> of strategies were effective.</li>
+        <li>The <b>most effective</b> were <b>team changes</b> and the use of a <b>case manager</b>.</li>
+        <li>Once cost-effectiveness is considered, a <b>mix of strategies</b> will probably be needed. The more expensive strategies, such as case managers, will probably be widely implemented <b>only if pay-for-performance takes hold</b>.</li>
+      </ul></aside>
+
+    <h3>Does better process mean better outcomes?</h3>
+    <p>The evidence linking better performance on process measures to better outcomes <b>varies greatly by condition</b>. It is <b>strong for Pap smears</b>: performing them leads to better outcomes in patients who develop cervical cancer. For many other conditions the evidence is <b>far more tenuous</b>.</p>
+
+    <div class="reveal" data-q="A clinic doubles the proportion of diabetic patients who have HbA1c measured. Has it improved a process or an outcome, and which strategies most improved the outcome in the meta-analysis?">
+      <p>It has improved a <b>process</b> (whether HbA1c was measured). The <b>outcome</b> is the HbA1c <em>level</em>, which is generally much harder to move. In the meta-analysis the most effective strategies for lowering HbA1c were <b>team changes</b> and a <b>case manager</b>.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="sec" id="measurement-payment" data-toc="Reporting &amp; P4P">
+    <h2>Measurement, public reporting and pay-for-performance</h2>
+
+    <h3>National state of quality measurement</h3>
+    <p>In the inpatient setting, a <b>very large proportion of hospitals</b> now measure quality for several conditions, with <b>20 measures</b> in all:</p>
+    <ul>
+      <li>Myocardial infarction</li>
+      <li>Congestive heart failure</li>
+      <li>Pneumonia</li>
+      <li>Surgical infection prevention</li>
+    </ul>
+    <ol class="steps">
+      <li><b>Who: the Hospital Quality Initiative</b>A collaboration among many bodies, including the <b>Hospital Quality Alliance</b>, <b>The Joint Commission</b>, the <b>National Quality Forum</b> and the <b>Agency for Healthcare Research and Quality</b>.</li>
+      <li><b>Where the data live: CMS</b>The data are held at the <b>Centers for Medicare and Medicaid Services</b>, which publishes performance on these measures on the <b>Hospital Compare</b> website (<span class="src">www.cms.gov/Medicare/Quality-Initiatives-Patient-Assessment-Instruments/HospitalQualityInits/HospitalCompare.html</span>).</li>
+      <li><b>Coverage</b>Data are reported <b>voluntarily</b> and are available for a very high proportion of U.S. hospitals.</li>
+      <li><b>What the data show</b><b>Substantial regional variation</b> in quality and important differences among hospitals. Joint Commission analyses of similar indicators show hospital performance <b>improving over time</b>, and, as one would hope, <b>lower performers have improved more than higher performers</b>.</li>
+    </ol>
+    <aside class="callout key"><p class="callout-title">The biggest recent change · eCQMs</p>
+      <p>Medicare is moving to <b>electronic clinical quality metrics (ECQMs)</b>. Care used to be measured mainly through <b>claims data</b>. It is now measured with <b>data extracted from EHRs</b>, although these new metrics still need validation. (The chapter cites the CMS page “Electronic Clinical Quality Measures Basics” under its Promoting Interoperability Programs.)</p></aside>
+
+    <h3>Public reporting</h3>
+    <div class="compare">
+      <div>
+        <h4>What exists, and its effect</h4>
+        <ul>
+          <li>Public reporting of quality data is <b>increasingly common</b>.</li>
+          <li><b>Commercial websites</b> hold quality data for most U.S. regions, available for a fee. National hospital data are also available.</li>
+          <li>Patients have <b>not used these data much</b>. The data have, however, had an <b>important effect on provider and organisational behaviour</b>.</li>
+          <li>Patients have relied on <b>provider reputation</b>. Partly this is because little information existed until recently, and what did exist was not presented in ways patients could easily use.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Problems with the metrics</h4>
+        <ul>
+          <li>Many metrics can be <b>“gamed.”</b></li>
+          <li>Providers now use EHRs almost universally, yet <b>most metrics still come from claims</b>, which contain many inaccuracies.</li>
+          <li>More metrics that use EHR data are <b>sorely needed</b>.</li>
+          <li>Many authorities expect that as more quality information becomes available, it will become <b>increasingly central to patients’ choices</b> of where to get care.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Pay-for-performance (P4P)</h3>
+    <p>At present, U.S. providers are <b>paid the same for a given service regardless of the quality</b> of the care. P4P theory says that if higher-quality care is paid more, providers will <b>invest in strategies</b> that let them deliver it. The debate centres on three questions:</p>
+    <div class="tabs">
+      <div class="tab" data-label="1 · Does it work?">
+        <p>The evidence on effectiveness is <b>limited</b>, although several studies are ongoing.</p>
+      </div>
+      <div class="tab" data-label="2 · How big an incentive?">
+        <div class="stats">
+          <div class="stat"><span class="n">1–2%</span><span class="l">of total payment: the size of most quality-based incentives in the United States to date</span></div>
+          <div class="stat"><span class="n">40%</span><span class="l">of general practitioners’ salaries placed at risk in the United Kingdom, across a wide array of parameters</span></div>
+        </div>
+        <p>The UK scheme has been associated with <b>substantial improvements in reported quality</b>. It is still unclear how much of this reflects <b>better performance and how much better reporting</b>.</p>
+      </div>
+      <div class="tab" data-label="3 · Perverse consequences">
+        <p>Any incentive scheme can produce perverse consequences:</p>
+        <ul>
+          <li>If incentives are tied to <b>outcomes</b>, providers may tend to <b>transfer the sickest patients</b> to other providers and systems.</li>
+          <li>Providers may pay <b>too much attention to the incentivised measures</b> and ignore the rest of the quality picture.</li>
+        </ul>
+        <p>Whether these concerns are valid remains to be determined.</p>
+      </div>
+    </div>
+    <p>Even so, P4P schemes of various kinds are <b>likely to increase under health care reform</b>.</p>
+
+    <div class="reveal" data-q="A health system ties a large bonus to 30-day mortality after cardiac surgery. What perverse effect does the chapter warn about, and what second risk applies to any incentivised metric?">
+      <p>When incentives are tied to <b>outcomes</b>, there may be a tendency to <b>transfer the sickest patients</b> to other providers and systems. More generally, providers may focus on the <b>incentivised measures</b> and neglect the rest of quality. The chapter notes that whether these concerns are valid is still undetermined.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="sec" id="conclusions">
+    <h2>Conclusions</h2>
+    <div class="cards two">
+      <div class="card"><span class="tag">Safety</span><h4>Proven tools, underused; weak measures</h4>
+        <ul>
+          <li>U.S. safety and quality could be <b>improved substantially</b>.</li>
+          <li>Many interventions have been <b>shown to improve safety</b> and should be used more widely. Others are being evaluated or soon will be.</li>
+          <li>Safety measures are still <b>relatively immature</b>. It would be particularly useful for organisations to have measures they can use in <b>routine operations at reasonable cost</b>, and substantial research is addressing this.</li>
+        </ul></div>
+      <div class="card"><span class="tag">Quality</span><h4>Could be dramatically better</h4>
+        <ul>
+          <li>The science of quality improvement continues to mature.</li>
+          <li>Medicare is <b>rapidly moving toward electronic clinical quality measures</b>.</li>
+          <li>Quality measures are <b>more robust than safety measures</b>, but they still cover a <b>relatively small part</b> of the whole domain of quality. More measures need to be developed.</li>
+        </ul></div>
+      <div class="card"><span class="tag">Money</span><h4>Value-based payment</h4>
+        <ul>
+          <li>Value-based approaches such as <b>accountable care</b>, with P4P linked to safety and quality, should make it easier for organisations to <b>justify investing</b> in safety and quality, including <b>health information technology</b>.</li>
+          <li>Payment reform focused on value will very likely progress, with <b>both positive incentives and penalties</b> tied to safety and quality.</li>
+        </ul></div>
+      <div class="card"><span class="tag">Structure</span><h4>Changing how care is organised</h4>
+        <ul>
+          <li>Many improvements will require <b>changing the structure of care</b>: a more <b>team-oriented approach</b>, and <b>patients more involved in their own care</b>.</li>
+          <li>The public and payers are demanding better information on safety and quality, and better performance. <b>Providers will have to address these domains directly.</b></li>
+        </ul></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="sec" id="further-reading" data-toc="Further reading">
+    <h2>Further reading</h2>
+    <details class="more"><summary>References cited by the chapter <span class="hint">13 items</span></summary>
+      <div class="body"><ul class="refs">
+        <li>Bates DW et al: Effect of computerized physician order entry and a team intervention on prevention of serious medication errors. JAMA 280:1311, 1998.</li>
+        <li>Bates DW et al: The safety of inpatient health care. N Engl J Med 388:142, 2023.</li>
+        <li>Bates DW et al: Two decades since to err is human: An assessment of progress and emerging priorities in patient safety. Health Aff (Millwood) 37:1736, 2018.</li>
+        <li>Berwick DM: Era 3 for medicine and health care. JAMA 315:1329, 2016.</li>
+        <li>Brennan TA et al: Incidence of adverse events and negligence in hospitalized patients. Results of the Harvard Medical Practice Study I. N Engl J Med 324:370, 1991.</li>
+        <li>Centers for Medicare and Medicaid Services: Inspector General’s Report. https://www.cms.gov/medicare/regulations-guidance/promoting-interoperability-programs/electronic-clinical-quality-measures-basics#:~:text=CMS%20has%20finalized%20the%20Electronic%20clinical%20quality%20measure,to%20measure%20the%20quality%20of%20health%20care%20provided.</li>
+        <li>Chertow GM et al: Guided medication dosing for inpatients with renal insufficiency. JAMA 286:2839, 2001.</li>
+        <li>Institute of Medicine: Report: To err is human: Building a safer health system. 1999. https://www.nap.edu/resource/9728/To-Err-is-Human-1999–report-brief.pdf.</li>
+        <li>Institute of Medicine: Crossing the quality chasm: A new health system for the 21st century. 2001. https://www.nap.edu/catalog/10027/crossing-the-quality-chasm-a-new-health-system-for-the.</li>
+        <li>Landrigan C et al: Effect of reducing interns’ work hours on serious medical errors in intensive care units. N Engl J Med 351:1838, 2004.</li>
+        <li>McGlynn EA et al: The quality of health care delivered to adults in the United States. N Engl J Med 348:2635, 2003.</li>
+        <li>Pronovost P et al: An intervention to decrease catheter-related bloodstream infections in the ICU. N Engl J Med 355:2725, 2006. Erratum in: N Engl J Med 356:2660, 2007.</li>
+        <li>Starmer AJ et al: Rates of medical errors and preventable adverse events among hospitalized children following implementation of a resident handoff bundle. JAMA 310:2262, 2013.</li>
+      </ul></div>
+    </details>
+  </section>
+
+  <section class="review" id="review">
+    <div class="review-head"><h2>Review</h2></div>
+    <div class="review-grid">
+      <script type="application/json" class="flashcards" data-title="Flashcards · Chapter 7">
+      [
+        {"q": "What is a <b>slip</b>?", "a": "An error in low-level, semiautomatic behaviour (e.g., meaning to write an order but forgetting because another action had to be done first; driving home past the shop you meant to stop at)."},
+        {"q": "What is a <b>mistake</b>?", "a": "A higher-level error in a new or nonstereotypic situation where conscious decisions are being made (e.g., dosing a medication you are not familiar with)."},
+        {"q": "Why distinguish slips from mistakes?", "a": "The strategies used to prevent them are often different."},
+        {"q": "What does systems theory say about how accidents happen?", "a": "Most result from a series of small failures that happen to line up in one instance. Because most people are trying to do the right thing, most accidents come from defects in systems."},
+        {"q": "What two things should systems be designed to do?", "a": "Make errors less likely, and identify the errors that inevitably still occur."},
+        {"q": "In Reason’s Swiss cheese model, what are the two sources of holes?", "a": "Active failures and latent conditions (“resident pathogens”). An accident occurs when holes in successive layers of defences line up."},
+        {"q": "The chapter’s examples of latent failures in a fall?", "a": "The unit is unusually busy, and the floor happens to be wet."},
+        {"q": "Five ubiquitous factors that increase the likelihood of error?", "a": "Fatigue, stress, interruptions, complexity and transitions."},
+        {"q": "ICU house officers on a 24-h shift vs a schedule allowing 8 h of sleep the night before?", "a": "About one-third more likely to make errors on the 24-h shift."},
+        {"q": "What does the 80-h workweek fail to address?", "a": "The most important cause of fatigue-related errors: extended-duty shifts."},
+        {"q": "Countermeasures for interruptions?", "a": "Minimise interruptions, and use tools that help define the urgency of an interruption."},
+        {"q": "Countermeasure for transitions between providers?", "a": "Tools that give structure to the exchange of information (e.g., when transferring care)."},
+        {"q": "How did the Harvard Medical Practice Study define an adverse event?", "a": "An injury caused by medical management rather than the underlying disease that caused death or disability at discharge, or prolonged the stay by at least 2 days."},
+        {"q": "Harvard Medical Practice Study: adverse event rate and % preventable?", "a": "3.7%; 58% preventable. Replicated in Colorado and Utah with essentially similar rates."},
+        {"q": "Leading adverse event types in the Harvard study?", "a": "ADEs 19%, wound infections 14%, technical complications 13%; almost half of adverse events were associated with surgery."},
+        {"q": "Nonoperative adverse events in the Harvard study, by type?", "a": "ADEs 37%, diagnostic mishaps 15%, therapeutic mishaps 14%, procedure-related mishaps 13%, falls 5%."},
+        {"q": "How often does medical care now harm inpatients, and why do newer rates look higher?", "a": "Approaching one in four admissions. Detection has improved (triggers such as unexpected ICU transfer), records are electronic and searchable, and care is more complex."},
+        {"q": "Proportion of U.S. hospital admissions with an ADE?", "a": "About 6–10%."},
+        {"q": "Outpatient ADE rate found by telephoning patients?", "a": "21 ADEs per 100 patients per year; lower severity than inpatient; about one-third preventable."},
+        {"q": "Adverse events after discharge from a medical service?", "a": "19% of patients; about one-third preventable and another one-third ameliorable; ADEs the leading category."},
+        {"q": "Two ICU complications that checklists have greatly reduced?", "a": "Catheter-associated bloodstream infection and ventilator-associated pneumonia (practices disseminated widely in Michigan)."},
+        {"q": "How much did CPOE (even with limited decision support) cut serious medication errors in one study?", "a": "By 55%. Serious medication errors are those that harm someone or have the potential to."},
+        {"q": "Ways CPOE prevents medication errors?", "a": "Suggests a default dose; ensures complete orders (dose, route, frequency); checks allergies, drug–drug interactions and drug–laboratory issues; decision support tailors dose to renal function and age."},
+        {"q": "Effect of decision support on dosing in renal insufficiency?", "a": "Appropriate dosing rose from one-third to about two-thirds of the time, and patients were discharged half a day earlier."},
+        {"q": "What is “readback”?", "a": "Recording all verbal orders and immediately reading them back to the physician to verify that what was heard is accurate."},
+        {"q": "Example of an error-prone dose designation?", "a": "“7U” may be read as “70.”"},
+        {"q": "Sensitivity of spontaneous reporting for ADEs?", "a": "Very low: only about 1 in 20 ADEs is reported."},
+        {"q": "Donabedian’s three types of quality measure, with examples?", "a": "Structure (hospital has a cath lab; clinic uses an EHR), process (Pap smear at the recommended interval; aspirin in suspected MI), outcome (MI mortality)."},
+        {"q": "What does quality theory say about poor performers?", "a": "Overall quality improves more by raising the performance of all providers than by identifying and punishing a few poor performers, so systems changes are especially useful."},
+        {"q": "The four steps of PDCA?", "a": "Plan (identify potential improvement strategies), Do (try them out in small tests of change), Check (measure effectiveness; control charts help), Act (adopt or abandon based on results)."},
+        {"q": "RAND (2006): share of recommended care U.S. patients received?", "a": "55% overall; preventive 54%, acute 54%, chronic 56%. Little better than a coin flip."},
+        {"q": "Dartmouth Atlas finding on utilisation and quality?", "a": "Despite large regional variation in utilisation, there is no positive correlation between utilisation and quality at the regional level."},
+        {"q": "What are SCAMPs?", "a": "Standardized Clinical Assessment and Management Plans: care guidelines developed by clinicians, who identify key steps in workflow and decisions to improve process outcomes."},
+        {"q": "Elements of the Chronic Care Model?", "a": "Community resources and policies (self-management support); health system organisation (delivery system design, decision support, clinical information systems); productive interactions between an informed, activated patient and a prepared, proactive practice team → improved outcomes."},
+        {"q": "Most effective strategies for lowering HbA1c in the meta-analysis?", "a": "Team changes and the use of a case manager."},
+        {"q": "Size of quality incentives in the U.S. vs the UK?", "a": "U.S.: merely 1–2% of total payment. UK: 40% of GPs’ salaries placed at risk."},
+        {"q": "Two perverse consequences of pay-for-performance?", "a": "Transferring the sickest patients elsewhere (when tied to outcomes), and focusing on incentivised measures while ignoring the rest of quality."}
+      ]
+      </script>
+      <script type="application/json" class="quiz" data-title="Self-test · Chapter 7">
+      [
+        {"q": "A physician prescribes a drug she has never used before and chooses the wrong dose. In the chapter’s terms this is:", "options": ["A slip", "A mistake", "A latent condition", "A near-automatic lapse"], "answer": 1, "explain": "Mistakes are higher-level errors in new or nonstereotypic situations where conscious decisions are made; dosing an unfamiliar medication is the chapter’s own example. Slips are lapses in semiautomatic behaviour."},
+        {"q": "According to systems theory, most accidents in health care result from:", "options": ["Individual carelessness by a small number of clinicians", "Rare, unpredictable patient factors", "Defects in systems, with several small failures lining up", "Inadequate medical knowledge"], "answer": 2, "explain": "Systems theory holds that most people are trying to do the right thing, so most accidents result from system defects: a series of small failures that happen to line up (Swiss cheese model)."},
+        {"q": "Which statement about the 80-h workweek is correct according to the chapter?", "options": ["It eliminated fatigue-related errors", "It reduced the number of transitions between providers", "It was shown to have no effect on errors", "It does not address extended-duty shifts, the most important cause of fatigue-related errors"], "answer": 3, "explain": "The chapter calls the 80-h workweek a step forward that does not address extended-duty shifts. It also notes that transitions became more common with the 80-h workweek."},
+        {"q": "In the Harvard Medical Practice Study, the adverse event rate and the proportion judged preventable were:", "options": ["3.7% and 58%", "6–10% and one-third", "19% and one-third", "25% and 58%"], "answer": 0, "explain": "3.7% of hospitalised patients had an adverse event, and 58% were preventable. 6–10% is the ADE rate among U.S. admissions; 19% is the post-discharge adverse event rate."},
+        {"q": "Among nonoperative adverse events in the Harvard study, the most common category was:", "options": ["Diagnostic mishaps", "Falls", "Therapeutic mishaps", "Adverse drug events"], "answer": 3, "explain": "ADEs were 37% of nonoperative events, followed by diagnostic mishaps (15%), therapeutic mishaps (14%), procedure-related mishaps (13%) and falls (5%)."},
+        {"q": "Which is NOT given as a reason that recent harm rates (approaching 1 in 4 admissions) exceed earlier estimates?", "options": ["Use of triggers such as unexpected ICU transfer", "Electronic records that are easier to search", "Growing complexity of care", "A rise in hospital-acquired infections"], "answer": 3, "explain": "Hospital-acquired infections appear to have <em>decreased</em>. The higher rates are attributed to better detection with triggers, searchable electronic records and growing complexity."},
+        {"q": "A study telephoned outpatients about problems with their medications. What did it find?", "options": ["6–10 ADEs per 100 patients per year, mostly severe", "21 ADEs per 100 patients per year, about one-third preventable", "19 ADEs per 100 patients per year, about half preventable", "3.7 ADEs per 100 patients per year, 58% preventable"], "answer": 1, "explain": "21 ADEs per 100 patients per year, with lower severity than inpatient ADEs; about one-third were preventable."},
+        {"q": "In one study, CPOE with limited decision support reduced serious medication errors by:", "options": ["About one-third", "55%", "95%", "Two-thirds"], "answer": 1, "explain": "55%. (Over 95% is the share of U.S. hospitals with CPOE as of 2019; one-third to two-thirds is appropriate renal dosing without vs with decision support.)"},
+        {"q": "Most hospitals identify adverse events mainly through spontaneous reporting. Its sensitivity for ADEs is roughly:", "options": ["1 in 20", "1 in 4", "1 in 2", "Near-complete for serious events"], "answer": 0, "explain": "Only about 1 in 20 ADEs is reported. As a result, except for falls and nosocomial infections, hospitals have little idea of the true frequency of safety problems."},
+        {"q": "A clinic tracks the percentage of eligible women who had a Pap smear at the recommended interval. This is a measure of:", "options": ["Structure", "Outcome", "Process", "Utilisation"], "answer": 2, "explain": "Process measures describe how care is delivered; the Pap smear interval is the chapter’s example. Structure = what the setting has (cath lab, EHR); outcome = what happens (MI mortality)."},
+        {"q": "Quality theory suggests that overall quality improves most by:", "options": ["Identifying and penalising poor performers", "Raising the performance of all providers, mainly through system changes", "Increasing education alone", "Rationing services"], "answer": 1, "explain": "Raising all providers’ performance improves aggregate quality more than punishing a few poor performers; systems changes affect many providers at once. Penalties breed resentment and are rarely used."},
+        {"q": "In the Plan-Do-Check-Act cycle, the “Check” step means:", "options": ["Identifying possible improvement strategies", "Trying strategies in small tests of change", "Measuring whether the strategies appeared to make a difference", "Adopting or abandoning strategies"], "answer": 2, "explain": "Check = measuring effectiveness (control charts are often used). Plan identifies strategies, Do tries them in small tests of change, Act adopts or abandons them."},
+        {"q": "The RAND study found that U.S. patients received what share of recommended care for chronic conditions?", "options": ["45%", "54%", "55%", "56%"], "answer": 3, "explain": "Chronic care 56%; preventive 54%; acute 54%; overall 55%. Little variation by type, and little better than a coin flip."},
+        {"q": "Which statement about education as a quality-improvement strategy is correct?", "options": ["It is effective in the short run but its effect decays fairly rapidly", "It has no effect on behaviour", "It is the most durable strategy available", "It is generally resisted by physicians"], "answer": 0, "explain": "Education works in the short run and is necessary for changing opinions, but its effect decays fairly rapidly. It is rationing that is generally resisted."},
+        {"q": "In the meta-analysis of strategies to reduce HbA1c in outpatient diabetes, the most effective were:", "options": ["Education and feedback", "Penalties and rationing", "Team changes and a case manager", "Reminders and public reporting"], "answer": 2, "explain": "Team changes and case managers were most effective, consistent with the Chronic Care Model’s emphasis on team care. Case managers are expensive and may spread widely only if pay-for-performance takes hold."},
+        {"q": "Regarding public reporting of quality data, the chapter states that:", "options": ["Patients have used it little, but it has changed provider and organisational behaviour", "Patients widely use it to choose hospitals", "It has had little effect on anyone", "Its metrics come mainly from validated EHR data"], "answer": 0, "explain": "Patients have relied on reputation, but the data have affected provider and organisation behaviour. Most metrics still come from claims, which contain many inaccuracies; more EHR-based metrics are needed."},
+        {"q": "In the United Kingdom, how much of general practitioners’ pay has been placed at risk according to performance?", "options": ["1–2%", "10%", "40%", "55%"], "answer": 2, "explain": "40% of GPs’ salaries, versus 1–2% of total payment for most U.S. incentives. The UK scheme was associated with substantial improvements in reported quality, though it is unclear how much reflects better reporting."},
+        {"q": "Which is a perverse consequence of tying pay-for-performance to outcomes that the chapter specifically warns about?", "options": ["Overuse of checklists", "Transferring the sickest patients to other providers and systems", "Increased use of case managers", "Lower reporting of falls"], "answer": 1, "explain": "If incentives are tied to outcomes, there may be a tendency to transfer the sickest patients elsewhere; another concern is ignoring non-incentivised aspects of quality."}
+      ]
+      </script>
+    </div>
+  </section>
+
+</main>
+</div>
+</body>
+</html>

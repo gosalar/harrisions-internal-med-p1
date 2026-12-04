@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 4 · Decision-Making in Clinical Medicine — Harrison’s 22e · Part 1</title>
+<meta name="description" content="Clinical reasoning (System 1 and 2, heuristics), diagnostic test accuracy, ROC curves, Bayes’ rule and likelihood ratios, risk prediction models, decision support, and evidence-based medicine — Harrison’s 22e Chapter 4.">
+<meta name="theme-color" content="#f6f1e6">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('hpim22.p1.theme'));}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();</script>
+<script defer src="../assets/js/search-index.js"></script>
+<script defer src="../assets/js/site.js"></script>
+<script defer src="../assets/js/chapters/ch04.js"></script>
+<style>
+/* ---- Chapter 4 widget styles (scoped to widget ids; CSS variables only) ---- */
+:is(#w-sys, #w-bias) .c4-item { padding: 14px 16px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--line); margin: 0 0 12px; }
+:is(#w-sys, #w-bias) .c4-item p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.5; }
+:is(#w-sys, #w-bias) .c4-progress { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+:is(#w-sys, #w-bias) .c4-progress .meter { flex: 1; }
+:is(#w-sys, #w-bias) .w-choices button[data-state="ok"] { background: var(--green-soft); border-color: var(--green); color: var(--ink); }
+:is(#w-sys, #w-bias) .w-choices button[data-state="no"] { background: var(--coral-soft); border-color: var(--coral); color: var(--ink); }
+:is(#w-sys, #w-bias) .w-choices button:disabled { cursor: default; opacity: 1; }
+:is(#w-sys, #w-bias) .c4-nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+:is(#w-sys, #w-bias) .c4-nav .grow { flex: 1; }
+
+#w-roc .c4-stats, #w-bayes .c4-stats, #w-nnt .c4-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); gap: 8px; margin: 10px 0; }
+:is(#w-roc, #w-bayes, #w-nnt, #w-nomo) .c4-stat { padding: 10px 12px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--line); }
+:is(#w-roc, #w-bayes, #w-nnt, #w-nomo) .c4-stat b { display: block; font: 700 1.25rem/1.1 var(--mono); color: var(--accent); }
+:is(#w-roc, #w-bayes, #w-nnt, #w-nomo) .c4-stat span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+:is(#w-roc, #w-nomo) .w-svg { border-radius: 9px; background: var(--surface-2); border: 1px solid var(--line); }
+:is(#w-roc, #w-nomo, #w-nnt, #w-bayes) .w-svg .ax { stroke: var(--line-strong); stroke-width: 1; fill: none; }
+:is(#w-roc, #w-nomo, #w-nnt, #w-bayes) .w-svg .grid { stroke: var(--line); stroke-width: .6; fill: none; }
+#w-roc .w-svg .healthy { fill: color-mix(in srgb, var(--blue) 22%, transparent); stroke: var(--blue); stroke-width: 1.6; }
+#w-roc .w-svg .sick { fill: color-mix(in srgb, var(--coral) 22%, transparent); stroke: var(--coral); stroke-width: 1.6; }
+#w-roc .w-svg .fp { fill: color-mix(in srgb, var(--blue) 55%, transparent); }
+#w-roc .w-svg .tp { fill: color-mix(in srgb, var(--coral) 55%, transparent); }
+#w-roc .w-svg .cut { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 5 4; }
+#w-roc .w-svg .curve { stroke: var(--accent); stroke-width: 2.4; fill: none; }
+#w-roc .w-svg .diag { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+#w-roc .w-svg .area { fill: color-mix(in srgb, var(--accent) 14%, transparent); }
+#w-roc .w-svg .pt { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+#w-roc .c4-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+#w-roc .c4-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+#w-bayes .c4-mode { margin-bottom: 14px; }
+#w-bayes .c4-num { width: 6.5em; height: 34px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 600 14px var(--mono); text-align: right; }
+#w-bayes .c4-prm { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; margin: 0 0 12px; }
+#w-bayes .c4-prm label { font-size: 14.5px; font-weight: 600; }
+#w-bayes .c4-prm input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 28px; }
+#w-bayes .c4-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+#w-bayes .c4-presets button { font-size: 13px; min-height: 34px; padding: 5px 11px; }
+#w-bayes .c4-formula { font: 500 14px/1.6 var(--mono); padding: 10px 12px; border-radius: 9px; background: var(--surface-2); border: 1px dashed var(--line-strong); overflow-x: auto; white-space: nowrap; }
+#w-bayes table.c4-2x2 { width: 100%; border-collapse: collapse; font-size: 14px; margin: 10px 0; }
+#w-bayes table.c4-2x2 th, #w-bayes table.c4-2x2 td { border: 1px solid var(--line); padding: 7px 8px; text-align: center; }
+#w-bayes table.c4-2x2 thead th { background: var(--surface-3); font-size: 12.5px; letter-spacing: .03em; }
+#w-bayes table.c4-2x2 td.hl { background: var(--accent-soft); font-weight: 700; }
+#w-bayes .c4-bar { display: flex; height: 22px; border-radius: 6px; overflow: hidden; background: var(--surface-3); margin: 6px 0 4px; }
+#w-bayes .c4-bar i { display: block; height: 100%; }
+#w-bayes .c4-bar .t { background: var(--coral); }
+#w-bayes .c4-bar .f { background: var(--blue); }
+#w-bayes .c4-src { font-size: 13.5px; margin-top: 10px; }
+
+#w-nomo .w-svg .scale { stroke: var(--ink-soft); stroke-width: 1.2; }
+#w-nomo .w-svg .lrscale { stroke: var(--coral); stroke-width: 1.2; }
+#w-nomo .w-svg .line { stroke: var(--accent); stroke-width: 2.6; }
+#w-nomo .w-svg .dot { fill: var(--accent); }
+#w-nomo .w-svg text { font-size: 11px; }
+#w-nomo .w-svg .lbl { font-size: 12px; font-weight: 600; fill: var(--ink); }
+#w-nomo .w-svg .band { fill: color-mix(in srgb, var(--gold) 18%, transparent); }
+#w-nomo .w-svg .curve { stroke: var(--accent); stroke-width: 2.4; fill: none; }
+#w-nomo .w-svg .curve2 { stroke: var(--coral); stroke-width: 2; fill: none; stroke-dasharray: 6 4; }
+#w-nomo .w-svg .diag { stroke: var(--muted); stroke-dasharray: 4 4; fill: none; }
+#w-nomo .w-svg .shift { stroke: var(--gold); stroke-width: 3; }
+#w-nomo .c4-lrs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+#w-nomo .c4-lrs button { font-size: 13px; min-height: 34px; padding: 5px 11px; }
+
+#w-wells .c4-pts { font: 700 13px var(--mono); color: var(--accent); margin-left: auto; padding-left: 10px; white-space: nowrap; }
+#w-wells .w-check { align-items: center; border: 1px solid var(--line); margin: 0 0 6px; }
+#w-wells .c4-scale { position: relative; height: 30px; border-radius: 8px; overflow: hidden; display: flex; margin: 12px 0 4px; }
+#w-wells .c4-scale span { display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--ink); }
+#w-wells .c4-scale .lo { background: var(--green-soft); }
+#w-wells .c4-scale .mid { background: var(--gold-soft); }
+#w-wells .c4-scale .hi { background: var(--coral-soft); }
+#w-wells .c4-marker { position: absolute; top: -2px; bottom: -2px; width: 4px; margin-left: -2px; background: var(--ink); border-radius: 2px; transition: left .25s; }
+#w-wells .c4-ticks { display: flex; justify-content: space-between; font: 12px var(--mono); color: var(--muted); }
+
+#w-nnt .c4-dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; max-width: 520px; margin: 10px 0; }
+#w-nnt .c4-dots i { aspect-ratio: 1; border-radius: 50%; background: var(--surface-3); border: 1px solid var(--line-strong); }
+#w-nnt .c4-dots i.ev { background: var(--coral); border-color: var(--coral); }
+#w-nnt .c4-dots i.sv { background: var(--green); border-color: var(--green); }
+#w-nnt .c4-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+#w-nnt .c4-key i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+#w-nnt .c4-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+#w-nnt .c4-presets button { font-size: 13px; min-height: 34px; padding: 5px 11px; }
+
+/* Worked CAD table */
+#cad-numbers td.num { font-family: var(--mono); white-space: nowrap; }
+</style>
+</head>
+<body data-ch="4" data-root="..">
+<div class="layout">
+<main class="chapter" id="main">
+
+  <header class="chapter-hero" id="top" data-num="4">
+    <p class="eyebrow">Part 1 · Chapter 4</p>
+    <h1>Decision-Making in Clinical Medicine</h1>
+    <p class="authors">Daniel B. Mark, John B. Wong</p>
+    <div class="hero-meta">
+      <span class="chip">⏱ ~75 min</span>
+      <span class="chip">2 figures</span>
+      <span class="chip">2 tables</span>
+      <span class="chip">7 interactives</span>
+      <a class="chip" href="#review">Flashcards &amp; quiz ↓</a>
+    </div>
+    <p class="hero-lede">Every diagnosis and every treatment choice is made under uncertainty. This chapter gives you the three tools that tame it: disciplined clinical reasoning, rational use and interpretation of diagnostic tests (sensitivity, specificity, likelihood ratios and Bayes’ rule), and evidence-based medicine.</p>
+  </header>
+
+  <ul class="objectives" aria-label="What you will be able to do">
+    <li>Contrast intuitive (System 1) and analytic (System 2) reasoning, and recognise how the representativeness, availability, anchoring and simplicity heuristics lead to errors such as premature closure.</li>
+    <li>Define sensitivity, specificity, false-positive and false-negative rates and likelihood ratios from a 2 × 2 table, and explain how a cut point and the ROC curve express their trade-off.</li>
+    <li>Use Bayes’ rule (formula or nomogram) to turn a pretest probability and a test result into a posttest probability — and explain why tests help most when pretest probability is 30–70%.</li>
+    <li>Describe what risk prediction models (e.g., Wells criteria), decision support systems, AI and decision analysis can and cannot do.</li>
+    <li>Appraise evidence: systematic reviews, observational registries versus randomized trials, meta-analysis (ARR and NNT) and clinical practice guidelines.</li>
+    <li>Name the nonclinical forces — practice style, practice setting and payment systems — that shape clinical decisions.</li>
+  </ul>
+
+  <div class="tldr">
+    <h2>The big ideas</h2>
+    <ol>
+      <li>“Medicine is a science of uncertainty and an art of probability” (Osler). Every aspect of practice carries irreducible uncertainty that the clinician ignores at their peril.</li>
+      <li>Experts recognise patterns fast (System 1), but pattern recognition alone is not enough: always do <b>diagnostic verification</b> (System 2) to avoid <b>premature closure</b>.</li>
+      <li>Heuristics fail in predictable ways: representativeness ignores prevalence, availability overweights memorable cases, anchoring under-adjusts after a test, and simplicity (Occam’s razor) can leave significant findings unexplained.</li>
+      <li>A test result means nothing without the <b>pretest probability</b>. Bayes’ rule combines pretest probability with sensitivity and specificity (or a likelihood ratio) to give the posttest probability.</li>
+      <li>Tests move probability most when the clinician is most uncertain (pretest 30–70%). In low-prevalence screening, specificity dominates; even a superb test may leave many positives false.</li>
+      <li>Sensitivity and specificity are not fixed: they depend on the cut point (the ROC trade-off) and on the severity spectrum of disease in the population tested.</li>
+      <li>Validated multivariable models (e.g., Wells criteria) beat mental arithmetic, but an unvalidated model deserves the scepticism due to any untested drug or device, and AI tools need independent validation and careful testing before clinical use.</li>
+      <li>EBM integrates the best evidence (randomized trials, high-quality registries, meta-analysis expressed in absolute terms such as NNT, guidelines) with the individual patient’s risks and preferences. Guidelines <i>assist</i>; they do not decide.</li>
+    </ol>
+  </div>
+
+  <!-- ============================================================ 1 -->
+  <section class="sec" id="uncertainty" data-toc="Uncertainty &amp; expertise">
+    <h2>Medicine as decision-making under uncertainty</h2>
+    <p><b>Practicing medicine at its core requires making decisions.</b> What makes it so difficult is not only the specialized technical knowledge required but also the <b>intrinsic uncertainty</b> that surrounds each decision. Mastering the technical aspects of medicine alone, unfortunately, does not ensure a mastery of the practice of medicine.</p>
+    <blockquote class="quote">Medicine is a science of uncertainty and an art of probability.<cite>Sir William Osler — a quote that captures this complex duality</cite></blockquote>
+    <ul>
+      <li>The science of medicine is often taught as if the mechanisms of the human body operate with <b>Newtonian predictability</b>, yet every aspect of medical practice is infused with an element of <b>irreducible uncertainty</b> that the clinician ignores at their peril.</li>
+      <li>Although deeply rooted in science, more than 100 years after the practice of medicine took its modern form, it remains at its core a <b>craft</b>, to which individual doctors bring varying levels of skill, knowledge, and understanding.</li>
+      <li>With the exponential growth in medical literature and other technical information and an ever-increasing number of testing and treatment options, twenty-first century physicians who seek excellence in their craft must master a more diverse and complex set of skills than any of the generations that preceded them.</li>
+    </ul>
+    <h3>Three pillars of the craft</h3>
+    <div class="cards">
+      <div class="card"><span class="tag">Pillar 1</span><h4>Clinical reasoning expertise</h4><p>What it is and how it can be developed.</p></div>
+      <div class="card"><span class="tag">Pillar 2</span><h4>Rational diagnostic testing</h4><p>Rational diagnostic test use and interpretation.</p></div>
+      <div class="card"><span class="tag">Pillar 3</span><h4>Evidence-based medicine (EBM)</h4><p>Integration of the best available research evidence with clinical judgment in the care of individual patients.</p></div>
+    </div>
+
+    <h3>Clinical expertise: surprisingly hard to define</h3>
+    <div class="compare">
+      <div><h4>Other fields</h4><ul><li><b>Chess</b> has an objective ranking system based on skill and performance criteria.</li><li><b>Athletics</b> similarly have ranking systems to distinguish novices from Olympians.</li></ul></div>
+      <div><h4>Medicine</h4><ul><li>After physicians complete training and pass the boards (or get recertified), <b>no tests or benchmarks</b> are used to identify those who have attained the highest levels of clinical performance.</li></ul></div>
+    </div>
+    <ul>
+      <li>At each institution there are often a few <b>“elite” clinicians</b> known for their “special problem-solving prowess” when particularly difficult or obscure cases have baffled everyone else.</li>
+      <li>Yet even such master clinicians typically <b>cannot explain their exact processes and methods</b>, limiting the acquisition and dissemination of the expertise used to achieve their impressive results.</li>
+      <li><b>Clinical virtuosity appears not to be generalizable:</b> an expert on hypertrophic cardiomyopathy may be no better (and possibly worse) than a first-year medical resident at diagnosing and managing a patient with neutropenia, fever, and hypotension.</li>
+    </ul>
+    <aside class="callout def"><p class="callout-title">What “clinical expertise” encompasses</p>
+      <p>Broadly construed: (1) <b>cognitive dimensions</b> — integrating disease knowledge with verbal and visual cues and test interpretation; (2) potentially the complex <b>fine-motor skills</b> necessary for invasive procedures and tests; and, for “the complete package,” (3) <b>effective communication and care coordination</b> with patients and members of the medical team.</p>
+      <p>Research on medical expertise remains sparse overall and mostly centered on <b>diagnostic reasoning</b>, so the chapter focuses primarily on the cognitive elements of clinical reasoning.</p>
+    </aside>
+
+    <h3>How clinical reasoning is studied</h3>
+    <p>Objective study is difficult because reasoning <b>occurs in the heads of clinicians</b>.</p>
+    <ul>
+      <li>One research approach asks clinicians to <b>“think out loud”</b> as they receive increments of clinical information in a manner meant to simulate a clinical encounter.</li>
+      <li>Another focuses on how doctors <b>should</b> reason diagnostically, to identify remediable “errors,” rather than on how they actually do reason.</li>
+      <li>Much of what is known comes from <b>empirical studies of nonmedical problem-solving behavior</b>.</li>
+    </ul>
+    <p>Because contributions come from cognitive psychology, medical education, behavioral economics, sociology, informatics, and decision sciences, <b>no single integrated model of clinical reasoning exists</b>, and not infrequently different terms and reasoning models describe similar phenomena.</p>
+  </section>
+
+  <!-- ============================================================ 2 -->
+  <section class="sec" id="dual-process" data-toc="System 1 vs System 2">
+    <h2>Intuitive versus analytic reasoning</h2>
+    <p>A useful contemporary model, the <dfn data-tip="A model of reasoning that distinguishes two general conceptual modes of thinking: fast (intuition, System 1) and slow (analysis, System 2).">dual-process theory</dfn>, distinguishes two general conceptual modes of thinking: <b>fast</b> or <b>slow</b>.</p>
+    <div class="compare">
+      <div><h4>Intuition — System 1 (fast)</h4><ul>
+        <li>Rapid, effortless judgments from <b>memorized associations</b>, using <b>pattern recognition</b> and other simplifying “rules of thumb” (<b>heuristics</b>).</li>
+        <li>Example pattern: <i>“black woman plus hilar adenopathy equals sarcoid.”</i></li>
+        <li>Because no effort is involved in recalling the pattern, the clinician is often <b>unable to say how</b> the judgment was formulated.</li></ul></div>
+      <div><h4>Analysis — System 2 (slow)</h4><ul>
+        <li><b>Slow, methodical, deliberative, and effortful.</b></li>
+        <li>Example: a student reads about causes of hilar adenopathy (e.g., Chap. 70) and from that list identifies diseases more common in black women, or examines the patient for skin or eye findings that occur with sarcoid.</li></ul></div>
+    </div>
+    <aside class="callout note"><p class="callout-title">Limits of the model</p>
+      <p>These dual processes represent <b>two exemplars taken from a cognitive continuum</b>. They give helpful descriptive insights but very little guidance in how to develop expertise. How the idealized systems interact in different decision problems, how experts use them differently from novices, and when their usage leads to errors remain the subject of study and considerable debate.</p>
+    </aside>
+
+    <h3>Pattern recognition</h3>
+    <p>Pattern recognition, an important part of System 1, is a complex cognitive process that <b>appears largely effortless</b>. One can recognize people’s faces, the breed of a dog, an automobile model, or a piece of music from just a few notes within milliseconds, without necessarily being able to articulate the features that prompted the recognition. Analogously, experienced clinicians often recognize familiar diagnostic patterns very quickly.</p>
+    <aside class="callout key"><p class="callout-title">The key</p>
+      <p>Having a <b>large library of stored patterns</b> that can be rapidly accessed. Without an extensive stored repertoire, students (and experienced clinicians operating outside their area of expertise and familiarity) often must use the more laborious System 2 approach, along with more intensive and comprehensive data collection, to reach the diagnosis.</p>
+    </aside>
+    <p>Three brief scenarios illustrate distinct patterns associated with <b>hemoptysis</b> that experienced clinicians recognize without effort. Try to name each pattern before revealing it.</p>
+    <div class="reveal" data-q="<b>Pattern 1.</b> A 46-year-old man presents to his internist with hemoptysis. Otherwise healthy, a nonsmoker, he is recovering from an apparent viral bronchitis. What does the pattern suggest, and what is enough work-up?">
+      <p>The small amount of blood-streaked sputum is due to <b>acute bronchitis</b>, so a <b>chest x-ray</b> provides sufficient reassurance that a more serious disorder is absent.</p>
+    </div>
+    <div class="reveal" data-q="<b>Pattern 2.</b> A 46-year-old with the same chief complaint but a 100-pack-year smoking history, a productive morning cough with blood-streaked sputum, and weight loss. Pattern and tests?">
+      <p>This fits the pattern of <b>carcinoma of the lung</b>. Along with the chest x-ray, the clinician obtains a <b>sputum cytology</b> examination and refers the patient for a <b>chest computed tomography (CT)</b> scan.</p>
+    </div>
+    <div class="reveal" data-q="<b>Pattern 3.</b> A 46-year-old with hemoptysis who immigrated from a developing country; on auscultation there is a soft diastolic rumbling murmur at the apex. Pattern and extra test?">
+      <p>Possible <b>pulmonary hypertension from suspected rheumatic mitral stenosis</b>, so the clinician orders an <b>echocardiogram</b> as well.</p>
+    </div>
+
+    <h3>Premature closure and diagnostic verification</h3>
+    <p><b>Pattern recognition by itself is not sufficient for secure diagnosis.</b> Without deliberative systematic reflection, undisciplined pattern recognition can result in <dfn data-tip="Mistakenly jumping to the conclusion that one has the correct diagnosis before all the relevant data are in.">premature closure</dfn>: mistakenly jumping to the conclusion that one has the correct diagnosis before all the relevant data are in.</p>
+    <aside class="callout key"><p class="callout-title">The critical second step</p>
+      <p>Even when the diagnosis seems obvious, perform <b>diagnostic verification</b>: consider whether the diagnosis adequately accounts for <b>all</b> of the presenting symptoms and signs and can explain all the ancillary findings.</p>
+    </aside>
+    <aside class="callout case"><p class="callout-title">Case — premature closure (based on a real encounter)</p>
+      <p>A <b>45-year-old man</b> presents with a <b>3-week history of a “flulike” upper respiratory infection (URI)</b> including <b>dyspnea</b> and a productive cough. The emergency department (ED) clinician pulled out a <b>“URI assessment form,”</b> which defines and standardizes the information gathered. After quickly acquiring the requisite structured examination components — noting in particular the <b>absence of fever and a clear chest examination</b> — the physician prescribed a cough suppressant for acute bronchitis and reassured the patient that his illness was not serious.</p>
+      <p>After a sleepless night at home with significant dyspnea, the patient developed nausea and vomiting and collapsed. He was brought back to the ED in <b>cardiac arrest</b> and could not be resuscitated. <b>Autopsy:</b> a posterior wall myocardial infarction (MI) and a fresh thrombus in an atherosclerotic right coronary artery.</p>
+    </aside>
+    <div class="reveal" data-q="What went wrong? Identify the moment the reasoning closed, and the history that was never taken.">
+      <ul>
+        <li>The ED clinician presumably felt the patient was basically healthy — one can be misled by appearance: a patient who does not appear “sick” may be incorrectly assumed to have an innocuous illness.</li>
+        <li>Upon hearing the triage nurse’s overview, the physician elected to use the URI protocol <b>even before starting the history</b>, closing consideration of the broader range of possibilities and of the tests needed to confirm or refute them.</li>
+        <li>By concentrating on the abbreviated, focused URI protocol, the clinician <b>failed to elicit the full dyspnea history</b>: it was <b>precipitated by exertion, accompanied by chest heaviness, and relieved by rest</b> — suggesting a far more serious disorder.</li>
+      </ul>
+    </div>
+
+    <div class="widget" id="w-sys">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Fast or slow? Sort the thinking</h4></div>
+      <div class="w-body"><p class="w-note">Teaching point: System 1 is effortless pattern recognition and heuristics; System 2 is deliberate, methodical analysis. (Requires JavaScript.)</p></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 3 -->
+  <section class="sec" id="heuristics" data-toc="Heuristics &amp; biases">
+    <h2>Heuristics: useful shortcuts, predictable errors</h2>
+    <p><b>Heuristics</b> (rules of thumb) are part of the intuitive system. These cognitive shortcuts provide a quick and easy path to conclusions and choices but, <b>when used improperly, can lead to errors</b>.</p>
+    <div class="compare">
+      <div><h4>“Heuristics and biases” program</h4><ul><li>Focuses on how mental shortcuts can lead to <b>incorrect judgments</b>.</li><li>So far, little evidence exists that educating physicians and other decision makers to watch for the <b>&gt;100 cognitive biases</b> identified to date has had <b>any effect on the rate of diagnostic errors</b>.</li></ul></div>
+      <div><h4>“Fast and frugal heuristics” program</h4><ul><li>Explores <b>how and when</b> relying on simple heuristics can produce <b>good decisions</b>.</li></ul></div>
+    </div>
+    <p>Both programs studied heuristics in a mostly nonmedical context and reached different conclusions about their value. Many heuristics are relevant to clinical reasoning; the chapter highlights four.</p>
+
+    <div class="tabs">
+      <div class="tab" data-label="1 · Representativeness">
+        <p>Clinicians usually develop diagnostic hypotheses from the <b>similarity</b> of the patient’s symptoms, signs, and other data to their mental representations (memorized patterns) of the disease possibilities — they pattern match to the diagnoses that share the most similar findings. This shortcut is the <b>representativeness heuristic</b>.</p>
+        <aside class="callout pitfall"><p class="callout-title">Example — the “classic triad”</p><p>A patient with <b>hypertension</b> has <b>headache, palpitations, and diaphoresis</b> — the classic triad suggesting <b>pheochromocytoma</b>. Judging pheochromocytoma “quite likely” would be incorrect: other causes of hypertension are much more common, and this triad can occur in patients who do not have it.</p></aside>
+        <ul>
+          <li>Clinicians may <b>overestimate</b> the likelihood of a disease from representative symptoms and signs, <b>failing to account for its low underlying prevalence</b> (the prior, or pretest, probability).</li>
+          <li>Conversely, <b>atypical presentations of common diseases</b> may lead to <b>underestimating</b> their likelihood.</li>
+          <li>Inexperience with a disease and the breadth of its presentations may cause diagnostic delays or errors — e.g., multisystem diseases such as <b>sarcoid or tuberculosis</b> are particularly challenging because of the many different patterns they may manifest.</li>
+        </ul>
+      </div>
+      <div class="tab" data-label="2 · Availability">
+        <p>The <b>availability heuristic</b> involves judgments based on <b>how easily prior similar cases or outcomes can be brought to mind</b>.</p>
+        <aside class="callout case"><p class="callout-title">Example</p><p>A clinician recalls a morbidity and mortality conference case: an <b>elderly patient with painless dyspnea of acute onset</b> was evaluated for a pulmonary cause but eventually found to have <b>acute MI</b>; the diagnostic delay likely contributed to ischemic cardiomyopathy. If the case was associated with a malpractice accusation, it may be even more memorable.</p></aside>
+        <p>Errors arise from several sources of <b>recall bias</b>:</p>
+        <ul>
+          <li><b>Rare catastrophic outcomes</b> become memorable with a clarity and force disproportionate to their likelihood for future diagnosis — e.g., a patient with a <b>sore throat</b> eventually found to have <b>leukemia</b>, or a <b>young athlete with leg pain</b> subsequently found to have an <b>osteosarcoma</b>.</li>
+          <li>Cases <b>publicized in the media</b> or <b>recently experienced</b> are easier to recall and therefore more influential on clinical judgments.</li>
+        </ul>
+      </div>
+      <div class="tab" data-label="3 · Anchoring">
+        <p>The <b>anchoring heuristic</b> (also called <b>conservatism</b> or <b>stickiness</b>) involves <b>insufficiently adjusting</b> the initial probability of disease up (or down) after a positive (or negative) test, compared with Bayes’ theorem — i.e., sticking to the initial diagnosis.</p>
+        <aside class="callout pitfall"><p class="callout-title">Example</p><p>A clinician still judges the probability of <b>coronary artery disease (CAD)</b> to be high despite a <b>negative exercise perfusion test</b> and goes on to <b>cardiac catheterization</b>. Bayes’ rule (below) is the explicit antidote.</p></aside>
+      </div>
+      <div class="tab" data-label="4 · Simplicity (Occam’s razor)">
+        <p>The fourth heuristic states that clinicians should use the <b>simplest explanation possible</b> that will adequately account for the patient’s symptoms and findings — <b>Occam’s razor</b>, or the <b>simplicity heuristic</b>.</p>
+        <ul>
+          <li>An attractive and often used principle — but remember that <b>no biologic basis for it exists</b>.</li>
+          <li>Errors from the simplicity heuristic include <b>premature closure</b> leading to the <b>neglect of unexplained significant symptoms or findings</b>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip"><div class="front">Representativeness</div><div class="back">Judging likelihood by similarity to a memorized pattern. Trap: ignores low prevalence (pretest probability); underestimates atypical presentations of common disease.</div></div>
+      <div class="flip"><div class="front">Availability</div><div class="back">Judging likelihood by how easily similar cases come to mind. Trap: rare, catastrophic, publicized or recent cases loom too large (recall bias).</div></div>
+      <div class="flip"><div class="front">Anchoring (conservatism, stickiness)</div><div class="back">Insufficiently adjusting probability after a positive or negative test compared with Bayes’ theorem — sticking to the initial diagnosis.</div></div>
+      <div class="flip"><div class="front">Simplicity (Occam’s razor)</div><div class="back">Use the simplest explanation that accounts for the findings. No biologic basis; can cause premature closure and neglect of unexplained significant findings.</div></div>
+    </div>
+
+    <div class="widget" id="w-bias">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Name that shortcut — heuristic detective</h4></div>
+      <div class="w-body"><p class="w-note">Teaching point: each heuristic fails in a recognisable way; naming it suggests the correction. (Requires JavaScript.)</p></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 4 -->
+  <section class="sec" id="analytic" data-toc="Hypothetico-deductive reasoning">
+    <h2>Analytic reasoning and how expertise is built</h2>
+    <p>For <b>complex or unfamiliar</b> diagnostic problems, clinicians typically resort to analytic reasoning (System 2) and proceed methodically using the <b>hypothetico-deductive model</b>.</p>
+    <ol class="steps">
+      <li><b>Hypothesis generation</b>From the patient’s stated reasons for seeking medical attention, the clinician develops an initial list of diagnostic possibilities.</li>
+      <li><b>Diagnostic refinement</b>During the history of the present illness, emerging information is tested against mental models of the diseases being considered; diagnoses increase or decrease in likelihood, or are dropped from or added to consideration as the working hypotheses of the moment. These mental models often generate additional questions that distinguish the possibilities from one another.</li>
+      <li><b>Focused physical examination</b>Further distinguishes the working hypotheses. Is the spleen enlarged? How big is the liver? Is it tender? Are there any palpable masses or nodules?</li>
+      <li><b>Diagnostic verification</b>Tests the <b>adequacy</b> (does the diagnosis account for all symptoms and signs?) and <b>coherency</b> (are the signs and symptoms consistent with the underlying pathophysiologic causal mechanism?) of the working diagnosis.</li>
+    </ol>
+    <aside class="callout case"><p class="callout-title">Hypothesis → prediction → test</p>
+      <p>If the <b>enlarged and quite tender liver</b> is due to <b>acute hepatitis</b> (the hypothesis), then certain specific <b>liver function tests will be markedly elevated</b> (the prediction). Should the tests come back normal, the hypothesis may have to be discarded and others reconsidered.</p>
+    </aside>
+
+    <h3>Negative findings count</h3>
+    <p>Although often neglected, <b>negative findings are as important as positive ones</b> because they reduce the likelihood of the hypotheses under consideration.</p>
+    <ul>
+      <li>Chest discomfort that is <b>not provoked or worsened by exertion and not relieved by rest</b> in an active patient lowers the likelihood that <b>chronic ischemic heart disease</b> is the cause.</li>
+      <li>The <b>absence of a resting tachycardia and thyroid gland enlargement</b> reduces the likelihood of <b>hyperthyroidism</b> in a patient with paroxysmal atrial fibrillation.</li>
+    </ul>
+
+    <h3>Diagnostic imperatives</h3>
+    <p>The <b>acuity</b> of a patient’s illness may override considerations of prevalence. <dfn data-tip="Relatively rare but potentially catastrophic conditions that must be considered (and excluded) because of the consequences of missing them.">“Diagnostic imperatives”</dfn> recognize the significance of relatively rare but potentially catastrophic conditions if undiagnosed and untreated.</p>
+    <aside class="callout pearl"><p class="callout-title">Aortic dissection in acute severe chest discomfort (Chap. 291)</p>
+      <ul>
+        <li>Consider dissection <b>routinely</b> as a possible cause of acute severe chest discomfort. Its typical symptoms differ from MI, but it <b>may mimic MI</b>; because it is far less prevalent and potentially fatal if mistreated, it remains a challenging diagnostic imperative.</li>
+        <li>Explicitly and routinely <b>inquire about symptoms suggestive of dissection</b>, <b>measure blood pressures in both arms</b> for discrepancies, and <b>examine for pulse deficits</b>.</li>
+        <li>When all are negative, clinicians may feel sufficiently reassured to discard the hypothesis.</li>
+        <li>If the <b>chest x-ray shows a possible widened mediastinum</b>, reinstate the hypothesis and order appropriate imaging (e.g., <b>thoracic CT angiography or transesophageal echocardiogram</b>).</li>
+      </ul>
+      <p>In <b>nonacute</b> situations, the prevalence of potential alternative diagnoses should play a much more prominent role in hypothesis generation.</p>
+    </aside>
+
+    <h3>Working memory and “chunks”</h3>
+    <p>Expert clinicians group data into packets, or <b>“chunks,”</b> stored in short-term (“working”) memory and manipulated to generate hypotheses. Short-term memory is limited — classically humans can accurately repeat a list of <b>7 ± 2 numbers</b> read to them — so the number of diagnoses that can be actively considered is similarly limited. The cognitive shortcuts therefore play a key role in hypothesis generation; many hypotheses are discarded as rapidly as they are formed. This shows that the distinction between analytic and intuitive reasoning is <b>arbitrary and simplistic, but nonetheless useful</b>.</p>
+
+    <h3>How experts organise knowledge</h3>
+    <p>Research into the hypothetico-deductive model had difficulty identifying which elements of the reasoning <i>process</i> distinguish experts from novices. Attention therefore shifted to the <b>organization of their knowledge</b> for pattern matching:</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Exemplars</span><p>Diagnosis based on the <b>resemblance of a new case to patients seen previously</b>. Experts have a much larger store — e.g., the visual long-term memory of experienced radiologists.</p></div>
+      <div class="card"><span class="tag">Prototypes</span><p><b>Abstract mental models of disease</b> that incorporate the likelihood of various disease features.</p></div>
+      <div class="card"><span class="tag">Illness scripts</span><p>Include <b>risk factors, pathophysiology, and symptoms and signs</b> — elaborate conceptual networks of memorized information or models of disease, rather than literal recall of specific cases.</p></div>
+    </div>
+    <p>Expertise involves an enhanced ability to <b>connect symptoms, signs, and risk factors</b> to one another in meaningful ways; relate those findings to possible diagnoses; and identify the additional information necessary to confirm the diagnosis.</p>
+    <ul>
+      <li><b>No single theory</b> accounts for all the key features of diagnostic expertise. Experts have more knowledge about presenting symptoms of diseases and a larger repertoire of cognitive tools.</li>
+      <li>One definition highlights the ability to make <b>powerful distinctions</b> — a working knowledge of the diagnostic possibilities and the features that distinguish one disease from another.</li>
+      <li><b>Memorization alone is insufficient</b>: photographic memory of a medical textbook would not make one an expert. But access to detailed, case-specific relevant information is critically important.</li>
+      <li>In the past, clinical knowledge came mainly from patient experience; now there is a plethora of information sources. Future clinicians will be able to leverage the experiences of large numbers of other clinicians using electronic tools — but, as with the memorized textbook, <b>data alone will be insufficient to create expertise</b>.</li>
+    </ul>
+
+    <h3>Developing expertise</h3>
+    <p>It remains <b>uncertain whether any didactic program can accelerate</b> the progression from novice to expert, or from experienced clinician to master clinician.</p>
+    <div class="cards two">
+      <div class="card"><h4>Borrowed from outside medicine</h4><p><b>Deliberate effortful practice</b> (over an extended period, sometimes said to be <b>10 years or 10,000 practice hours</b>) and <b>personal coaching</b> are used in music, athletics, and chess. Their use in medical practice has not yet been adequately explored.</p></div>
+      <div class="card"><h4>What studies in medicine suggest</h4><p>The most beneficial education exposes students to <b>both</b> the signs and symptoms of specific diseases (<b>disease pattern recognition</b>) <b>and</b> the lists of diseases that can present with specific symptoms and signs (<b>differential diagnosis</b>).</p></div>
+    </div>
+    <aside class="callout pearl"><p class="callout-title">For trainees: build a personal learning system</p>
+      <p>Systematically <b>reflect on the diagnostic processes used</b> (<dfn data-tip="Thinking about one’s own thinking — here, systematically reflecting on the diagnostic processes one has used.">metacognition</dfn>) and <b>follow up</b> to identify the diagnoses and treatments of patients in your care.</p>
+    </aside>
+    <div class="reveal" data-q="Why might a world expert in hypertrophic cardiomyopathy diagnose a febrile, hypotensive neutropenic patient no better than a first-year resident?">
+      <p>Clinical virtuosity is not generalizable: expertise rests on a large library of domain-specific stored patterns (exemplars, prototypes, illness scripts). Outside their area, experts lack that repertoire and must fall back on slower System 2 reasoning like anyone else.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 5 -->
+  <section class="sec" id="personalized" data-toc="Personalized decisions">
+    <h2>Personalized decision-making</h2>
+    <p>The modern ideal of therapeutic decision-making is to <b>“personalize”</b> treatment recommendations: combine the best available evidence about what works with the individual patient’s <b>unique features</b> (e.g., risk factors, genomics, and comorbidities) and their <b>preferences and health goals</b>, to craft an optimal treatment recommendation <i>with</i> the patient.</p>
+    <div class="compare">
+      <div><h4>Precision medicine</h4><p>Individualizing the <b>risk of harm and benefit</b> for the options being considered, based on the specific patient’s characteristics.</p></div>
+      <div><h4>Shared decision-making</h4><p>Personalizing the <b>decision process</b> by incorporating the patient’s <b>preferences and values</b> for the possible health outcomes. Clinicians share knowledge about the options, consequences, and trade-offs; patients share their health goals — e.g., avoiding a short-term risk of dying from coronary artery bypass grafting in order to see their grandchild get married in a few months.</p></div>
+    </div>
+    <p>These two levels of personalization are different and complementary.</p>
+
+    <h3>Why your own experience is a poor guide to treatment effect</h3>
+    <p>Individualizing the evidence does <b>not</b> mean relying on physician impressions of benefit and harm from personal experience. Because of <b>nonrandom selection, small sample sizes, and rare events</b>, the chance of drawing erroneous causal inferences from one’s own clinical experience is <b>very high</b>.</p>
+    <ul>
+      <li>For most chronic diseases, the treatment response is a <b>counterfactual concept</b>, only demonstrable statistically in large patient populations.</li>
+      <li>So one cannot infer with any certainty that treating a hypertensive patient with an <b>angiotensin-converting enzyme (ACE) inhibitor</b> necessarily prevented a stroke during treatment, or that an untreated patient would definitely have avoided their stroke had they been treated.</li>
+      <li>For many chronic diseases, <b>a majority of patients remain event free</b> over long periods regardless of treatment; <b>some have events regardless</b> of treatment; and <b>those who avoided an event through treatment cannot be individually identified</b>.</li>
+      <li><b>Blood pressure lowering</b>, a readily observable <b>surrogate endpoint</b>, does not have a tightly coupled relationship with strokes prevented.</li>
+    </ul>
+    <aside class="callout key"><p class="callout-title">Consequence</p>
+      <p>In most situations, demonstrating therapeutic effectiveness cannot rely on observing the outcome of an individual patient; it should be based on <b>large groups of patients carefully studied and properly analyzed</b>. The NNT calculator in the meta-analysis section colours in these three groups of patients.</p>
+    </aside>
+    <h3>From evidence to the individual</h3>
+    <ul>
+      <li>Therapeutic decision-making should be based on the <b>best available evidence from clinical trials and well-done outcome studies</b>.</li>
+      <li><b>Trustworthy clinical practice guidelines</b> that synthesize such evidence offer normative guidance for many testing and treatment decisions — but all guidelines recognize that <b>“one size fits all”</b> recommendations may not apply to individual patients.</li>
+      <li>Research into the <dfn data-tip="Variation between patients or subgroups in how much they benefit from (or are harmed by) a treatment.">heterogeneity of treatment effects</dfn> seeks to adjust group-level evidence of harms and benefits to the <b>absolute level of risk</b> faced by subgroups and even individual patients — using, for example, <b>validated clinical risk scores</b>.</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ 6 -->
+  <section class="sec" id="nonclinical" data-toc="Nonclinical influences">
+    <h2>Nonclinical influences on clinical decision-making</h2>
+    <p>More than <b>three decades</b> of research on variations in clinician practice patterns have identified important nonclinical forces that shape clinical decisions. They fall into three <b>overlapping</b> categories:</p>
+    <div class="cards">
+      <div class="card"><span class="tag">1</span><h4>The individual physician’s practice</h4><p>Practice style; defensive medicine.</p></div>
+      <div class="card"><span class="tag">2</span><h4>The practice setting</h4><p>Work systems, physician-induced demand, local resources.</p></div>
+      <div class="card"><span class="tag">3</span><h4>Payment systems</h4><p>Fee-for-service, capitation, salary, value-based payment.</p></div>
+    </div>
+
+    <h3>Practice style</h3>
+    <p>To ensure that necessary care is provided at a high level of quality, physicians serve as the <b>patient’s advocate</b>. Performance in this role depends on the physician’s <b>knowledge, training, and experience</b>. Physicians cannot practice EBM if they are unfamiliar with the evidence; as expected, <b>specialists generally know the evidence in their field better than generalists</b>.</p>
+    <p>Beyond published evidence and guidelines, a major set of influences falls under <b>“practice style,”</b> which defines <b>norms of clinical behavior</b>. Practice styles may be based on training, personal experience, and medical evidence; beliefs about the effectiveness of therapies and preferred patterns of diagnostic test use are facets of a practice style.</p>
+    <div class="compare">
+      <div><h4>Cardiologists — lower-risk chest pain</h4><ul><li>Often conceptualize the primary diagnostic objective as <b>maximizing the detection of ischemia</b>, so may strongly favor <b>stress imaging</b>.</li><li>May favor more liberal use of coronary angiography and revascularization in stable ischemic symptoms — the <b>“oculostenotic reflex.”</b></li></ul></div>
+      <div><h4>Internists — the same patients</h4><ul><li>May be more comfortable with initial <b>exercise electrocardiogram (ECG) testing without imaging</b>.</li><li>This style focuses less on ischemia detection and more on following <b>guideline recommendations that indicate no outcome advantage for stress imaging</b> in this context.</li></ul></div>
+    </div>
+    <aside class="callout pitfall"><p class="callout-title">Defensive medicine</p>
+      <p>Beyond the patient’s welfare, perceptions about the risk of a <b>malpractice suit</b> from an erroneous decision or a bad outcome may drive decisions. Defensive medicine involves ordering tests and therapies with <b>very small marginal benefits</b>, ostensibly to preclude future criticism should an adverse outcome occur. Over time such patterns may become accepted as part of the practice norm, perpetuating their overuse — e.g., <b>annual cardiac exercise testing in asymptomatic patients</b>.</p>
+    </aside>
+
+    <h3>Practice setting</h3>
+    <p>Factors related to <b>work systems</b>:</p>
+    <ul>
+      <li><b>Tasks and workflow</b> — e.g., interruptions, inefficiencies, workload.</li>
+      <li><b>Technology</b> — e.g., electronic health record design or implementation issues.</li>
+      <li><b>Organizational characteristics</b> — e.g., culture, leadership, staffing, scheduling.</li>
+      <li><b>Physical environment</b> — e.g., noise, lighting, layout.</li>
+    </ul>
+    <aside class="callout def"><p class="callout-title">Physician-induced demand</p>
+      <p>The repeated observation that once medical facilities and technologies become available to physicians, <b>they will find ways to use them</b>.</p>
+    </aside>
+    <p>Other environmental influences: the local availability of <b>specialists</b> for consultations and procedures; <b>“high-tech”</b> advanced imaging or procedure facilities such as magnetic resonance imaging (MRI) machines and proton beam therapy centers; and <b>fragmentation of care</b>.</p>
+
+    <h3>Payment systems</h3>
+    <p>Economic incentives are closely related to the other two categories; financial issues exert both <b>stimulatory and inhibitory</b> influences. Historically, physicians have been paid on a <b>fee-for-service, capitation, or salary</b> basis.</p>
+    <div class="cards two">
+      <div class="card"><span class="tag">Fee-for-service</span><p>Physicians who do more generally get paid more, <b>encouraging overuse</b>, consciously or unconsciously. When fees are reduced (<b>discounted reimbursement</b>), clinicians tend to <b>increase the number of services</b> to maintain revenue.</p></div>
+      <div class="card"><span class="tag">Capitation</span><p>A <b>fixed payment per patient per year</b>, encouraging physicians to consider a global population budget in managing individual patients and, ideally, to reduce interventions with small marginal benefit.</p></div>
+      <div class="card"><span class="tag">Value-based payment</span><p>Driven by the unsustainability of continued growth in medical expenditures and the <b>opportunity costs</b> (funds that might go to education, energy, social welfare, or defense). Aims to reduce overuse and reflect benefit. Work so far has focused mostly on <b>“pay for performance”</b> models — and high-quality clinical trial evidence of their effectiveness is <b>still mostly lacking</b>.</p></div>
+    </div>
+    <div class="reveal" data-q="A new cardiac MRI unit opens in your hospital and MRI requests rise sharply without any change in the patient population. Which nonclinical influence does this illustrate?">
+      <p><b>Physician-induced demand</b> (a practice-setting factor): once facilities and technologies become available, physicians find ways to use them. Availability of “high-tech” imaging is one of the environmental factors the chapter names.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 7 -->
+  <section class="sec" id="test-accuracy" data-toc="Test accuracy &amp; ROC">
+    <h2>Diagnostic test performance: understanding test accuracy</h2>
+    <p>The purpose of performing a test is to <b>reduce uncertainty</b> about the patient’s diagnosis or prognosis in order to facilitate appropriate management.</p>
+    <ul>
+      <li>“Diagnostic tests” commonly means laboratory tests (e.g., blood count), imaging, or procedures (e.g., colonoscopy or bronchoscopy) — but <b>any information that changes a clinician’s understanding of the patient’s problem qualifies</b>. Even the <b>history and physical examination</b> can be considered diagnostic tests.</li>
+      <li>Test results are commonly reduced to a <b>dichotomous</b> outcome (positive/negative, normal/abnormal). This often suppresses useful information (such as the degree of abnormality) but makes the principles of interpretation easy to illustrate.</li>
+    </ul>
+
+    <h3>The gold standard and the 2 × 2 table</h3>
+    <p>Accuracy is best assessed relative to a <b>“gold standard”</b>: a positive gold standard test defines the patients who have disease, and a negative one securely rules it out (Table 4-1).</p>
+    <ul>
+      <li>Characterizing a new test requires an <b>appropriate population</b> (ideally patients representative of those in whom the test would be used) and applying <b>both the new and the gold standard tests to all subjects</b>.</li>
+      <li><b>Biased estimates</b> of test performance occur when accuracy is defined in an <b>inappropriate population</b> or one in which <b>gold standard determination of disease status is incomplete</b>.</li>
+    </ul>
+
+    <div class="table-block" id="table-4-1">
+      <p class="table-cap"><span class="t-label">Table 4-1</span><span class="t-title">Measures of Diagnostic Test Accuracy</span></p>
+      <table class="data">
+        <thead>
+          <tr><th scope="col" rowspan="2">Test result</th><th scope="colgroup" colspan="2">Disease status</th></tr>
+          <tr><th scope="col">Present</th><th scope="col">Absent</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Positive</th><td>True positives (TP)</td><td>False positives (FP)</td></tr>
+          <tr><th scope="row">Negative</th><td>False negatives (FN)</td><td>True negatives (TN)</td></tr>
+          <tr class="group"><td colspan="3">Test Characteristics in Patients with Disease</td></tr>
+          <tr><td colspan="3">True-positive rate (sensitivity) = TP/(TP + FN)</td></tr>
+          <tr><td colspan="3">False-negative rate = FN/(TP + FN) = 1 – true-positive rate</td></tr>
+          <tr class="group"><td colspan="3">Test Characteristics in Patients without Disease</td></tr>
+          <tr><td colspan="3">True-negative rate (specificity) = TN/(TN + FP)</td></tr>
+          <tr><td colspan="3">False-positive rate = FP/(TN + FP) = 1 – true-negative rate</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>The four accuracy estimates</h3>
+    <div class="cards two">
+      <div class="card"><span class="tag">Patients WITH disease</span><h4>Sensitivity (true-positive rate)</h4><p>How well the test identifies patients with disease: the <b>proportion of patients with disease</b> (by the gold standard) <b>who have a positive test</b>.</p><p><b>False-negative rate</b> = proportion of patients with disease who test negative = <b>1 – sensitivity</b>.</p></div>
+      <div class="card"><span class="tag">Patients WITHOUT disease</span><h4>Specificity (true-negative rate)</h4><p>How well the test identifies patients without disease: the <b>proportion of patients without disease who have a negative test</b>.</p><p><b>False-positive rate</b> = proportion of patients without disease who test positive = <b>1 – specificity</b>.</p></div>
+    </div>
+    <p>A theoretically <b>perfect test</b> would have a sensitivity of 100% and a specificity of 100% and would completely distinguish patients with disease from those without it.</p>
+    <div class="acronym">
+      <div><span class="letter">Sn</span><div class="body"><b>SnNout</b>A test with very high <b>s</b>e<b>n</b>sitivity, when <b>n</b>egative, helps rule <b>out</b> disease.</div></div>
+      <div><span class="letter">Sp</span><div class="body"><b>SpPin</b>A test with very high <b>sp</b>ecificity, when <b>p</b>ositive, helps rule <b>in</b> disease.</div></div>
+    </div>
+    <p class="w-note">The mnemonic captures the somewhat paradoxical relationship between what a test is best at technically and what it is most useful for clinically.</p>
+
+    <h3>Cut points and the ROC curve</h3>
+    <p>Calculating sensitivity and specificity requires a <b>threshold value or cut point</b> above which the test is called “positive.”</p>
+    <div class="compare">
+      <div><h4>“Stricter” cut point (e.g., raising it)</h4><p>Lowers sensitivity, improves specificity.</p></div>
+      <div><h4>“Laxer” cut point (e.g., lowering it)</h4><p>Raises sensitivity, lowers specificity.</p></div>
+    </div>
+    <p>This dynamic trade-off is displayed as a <b>receiver operating characteristic (ROC) curve</b> (Fig. 4-1): <b>sensitivity (y axis) versus 1 – specificity (x axis)</b>. Each point on the curve is a potential cut point with its own sensitivity and specificity. The <b>area under the ROC curve</b> is often used as a quantitative measure of the test’s <b>information content</b>: from <b>0.5</b> (no diagnostic information at all — equivalent to flipping a coin) to <b>1.0</b> (perfect test).</p>
+
+    <figure class="fig">
+      <img src="../assets/img/ch04/fig4-1.png" alt="ROC plot with true-positive rate on the y axis and false-positive rate on the x axis, both from 0 to 1. Three curves run from the origin to the upper right corner: a blue 'Good' curve that rises steeply to about 0.8 at a false-positive rate near 0.1 and hugs the top-left; a green 'Fair' curve that bows less, reaching about 0.5 at a false-positive rate of 0.2; and a straight orange 45-degree diagonal labelled 'No predictive value'." width="802" height="844">
+      <figcaption><b>Figure 4-1</b> Each receiver operating characteristic (ROC) curve illustrates a trade-off that occurs between improved test sensitivity (accurate detection of patients with disease) and improved test specificity (accurate detection of patients without disease), as the test value defining when the test turns from “negative” to “positive” is varied. A 45° line would indicate a test with no predictive value (sensitivity = specificity at every test value). The area under each ROC curve is a measure of the information content of the test. Thus, a larger ROC area signifies increased diagnostic accuracy.</figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p><p>Moving <b>up and right</b> along a curve = a laxer cut point (more sensitivity, more false positives). Moving <b>down and left</b> = a stricter cut point. The closer a curve hugs the top-left corner, the larger its area and the better the test (“Good” &gt; “Fair” &gt; the diagonal).</p></aside>
+    </figure>
+
+    <h3>Choosing the cut point</h3>
+    <p>Ideally the cut point reflects the <b>relative harms and benefits of treatment</b> for those without versus those with disease — and also the <b>prevalence</b> of disease.</p>
+    <div class="cards two">
+      <div class="card"><span class="tag">Upper right of the ROC curve</span><h4>High-sensitivity cut point</h4><p>Appropriate if treatment is <b>safe with substantial benefit</b>, for a low-risk test — e.g., <b>phenylketonuria in newborns</b>.</p></div>
+      <div class="card"><span class="tag">Lower left of the ROC curve</span><h4>High-specificity cut point</h4><p>Appropriate if treatment has <b>substantial risk for harm</b> — e.g., <b>chemotherapy for cancer</b>.</p></div>
+    </div>
+    <p>With <b>low prevalence</b>, the choice may emphasize the harms of <b>false-positive</b> tests (e.g., <b>HIV testing in marriage applicants</b>) or the harms of <b>false-negative</b> tests (e.g., <b>HIV testing in blood donors</b>).</p>
+
+    <div class="widget" id="w-roc">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>ROC explorer — move the cut point</h4></div>
+      <div class="w-body"><p class="w-note">Teaching point: one test, many cut points; stricter cut points trade sensitivity for specificity, and a better test (larger ROC area) improves both. (Requires JavaScript.)</p></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 8 -->
+  <section class="sec" id="bayes" data-toc="Bayes’ rule &amp; likelihood ratios">
+    <h2>Measures of disease probability and Bayes’ rule</h2>
+    <p>With no perfect tests, the true disease state remains uncertain after every test. <b>Bayes’ rule</b> quantifies the revised uncertainty using simple probability mathematics — and thereby helps <b>avoid anchoring bias</b>. It calculates the <b>posttest probability</b> (likelihood of disease after a test result) from three parameters:</p>
+    <div class="stats">
+      <div class="stat"><span class="n">1</span><span class="l"><b>Pretest probability</b> of disease</span></div>
+      <div class="stat"><span class="n">2</span><span class="l">Test <b>sensitivity</b></span></div>
+      <div class="stat"><span class="n">3</span><span class="l">Test <b>specificity</b></span></div>
+    </div>
+    <dl>
+      <dt><b>Pretest probability</b></dt>
+      <dd>A quantitative estimate of the likelihood of the diagnosis before the test, usually estimated from the <b>prevalence</b> of disease in the underlying population (if known) or from the <b>clinical context</b> (e.g., age, sex, and type of chest pain). For some common conditions, such as CAD, existing <b>nomograms and statistical models</b> generate pretest estimates that account for history, physical examination, and test findings.</dd>
+      <dt><b>Posttest probability</b></dt>
+      <dd>Also called the <b>predictive value</b> of the test: a recalibrated statement of the probability of the diagnosis that accounts for <b>both</b> the pretest probability and the test result.</dd>
+    </dl>
+
+    <h3>The formula (positive test)</h3>
+    <p>For the probability of disease after a <b>positive</b> test (i.e., positive predictive value):</p>
+    <div class="callout def"><p class="callout-title">Bayes’ rule</p>
+      <p style="font-family:var(--mono);font-size:15px;line-height:1.7">Posttest probability =<br>
+      (Pretest probability × test sensitivity)<br>
+      ÷ [ (Pretest probability × test sensitivity) + (1 – Pretest probability) × (false-positive test rate) ]</p>
+    </div>
+    <aside class="callout case"><p class="callout-title">Worked example from the chapter</p>
+      <p>A <b>64-year-old woman with atypical chest pain</b> has a pretest probability of <b>0.50</b> and a “positive” test result (sensitivity = <b>0.90</b>, specificity = <b>0.90</b>):</p>
+      <p style="font-family:var(--mono)">Posttest = (0.50)(0.90) / [(0.50)(0.90) + (0.50)(0.10)] = <b>0.90</b></p>
+    </aside>
+
+    <aside class="callout pitfall"><p class="callout-title">Why “posttest probability” beats “predictive value”</p>
+      <ul>
+        <li>Clinicians commonly misinterpret reported predictive values as <b>intrinsic measures of test accuracy</b> rather than calculated probabilities.</li>
+        <li>Studies of diagnostic test performance compound the confusion by calculating predictive values <b>from the same sample</b> used to measure sensitivity and specificity — misleading unless the test is later applied to populations with <b>exactly the same disease prevalence</b>.</li>
+        <li>Hence the more descriptive term, <b>posttest probability following a positive or a negative test</b>, is preferred.</li>
+      </ul>
+    </aside>
+
+    <div class="widget" id="w-bayes">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Bayes calculator with natural frequencies</h4></div>
+      <div class="w-body"><p class="w-note">Teaching point: the same test result means very different things at different pretest probabilities. (Requires JavaScript.)</p></div>
+    </div>
+
+    <h3>Likelihood ratios and the nomogram</h3>
+    <p>The <b>nomogram</b> version of Bayes’ rule (Fig. 4-2) shows conceptually how posttest probability is estimated. The impact of the test result is summarized by the <dfn data-tip="The probability of a given test result in a patient with disease divided by the probability of that result in a patient without disease.">likelihood ratio</dfn>: the ratio of the probability of a given result (e.g., “positive” or “negative”) in a patient <b>with</b> disease to the probability of that result in a patient <b>without</b> disease — a measure of how well the test distinguishes the two groups.</p>
+
+    <div class="cards two">
+      <div class="card"><span class="tag">LR+ (positive test)</span>
+        <p style="font-family:var(--mono)">LR+ = true-positive rate / false-positive rate = sensitivity / (1 – specificity)</p>
+        <ul>
+          <li>Sensitivity 0.90, specificity 0.90 → 0.90/(1 – 0.90) = <b>9</b>: a positive result is <b>9 times more likely</b> in a patient with the disease than in one without it.</li>
+          <li>Most tests in medicine have LR+ between <b>1.5 and 20</b>; higher values more substantially increase posttest likelihood.</li>
+          <li>A very high LR+ (<b>&gt;10</b>) usually implies <b>high specificity</b> — a positive high-specificity test helps “rule in” disease (<b>SpPin</b>).</li>
+          <li>If sensitivity is excellent but specificity less so, LR+ falls substantially: <b>90% sensitivity, 55% specificity → LR+ 2.0</b>.</li>
+        </ul>
+      </div>
+      <div class="card"><span class="tag">LR− (negative test)</span>
+        <p style="font-family:var(--mono)">LR− = false-negative rate / true-negative rate = (1 – sensitivity) / specificity</p>
+        <ul>
+          <li>Lower LR− values more substantially lower the posttest likelihood.</li>
+          <li>A very low LR− (<b>below 0.10</b>) usually implies <b>high sensitivity</b> — a negative high-sensitivity test helps “rule out” disease (<b>SnNout</b>).</li>
+          <li>Sensitivity 0.9, specificity 0.9 → (1 – 0.9)/0.9 = <b>0.11</b>: a negative result is about <b>one-tenth as likely</b> in patients with disease as in those without (or about <b>10 times more likely</b> in those without disease).</li>
+        </ul>
+      </div>
+    </div>
+
+    <figure class="fig">
+      <img src="../assets/img/ch04/fig4-2.png" alt="Two identical Bayes nomograms side by side, each with three vertical scales: pretest probability in percent on the left (0.1 at the top to 99 at the bottom), likelihood ratio in the middle (50, 20, 10, 5, 2, 1 above and 0.5, 0.2, 0.1, 0.05, 0.02, 0.01 below), and posttest probability in percent on the right (99 at the top to 0.1 at the bottom). On the right-hand nomogram, two lines start at a pretest probability of 50 percent: a solid green line through a likelihood ratio of 4 reaches a posttest probability of 80 percent, and a dashed brown line through a likelihood ratio of 9 reaches 90 percent." width="1156" height="1128">
+      <figcaption><b>Figure 4-2</b> Nomogram version of Bayes’ theorem used to predict the posttest probability of disease (right-hand scale) using the pretest probability of disease (left-hand scale) and the likelihood ratio for a positive or a negative test (middle scale). See text for information on calculation of likelihood ratios. To use, place a straightedge connecting the pretest probability and the likelihood ratio and read off the posttest probability. The right-hand part of the figure illustrates the value of a positive exercise treadmill test (likelihood ratio 4, <i>green line</i>) and a positive exercise thallium single-photon emission CT perfusion study (likelihood ratio 9, broken <i>brown line</i>) in a patient with a pretest probability of coronary artery disease of 50%. <span class="src">(Adapted from Centre for Evidence-Based Medicine: Likelihood ratios. Available at http://www.cebm.net/likelihood-ratios/.)</span></figcaption>
+      <aside class="callout note fig-explain"><p class="callout-title">How to read it</p><p>Lay a straightedge from the pretest probability (left) through the likelihood ratio (middle); where it crosses the right-hand scale is the posttest probability. LRs above 1 tilt the line upward (probability rises); LRs below 1 tilt it downward. The left scale of the printed figure labels two adjacent ticks “0.5”; the interactive version below draws the scales afresh.</p></aside>
+    </figure>
+
+    <div class="widget" id="w-nomo">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Live nomogram — and where tests help most</h4></div>
+      <div class="w-body"><p class="w-note">Teaching point: the same likelihood ratio shifts probability most when pretest probability is in the middle (30–70%). (Requires JavaScript.)</p></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 9 -->
+  <section class="sec" id="cad" data-toc="Bayes in practice: CAD">
+    <h2>Applications to diagnostic testing in CAD</h2>
+    <p>Two tests commonly used to diagnose CAD (Chap. 248): an <b>exercise treadmill</b> test and an <b>exercise single-photon emission CT (SPECT) myocardial perfusion imaging</b> test.</p>
+    <div class="cards two">
+      <div class="card"><span class="tag">Exercise treadmill</span><h4>Positive ST-segment response</h4><ul><li>Average sensitivity <b>~60%</b>, average specificity <b>~75%</b>.</li><li>LR+ = 0.60/[1 – 0.75] = <b>2.4</b> — <b>modest</b> discriminatory ability (falls between 2 and 5).</li></ul></div>
+      <div class="card"><span class="tag">Exercise SPECT perfusion</span><h4>Reversible exercise-induced perfusion defect</h4><ul><li>More accurate. For simplicity, assume sensitivity and specificity both <b>90%</b> (a bit higher than reported).</li><li>LR+ = 0.90/[1 – 0.90] = <b>9.0</b> — <b>intermediate</b> discriminatory ability (falls between 5 and 10).</li></ul></div>
+    </div>
+
+    <div class="table-block" id="cad-numbers">
+      <p class="table-cap"><span class="t-label">Summary</span><span class="t-title">Posttest probability of CAD after a positive test — the chapter’s worked numbers</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">Patient</th><th scope="col">Pretest probability</th><th scope="col">After positive treadmill</th><th scope="col">After positive SPECT</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">41-year-old man, atypical chest pain, no other risk factors</th><td class="num">~10%</td><td class="num">only ~30%</td><td class="num">50%</td></tr>
+          <tr><th scope="row">70-year-old woman, typical angina, multiple risk factors</th><td class="num">~50%</td><td class="num">80%</td><td class="num">90%</td></tr>
+          <tr><th scope="row">60-year-old man, typical angina, multiple risk factors</th><td class="num">~80%</td><td class="num">~95%</td><td class="num">97%</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note">Values are those stated in the chapter text (built into this summary table for comparison; not a printed table in the book).</p>
+    </div>
+
+    <aside class="callout key"><p class="callout-title">The punchline: accuracy ≠ a change in management</p>
+      <ul>
+        <li><b>Low pretest (10%)</b>: despite the difference in posttest probabilities (30 vs 50%), the more accurate test may <b>not improve diagnostic likelihood enough to change management</b> (e.g., the decision to refer for cardiac catheterization) — it has only moved the physician from being fairly certain the patient did not have CAD to a <b>50:50 chance</b>.</li>
+        <li><b>High pretest (80%)</b>: SPECT raises posttest probability to 97% (vs 95% for the treadmill). Again not enough improvement to alter management — and <b>neither test has improved much on what was known from clinical data alone</b>.</li>
+      </ul>
+    </aside>
+
+    <details class="more"><summary>Note on the treadmill numbers <span class="hint">worked arithmetic</span></summary>
+      <div class="body">
+        <p>The chapter’s treadmill posttest values (~30% from 10%, 80% from 50%, ~95% from 80%) are what Bayes’ rule gives with the <b>likelihood ratio of 4</b> that Fig. 4-2 draws for a positive treadmill test (green line). If you instead plug the text’s average LR+ of <b>2.4</b> into the formula, you get about 21%, 71% and 91%. The SPECT values (LR+ 9) match the formula exactly: 10% → 50%, 50% → 90%, 80% → 97%. The teaching point — that the more accurate test seldom changes management at the extremes of pretest probability — holds either way. Try both LRs in the calculators above.</p>
+      </div>
+    </details>
+
+    <h3>Low pretest probability and screening</h3>
+    <ul>
+      <li>In general, <b>positive results with an accurate test</b> (e.g., LR+ of 10) when the <b>pretest probability is low</b> (e.g., 20%) do <b>not</b> move the posttest probability high enough to rule in disease (e.g., 80%).</li>
+      <li>In <b>screening</b>, pretest probabilities are often particularly low because patients are <b>asymptomatic</b> — so <b>specificity becomes especially important</b>.</li>
+    </ul>
+    <aside class="callout evidence"><p class="callout-title">HIV screening in first-time female blood donors</p>
+      <p>In donors <b>without risk factors for HIV</b>, a positive test raised the likelihood of HIV to only <b>67%</b> despite a specificity of <b>99.995%</b>, because the prevalence was <b>0.01%</b>.</p>
+    </aside>
+    <ul>
+      <li>Conversely, with a <b>high pretest probability</b>, a negative test may not rule out disease adequately if it is not sufficiently sensitive.</li>
+    </ul>
+    <aside class="callout key"><p class="callout-title">Where tests help most</p>
+      <p>The <b>largest change in diagnostic likelihood</b> following a test result occurs when the clinician is <b>most uncertain</b> — pretest probability <b>between 30 and 70%</b>. Example: a <b>70-year-old woman with typical angina and multiple risk factors</b> has a pretest probability for CAD of ~50%; a positive exercise treadmill test moves it to 80%, and a positive exercise SPECT perfusion test to 90% (Fig. 4-2).</p>
+    </aside>
+
+    <h3>Simplifications hidden in Bayes’ rule</h3>
+    <ol class="steps">
+      <li><b>Tests are rarely just “positive” or “negative”</b>Many have multidimensional outcomes (e.g., extent of ST-segment depression, exercise duration, and exercise-induced symptoms with exercise testing). Bayes’ theorem can be adapted to this more detailed format, but it is computationally more complex.</li>
+      <li><b>Sequential tests assume conditional independence</b>When multiple tests are performed in sequence, the posttest probability may be used as the pretest probability for the second test. This assumes <dfn data-tip="The assumption that the result of the first test does not affect the likelihood of the second test result.">conditional independence</dfn> — that the results of the first test do not affect the likelihood of the second test result — and this is <b>often not true</b>.</li>
+      <li><b>Sensitivity and specificity are not prevalence-independent</b>Many texts assert they are; this statistically useful assumption is often incorrect.</li>
+    </ol>
+    <aside class="callout evidence"><p class="callout-title">Spectrum matters: treadmill sensitivity</p>
+      <div class="hbars">
+        <div class="hbar"><span class="lab">One-vessel CAD</span><span class="track"><span class="fill" style="--v:30%"></span><span class="val">~30%</span></span></div>
+        <div class="hbar"><span class="lab">Severe three-vessel CAD</span><span class="track"><span class="fill" style="--v:80%"></span><span class="val">approaches 80%</span></span></div>
+      </div>
+      <p>So the best estimate of sensitivity for a particular decision may vary with the <b>severity of disease in the local population</b>. A hospitalized, symptomatic, or referral population typically has a higher prevalence of disease and, importantly, a higher prevalence of <b>more advanced</b> disease than an outpatient population. Consequently, test <b>sensitivity will likely be higher in hospitalized patients</b> and test <b>specificity higher in outpatients</b>.</p>
+    </aside>
+    <div class="reveal" data-q="A 41-year-old man with atypical chest pain (pretest ~10%) has a positive SPECT study (LR+ 9). His posttest probability is 50%. Why might this ‘better’ test still not change what you do?">
+      <p>It has only moved you from being fairly certain he did not have CAD to a 50:50 chance — usually not enough to change management such as referral for catheterization. Large shifts happen when pretest probability is 30–70%; at the extremes even an accurate test changes little.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 10 -->
+  <section class="sec" id="risk-models" data-toc="Risk prediction models">
+    <h2>Risk prediction models</h2>
+    <p>Bayes’ rule is useful for studying diagnostic testing concepts, but <b>multivariable statistical models</b> can more accurately address complex problems by simultaneously accounting for additional patient characteristics.</p>
+    <ul>
+      <li>They explicitly account for <b>multiple, even possibly overlapping</b>, pieces of patient-specific information and assign a <b>relative weight</b> to each according to its unique independent contribution to the prediction.</li>
+      <li>Example: a <b>logistic regression</b> model to predict the probability of CAD ideally considers all relevant independent factors from the clinical examination and diagnostic testing and their relative importance — instead of the limited data clinicians can manage in their heads or with Bayes’ rule.</li>
+      <li>Drawback: prediction models are usually <b>too complex computationally</b> to use without a calculator or computer.</li>
+      <li>Guideline-driven recommendations based on models available online have generated more widespread use — e.g., the <b>American College of Cardiology/American Heart Association risk calculator</b> for primary prevention with statins and the <b>CHA<sub>2</sub>DS<sub>2</sub>-VASc calculator</b> for anticoagulation in atrial fibrillation.</li>
+      <li>Some models are now embedded in <b>electronic health record (EHR)</b> systems, most commonly addressing <b>thrombosis/anticoagulation</b> and <b>sepsis</b>. Evidence about their impact on patient outcomes is mostly <b>observational</b> and suggests more work is needed to deliver risk information to the right clinician at the right time in a way that supports clinical workflow.</li>
+    </ul>
+
+    <h3>Validation is everything</h3>
+    <p>One reason for limited clinical use is that only a <b>handful of prediction models have been validated sufficiently</b> — e.g., the <b>Wells criteria for pulmonary embolism</b> (Table 4-2).</p>
+    <aside class="callout pitfall"><p class="callout-title">Independent validation</p>
+      <p>The importance of independent validation in a population <b>separate from the one used to develop the model</b> cannot be overstated. An unvalidated risk prediction model should be viewed with the skepticism appropriate for any <b>new drug or medical device that has not had rigorous clinical trial testing</b>.</p>
+    </aside>
+
+    <div class="table-block" id="table-4-2">
+      <p class="table-cap"><span class="t-label">Table 4-2</span><span class="t-title">Wells Clinical Prediction Rule for Pulmonary Embolism (PE)</span></p>
+      <table class="data">
+        <thead><tr><th scope="col">Clinical feature</th><th scope="col">Points</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Clinical signs of deep-vein thrombosis</th><td>3</td></tr>
+          <tr><th scope="row">Alternative diagnosis is less likely than PE</th><td>3</td></tr>
+          <tr><th scope="row">Heart rate &gt;100 beats/min</th><td>1.5</td></tr>
+          <tr><th scope="row">Immobilization ≥3 days or surgery in previous 4 weeks</th><td>1.5</td></tr>
+          <tr><th scope="row">History of deep-vein thrombosis or PE</th><td>1.5</td></tr>
+          <tr><th scope="row">Hemoptysis</th><td>1</td></tr>
+          <tr><th scope="row">Malignancy (with treatment within 6 months) or palliative</th><td>1</td></tr>
+          <tr class="group"><td colspan="2">Interpretation</td></tr>
+          <tr><th scope="row">Score &gt;6.0</th><td>High</td></tr>
+          <tr><th scope="row">Score 2.0–6.0</th><td>Intermediate</td></tr>
+          <tr><th scope="row">Score &lt;2.0</th><td>Low</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="widget" id="w-wells">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Wells score calculator (Table 4-2)</h4></div>
+      <div class="w-body"><p class="w-note">Teaching point: a validated rule turns bedside findings into a structured pretest probability category. (Requires JavaScript.)</p></div>
+    </div>
+
+    <h3>Models versus clinicians</h3>
+    <div class="cards two">
+      <div class="card"><h4>Survival models (cancer, heart disease)</h4><p>Compared directly with clinicians’ predictions, the models were <b>more consistent</b>, as would be expected, <b>but not always more accurate</b>.</p></div>
+      <div class="card"><h4>Self-diagnosis websites and apps</h4><p>Compared with programs that generate lists of possible diagnoses for patients, <b>physicians outperformed</b> the currently available programs.</p></div>
+    </div>
+    <p>For <b>students and less-experienced clinicians</b>, the biggest value of diagnostic decision support may be in <b>extending diagnostic possibilities</b> and triggering <b>“rational override,”</b> but its impact on knowledge, information-seeking, and problem-solving needs additional research.</p>
+  </section>
+
+  <!-- ============================================================ 11 -->
+  <section class="sec" id="decision-support" data-toc="Decision support, AI &amp; decision analysis">
+    <h2>Formal decision support tools</h2>
+    <h3>Decision support systems and artificial intelligence</h3>
+    <p>Over the past <b>50 years</b>, many attempts have been made to develop computer systems that aid clinical decision-making and patient management. Conceptually, computers offer several levels of support:</p>
+    <ol class="steps">
+      <li><b>Basic level — access to information</b>Ready access to vast reservoirs of information, which may, however, be quite difficult to sort through to find what is needed.</li>
+      <li><b>Higher levels — prediction and guidance</b>Supporting care management by making accurate predictions of outcome, or simulating the whole decision process and providing algorithmic guidance.</li>
+    </ol>
+    <p>Computer-based predictions using <b>Bayesian or statistical regression models</b> inform a decision but do <b>not</b> actually reach a “conclusion” or “recommendation.”</p>
+
+    <h4>Artificial intelligence</h4>
+    <p>Recent advances suggest medicine is on the threshold of much more powerful digital tools, but <b>current enthusiasm still exceeds demonstrated utility</b> in clinical care. Work on AI dates back to the <b>1950s</b> and has three major subtypes:</p>
+    <div class="cards">
+      <div class="card"><span class="tag">1</span><h4>Neural networks</h4></div>
+      <div class="card"><span class="tag">2</span><h4>Machine learning (incl. deep learning)</h4><p>Being applied to <b>pattern recognition</b> tasks such as examination of skin lesions and interpretation of x-rays.</p></div>
+      <div class="card"><span class="tag">3</span><h4>Generative AI</h4><p>AI models that generate new content; includes <b>large language models</b>, which generate language-based content (an example is GPT-4).</p></div>
+    </div>
+    <ul>
+      <li>Large language models offer some promise in helping to <b>create clinical notes</b>.</li>
+      <li>Their use in support of clinical decision-making is still at a <b>very preliminary stage</b>, with need for <b>independent validation</b> in a population separate from the one used to develop the model.</li>
+      <li>Early evidence suggests clinicians are <b>willing to rely on AI-based tools even when the information provided is clearly inaccurate or contradictory</b>.</li>
+      <li>Concerns about <b>model confabulation</b> and potential patient harms mandate careful and comprehensive testing before AI tools are implemented in clinical care.</li>
+    </ul>
+    <h4>Reminder and protocol-directed systems</h4>
+    <p>These do <b>not make predictions</b>; they use existing algorithms, such as guidelines or appropriate utilization criteria, to direct practice. In general, decision support systems have so far had <b>little impact on practice</b>. <b>Reminder systems built into EHRs</b> have shown the most promise, particularly in <b>correcting drug dosing</b> and <b>promoting adherence to guidelines</b>. <b>Checklists</b> may also help avoid or reduce errors.</p>
+
+    <h3>Decision analysis</h3>
+    <p>Compared with the decision support methods above, decision analysis is a <b>normative prescriptive approach</b> to decision-making under uncertainty. Its principal application is in <b>complex decisions</b> — e.g., public health policy decisions that involve trade-offs in:</p>
+    <ul>
+      <li>length versus quality of life;</li>
+      <li>benefits versus resource use;</li>
+      <li>population versus individual health;</li>
+      <li>uncertainty regarding efficacy, effectiveness, and adverse events; and</li>
+      <li>values or preferences regarding mortality and morbidity outcomes.</li>
+    </ul>
+    <aside class="callout evidence"><p class="callout-title">Example — CISNET breast cancer screening analysis (2016)</p>
+      <p>Optimal breast cancer screening has remained controversial, partly because a randomized trial to determine <b>when to begin</b> and <b>how often to repeat</b> screening mammography is impractical. In 2016, the National Cancer Institute–sponsored <b>Cancer Intervention and Surveillance Network (CISNET)</b> examined <b>eight strategies</b> differing by start age (<b>40, 45, or 50 years</b>) and frequency (<b>annually, biennially, or hybrid</b> — annually in the forties and biennially thereafter). <b>Six simulation models</b> found <b>biennial strategies the most efficient</b> for average-risk women.</p>
+      <div class="stats">
+        <div class="stat"><span class="n">7</span><span class="l">breast cancer deaths avoided per 1000 women: biennial screening age 50–74 vs no screening</span></div>
+        <div class="stat"><span class="n">+3</span><span class="l">additional deaths avoided with annual screening age 40–74…</span></div>
+        <div class="stat"><span class="n">+20,000</span><span class="l">…at the cost of 20,000 additional mammograms…</span></div>
+        <div class="stat"><span class="n">+1988</span><span class="l">…and 1988 more false-positive results</span></div>
+      </div>
+      <p>Factors that influenced the results: in patients with a <b>two- to fourfold higher risk</b> of developing breast cancer, annual screening from age 40–74 yielded similar benefits as biennial screening from age 50–74. For average-risk patients with <b>moderate or severe comorbidities</b>, screening could be stopped earlier, at <b>age 66–68</b>.</p>
+    </aside>
+    <p>The analysis used six models that reproduced epidemiologic trends and a screening trial result, accounted for digital technology and treatment advances, and considered quality of life, risk factors, breast density, and comorbidity. It provided <b>novel insights</b> in the absence of randomized trials of alternative start ages, stop ages, and screening frequencies, and helped weigh the pros and cons of a health policy recommendation. Although such models have been developed for selected clinical problems, their <b>benefit and application to individual real-time clinical management has yet to be demonstrated</b>.</p>
+  </section>
+
+  <!-- ============================================================ 12 -->
+  <section class="sec" id="diagnostic-quality" data-toc="Diagnosis &amp; quality of care">
+    <h2>Diagnosis as an element of quality of care</h2>
+    <p><b>High-quality medical care begins with accurate diagnosis.</b></p>
+    <ul>
+      <li>The incidence of diagnostic errors has been estimated by <b>postmortem examinations, medical record reviews, and medical malpractice claims</b>, each yielding complementary but different estimates of this quality-of-care, patient-safety problem.</li>
+      <li>In the past, diagnostic errors tended to be viewed as a <b>failure of individual clinicians</b>. The modern view is that they are mostly <b>system-of-care deficiencies</b>.</li>
+      <li>Current estimates suggest that <b>nearly everyone will experience at least one diagnostic error in their lifetime</b>, leading to mortality, morbidity, unnecessary tests and procedures, costs, and anxiety.</li>
+    </ul>
+    <aside class="callout note"><p class="callout-title">Solutions under study</p>
+      <p>System-level approaches, such as decision support and other tools integrated into EHRs. <b>Checklists</b> have been proposed to reduce some cognitive errors such as premature closure. Checklists have proved useful in certain contexts, such as <b>operating rooms and intensive care units</b>, but their value in preventing diagnostic errors that lead to patient adverse events <b>remains to be shown</b>.</p>
+    </aside>
+  </section>
+
+  <!-- ============================================================ 13 -->
+  <section class="sec" id="ebm" data-toc="Evidence-based medicine">
+    <h2>Evidence-based medicine</h2>
+    <p>Clinical medicine is traditionally defined as a practice combining <b>medical knowledge</b> (including scientific evidence), <b>intuition</b>, and <b>judgment</b> in the care of patients (Chap. 1). <b>EBM</b> updates this construct by placing much greater emphasis on the <b>processes</b> by which clinicians gain knowledge of the most up-to-date and relevant clinical research, to determine for themselves whether medical interventions alter the disease course and improve the length or quality of life.</p>
+    <p>The phrase is now used so often, in so many contexts, that many practitioners are unaware of its original meaning. The intention of the EBM program, as described in the <b>early 1990s</b> by its founding proponents at <b>McMaster University</b>, is clearest in its four key steps:</p>
+    <ol class="steps">
+      <li><b>Ask</b>Formulating the management question to be answered.</li>
+      <li><b>Search</b>Searching the literature and online databases for applicable research data.</li>
+      <li><b>Appraise</b>Appraising the evidence gathered with regard to its validity and relevance.</li>
+      <li><b>Integrate</b>Integrating this appraisal with knowledge about the unique aspects of the patient (including the patient’s preferences about the possible outcomes).</li>
+    </ol>
+
+    <h3>Systematic reviews as a shortcut</h3>
+    <p>Searching the world’s literature and appraising studies is time-consuming, requires skills and training that most clinicians do not possess, and in a busy practice is logistically not feasible. Hence the focus on finding <b>recent systematic overviews</b> of the question as a useful shortcut.</p>
+    <ul>
+      <li>Systematic reviews are regarded by some as the <b>highest level of evidence in the EBM hierarchy</b>, because they are intended to comprehensively summarize the evidence on a topic.</li>
+      <li>To avoid the biases of <b>narrative review articles</b>, they use <b>predefined, reproducible, explicit search strategies</b> and inclusion and exclusion criteria to find all the relevant research and grade its quality.</li>
+      <li>The prototype is the <b>Cochrane Database of Systematic Reviews</b>.</li>
+      <li>When appropriate, a <b>meta-analysis</b> is used to quantitatively summarize the findings.</li>
+    </ul>
+    <aside class="callout pitfall"><p class="callout-title">Not the acme they were envisioned to be</p>
+      <ul>
+        <li>In select circumstances they give a much clearer picture than any individual report, but their value is less clear when <b>only a few trials</b> are available, when <b>trials and observational studies are mixed</b>, or when the evidence base is <b>only observational</b>.</li>
+        <li>They <b>cannot compensate for deficiencies in the underlying research</b>, and many are created without the requisite clinical insights.</li>
+        <li>The literature is now flooded with systematic reviews of varying quality and clinical utility, and <b>peer review has not proved an effective arbiter</b> of their quality.</li>
+        <li>Use them <b>with circumspection</b>, in conjunction with <b>selective reading of some of the best empirical studies</b>.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- ============================================================ 14 -->
+  <section class="sec" id="evidence-sources" data-toc="Trials &amp; registries">
+    <h2>Sources of evidence: clinical trials and registries</h2>
+    <p>Learning from observation of patients is as old as medicine itself; over the past 50 years, understanding of how best to turn raw observation into useful evidence has evolved considerably.</p>
+    <aside class="callout case"><p class="callout-title">The COVID-19 refresher lesson</p>
+      <p>Starting in the <b>spring of 2020</b>, case reports, personal and institutional anecdotal experience, and small single-center case series appeared in the peer-reviewed literature and within months became a <b>flood of confusing and often contradictory evidence</b>; observational reports of treatments fueled the confusion. Despite <b>&gt;40,000 publications in the first 7 months</b>, an enormous amount of uncertainty around prevention, diagnosis, treatment, and prognosis remained. Many early-2020 publications were small observational series or reviews of published series — neither of which can resolve the key uncertainties clinicians need to address.</p>
+    </aside>
+    <p><b>Small observational studies</b> often have substantial limitations in validity and generalizability. They may generate important hypotheses or be the first reports of adverse events or therapeutic benefit, but they have <b>no role in formulating modern standards of practice</b>.</p>
+    <aside class="callout key"><p class="callout-title">The major tools for reliable evidence</p>
+      <p><b>Randomized clinical trials</b>, supplemented strategically by <b>large (high-quality) observational registries</b>.</p>
+    </aside>
+    <p>A <b>registry or database</b> typically focuses on:</p>
+    <ul>
+      <li>a <b>disease or syndrome</b> (e.g., different types of cancer, acute or chronic CAD, pacemaker capture, or chronic heart failure);</li>
+      <li>a <b>clinical procedure</b> (e.g., bone marrow transplantation, coronary revascularization); or</li>
+      <li>an <b>administrative process</b> (e.g., claims data used for billing and reimbursement).</li>
+    </ul>
+
+    <h3>Observational data</h3>
+    <p>By definition, in observational data <b>the investigator does not control patient care</b>.</p>
+    <div class="compare">
+      <div><h4>Best case: prospective</h4><p>Carefully collected prospective observational data can at times approach the evidence quality of major trials through <dfn data-tip="Designing an observational analysis as if it were a trial: specifying eligibility criteria, interventions, outcome, follow-up, causal contrast, and statistical analysis.">trial emulation</dfn> — specifying eligibility criteria, interventions, outcome, follow-up, causal contrast, and statistical analysis — using <b>causal inference methods</b>.</p></div>
+      <div><h4>Worst case: retrospective</h4><p>Data collected retrospectively (e.g., <b>chart review</b>) are limited in form and content to what previous observers recorded and may not include the specific research data sought (e.g., <b>claims data</b>).</p></div>
+    </div>
+    <p><b>Advantages of observational data:</b></p>
+    <ul>
+      <li>They include a <b>broader population</b>, as encountered in practice, than clinical trials with their restrictive inclusion and exclusion criteria.</li>
+      <li>They provide primary evidence when a <b>randomized trial cannot be performed</b>: it would be difficult to randomize patients to test strategies that are <b>unproven but widely accepted</b> in practice, and it would be <b>unethical</b> to randomize based on sex, racial/ethnic group, socioeconomic status, or country of residence, or to randomize patients to a potentially harmful intervention, such as smoking or deliberately overeating to develop obesity.</li>
+    </ul>
+    <aside class="callout pitfall"><p class="callout-title">The core weakness: treatment selection bias</p>
+      <p>A well-done prospective observational study differs from a well-done randomized trial most importantly by its <b>lack of protection from treatment selection bias</b>. Using observational data to compare strategies assumes enough uncertainty and heterogeneity in practice that <b>similar patients will be managed differently by diverse physicians</b> — a sufficient element of <b>randomness</b> (in the sense of disorder, not the formal statistical sense). Statistical models then adjust for important imbalances to “level the playing field.”</p>
+      <p>When management is <b>clearly not random</b> — e.g., all eligible <b>left main CAD</b> patients are referred for coronary bypass surgery — the problem may be too confounded (biased) for statistical correction, and observational data may not provide reliable evidence.</p>
+    </aside>
+    <aside class="callout pearl"><p class="callout-title">Concurrent beats historical controls</p>
+      <p>The use of concurrent controls is <b>vastly preferable</b> to historical controls. Comparing current surgical management of left main CAD with medically treated left main patients from the <b>1970s</b> (the last time these patients were routinely treated with medicine alone) would be extremely misleading, because “medical therapy” has substantially improved in the interim.</p>
+    </aside>
+
+    <h3>Randomized controlled trials</h3>
+    <p>RCTs include the careful prospective design features of the best observational studies <b>plus random allocation of treatment</b>.</p>
+    <div class="compare">
+      <div><h4>Strength — internal validity</h4><p>The best protection against <b>measured and unmeasured confounding</b> due to treatment selection bias (a major aspect of internal validity).</p></div>
+      <div><h4>Weakness — external validity</h4><p>May lack <b>generalizability</b> if recruitment excluded many potentially eligible subjects, or if the nominal eligibility describes a very heterogeneous population.</p></div>
+    </div>
+    <p>Randomized trials <b>vary widely in quality and applicability</b> to practice, and their design involves many compromises. For example, trials designed to gain <b>U.S. Food and Drug Administration (FDA)</b> approval for an investigational drug or device must fulfill regulatory requirements (such as the use of a <b>placebo control</b>) that may produce a population and design differing substantially from what practicing clinicians would find most useful.</p>
+    <div class="reveal" data-q="A registry shows that left main CAD patients who had bypass surgery did far better than those treated medically in the 1970s. Name two reasons this comparison cannot be trusted.">
+      <p>(1) <b>Historical controls</b>: “medical therapy” has substantially improved since the 1970s, so the comparison is extremely misleading — concurrent controls are vastly preferable. (2) <b>Non-random management</b>: when all eligible left main patients are referred for surgery, treatment selection is too confounded for statistical correction.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 15 -->
+  <section class="sec" id="meta-analysis" data-toc="Meta-analysis &amp; NNT">
+    <h2>Meta-analysis, absolute risk reduction and NNT</h2>
+    <p>The Greek prefix <i>meta</i> signifies something at a later or higher stage of development. <b>Meta-analysis</b> is research that <b>combines and summarizes the available evidence quantitatively</b>. Although used for nonrandomized studies, it is most useful for summarizing <b>all available randomized trials</b> of a particular therapy in a specific clinical context.</p>
+    <div class="cards two">
+      <div class="card"><h4>Marks of a good meta-analysis</h4><ul>
+        <li><b>Unpublished trials</b> identified and included, to avoid <b>publication bias</b> (missing “negative” trials that may not be published).</li>
+        <li>Obtains and analyzes <b>individual patient-level data</b> from all trials rather than only published summary data.</li>
+        <li>Most persuasive if it includes <b>at least several large-scale, properly performed randomized trials</b>.</li>
+        <li>Methodology scrutinized carefully — not all published meta-analyses yield reliable evidence.</li></ul></div>
+      <div class="card"><h4>What it can and cannot do</h4><ul>
+        <li><b>Can</b> detect benefits when individual trials are inadequately powered: the benefits of <b>streptokinase</b> thrombolytic therapy in acute MI, demonstrated by <b>ISIS-2 in 1988</b>, were evident by the <b>early 1970s</b> through meta-analysis.</li>
+        <li><b>Cannot</b> remedy deficiencies in primary trial data or design when the available trials are small or poorly done.</li></ul></div>
+    </div>
+
+    <h3>Relative versus absolute benefit</h3>
+    <p>Meta-analyses typically report <b>relative</b> treatment benefit (odds ratios or relative risks). Clinicians should also examine the <b>absolute risk reduction (ARR)</b>. A frequently reported metric of absolute benefit is the <b>number needed to treat (NNT)</b> to prevent one adverse outcome event (e.g., death, stroke).</p>
+    <aside class="callout def"><p class="callout-title">NNT = 1 / ARR</p>
+      <p><b>Hypothetical therapy</b> reduces 5-year mortality by <b>33%</b> (relative benefit) from <b>12%</b> (control arm) to <b>8%</b> (treatment arm):<br>ARR = 12% – 8% = <b>4%</b>; NNT = 1/0.04 = <b>25</b>.</p>
+      <p><b>Same therapy, lower-risk population</b> (6% 5-year mortality): the 33% relative benefit reduces absolute mortality by <b>2%</b> (from 6 to 4%), so NNT = <b>50</b>.</p>
+    </aside>
+    <aside class="callout pitfall"><p class="callout-title">Interpreting NNT correctly</p>
+      <ul>
+        <li>NNT should <b>not be interpreted literally as a causal statement</b>. An NNT of 25 does not mean that literally 1 patient benefits and 24 do not; it can be conceptualized as an <b>informal measure of treatment efficiency</b>.</li>
+        <li>Comparisons of NNTs from different studies should account for the <b>duration of follow-up</b> used to create each estimate (often not made explicit).</li>
+        <li>The NNT concept assumes a <b>homogeneity in response</b> to treatment that may not be accurate.</li>
+        <li>NNT is simply another way of summarizing the absolute treatment difference and <b>provides no unique information</b>.</li>
+      </ul>
+    </aside>
+
+    <div class="widget" id="w-nnt">
+      <div class="w-head"><span class="w-badge">Interactive</span><h4>Same relative benefit, different NNT</h4></div>
+      <div class="w-body"><p class="w-note">Teaching point: a fixed relative risk reduction gives a smaller absolute benefit (larger NNT) in lower-risk patients. (Requires JavaScript.)</p></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 16 -->
+  <section class="sec" id="guidelines" data-toc="Practice guidelines">
+    <h2>Clinical practice guidelines</h2>
+    <blockquote class="quote">Systematically developed statements to assist practitioner and patient decisions about appropriate health care for specific clinical circumstances.<cite>Institute of Medicine definition of clinical practice guidelines, 1990</cite></blockquote>
+    <p>This definition emphasizes several crucial features of modern guideline development:</p>
+    <ol class="steps">
+      <li><b>Built with the tools of EBM</b>The core of development is a <b>systematic literature search</b> followed by a review of the relevant peer-reviewed literature.</li>
+      <li><b>Focused</b>Usually on a clinical disorder (e.g., diabetes mellitus, stable angina pectoris) or a health care intervention (e.g., cancer screening).</li>
+      <li><b>Aim: better quality of care</b>Identify care practices that should be routinely implemented, based on <b>high-quality evidence</b> and <b>high benefit-to-harm ratios</b>.</li>
+    </ol>
+    <aside class="callout key"><p class="callout-title">Guidelines “assist” — they do not decide</p>
+      <p>They are not meant to define explicitly what decision should be made in a particular situation, in part because <b>guideline-level evidence alone is never sufficient</b> for clinical decision-making — e.g., deciding whether to intubate and administer antibiotics for pneumonia in a <b>terminally ill</b> individual, in an individual with <b>dementia</b>, or in an otherwise <b>healthy 30-year-old mother</b>.</p>
+    </aside>
+
+    <h3>How guidelines are made</h3>
+    <ul>
+      <li>Guidelines are <b>narrative documents</b> constructed by <b>expert panels</b> whose composition often is determined by interested professional organizations. Panels vary in expertise and in the degree to which they represent all relevant stakeholders.</li>
+      <li>They contain: a series of specific management <b>recommendations</b>; a summary indication of the <b>quantity and quality of evidence</b> supporting each; an assessment of the <b>benefit-to-harm ratio</b>; and a <b>narrative discussion</b> of the recommendations.</li>
+      <li>Many recommendations simply reflect <b>expert consensus</b>, because literature-based evidence is insufficient or absent.</li>
+      <li>The final step is <b>peer review</b>, followed by a final revision in response to the critiques.</li>
+    </ul>
+    <aside class="callout evidence"><p class="callout-title">How much is high-level evidence?</p>
+      <div class="stats">
+        <div class="stat"><span class="n">&lt;15%</span><span class="l">of cardiovascular guideline recommendations were based on the highest level of clinical trial evidence</span></div>
+        <div class="stat"><span class="n">10 years</span><span class="l">with no improvement in this proportion, despite a substantial number of trials being conducted and published</span></div>
+      </div>
+    </aside>
+    <h3>Guidelines and quality improvement</h3>
+    <p>Guidelines identify evidence-based best practices, which can serve as <b>quality indicators</b> — e.g., the proportion of <b>acute MI patients who receive aspirin upon admission</b> to a hospital, and the proportion of <b>heart failure patients with a depressed ejection fraction treated with an ACE inhibitor</b>.</p>
+  </section>
+
+  <!-- ============================================================ 17 -->
+  <section class="sec" id="conclusions">
+    <h2>Conclusions</h2>
+    <ul>
+      <li><b>Thirty years</b> after the introduction of the EBM movement, it is tempting to think all the difficult decisions have been or soon will be solved and digested into practice guidelines and computerized reminders. But EBM provides practitioners with <b>an ideal rather than a finished set of tools</b>.</li>
+      <li>Even with evidence, the response to therapy of the <b>“average” patient</b> in summary trial outcomes may not be what can be expected for the <b>specific patient</b> in front of the clinician in the clinic or hospital.</li>
+      <li><b>Meta-analyses cannot generate evidence when no adequate randomized trials exist</b>, and most of what clinicians confront in practice will never be thoroughly tested in a randomized trial.</li>
+    </ul>
+    <aside class="callout key"><p class="callout-title">For the foreseeable future</p>
+      <p>Excellent <b>clinical reasoning skills and experience</b>, supplemented by <b>well-designed quantitative tools</b> and a keen appreciation for the role of <b>individual patient preferences</b>, will continue to be of paramount importance in the practice of clinical medicine.</p>
+    </aside>
+  </section>
+
+  <section class="sec" id="further-reading" data-toc="Further reading">
+    <h2>Further reading</h2>
+    <details class="more"><summary>References cited by the chapter <span class="hint">13 items</span></summary>
+      <div class="body"><ul class="refs">
+        <li>Chen JH et al: Decoding artificial intelligence to achieve diagnostic excellence. JAMA 328:709, 2022.</li>
+        <li>Fanaroff AC et al: Levels of evidence supporting American College of Cardiology/American Heart Association and European Society of Cardiology Guidelines, 2008-2018. JAMA 321:1069, 2019.</li>
+        <li>Goldberg CB et al: To do no harm - and the most good - with AI in health care. Nat Med 30:623, 2024.</li>
+        <li>Hernán MA, Robins JM: Causal Inference: What If. Boca Raton, FL, Chapman &amp; Hall/CRC, 2020.</li>
+        <li>Khera R et al: Automation bias and assistive AI. Risk of harm from AI-driven clinical decision support. JAMA 330:2255, 2023.</li>
+        <li>Mandelblatt JS et al: Collaborative modeling of the benefits and harms of associated with different U.S. breast cancer screening strategies. Ann Intern Med 164:215, 2016.</li>
+        <li>Monteior S et al: The 3 faces of clinical reasoning: Epistemological explorations of disparate error reduction strategies. J Eval Clin Pract 24:666, 2018.</li>
+        <li>Murthy VK et al: An inquiry into the early careers of master clinicians. J Grad Med Educ 10:500, 2018.</li>
+        <li>Park YJ et al: Assessing the research landscape and clinical utility of large language models: A scoping review. BMC Med Inform Decis Mak 12:72, 2024.</li>
+        <li>Richards JB et al: Teaching clinical reasoning and critical thinking: From cognitive theory to practical application. Chest 158:1617, 2020.</li>
+        <li>Royce CS et al: Teaching critical thinking: A case for instruction in cognitive biases to reduce diagnostic errors and improve patient safety. Acad Med 94:187, 2019.</li>
+        <li>Saposnik G et al: Cognitive biases associated with medical decisions: A systematic review. BMC Med Inform Decis Mak 16:138, 2016.</li>
+        <li>Schuwirth LWT et al: Assessment of clinical reasoning: three evolutions of thought. Diagnosis (Berl) 7:191, 2020.</li>
+      </ul></div>
+    </details>
+  </section>
+
+  <section class="review" id="review">
+    <div class="review-head"><h2>Review</h2></div>
+    <div class="review-grid">
+      <script type="application/json" class="flashcards" data-title="Flashcards · Chapter 4">
+      [
+        {"q": "What are the three pillars of the craft of modern medicine introduced in this chapter?", "a": "(1) Expertise in clinical reasoning; (2) rational diagnostic test use and interpretation; (3) integration of the best available research evidence with clinical judgment in individual patients (evidence-based medicine)."},
+        {"q": "Contrast System 1 and System 2 reasoning.", "a": "<b>System 1 (intuition)</b>: fast, effortless judgments from memorized associations — pattern recognition and heuristics; often cannot say how the judgment was made. <b>System 2 (analysis)</b>: slow, methodical, deliberative, effortful."},
+        {"q": "What is the key to fast pattern recognition in experienced clinicians?", "a": "A large library of stored patterns that can be rapidly accessed. Without it (students, or experts outside their area), the slower System 2 approach and more comprehensive data collection are needed."},
+        {"q": "Define premature closure.", "a": "Mistakenly jumping to the conclusion that one has the correct diagnosis before all the relevant data are in — a risk of undisciplined pattern recognition."},
+        {"q": "What is diagnostic verification?", "a": "The critical second step even when the diagnosis seems obvious: checking that the diagnosis accounts for all presenting symptoms and signs (adequacy) and is consistent with the pathophysiologic causal mechanism (coherency), explaining all ancillary findings."},
+        {"q": "In the URI-form case, what history did the ED physician fail to elicit?", "a": "That the dyspnea was precipitated by exertion, accompanied by chest heaviness, and relieved by rest. The patient died of a posterior wall MI (fresh thrombus in the right coronary artery)."},
+        {"q": "Representativeness heuristic — definition and main error?", "a": "Judging likelihood by similarity to memorized disease patterns. It overestimates diseases with representative features (e.g., pheochromocytoma from the headache–palpitations–diaphoresis triad) by ignoring low prevalence (pretest probability), and underestimates atypical presentations of common diseases."},
+        {"q": "Availability heuristic — definition and examples of recall bias?", "a": "Judging by how easily similar cases come to mind. Rare catastrophic outcomes (sore throat → leukemia; young athlete’s leg pain → osteosarcoma), cases publicized in the media, or recently experienced cases carry disproportionate weight."},
+        {"q": "Anchoring heuristic — other names and example?", "a": "Also called conservatism or stickiness: insufficiently adjusting probability after a test compared with Bayes’ theorem. E.g., still judging CAD likely despite a negative exercise perfusion test and proceeding to catheterization."},
+        {"q": "What is the simplicity heuristic and its danger?", "a": "Occam’s razor — use the simplest explanation that adequately accounts for the findings. It has no biologic basis; errors include premature closure with neglect of unexplained significant symptoms or findings."},
+        {"q": "What does the evidence say about teaching physicians to watch for cognitive biases?", "a": "Little evidence exists that educating decision makers to watch for the >100 cognitive biases identified to date has had any effect on the rate of diagnostic errors."},
+        {"q": "List the stages of the hypothetico-deductive model.", "a": "Hypothesis generation → diagnostic refinement during the history → focused physical examination to distinguish working hypotheses → diagnostic verification (adequacy and coherency)."},
+        {"q": "What are “diagnostic imperatives”? Give the chapter’s example.", "a": "Rare but potentially catastrophic conditions that acuity forces you to consider regardless of prevalence. Aortic dissection in acute severe chest discomfort: ask about suggestive symptoms, measure BP in both arms, check for pulse deficits; reinstate the hypothesis if chest x-ray shows a possibly widened mediastinum."},
+        {"q": "Exemplars, prototypes, illness scripts — what is each?", "a": "<b>Exemplars</b>: resemblance to patients seen previously. <b>Prototypes</b>: abstract mental models that incorporate the likelihood of disease features. <b>Illness scripts</b>: conceptual networks including risk factors, pathophysiology, and symptoms and signs."},
+        {"q": "Why is your own clinical experience a poor guide to whether a treatment works?", "a": "Nonrandom selection, small sample sizes, and rare events make erroneous causal inference very likely; for chronic diseases treatment response is a counterfactual concept demonstrable only statistically in large populations."},
+        {"q": "Name the three groups of nonclinical influences on decisions.", "a": "Factors related to the individual physician’s practice (practice style, defensive medicine), the practice setting (work systems, physician-induced demand, local resources), and payment systems."},
+        {"q": "What is the “oculostenotic reflex”?", "a": "The tendency (e.g., of cardiologists relative to general internists) to favor more liberal use of coronary angiography and revascularization in patients with stable ischemic symptoms."},
+        {"q": "Define physician-induced demand.", "a": "The repeated observation that once medical facilities and technologies become available to physicians, they will find ways to use them."},
+        {"q": "Sensitivity and specificity — definitions?", "a": "<b>Sensitivity</b> (true-positive rate) = TP/(TP + FN): proportion of patients with disease who test positive. <b>Specificity</b> (true-negative rate) = TN/(TN + FP): proportion of patients without disease who test negative."},
+        {"q": "False-negative and false-positive rates?", "a": "False-negative rate = FN/(TP + FN) = 1 – sensitivity. False-positive rate = FP/(TN + FP) = 1 – specificity."},
+        {"q": "SnNout and SpPin?", "a": "A very sensitive test, when Negative, helps rule OUT disease. A very specific test, when Positive, helps rule IN disease."},
+        {"q": "What does an ROC curve plot, and what does its area mean?", "a": "Sensitivity (y) vs 1 – specificity (x) across cut points. Area under the curve measures information content: 0.5 = no information (coin flip) to 1.0 = perfect test."},
+        {"q": "When would you choose a high-sensitivity vs a high-specificity cut point?", "a": "High sensitivity (upper right) when treatment is safe with substantial benefit and the test low-risk (e.g., PKU in newborns). High specificity (lower left) when treatment carries substantial risk of harm (e.g., chemotherapy for cancer)."},
+        {"q": "State Bayes’ rule for a positive test.", "a": "Posttest probability = (pretest × sensitivity) / [(pretest × sensitivity) + (1 – pretest) × false-positive rate]."},
+        {"q": "Why is “posttest probability” preferred to “predictive value”?", "a": "Predictive values are often misread as intrinsic test properties; they are calculated probabilities that depend on prevalence, so values from a study sample mislead unless prevalence is exactly the same."},
+        {"q": "Formulas for LR+ and LR−?", "a": "LR+ = sensitivity/(1 – specificity). LR− = (1 – sensitivity)/specificity. For sensitivity = specificity = 0.9: LR+ = 9, LR− = 0.11."},
+        {"q": "Typical range of LR+ for medical tests; what does LR+ >10 or LR− <0.10 imply?", "a": "Most tests: LR+ between 1.5 and 20. LR+ >10 usually implies high specificity (rule in); LR− <0.10 usually implies high sensitivity (rule out)."},
+        {"q": "Treadmill vs SPECT for CAD: sensitivity, specificity, LR+?", "a": "Treadmill ST response: ~60% / ~75%, LR+ 2.4 (modest, between 2 and 5). SPECT reversible defect (assumed): 90% / 90%, LR+ 9.0 (intermediate, between 5 and 10)."},
+        {"q": "At what pretest probability does a test change diagnostic likelihood most?", "a": "When the clinician is most uncertain — pretest probability between 30 and 70%."},
+        {"q": "HIV screening example in first-time female blood donors?", "a": "Prevalence 0.01%, specificity 99.995%: a positive test raised the likelihood of HIV to only 67% — in screening, pretest probability is low and specificity is especially important."},
+        {"q": "Why are sensitivity and specificity not truly prevalence-independent?", "a": "They depend on disease severity spectrum: treadmill sensitivity ~30% in one-vessel CAD vs approaching 80% in severe three-vessel CAD. Sensitivity is likely higher in hospitalized/referral populations, specificity higher in outpatients."},
+        {"q": "What assumption is made when using one test’s posttest probability as the pretest probability for the next?", "a": "Conditional independence — that the first test’s result does not affect the likelihood of the second test’s result. This is often not true."},
+        {"q": "Wells rule items and points (Table 4-2)?", "a": "Clinical signs of DVT 3; alternative diagnosis less likely than PE 3; HR >100 1.5; immobilization ≥3 days or surgery in previous 4 weeks 1.5; previous DVT/PE 1.5; hemoptysis 1; malignancy (treatment within 6 months) or palliative 1. >6.0 high, 2.0–6.0 intermediate, <2.0 low."},
+        {"q": "How should an unvalidated risk prediction model be viewed?", "a": "With the skepticism appropriate for any new drug or device that has not had rigorous clinical trial testing; independent validation in a separate population cannot be overstated."},
+        {"q": "Three major subtypes of AI, and one worrying early finding?", "a": "Neural networks, machine learning (incl. deep learning), and generative AI (e.g., large language models). Clinicians are willing to rely on AI-based tools even when the information is clearly inaccurate or contradictory."},
+        {"q": "CISNET breast screening: key numbers per 1000 women?", "a": "Biennial 50–74 vs none: 7 breast cancer deaths avoided. Annual 40–74: 3 additional deaths avoided but 20,000 additional mammograms and 1988 more false positives. Biennial strategies most efficient for average risk."},
+        {"q": "The four steps of EBM (McMaster, early 1990s)?", "a": "Formulate the management question; search the literature and databases; appraise the evidence for validity and relevance; integrate the appraisal with the patient’s unique aspects, including preferences."},
+        {"q": "Main weakness of observational studies vs randomized trials?", "a": "Lack of protection from treatment selection bias. Randomization protects against measured and unmeasured confounding (internal validity), though trials may lack external validity."},
+        {"q": "NNT: definition and the chapter’s worked example?", "a": "NNT = 1/ARR. Mortality 12% → 8% (33% relative reduction): ARR 4%, NNT 25. Same therapy with 6% baseline risk: ARR 2% (6 → 4%), NNT 50."},
+        {"q": "What proportion of cardiovascular guideline recommendations rest on the highest level of trial evidence?", "a": "<15%, and this had not improved in 10 years despite many trials being conducted and published."}
+      ]
+      </script>
+      <script type="application/json" class="quiz" data-title="Self-test · Chapter 4">
+      [
+        {"q": "A clinician sees a hypertensive patient with headache, palpitations, and diaphoresis and judges pheochromocytoma to be quite likely. Which error is most likely?", "options": ["Availability heuristic: overweighting a recent case", "Representativeness heuristic: ignoring the low prevalence of the disease", "Anchoring: failing to update after a test", "Simplicity heuristic: neglecting an unexplained finding"], "answer": 1, "explain": "Matching the classic triad is the <b>representativeness</b> heuristic. It fails because other causes of hypertension are much more common and the triad also occurs without pheochromocytoma — the low pretest probability is ignored."},
+        {"q": "A test has sensitivity 0.90 and specificity 0.90. A patient’s pretest probability is 0.50 and the test is positive. What is the posttest probability?", "options": ["0.50", "0.81", "0.90", "0.99"], "answer": 2, "explain": "(0.50 × 0.90) / [(0.50 × 0.90) + (0.50 × 0.10)] = 0.45/0.50 = <b>0.90</b> — the chapter’s example of a 64-year-old woman with atypical chest pain."},
+        {"q": "What is the likelihood ratio for a positive result of a test with 90% sensitivity and 55% specificity?", "options": ["2.0", "1.6", "9.0", "0.18"], "answer": 0, "explain": "LR+ = sensitivity/(1 – specificity) = 0.90/0.45 = <b>2.0</b>. Excellent sensitivity with mediocre specificity substantially reduces LR+."},
+        {"q": "A negative result on a test with sensitivity 0.9 and specificity 0.9 is how likely in patients with disease compared with those without?", "options": ["About 9 times as likely", "Equally likely", "About half as likely", "About one-tenth as likely"], "answer": 3, "explain": "LR− = (1 – 0.9)/0.9 = 0.11: a negative result is about one-tenth as likely in patients with disease (about 10 times more likely in those without disease)."},
+        {"q": "Raising (making “stricter”) the cut point of a continuous test will generally:", "options": ["Raise sensitivity and lower specificity", "Lower sensitivity and improve specificity", "Raise both sensitivity and specificity", "Change the area under the ROC curve"], "answer": 1, "explain": "A stricter cut point lowers sensitivity but improves specificity — it moves the operating point down and left on the same ROC curve. The area under the curve is a property of the test, not of the cut point."},
+        {"q": "An ROC curve lying on the 45° diagonal, with area 0.5, indicates a test that:", "options": ["Is perfect", "Has high sensitivity only", "Has no diagnostic information — equivalent to flipping a coin", "Has high specificity only"], "answer": 2, "explain": "Area under the ROC curve ranges from 0.5 (no information; coin flip; sensitivity = 1 – specificity at every cut point) to 1.0 (perfect test)."},
+        {"q": "Newborn screening for phenylketonuria is the chapter’s example of choosing which cut point?", "options": ["A high-specificity cut point at the lower left of the ROC curve", "A cut point at the exact middle of the ROC curve", "Any cut point, since prevalence is irrelevant", "A high-sensitivity cut point at the upper right of the ROC curve"], "answer": 3, "explain": "When treatment is safe with substantial benefit and the test is low-risk, a high-sensitivity cut point (upper right) is appropriate. High specificity (lower left) suits treatments with substantial risk, e.g., chemotherapy."},
+        {"q": "A 41-year-old man with atypical chest pain (pretest ~10%) has a positive exercise SPECT (LR+ 9). Posttest probability is ~50%. Which statement best reflects the chapter’s view?", "options": ["SPECT has now ruled in CAD", "The more accurate test may still not change management, having only moved him to a 50:50 chance", "The treadmill would have given a higher posttest probability", "Pretest probability is irrelevant once SPECT is done"], "answer": 1, "explain": "Despite 50% vs ~30% with the treadmill, the more accurate test only moved the physician from fairly certain there was no CAD to 50:50 — possibly not enough to change management such as catheterization referral."},
+        {"q": "In first-time female blood donors without HIV risk factors (prevalence 0.01%), a positive test with specificity 99.995% gave an HIV probability of about:", "options": ["99.995%", "95%", "67%", "10%"], "answer": 2, "explain": "Only <b>67%</b>: at very low pretest probability (screening), even an extremely specific test produces many false positives relative to true positives. Specificity becomes especially important."},
+        {"q": "The largest change in diagnostic likelihood after a test result occurs when the pretest probability is:", "options": ["Below 5%", "Between 30 and 70%", "Above 90%", "Exactly 50% only"], "answer": 1, "explain": "Tests help most when the clinician is most uncertain — pretest probability between 30 and 70%."},
+        {"q": "Treadmill exercise test sensitivity is ~30% in one-vessel CAD but approaches 80% in severe three-vessel CAD. This illustrates that:", "options": ["Sensitivity and specificity are fixed properties of a test", "Sensitivity depends on the severity spectrum of disease in the population tested", "The treadmill test has no value in one-vessel disease", "Specificity is higher in hospitalized patients"], "answer": 1, "explain": "Sensitivity and specificity are often not prevalence/spectrum-independent. Sensitivity tends to be higher in hospitalized or referral populations (more advanced disease); specificity higher in outpatients."},
+        {"q": "Using the posttest probability from one test as the pretest probability for a second test assumes:", "options": ["Conditional independence of the two test results", "That both tests have the same sensitivity", "That the disease prevalence is 50%", "That the second test is the gold standard"], "answer": 0, "explain": "Sequential use of Bayes’ rule assumes conditional independence — that the first result does not affect the likelihood of the second — which is often not true."},
+        {"q": "A patient with suspected PE has clinical signs of DVT, heart rate 110 beats/min, and hemoptysis. By Table 4-2, the Wells score and category are:", "options": ["4.5 — Low", "5.5 — Intermediate", "5.5 — High", "6.5 — High"], "answer": 1, "explain": "3 (signs of DVT) + 1.5 (HR >100) + 1 (hemoptysis) = 5.5, which falls in the 2.0–6.0 <b>intermediate</b> band. High requires a score >6.0."},
+        {"q": "Which statement about AI in clinical decision-making matches the chapter?", "options": ["Large language models are validated for routine diagnostic decision support", "Clinicians reliably ignore AI output that is clearly inaccurate", "Current enthusiasm exceeds demonstrated utility, and clinicians may rely on AI even when it is clearly wrong", "AI research began in the 2010s"], "answer": 2, "explain": "AI work dates to the 1950s; enthusiasm still exceeds demonstrated utility; early evidence shows clinicians willing to rely on AI-based tools even when information is clearly inaccurate or contradictory; independent validation is needed."},
+        {"q": "The most important difference between a well-done prospective observational study and a well-done randomized trial is the observational study’s:", "options": ["Smaller sample size", "Lack of protection from treatment selection bias", "Use of concurrent controls", "Broader patient population"], "answer": 1, "explain": "Randomization gives the best protection against measured and unmeasured confounding from treatment selection. A broader population is actually an advantage of observational data."},
+        {"q": "A therapy reduces 5-year mortality by 33% relative. In a population with 6% baseline 5-year mortality, the NNT is:", "options": ["25", "33", "50", "17"], "answer": 2, "explain": "33% of 6% ≈ 2% absolute reduction (6 → 4%); NNT = 1/0.02 = <b>50</b>. In the 12% baseline-risk population the same therapy gives ARR 4% and NNT 25."},
+        {"q": "Which is the chapter’s view of clinical practice guidelines?", "options": ["They define explicitly what decision should be made", "Most cardiovascular recommendations rest on the highest level of trial evidence", "They are intended to assist decisions; guideline-level evidence alone is never sufficient", "They are written without peer review"], "answer": 2, "explain": "Per the 1990 IOM definition, guidelines “assist” decisions. <15% of cardiovascular recommendations are based on the highest level of evidence, and peer review is the final step before revision."},
+        {"q": "Which payment model gives a fixed payment per patient per year?", "options": ["Fee-for-service", "Discounted reimbursement", "Pay for performance", "Capitation"], "answer": 3, "explain": "Capitation provides a fixed payment per patient per year, encouraging a global population budget and ideally reducing low-benefit interventions. Fee-for-service encourages overuse; discounted fees tend to increase service volume."}
+      ]
+      </script>
+    </div>
+  </section>
+
+</main>
+</div>
+</body>
+</html>
